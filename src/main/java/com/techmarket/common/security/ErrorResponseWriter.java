@@ -6,6 +6,7 @@ import com.techmarket.common.api.ErrorResponse;
 import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -16,13 +17,10 @@ import java.util.Map;
 
 /** Ghi lỗi theo format chung từ tầng filter (ngoài phạm vi @RestControllerAdvice). */
 @Component
+@RequiredArgsConstructor
 public class ErrorResponseWriter {
 
     private final ObjectMapper mapper;
-
-    public ErrorResponseWriter(ObjectMapper mapper) {
-        this.mapper = mapper;
-    }
 
     public void write(HttpServletResponse response, ErrorCode code) throws IOException {
         write(response, new BusinessException(code));

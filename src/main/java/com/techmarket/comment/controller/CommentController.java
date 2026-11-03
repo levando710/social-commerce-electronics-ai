@@ -11,6 +11,7 @@ import com.techmarket.post.service.ViewerContextFactory;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,15 +28,11 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Comments")
 @RestController
 @RequestMapping("/api/v1")
+@RequiredArgsConstructor
 public class CommentController {
 
     private final CommentService commentService;
     private final ViewerContextFactory viewerFactory;
-
-    public CommentController(CommentService commentService, ViewerContextFactory viewerFactory) {
-        this.commentService = commentService;
-        this.viewerFactory = viewerFactory;
-    }
 
     @Operation(summary = "CMT-01 Danh sách bình luận", description = "404 POST_NOT_FOUND")
     @GetMapping("/posts/{postId}/comments")

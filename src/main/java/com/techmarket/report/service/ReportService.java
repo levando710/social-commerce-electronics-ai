@@ -13,8 +13,11 @@ import com.techmarket.post.service.PostService;
 import com.techmarket.post.service.ViewerContext;
 import com.techmarket.post.service.ViewerContextFactory;
 import com.techmarket.report.dto.ReportDtos;
+import com.techmarket.report.model.ReportStatus;
+import com.techmarket.report.model.ReportTargetType;
 import com.techmarket.upload.entity.UploadPurpose;
 import com.techmarket.upload.service.UploadService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -28,6 +31,7 @@ import java.util.Map;
 
 /** RPT-01, RPT-02. */
 @Service
+@RequiredArgsConstructor
 public class ReportService {
 
     private final NamedParameterJdbcTemplate jdbc;
@@ -36,17 +40,6 @@ public class ReportService {
     private final UploadService uploadService;
     private final AppMetrics metrics;
     private final TimeProvider time;
-
-    public ReportService(NamedParameterJdbcTemplate jdbc, PostService postService,
-                         ViewerContextFactory viewerFactory, UploadService uploadService, AppMetrics metrics,
-                         TimeProvider time) {
-        this.jdbc = jdbc;
-        this.postService = postService;
-        this.viewerFactory = viewerFactory;
-        this.uploadService = uploadService;
-        this.metrics = metrics;
-        this.time = time;
-    }
 
     /** RPT-01. Admin không được gửi báo cáo. */
     @RateLimited(action = "report-create", user = "user")
@@ -81,13 +74,13 @@ public class ReportService {
                     new MapSqlParameterSource("r", id).addValue("url", images.get(i)).addValue("o", i + 1));
         }
         metrics.reportCreated(req.targetType());
-        return new ReportDtos.Created(id, "PENDING", now);
+        return new ReportDtos.Created(id, ReportStatus.PENDING.name(), now);
     }
 
     /** RPT-02. */
     @Transactional(readOnly = true)
     public PageResponse<ReportDtos.MyReport> mine(long me, String status, PageQuery page) {
-        if (status != null && !List.of("PENDING", "RESOLVED", "REJECTED").contains(status)) {
+        if (status != null && !ReportStatus.isValid(status)) {
             throw BusinessException.validation("status", "status không hợp lệ");
         }
         MapSqlParameterSource p = new MapSqlParameterSource("me", me).addValue("st", status)
@@ -112,26 +105,25 @@ public class ReportService {
         ViewerContext v = viewerFactory.forUser(me);
         MapSqlParameterSource p = new MapSqlParameterSource("id", id).addValue("me", me)
                 .addValue("now", Jdbc.ts(time.now()));
-        List<Long> owner = switch (type) {
-            case "POST" -> postService.canViewNormal(id, v)
+        List<Long> owner = switch (ReportTargetType.valueOf(type)) {
+            case POST -> postService.canViewNormal(id, v)
                     ? jdbc.queryForList("SELECT author_id FROM posts WHERE id = :id", p, Long.class) : List.of();
-            case "COMMENT" -> {
+            case COMMENT -> {
                 List<Map<String, Object>> rows = jdbc.queryForList(
                         "SELECT user_id, post_id FROM comments WHERE id = :id AND deleted_at IS NULL", p);
                 yield !rows.isEmpty() && postService.canViewNormal(((Number) rows.get(0).get("post_id")).longValue(), v)
                         ? List.of(((Number) rows.get(0).get("user_id")).longValue()) : List.of();
             }
-            case "USER" -> jdbc.queryForList(
+            case USER -> jdbc.queryForList(
                     "SELECT id FROM users WHERE id = :id AND deleted_at IS NULL AND status <> 'PENDING_VERIFY'", p,
                     Long.class);
-            case "GROUP" -> jdbc.queryForList("SELECT owner_id FROM groups WHERE id = :id AND deleted_at IS NULL", p,
+            case GROUP -> jdbc.queryForList("SELECT owner_id FROM groups WHERE id = :id AND deleted_at IS NULL", p,
                     Long.class);
-            case "MESSAGE" -> jdbc.queryForList("""
+            case MESSAGE -> jdbc.queryForList("""
                     SELECT m.sender_id FROM messages m JOIN conversations c ON c.id = m.conversation_id
                     WHERE m.id = :id AND m.removed_at IS NULL AND (m.expires_at IS NULL OR m.expires_at > :now)
                       AND (c.user1_id = :me OR c.user2_id = :me)""", p,
                     Long.class);
-            default -> throw BusinessException.validation("targetType", "targetType không hợp lệ");
         };
         if (owner.isEmpty()) {
             throw new BusinessException(ErrorCode.TARGET_NOT_FOUND);

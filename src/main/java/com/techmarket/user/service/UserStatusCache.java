@@ -4,6 +4,7 @@ import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.techmarket.common.db.Jdbc;
 import com.techmarket.user.entity.UserStatus;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
@@ -17,6 +18,7 @@ import java.util.Optional;
  * Evict ngay khi Admin khóa/mở khóa.
  */
 @Component
+@RequiredArgsConstructor
 public class UserStatusCache {
 
     public record Snapshot(UserStatus status, Instant lockedUntil, String lockedReason, boolean deleted) {
@@ -32,10 +34,6 @@ public class UserStatusCache {
             .expireAfterWrite(Duration.ofSeconds(30))
             .maximumSize(100_000)
             .build();
-
-    public UserStatusCache(JdbcTemplate jdbc) {
-        this.jdbc = jdbc;
-    }
 
     public Optional<Snapshot> get(long userId) {
         return cache.get(userId, this::load);

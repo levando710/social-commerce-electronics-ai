@@ -7,6 +7,7 @@ import com.techmarket.common.api.PageResponse;
 import com.techmarket.common.security.AuthUser;
 import com.techmarket.common.security.CurrentUser;
 import com.techmarket.group.dto.GroupDtos;
+import com.techmarket.group.entity.GroupRole;
 import com.techmarket.group.service.GroupService;
 import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.service.PostQueryService;
@@ -14,6 +15,7 @@ import com.techmarket.post.service.ViewerContextFactory;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -31,18 +33,12 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Groups")
 @RestController
 @RequestMapping("/api/v1/groups")
+@RequiredArgsConstructor
 public class GroupController {
 
     private final GroupService groupService;
     private final PostQueryService postQueryService;
     private final ViewerContextFactory viewerFactory;
-
-    public GroupController(GroupService groupService, PostQueryService postQueryService,
-                           ViewerContextFactory viewerFactory) {
-        this.groupService = groupService;
-        this.postQueryService = postQueryService;
-        this.viewerFactory = viewerFactory;
-    }
 
     @Operation(summary = "GRP-01 Tạo nhóm")
     @PostMapping
@@ -153,7 +149,7 @@ public class GroupController {
     public ApiResponse<GroupDtos.RoleResult> role(@CurrentUser AuthUser user, @PathVariable long id,
                                                   @PathVariable long userId,
                                                   @Valid @RequestBody GroupDtos.RoleRequest req) {
-        return ApiResponse.ok(groupService.changeRole(user.id(), id, userId, req.role()));
+        return ApiResponse.ok(groupService.changeRole(user.id(), id, userId, GroupRole.valueOf(req.role())));
     }
 
     @Operation(summary = "GRP-12 Chuyển quyền sở hữu", description = "400 NEW_OWNER_MUST_BE_ADMIN")

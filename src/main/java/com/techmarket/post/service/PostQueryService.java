@@ -15,6 +15,7 @@ import com.techmarket.post.entity.PostCondition;
 import com.techmarket.post.entity.PostStatus;
 import com.techmarket.post.entity.PostVisibility;
 import com.techmarket.user.dto.UserSummary;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,7 @@ import java.util.Objects;
  */
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class PostQueryService {
 
     private static final String ORDER_NEWEST = " ORDER BY p.created_at DESC, p.id DESC ";
@@ -40,12 +42,6 @@ public class PostQueryService {
     private final NamedParameterJdbcTemplate jdbc;
     private final PostVisibilityService visibility;
     private final AppMetrics metrics;
-
-    public PostQueryService(NamedParameterJdbcTemplate jdbc, PostVisibilityService visibility, AppMetrics metrics) {
-        this.jdbc = jdbc;
-        this.visibility = visibility;
-        this.metrics = metrics;
-    }
 
     /**
      * FEED-01 (kèm lượt chia sẻ). Khách: bài/lượt chia sẻ công khai; Member: theo dõi ∪ nhóm đã tham gia ∪

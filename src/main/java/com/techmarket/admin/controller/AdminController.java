@@ -15,6 +15,7 @@ import com.techmarket.user.entity.UserStatus;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,20 +38,13 @@ import java.util.List;
 @Tag(name = "Admin")
 @RestController
 @RequestMapping("/api/v1/admin")
+@RequiredArgsConstructor
 public class AdminController {
 
     private final AdminUserService userService;
     private final AdminReportService reportService;
     private final AdminCatalogService catalogService;
     private final AdminStatsService statsService;
-
-    public AdminController(AdminUserService userService, AdminReportService reportService,
-                           AdminCatalogService catalogService, AdminStatsService statsService) {
-        this.userService = userService;
-        this.reportService = reportService;
-        this.catalogService = catalogService;
-        this.statsService = statsService;
-    }
 
     // ===== Users =====
 

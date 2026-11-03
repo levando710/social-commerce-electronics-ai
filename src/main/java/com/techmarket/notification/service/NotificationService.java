@@ -15,6 +15,7 @@ import com.techmarket.notification.dto.NotificationDtos;
 import com.techmarket.notification.event.NotificationEvent;
 import com.techmarket.social.service.BlockService;
 import com.techmarket.user.dto.UserSummary;
+import com.techmarket.user.service.UserLookup;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -47,16 +48,18 @@ public class NotificationService {
     private final AppMetrics metrics;
     private final JsonUtil json;
     private final TimeProvider time;
+    private final UserLookup userLookup;
     private final RowMapper<NotificationDtos.Item> mapper;
 
     public NotificationService(NamedParameterJdbcTemplate jdbc, BlockService blockService, RealtimePublisher realtime,
-                               AppMetrics metrics, JsonUtil json, TimeProvider time) {
+                               AppMetrics metrics, JsonUtil json, TimeProvider time, UserLookup userLookup) {
         this.jdbc = jdbc;
         this.blockService = blockService;
         this.realtime = realtime;
         this.metrics = metrics;
         this.json = json;
         this.time = time;
+        this.userLookup = userLookup;
         this.mapper = (rs, i) -> new NotificationDtos.Item(rs.getLong("id"), rs.getString("type"),
                 UserSummary.map(rs, "a_"), rs.getString("target_type"), Jdbc.longOrNull(rs, "target_id"),
                 json.readMap(rs.getString("data")), rs.getTimestamp("read_at") != null,
@@ -82,17 +85,14 @@ public class NotificationService {
         if (e.actorId() != null && e.actorId() == e.recipientId()) {
             return;
         }
-        Boolean active = jdbc.queryForObject("""
-                SELECT EXISTS (SELECT 1 FROM users WHERE id = :id AND status = 'ACTIVE' AND deleted_at IS NULL)""",
-                new MapSqlParameterSource("id", e.recipientId()), Boolean.class);
-        if (!Boolean.TRUE.equals(active)) {
+        if (!userLookup.isActive(e.recipientId())) {
             return;
         }
         if (e.actorId() != null && blockService.isBlockedEitherWay(e.actorId(), e.recipientId())) {
             return;
         }
         Instant now = time.now();
-        MapSqlParameterSource p = new MapSqlParameterSource("r", e.recipientId()).addValue("type", e.type())
+        MapSqlParameterSource p = new MapSqlParameterSource("r", e.recipientId()).addValue("type", e.type().name())
                 .addValue("actor", e.actorId()).addValue("tt", e.targetType()).addValue("tid", e.targetId())
                 .addValue("data", json.write(e.data() == null ? java.util.Map.of() : e.data()))
                 .addValue("now", Jdbc.ts(now)).addValue("since", Jdbc.ts(now.minus(Duration.ofHours(1))));
@@ -110,7 +110,7 @@ public class NotificationService {
             id = jdbc.queryForObject("""
                     INSERT INTO notifications (recipient_id, type, actor_id, target_type, target_id, data, created_at)
                     VALUES (:r, :type, :actor, :tt, :tid, CAST(:data AS jsonb), :now) RETURNING id""", p, Long.class);
-            metrics.notificationCreated(e.type());
+            metrics.notificationCreated(e.type().name());
         } else {
             id = updated.get(0);
         }

@@ -22,6 +22,7 @@ import com.techmarket.post.repository.PostImageRepository;
 import com.techmarket.post.repository.PostRepository;
 import com.techmarket.upload.entity.UploadPurpose;
 import com.techmarket.upload.service.UploadService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -39,6 +40,7 @@ import java.util.Objects;
 import java.util.Set;
 
 @Service
+@RequiredArgsConstructor
 public class PostService {
 
     private final PostRepository postRepository;
@@ -54,26 +56,6 @@ public class PostService {
     private final AppMetrics metrics;
     private final JsonUtil json;
     private final TimeProvider time;
-
-    public PostService(PostRepository postRepository, PostImageRepository imageRepository,
-                       CatalogService catalogService, GroupPermissionService groupPermission,
-                       UploadService uploadService, PostVisibilityService visibility,
-                       ViewerContextFactory viewerFactory, AdminAuditService audit, NamedParameterJdbcTemplate jdbc,
-                       ApplicationEventPublisher events, AppMetrics metrics, JsonUtil json, TimeProvider time) {
-        this.postRepository = postRepository;
-        this.imageRepository = imageRepository;
-        this.catalogService = catalogService;
-        this.groupPermission = groupPermission;
-        this.uploadService = uploadService;
-        this.visibility = visibility;
-        this.viewerFactory = viewerFactory;
-        this.audit = audit;
-        this.jdbc = jdbc;
-        this.events = events;
-        this.metrics = metrics;
-        this.json = json;
-        this.time = time;
-    }
 
     /** POST-01. */
     @RateLimited(action = "post-create")

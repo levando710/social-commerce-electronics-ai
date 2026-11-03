@@ -7,6 +7,7 @@ import com.techmarket.common.util.TimeProvider;
 import com.techmarket.post.repository.PostRepository;
 import com.techmarket.post.service.PostService;
 import com.techmarket.post.service.ViewerContext;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -14,20 +15,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 /** SOC-05, SOC-06. */
 @Service
+@RequiredArgsConstructor
 public class SavedPostService {
 
     private final NamedParameterJdbcTemplate jdbc;
     private final PostService postService;
     private final PostRepository postRepository;
     private final TimeProvider time;
-
-    public SavedPostService(NamedParameterJdbcTemplate jdbc, PostService postService, PostRepository postRepository,
-                            TimeProvider time) {
-        this.jdbc = jdbc;
-        this.postService = postService;
-        this.postRepository = postRepository;
-        this.time = time;
-    }
 
     @Transactional
     public void save(ViewerContext v, long postId) {

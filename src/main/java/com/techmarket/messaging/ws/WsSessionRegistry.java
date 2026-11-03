@@ -2,6 +2,7 @@ package com.techmarket.messaging.ws;
 
 import com.techmarket.common.metrics.AppMetrics;
 import com.techmarket.common.util.TimeProvider;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -21,6 +22,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class WsSessionRegistry {
 
     private record Entry(WebSocketSession session, Long userId, Instant expiresAt) {
@@ -35,12 +37,6 @@ public class WsSessionRegistry {
     private final AppMetrics metrics;
     private final TimeProvider time;
     private final ApplicationEventPublisher events;
-
-    public WsSessionRegistry(AppMetrics metrics, TimeProvider time, ApplicationEventPublisher events) {
-        this.metrics = metrics;
-        this.time = time;
-        this.events = events;
-    }
 
     public boolean isOnline(long userId) {
         return sessionsPerUser.getOrDefault(userId, 0) > 0;

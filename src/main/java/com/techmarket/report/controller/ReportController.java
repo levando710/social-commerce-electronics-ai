@@ -10,6 +10,7 @@ import com.techmarket.report.service.ReportService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,13 +23,10 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Reports")
 @RestController
 @RequestMapping("/api/v1/reports")
+@RequiredArgsConstructor
 public class ReportController {
 
     private final ReportService reportService;
-
-    public ReportController(ReportService reportService) {
-        this.reportService = reportService;
-    }
 
     @Operation(summary = "RPT-01 Báo cáo vi phạm", description = "403 FORBIDDEN (Admin), 400 TOO_MANY_IMAGES/"
             + "CANNOT_REPORT_SELF, 404 TARGET_NOT_FOUND, 409 REPORT_ALREADY_PENDING")

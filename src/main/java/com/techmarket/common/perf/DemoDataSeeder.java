@@ -5,6 +5,7 @@ import com.techmarket.common.storage.StorageService;
 import com.techmarket.common.util.SlugUtil;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.upload.service.ImageProcessor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -48,6 +49,7 @@ import java.util.UUID;
 @Component
 @Profile("demo")
 @Order(200)
+@RequiredArgsConstructor
 public class DemoDataSeeder implements ApplicationRunner {
 
     public static final String PASSWORD = "Password1";
@@ -160,16 +162,6 @@ public class DemoDataSeeder implements ApplicationRunner {
     private final StorageService storage;
     private final TimeProvider time;
     private final Random rnd = new Random(20261102L);
-
-    public DemoDataSeeder(JdbcTemplate jdbc, TransactionTemplate tx, PasswordEncoder passwordEncoder,
-                          ImageProcessor imageProcessor, StorageService storage, TimeProvider time) {
-        this.jdbc = jdbc;
-        this.tx = tx;
-        this.passwordEncoder = passwordEncoder;
-        this.imageProcessor = imageProcessor;
-        this.storage = storage;
-        this.time = time;
-    }
 
     @Override
     public void run(ApplicationArguments args) {

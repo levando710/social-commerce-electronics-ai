@@ -1,5 +1,6 @@
 package com.techmarket.group.dto;
 
+import com.techmarket.group.entity.GroupRole;
 import com.techmarket.user.dto.UserSummary;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -55,7 +56,7 @@ public final class GroupDtos {
     public record RoleRequest(@NotNull @Pattern(regexp = "OWNER|ADMIN|MEMBER") String role) {
     }
 
-    public record RoleResult(long userId, String role) {
+    public record RoleResult(long userId, GroupRole role) {
     }
 
     public record TransferRequest(@NotNull Long newOwnerId) {

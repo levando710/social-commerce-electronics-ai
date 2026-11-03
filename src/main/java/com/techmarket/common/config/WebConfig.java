@@ -1,19 +1,17 @@
 package com.techmarket.common.config;
 
 import com.techmarket.common.storage.LocalStorageService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /** Phục vụ ảnh đã lưu local qua /files/**. */
 @Configuration
+@RequiredArgsConstructor
 public class WebConfig implements WebMvcConfigurer {
 
     private final LocalStorageService storage;
-
-    public WebConfig(LocalStorageService storage) {
-        this.storage = storage;
-    }
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {

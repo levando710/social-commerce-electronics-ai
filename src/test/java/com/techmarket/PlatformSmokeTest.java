@@ -36,6 +36,14 @@ class PlatformSmokeTest extends IntegrationTest {
     }
 
     @Test
+    void wrongMethod_returns405WithAllowHeader() throws Exception {
+        mvc.perform(getAs("/api/v1/auth/login", createUser("m405")))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(header().string("Allow", "POST"))
+                .andExpect(jsonPath("$.error.code").value("METHOD_NOT_ALLOWED"));
+    }
+
+    @Test
     void requestId_isEchoed() throws Exception {
         mvc.perform(get("/api/v1/auth/me").header("X-Request-Id", "abc-123"))
                 .andExpect(header().string("X-Request-Id", "abc-123"));

@@ -9,6 +9,7 @@ import com.techmarket.post.service.ViewerContextFactory;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -22,15 +23,11 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Posts")
 @RestController
 @RequestMapping("/api/v1")
+@RequiredArgsConstructor
 public class ShareController {
 
     private final ShareService shareService;
     private final ViewerContextFactory viewerFactory;
-
-    public ShareController(ShareService shareService, ViewerContextFactory viewerFactory) {
-        this.shareService = shareService;
-        this.viewerFactory = viewerFactory;
-    }
 
     @Operation(summary = "Chia sẻ bài lên trang cá nhân hoặc vào nhóm",
             description = "404 POST_NOT_FOUND, 400 VALIDATION_ERROR (bài từ nhóm riêng tư), 403 NOT_GROUP_MEMBER/GROUP_LOCKED")

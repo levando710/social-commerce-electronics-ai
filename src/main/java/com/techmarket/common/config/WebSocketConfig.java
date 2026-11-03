@@ -2,6 +2,7 @@ package com.techmarket.common.config;
 
 import com.techmarket.messaging.ws.StompAuthInterceptor;
 import com.techmarket.messaging.ws.WsSessionDecorator;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.ChannelRegistration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
@@ -14,18 +15,12 @@ import org.springframework.web.socket.config.annotation.WebSocketTransportRegist
 /** WS-01: WebSocket thuần tại /ws (không SockJS), simple broker in-memory, 1 instance (Q33). */
 @Configuration
 @EnableWebSocketMessageBroker
+@RequiredArgsConstructor
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     private final StompAuthInterceptor authInterceptor;
     private final WsSessionDecorator sessionDecorator;
     private final AppProperties props;
-
-    public WebSocketConfig(StompAuthInterceptor authInterceptor, WsSessionDecorator sessionDecorator,
-                           AppProperties props) {
-        this.authInterceptor = authInterceptor;
-        this.sessionDecorator = sessionDecorator;
-        this.props = props;
-    }
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {

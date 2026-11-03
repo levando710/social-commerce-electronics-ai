@@ -1,6 +1,7 @@
 package com.techmarket.common.ratelimit;
 
 import com.techmarket.common.security.AuthUser;
+import lombok.RequiredArgsConstructor;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
@@ -14,13 +15,10 @@ import java.lang.reflect.Parameter;
 @Aspect
 @Component
 @Order(0) // chạy trước @Transactional để không mở transaction khi đã bị từ chối
+@RequiredArgsConstructor
 public class RateLimitAspect {
 
     private final RateLimitService service;
-
-    public RateLimitAspect(RateLimitService service) {
-        this.service = service;
-    }
 
     @Before("@annotation(rateLimited)")
     public void check(JoinPoint jp, RateLimited rateLimited) {

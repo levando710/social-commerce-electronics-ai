@@ -3,6 +3,7 @@ package com.techmarket.auth.service;
 import com.techmarket.auth.entity.OtpPurpose;
 import com.techmarket.common.mail.MailService;
 import com.techmarket.common.metrics.AppMetrics;
+import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
@@ -10,15 +11,11 @@ import org.springframework.transaction.event.TransactionalEventListener;
 
 /** Gửi OTP bất đồng bộ sau commit; lỗi gửi mail không làm hỏng request (mục 4.4). */
 @Component
+@RequiredArgsConstructor
 public class OtpMailListener {
 
     private final MailService mailService;
     private final AppMetrics metrics;
-
-    public OtpMailListener(MailService mailService, AppMetrics metrics) {
-        this.mailService = mailService;
-        this.metrics = metrics;
-    }
 
     @Async
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)

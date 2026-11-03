@@ -10,13 +10,17 @@ import com.techmarket.common.security.AuthUser;
 import com.techmarket.common.util.SlugUtil;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.group.dto.GroupDtos;
+import com.techmarket.group.entity.GroupRole;
+import com.techmarket.group.entity.JoinRequestStatus;
 import com.techmarket.notification.event.NotificationEvent;
+import com.techmarket.notification.event.NotificationType;
 import com.techmarket.post.entity.Post;
 import com.techmarket.post.repository.PostRepository;
 import com.techmarket.post.service.PostService;
 import com.techmarket.upload.entity.UploadPurpose;
 import com.techmarket.upload.service.UploadService;
 import com.techmarket.user.dto.UserSummary;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -30,12 +34,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import static com.techmarket.group.service.GroupPermissionService.ADMIN;
-import static com.techmarket.group.service.GroupPermissionService.MEMBER;
-import static com.techmarket.group.service.GroupPermissionService.OWNER;
+import static com.techmarket.group.entity.GroupRole.ADMIN;
+import static com.techmarket.group.entity.GroupRole.MEMBER;
+import static com.techmarket.group.entity.GroupRole.OWNER;
 
 /** GRP-01..18 (trừ GRP-16 — PostQueryService). */
 @Service
+@RequiredArgsConstructor
 public class GroupService {
 
     private final NamedParameterJdbcTemplate jdbc;
@@ -45,18 +50,6 @@ public class GroupService {
     private final PostService postService;
     private final ApplicationEventPublisher events;
     private final TimeProvider time;
-
-    public GroupService(NamedParameterJdbcTemplate jdbc, GroupPermissionService perm, UploadService uploadService,
-                        PostRepository postRepository, PostService postService, ApplicationEventPublisher events,
-                        TimeProvider time) {
-        this.jdbc = jdbc;
-        this.perm = perm;
-        this.uploadService = uploadService;
-        this.postRepository = postRepository;
-        this.postService = postService;
-        this.events = events;
-        this.time = time;
-    }
 
     // ===== Tạo / sửa / giải tán =====
 
@@ -190,7 +183,7 @@ public class GroupService {
         MapSqlParameterSource p = new MapSqlParameterSource("g", groupId).addValue("limit", page.size())
                 .addValue("offset", page.offset());
         if (role != null && !role.isBlank()) {
-            if (!List.of(OWNER, ADMIN, MEMBER).contains(role)) {
+            if (GroupRole.parse(role) == null) {
                 throw BusinessException.validation("role", "role phải là OWNER, ADMIN hoặc MEMBER");
             }
             from.append(" AND m.role = :role");
@@ -242,10 +235,10 @@ public class GroupService {
                 INSERT INTO group_join_requests (group_id, user_id, message, status, created_at)
                 VALUES (:g, :u, :msg, 'PENDING', :now) RETURNING id""", p, Long.class);
         for (Long manager : perm.managerIds(groupId)) {
-            events.publishEvent(new NotificationEvent(manager, NotificationEvent.GROUP_JOIN_REQUESTED, userId, "GROUP",
+            events.publishEvent(new NotificationEvent(manager, NotificationType.GROUP_JOIN_REQUESTED, userId, "GROUP",
                     groupId, Map.of("groupName", g.name(), "requestId", requestId)));
         }
-        return new GroupDtos.JoinResult("PENDING", requestId);
+        return new GroupDtos.JoinResult(JoinRequestStatus.PENDING.name(), requestId);
     }
 
     /** GRP-07. */
@@ -266,8 +259,8 @@ public class GroupService {
     public PageResponse<GroupDtos.JoinRequestItem> requests(long userId, long groupId, String status, PageQuery page) {
         perm.requireGroup(groupId);
         perm.requireAdminOrOwner(groupId, userId);
-        String st = status == null || status.isBlank() ? "PENDING" : status;
-        if (!List.of("PENDING", "APPROVED", "REJECTED", "CANCELLED").contains(st)) {
+        String st = status == null || status.isBlank() ? JoinRequestStatus.PENDING.name() : status;
+        if (!JoinRequestStatus.isValid(st)) {
             throw BusinessException.validation("status", "status không hợp lệ");
         }
         MapSqlParameterSource p = new MapSqlParameterSource("g", groupId).addValue("st", st)
@@ -287,15 +280,16 @@ public class GroupService {
     public GroupDtos.RequestResult review(long userId, long groupId, long requestId, boolean approve) {
         GroupPermissionService.GroupInfo g = perm.requireWritableGroup(groupId);
         perm.requireAdminOrOwner(groupId, userId);
+        JoinRequestStatus decision = approve ? JoinRequestStatus.APPROVED : JoinRequestStatus.REJECTED;
         MapSqlParameterSource p = new MapSqlParameterSource("id", requestId).addValue("g", groupId)
                 .addValue("by", userId).addValue("now", Jdbc.ts(time.now()))
-                .addValue("st", approve ? "APPROVED" : "REJECTED");
+                .addValue("st", decision.name());
         List<Map<String, Object>> rows = jdbc.queryForList(
                 "SELECT user_id, status FROM group_join_requests WHERE id = :id AND group_id = :g FOR UPDATE", p);
         if (rows.isEmpty()) {
             throw new BusinessException(ErrorCode.REQUEST_NOT_FOUND);
         }
-        if (!"PENDING".equals(rows.get(0).get("status"))) {
+        if (!JoinRequestStatus.PENDING.name().equals(rows.get(0).get("status"))) {
             throw new BusinessException(ErrorCode.REQUEST_ALREADY_HANDLED);
         }
         long requester = ((Number) rows.get(0).get("user_id")).longValue();
@@ -304,31 +298,31 @@ public class GroupService {
         if (approve) {
             addMember(groupId, requester);
         }
-        events.publishEvent(new NotificationEvent(requester, approve ? NotificationEvent.GROUP_JOIN_APPROVED
-                : NotificationEvent.GROUP_JOIN_REJECTED, userId, "GROUP", groupId, Map.of("groupName", g.name())));
-        return new GroupDtos.RequestResult(requestId, approve ? "APPROVED" : "REJECTED");
+        events.publishEvent(new NotificationEvent(requester, approve ? NotificationType.GROUP_JOIN_APPROVED
+                : NotificationType.GROUP_JOIN_REJECTED, userId, "GROUP", groupId, Map.of("groupName", g.name())));
+        return new GroupDtos.RequestResult(requestId, decision.name());
     }
 
     // ===== Thành viên & quyền =====
 
     /** GRP-11. */
     @Transactional
-    public GroupDtos.RoleResult changeRole(long userId, long groupId, long targetId, String role) {
+    public GroupDtos.RoleResult changeRole(long userId, long groupId, long targetId, GroupRole role) {
         GroupPermissionService.GroupInfo g = perm.requireWritableGroup(groupId);
-        String myRole = perm.requireAdminOrOwner(groupId, userId);
-        String targetRole = requireTargetMember(groupId, targetId);
-        if (OWNER.equals(targetRole) || OWNER.equals(role)) {
+        GroupRole myRole = perm.requireAdminOrOwner(groupId, userId);
+        GroupRole targetRole = requireTargetMember(groupId, targetId);
+        if (targetRole == OWNER || role == OWNER) {
             throw new BusinessException(ErrorCode.CANNOT_CHANGE_OWNER);
         }
-        if (role.equals(targetRole)) {
+        if (role == targetRole) {
             return new GroupDtos.RoleResult(targetId, role);
         }
-        if (ADMIN.equals(targetRole) && MEMBER.equals(role) && !OWNER.equals(myRole)) {
+        if (targetRole == ADMIN && role == MEMBER && myRole != OWNER) {
             throw new BusinessException(ErrorCode.ONLY_OWNER_CAN_DEMOTE);
         }
         setRole(groupId, targetId, role);
-        events.publishEvent(new NotificationEvent(targetId, NotificationEvent.GROUP_ROLE_CHANGED, userId, "GROUP",
-                groupId, Map.of("groupName", g.name(), "role", role)));
+        events.publishEvent(new NotificationEvent(targetId, NotificationType.GROUP_ROLE_CHANGED, userId, "GROUP",
+                groupId, Map.of("groupName", g.name(), "role", role.name())));
         return new GroupDtos.RoleResult(targetId, role);
     }
 
@@ -337,14 +331,14 @@ public class GroupService {
     public GroupDtos.OwnerResult transfer(long userId, long groupId, long newOwnerId) {
         GroupPermissionService.GroupInfo g = perm.requireWritableGroup(groupId);
         perm.requireOwner(groupId, userId);
-        if (!ADMIN.equals(perm.roleOf(groupId, newOwnerId))) {
+        if (perm.roleOf(groupId, newOwnerId) != ADMIN) {
             throw new BusinessException(ErrorCode.NEW_OWNER_MUST_BE_ADMIN);
         }
         setRole(groupId, userId, ADMIN);
         setRole(groupId, newOwnerId, OWNER);
         jdbc.update("UPDATE groups SET owner_id = :o, updated_at = :now WHERE id = :g",
                 new MapSqlParameterSource("o", newOwnerId).addValue("g", groupId).addValue("now", Jdbc.ts(time.now())));
-        events.publishEvent(new NotificationEvent(newOwnerId, NotificationEvent.GROUP_OWNERSHIP_TRANSFERRED, userId,
+        events.publishEvent(new NotificationEvent(newOwnerId, NotificationType.GROUP_OWNERSHIP_TRANSFERRED, userId,
                 "GROUP", groupId, Map.of("groupName", g.name())));
         return new GroupDtos.OwnerResult(newOwnerId);
     }
@@ -353,14 +347,14 @@ public class GroupService {
     @Transactional
     public void removeMember(long userId, long groupId, long targetId) {
         GroupPermissionService.GroupInfo g = perm.requireWritableGroup(groupId);
-        String myRole = perm.requireAdminOrOwner(groupId, userId);
+        GroupRole myRole = perm.requireAdminOrOwner(groupId, userId);
         if (targetId == userId) {
             throw BusinessException.validation("userId", "Dùng API rời nhóm để tự rời nhóm");
         }
-        String targetRole = requireTargetMember(groupId, targetId);
+        GroupRole targetRole = requireTargetMember(groupId, targetId);
         assertCanRemove(myRole, targetRole);
         deleteMember(groupId, targetId);
-        events.publishEvent(new NotificationEvent(targetId, NotificationEvent.GROUP_MEMBER_REMOVED, userId, "GROUP",
+        events.publishEvent(new NotificationEvent(targetId, NotificationType.GROUP_MEMBER_REMOVED, userId, "GROUP",
                 groupId, Map.of("groupName", g.name(), "banned", false)));
     }
 
@@ -368,7 +362,7 @@ public class GroupService {
     @Transactional
     public void ban(long userId, long groupId, GroupDtos.BanRequest req) {
         GroupPermissionService.GroupInfo g = perm.requireWritableGroup(groupId);
-        String myRole = perm.requireAdminOrOwner(groupId, userId);
+        GroupRole myRole = perm.requireAdminOrOwner(groupId, userId);
         long targetId = req.userId();
         if (targetId == userId) {
             throw BusinessException.validation("userId", "Không thể tự cấm chính mình");
@@ -378,7 +372,7 @@ public class GroupService {
                 new MapSqlParameterSource("u", targetId), Boolean.class))) {
             throw new BusinessException(ErrorCode.USER_NOT_FOUND);
         }
-        String targetRole = perm.roleOf(groupId, targetId);
+        GroupRole targetRole = perm.roleOf(groupId, targetId);
         if (targetRole != null) {
             assertCanRemove(myRole, targetRole);
         }
@@ -396,7 +390,7 @@ public class GroupService {
         jdbc.update("""
                 UPDATE group_join_requests SET status = 'CANCELLED'
                 WHERE group_id = :g AND user_id = :u AND status = 'PENDING'""", p);
-        events.publishEvent(new NotificationEvent(targetId, NotificationEvent.GROUP_MEMBER_REMOVED, userId, "GROUP",
+        events.publishEvent(new NotificationEvent(targetId, NotificationType.GROUP_MEMBER_REMOVED, userId, "GROUP",
                 groupId, Map.of("groupName", g.name(), "banned", true)));
     }
 
@@ -423,7 +417,7 @@ public class GroupService {
         Map<String, Object> data = new HashMap<>();
         data.put("groupName", g.name());
         data.put("postTitle", post.getTitle());
-        events.publishEvent(new NotificationEvent(post.getAuthorId(), NotificationEvent.GROUP_POST_REMOVED, userId,
+        events.publishEvent(new NotificationEvent(post.getAuthorId(), NotificationType.GROUP_POST_REMOVED, userId,
                 "GROUP", groupId, data));
     }
 
@@ -431,8 +425,8 @@ public class GroupService {
     @Transactional
     public void leave(long userId, long groupId) {
         perm.requireGroup(groupId);
-        String role = requireTargetMember(groupId, userId);
-        if (OWNER.equals(role)) {
+        GroupRole role = requireTargetMember(groupId, userId);
+        if (role == OWNER) {
             throw new BusinessException(ErrorCode.OWNER_MUST_TRANSFER_FIRST);
         }
         deleteMember(groupId, userId);
@@ -440,8 +434,8 @@ public class GroupService {
 
     // ===== Nội bộ =====
 
-    private String requireTargetMember(long groupId, long userId) {
-        String role = perm.roleOf(groupId, userId);
+    private GroupRole requireTargetMember(long groupId, long userId) {
+        GroupRole role = perm.roleOf(groupId, userId);
         if (role == null) {
             throw BusinessException.withStatus(ErrorCode.NOT_GROUP_MEMBER, HttpStatus.NOT_FOUND);
         }
@@ -449,8 +443,8 @@ public class GroupService {
     }
 
     /** Không xóa/cấm OWNER; ADMIN không xóa/cấm ADMIN. */
-    private static void assertCanRemove(String myRole, String targetRole) {
-        if (OWNER.equals(targetRole) || (ADMIN.equals(myRole) && ADMIN.equals(targetRole))) {
+    private static void assertCanRemove(GroupRole myRole, GroupRole targetRole) {
+        if (targetRole == OWNER || (myRole == ADMIN && targetRole == ADMIN)) {
             throw new BusinessException(ErrorCode.CANNOT_REMOVE_ADMIN);
         }
     }
@@ -475,9 +469,9 @@ public class GroupService {
         }
     }
 
-    private void setRole(long groupId, long userId, String role) {
+    private void setRole(long groupId, long userId, GroupRole role) {
         jdbc.update("UPDATE group_members SET role = :r WHERE group_id = :g AND user_id = :u",
-                new MapSqlParameterSource("r", role).addValue("g", groupId).addValue("u", userId));
+                new MapSqlParameterSource("r", role.name()).addValue("g", groupId).addValue("u", userId));
     }
 
     private String currentCover(long groupId) {

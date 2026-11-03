@@ -14,6 +14,7 @@ import com.techmarket.social.service.SavedPostService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -33,20 +34,13 @@ import java.util.List;
 @Tag(name = "Posts")
 @RestController
 @RequestMapping("/api/v1/posts")
+@RequiredArgsConstructor
 public class PostController {
 
     private final PostService postService;
     private final PostQueryService postQueryService;
     private final SavedPostService savedPostService;
     private final ViewerContextFactory viewerFactory;
-
-    public PostController(PostService postService, PostQueryService postQueryService,
-                          SavedPostService savedPostService, ViewerContextFactory viewerFactory) {
-        this.postService = postService;
-        this.postQueryService = postQueryService;
-        this.savedPostService = savedPostService;
-        this.viewerFactory = viewerFactory;
-    }
 
     @Operation(summary = "POST-01 Đăng bài", description = "400 INVALID_IMAGE_COUNT/INVALID_IMAGE_URL/MODEL_MISMATCH,"
             + " 404 CATEGORY/BRAND/MODEL/GROUP_NOT_FOUND, 403 GROUP_LOCKED/NOT_GROUP_MEMBER")

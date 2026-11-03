@@ -2,6 +2,7 @@ package com.techmarket.notification;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.techmarket.notification.event.NotificationEvent;
+import com.techmarket.notification.event.NotificationType;
 import com.techmarket.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -103,7 +104,7 @@ class NotificationIntegrationTest extends IntegrationTest {
         mvc.perform(getAs("/api/v1/notifications/unread-count", owner)).andExpect(jsonPath("$.data.count").value(0));
         // sự kiện mới từ actor bị chặn không tạo thông báo
         tx.executeWithoutResult(s -> events.publishEvent(new NotificationEvent(owner.id(),
-                NotificationEvent.NEW_FOLLOWER, x.id(), "USER", x.id(), Map.of())));
+                NotificationType.NEW_FOLLOWER, x.id(), "USER", x.id(), Map.of())));
         settle();
         assertThat(count(owner, "NEW_FOLLOWER")).isZero();
     }
@@ -231,7 +232,7 @@ class NotificationIntegrationTest extends IntegrationTest {
         // target_type không hợp lệ → INSERT thông báo vi phạm CHECK; nghiệp vụ gốc vẫn commit
         tx.executeWithoutResult(s -> {
             jdbc.update("UPDATE users SET bio = 'đã commit' WHERE id = ?", a.id());
-            events.publishEvent(new NotificationEvent(b.id(), NotificationEvent.NEW_FOLLOWER, a.id(), "INVALID",
+            events.publishEvent(new NotificationEvent(b.id(), NotificationType.NEW_FOLLOWER, a.id(), "INVALID",
                     a.id(), Map.of()));
         });
         settle();

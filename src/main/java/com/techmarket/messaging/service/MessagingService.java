@@ -13,11 +13,12 @@ import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.service.PostQueryService;
 import com.techmarket.post.service.PostService;
 import com.techmarket.post.service.ViewerContextFactory;
-import com.techmarket.common.security.AuthUser;
 import com.techmarket.social.service.BlockService;
 import com.techmarket.upload.entity.UploadPurpose;
 import com.techmarket.upload.service.UploadService;
 import com.techmarket.user.dto.UserSummary;
+import com.techmarket.user.service.UserLookup;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -36,6 +37,7 @@ import java.util.stream.Collectors;
 
 /** MSG-01..06 + WS-01 (REST và STOMP dùng chung service). */
 @Service
+@RequiredArgsConstructor
 public class MessagingService {
 
     private record Conv(long id, long user1, long user2) {
@@ -67,21 +69,7 @@ public class MessagingService {
     private final ApplicationEventPublisher events;
     private final AppMetrics metrics;
     private final TimeProvider time;
-
-    public MessagingService(NamedParameterJdbcTemplate jdbc, BlockService blockService, PostService postService,
-                            PostQueryService postQueryService, ViewerContextFactory viewerFactory,
-                            UploadService uploadService, ApplicationEventPublisher events, AppMetrics metrics,
-                            TimeProvider time) {
-        this.jdbc = jdbc;
-        this.blockService = blockService;
-        this.postService = postService;
-        this.postQueryService = postQueryService;
-        this.viewerFactory = viewerFactory;
-        this.uploadService = uploadService;
-        this.events = events;
-        this.metrics = metrics;
-        this.time = time;
-    }
+    private final UserLookup userLookup;
 
     /** MSG-01. Hội thoại duy nhất theo cặp (user1 < user2). */
     @RateLimited(action = "conversation-open", user = "me")
@@ -91,9 +79,7 @@ public class MessagingService {
         if (other == me) {
             throw new BusinessException(ErrorCode.CANNOT_CHAT_SELF);
         }
-        if (!isActiveUser(other)) {
-            throw new BusinessException(ErrorCode.USER_NOT_FOUND);
-        }
+        userLookup.requireActive(other);
         blockService.assertNotBlocked(me, other);
         MapSqlParameterSource p = new MapSqlParameterSource("a", Math.min(me, other))
                 .addValue("b", Math.max(me, other)).addValue("now", Jdbc.ts(time.now()));
@@ -182,7 +168,7 @@ public class MessagingService {
             }
         }
         long other = c.other(me);
-        if (!isActiveUser(other)) {
+        if (!userLookup.isActive(other)) {
             throw new BusinessException(ErrorCode.FORBIDDEN);
         }
         blockService.assertNotBlocked(me, other);
@@ -330,12 +316,6 @@ public class MessagingService {
             throw new BusinessException(ErrorCode.NOT_PARTICIPANT);
         }
         return c;
-    }
-
-    private boolean isActiveUser(long id) {
-        return Boolean.TRUE.equals(jdbc.queryForObject("""
-                SELECT EXISTS (SELECT 1 FROM users WHERE id = :id AND status = 'ACTIVE' AND deleted_at IS NULL)""",
-                new MapSqlParameterSource("id", id), Boolean.class));
     }
 
     private UserSummary userSummary(long id) {

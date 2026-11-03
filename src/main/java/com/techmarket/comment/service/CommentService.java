@@ -15,12 +15,14 @@ import com.techmarket.common.security.AuthUser;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.group.service.GroupPermissionService;
 import com.techmarket.notification.event.NotificationEvent;
+import com.techmarket.notification.event.NotificationType;
 import com.techmarket.post.entity.Post;
 import com.techmarket.post.repository.PostRepository;
 import com.techmarket.post.service.PostService;
 import com.techmarket.post.service.ViewerContext;
 import com.techmarket.social.service.BlockService;
 import com.techmarket.user.dto.UserSummary;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -36,6 +38,7 @@ import java.util.Objects;
 
 /** CMT-01..04. */
 @Service
+@RequiredArgsConstructor
 public class CommentService {
 
     /** Bình luận hiển thị: chưa xóa, tác giả ACTIVE, không có quan hệ chặn với viewer. */
@@ -52,20 +55,6 @@ public class CommentService {
     private final NamedParameterJdbcTemplate jdbc;
     private final ApplicationEventPublisher events;
     private final TimeProvider time;
-
-    public CommentService(CommentRepository repository, PostService postService, PostRepository postRepository,
-                          BlockService blockService, GroupPermissionService groupPermission, AdminAuditService audit,
-                          NamedParameterJdbcTemplate jdbc, ApplicationEventPublisher events, TimeProvider time) {
-        this.repository = repository;
-        this.postService = postService;
-        this.postRepository = postRepository;
-        this.blockService = blockService;
-        this.groupPermission = groupPermission;
-        this.audit = audit;
-        this.jdbc = jdbc;
-        this.events = events;
-        this.time = time;
-    }
 
     /** CMT-01: gốc cũ nhất trước; có parentId → trả lời của bình luận đó. */
     @Transactional(readOnly = true)
@@ -127,11 +116,11 @@ public class CommentService {
         data.put("commentId", c.getId());
         data.put("commentExcerpt", NotificationEvent.excerpt(c.getContent()));
         if (parent != null) {
-            events.publishEvent(new NotificationEvent(parent.getUserId(), NotificationEvent.COMMENT_REPLIED, userId,
+            events.publishEvent(new NotificationEvent(parent.getUserId(), NotificationType.COMMENT_REPLIED, userId,
                     "POST", postId, data));
         }
         if (parent == null || !Objects.equals(parent.getUserId(), post.getAuthorId())) {
-            events.publishEvent(new NotificationEvent(post.getAuthorId(), NotificationEvent.POST_COMMENTED, userId,
+            events.publishEvent(new NotificationEvent(post.getAuthorId(), NotificationType.POST_COMMENTED, userId,
                     "POST", postId, data));
         }
         return item(c, true);

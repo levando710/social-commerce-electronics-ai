@@ -14,10 +14,15 @@ import com.techmarket.common.util.TimeProvider;
 import com.techmarket.messaging.dto.MessagingDtos;
 import com.techmarket.messaging.service.RealtimeEvents;
 import com.techmarket.notification.event.NotificationEvent;
+import com.techmarket.notification.event.NotificationType;
 import com.techmarket.post.service.PostChangedEvent;
+import com.techmarket.report.model.ReportAction;
+import com.techmarket.report.model.ReportStatus;
+import com.techmarket.report.model.ReportTargetType;
 import com.techmarket.report.service.ReportService;
 import com.techmarket.user.dto.UserSummary;
 import com.techmarket.user.entity.UserLockHistory;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -29,19 +34,11 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /** ADM-04..06 + khóa nhóm thủ công. */
 @Service
+@RequiredArgsConstructor
 public class AdminReportService {
-
-    /** Hành động hợp lệ theo loại đối tượng (Q21). */
-    private static final Map<String, Set<String>> VALID_ACTIONS = Map.of(
-            "POST", Set.of("NONE", "HIDE_POST", "LOCK_USER"),
-            "COMMENT", Set.of("NONE", "DELETE_COMMENT", "LOCK_USER"),
-            "USER", Set.of("NONE", "LOCK_USER"),
-            "GROUP", Set.of("NONE", "LOCK_GROUP"),
-            "MESSAGE", Set.of("NONE", "DELETE_MESSAGE", "LOCK_USER"));
 
     private record ReportRow(long id, long reporterId, String targetType, long targetId, String reason,
                              String status) {
@@ -56,24 +53,10 @@ public class AdminReportService {
     private final AppMetrics metrics;
     private final TimeProvider time;
 
-    public AdminReportService(NamedParameterJdbcTemplate jdbc, AdminAuditService audit,
-                              AdminUserService adminUserService, CommentRepository commentRepository,
-                              CommentService commentService, ApplicationEventPublisher events, AppMetrics metrics,
-                              TimeProvider time) {
-        this.jdbc = jdbc;
-        this.audit = audit;
-        this.adminUserService = adminUserService;
-        this.commentRepository = commentRepository;
-        this.commentService = commentService;
-        this.events = events;
-        this.metrics = metrics;
-        this.time = time;
-    }
-
     /** ADM-04. */
     @Transactional(readOnly = true)
     public PageResponse<AdminDtos.ReportRow> list(String status, String targetType, String reason, PageQuery page) {
-        String st = status == null || status.isBlank() ? "PENDING" : status;
+        String st = status == null || status.isBlank() ? ReportStatus.PENDING.name() : status;
         StringBuilder where = new StringBuilder(" WHERE r.status = :st");
         MapSqlParameterSource p = new MapSqlParameterSource("st", st).addValue("limit", page.size())
                 .addValue("offset", page.offset());
@@ -130,18 +113,19 @@ public class AdminReportService {
     @Transactional
     public AdminDtos.HandleResult resolve(long adminId, long reportId, AdminDtos.ResolveRequest req) {
         ReportRow r = lockPending(reportId);
-        if (!VALID_ACTIONS.get(r.targetType()).contains(req.action())) {
+        ReportAction action = ReportAction.valueOf(req.action());
+        if (!ReportTargetType.valueOf(r.targetType()).allows(action)) {
             throw new BusinessException(ErrorCode.ACTION_NOT_VALID_FOR_TARGET);
         }
-        execute(adminId, r, req);
-        return close(adminId, r, "RESOLVED", req.action(), req.note());
+        execute(adminId, r, action, req);
+        return close(adminId, r, ReportStatus.RESOLVED, action, req.note());
     }
 
     /** ADM-06 reject. */
     @Transactional
     public AdminDtos.HandleResult reject(long adminId, long reportId, String note) {
         ReportRow r = lockPending(reportId);
-        return close(adminId, r, "REJECTED", "NONE", note);
+        return close(adminId, r, ReportStatus.REJECTED, ReportAction.NONE, note);
     }
 
     /** PATCH /admin/groups/{id}/lock (Q9). */
@@ -162,23 +146,23 @@ public class AdminReportService {
         return new AdminDtos.GroupLockResult(groupId, newStatus);
     }
 
-    private void execute(long adminId, ReportRow r, AdminDtos.ResolveRequest req) {
+    private void execute(long adminId, ReportRow r, ReportAction action, AdminDtos.ResolveRequest req) {
         MapSqlParameterSource p = new MapSqlParameterSource("id", r.targetId()).addValue("now", Jdbc.ts(time.now()))
                 .addValue("admin", adminId);
-        switch (req.action()) {
-            case "NONE" -> {
+        switch (action) {
+            case NONE -> {
             }
-            case "HIDE_POST" -> {
+            case HIDE_POST -> {
                 Map<String, Object> post = one("SELECT author_id, title, status FROM posts WHERE id = :id", p);
                 jdbc.update("UPDATE posts SET status = 'REMOVED', updated_at = :now WHERE id = :id", p);
                 audit.log("POST_HIDDEN", "POST", r.targetId(), Map.of("status", post.get("status")),
                         Map.of("status", "REMOVED"), req.note());
                 events.publishEvent(new PostChangedEvent(r.targetId(), PostChangedEvent.Type.STATUS_CHANGED));
                 events.publishEvent(new NotificationEvent(((Number) post.get("author_id")).longValue(),
-                        NotificationEvent.POST_REMOVED_BY_ADMIN, null, "POST", r.targetId(),
+                        NotificationType.POST_REMOVED_BY_ADMIN, null, "POST", r.targetId(),
                         Map.of("postTitle", post.get("title"), "reason", r.reason())));
             }
-            case "DELETE_COMMENT" -> {
+            case DELETE_COMMENT -> {
                 Comment c = commentRepository.findById(r.targetId())
                         .orElseThrow(() -> new BusinessException(ErrorCode.TARGET_NOT_FOUND));
                 if (c.getDeletedAt() == null) {
@@ -189,10 +173,10 @@ public class AdminReportService {
                 Map<String, Object> data = new HashMap<>();
                 data.put("commentExcerpt", NotificationEvent.excerpt(c.getContent()));
                 data.put("reason", r.reason());
-                events.publishEvent(new NotificationEvent(c.getUserId(), NotificationEvent.COMMENT_REMOVED_BY_ADMIN,
+                events.publishEvent(new NotificationEvent(c.getUserId(), NotificationType.COMMENT_REMOVED_BY_ADMIN,
                         null, "POST", c.getPostId(), data));
             }
-            case "DELETE_MESSAGE" -> {
+            case DELETE_MESSAGE -> {
                 Map<String, Object> m = one("""
                         SELECT m.conversation_id, c.user1_id, c.user2_id FROM messages m
                         JOIN conversations c ON c.id = m.conversation_id WHERE m.id = :id""", p);
@@ -206,31 +190,31 @@ public class AdminReportService {
                         new MessagingDtos.MessageRemoved(conv, r.targetId(), true),
                         ((Number) m.get("user1_id")).longValue(), ((Number) m.get("user2_id")).longValue()));
             }
-            case "LOCK_USER" -> {
-                long userId = switch (r.targetType()) {
-                    case "POST" -> ((Number) one("SELECT author_id AS u FROM posts WHERE id = :id", p).get("u")).longValue();
-                    case "COMMENT" -> ((Number) one("SELECT user_id AS u FROM comments WHERE id = :id", p).get("u")).longValue();
-                    case "MESSAGE" -> ((Number) one("SELECT sender_id AS u FROM messages WHERE id = :id", p).get("u")).longValue();
+            case LOCK_USER -> {
+                long userId = switch (ReportTargetType.valueOf(r.targetType())) {
+                    case POST -> ((Number) one("SELECT author_id AS u FROM posts WHERE id = :id", p).get("u")).longValue();
+                    case COMMENT -> ((Number) one("SELECT user_id AS u FROM comments WHERE id = :id", p).get("u")).longValue();
+                    case MESSAGE -> ((Number) one("SELECT sender_id AS u FROM messages WHERE id = :id", p).get("u")).longValue();
                     default -> r.targetId();
                 };
                 String reason = req.note() == null || req.note().isBlank() ? r.reason() : req.note();
                 adminUserService.lock(adminId, userId, reason, req.lockedUntil(), UserLockHistory.SOURCE_REPORT, r.id());
             }
-            case "LOCK_GROUP" -> {
+            case LOCK_GROUP -> {
                 Map<String, Object> g = one("SELECT status, name, owner_id FROM groups WHERE id = :id", p);
                 if (!"LOCKED".equals(g.get("status"))) {
                     setGroupStatus(r.targetId(), "LOCKED", (String) g.get("name"),
                             ((Number) g.get("owner_id")).longValue(), (String) g.get("status"), req.note());
                 }
             }
-            default -> throw new BusinessException(ErrorCode.ACTION_NOT_VALID_FOR_TARGET);
         }
     }
 
     /** Đóng báo cáo + mọi báo cáo PENDING khác cùng đối tượng; audit 1 bản ghi; thông báo cho người báo cáo. */
-    private AdminDtos.HandleResult close(long adminId, ReportRow r, String status, String action, String note) {
-        MapSqlParameterSource p = new MapSqlParameterSource("id", r.id()).addValue("st", status)
-                .addValue("action", action).addValue("by", adminId).addValue("note", note)
+    private AdminDtos.HandleResult close(long adminId, ReportRow r, ReportStatus status, ReportAction action,
+                                         String note) {
+        MapSqlParameterSource p = new MapSqlParameterSource("id", r.id()).addValue("st", status.name())
+                .addValue("action", action.name()).addValue("by", adminId).addValue("note", note)
                 .addValue("now", Jdbc.ts(time.now())).addValue("tt", r.targetType()).addValue("tid", r.targetId());
         List<Map<String, Object>> closed = jdbc.queryForList("""
                 UPDATE reports SET status = :st, action_taken = :action, handled_by = :by, handled_note = :note,
@@ -244,17 +228,17 @@ public class AdminReportService {
                 others.add(id);
             }
             events.publishEvent(new NotificationEvent(((Number) row.get("reporter_id")).longValue(),
-                    NotificationEvent.REPORT_HANDLED, null, "REPORT", id,
-                    Map.of("status", status, "targetType", r.targetType())));
+                    NotificationType.REPORT_HANDLED, null, "REPORT", id,
+                    Map.of("status", status.name(), "targetType", r.targetType())));
         }
         Map<String, Object> after = new LinkedHashMap<>();
         after.put("status", status);
-        after.put("actionTaken", action);
+        after.put("actionTaken", action.name());
         after.put("closedReportIds", others);
-        audit.log("RESOLVED".equals(status) ? "REPORT_RESOLVED" : "REPORT_REJECTED", "REPORT", r.id(),
-                Map.of("status", "PENDING"), after, note);
-        metrics.reportHandled(action);
-        return new AdminDtos.HandleResult(r.id(), status, action);
+        audit.log(status == ReportStatus.RESOLVED ? "REPORT_RESOLVED" : "REPORT_REJECTED", "REPORT", r.id(),
+                Map.of("status", ReportStatus.PENDING.name()), after, note);
+        metrics.reportHandled(action.name());
+        return new AdminDtos.HandleResult(r.id(), status.name(), action.name());
     }
 
     /** SELECT ... FOR UPDATE để hai Admin không xử lý cùng lúc. */
@@ -266,7 +250,7 @@ public class AdminReportService {
         if (rows.isEmpty()) {
             throw new BusinessException(ErrorCode.REPORT_NOT_FOUND);
         }
-        if (!"PENDING".equals(rows.get(0).status())) {
+        if (!ReportStatus.PENDING.name().equals(rows.get(0).status())) {
             throw new BusinessException(ErrorCode.REPORT_ALREADY_HANDLED);
         }
         return rows.get(0);
@@ -278,8 +262,8 @@ public class AdminReportService {
         boolean locked = "LOCKED".equals(status);
         audit.log(locked ? "GROUP_LOCKED" : "GROUP_UNLOCKED", "GROUP", groupId, Map.of("status", old),
                 Map.of("status", status), note);
-        events.publishEvent(new NotificationEvent(ownerId, locked ? NotificationEvent.GROUP_LOCKED
-                : NotificationEvent.GROUP_UNLOCKED, null, "GROUP", groupId, Map.of("groupName", name)));
+        events.publishEvent(new NotificationEvent(ownerId, locked ? NotificationType.GROUP_LOCKED
+                : NotificationType.GROUP_UNLOCKED, null, "GROUP", groupId, Map.of("groupName", name)));
     }
 
     private Map<String, Object> one(String sql, MapSqlParameterSource p) {
@@ -295,8 +279,8 @@ public class AdminReportService {
         MapSqlParameterSource p = new MapSqlParameterSource("id", id);
         Map<String, Object> t = new LinkedHashMap<>();
         t.put("id", id);
-        switch (type) {
-            case "POST" -> jdbc.query("SELECT p.title, p.price, p.status, p.deleted_at, " + UserSummary.columns("u", "u_")
+        switch (ReportTargetType.valueOf(type)) {
+            case POST -> jdbc.query("SELECT p.title, p.price, p.status, p.deleted_at, " + UserSummary.columns("u", "u_")
                     + ", (SELECT thumbnail_url FROM post_images i WHERE i.post_id = p.id ORDER BY sort_order LIMIT 1)"
                     + " AS thumb FROM posts p JOIN users u ON u.id = p.author_id WHERE p.id = :id", p, rs -> {
                 t.put("title", rs.getString("title"));
@@ -306,19 +290,19 @@ public class AdminReportService {
                 t.put("author", UserSummary.map(rs, "u_"));
                 t.put("deleted", rs.getTimestamp("deleted_at") != null);
             });
-            case "COMMENT" -> jdbc.query("SELECT c.content, c.post_id, c.deleted_at, " + UserSummary.columns("u", "u_")
+            case COMMENT -> jdbc.query("SELECT c.content, c.post_id, c.deleted_at, " + UserSummary.columns("u", "u_")
                     + " FROM comments c JOIN users u ON u.id = c.user_id WHERE c.id = :id", p, rs -> {
                 t.put("content", rs.getString("content"));
                 t.put("postId", rs.getLong("post_id"));
                 t.put("author", UserSummary.map(rs, "u_"));
                 t.put("deleted", rs.getTimestamp("deleted_at") != null);
             });
-            case "USER" -> jdbc.query("SELECT full_name, email, status FROM users WHERE id = :id", p, rs -> {
+            case USER -> jdbc.query("SELECT full_name, email, status FROM users WHERE id = :id", p, rs -> {
                 t.put("fullName", rs.getString("full_name"));
                 t.put("email", rs.getString("email"));
                 t.put("status", rs.getString("status"));
             });
-            case "GROUP" -> jdbc.query("SELECT g.name, g.privacy, g.status, g.deleted_at, "
+            case GROUP -> jdbc.query("SELECT g.name, g.privacy, g.status, g.deleted_at, "
                     + UserSummary.columns("u", "u_") + " FROM groups g JOIN users u ON u.id = g.owner_id"
                     + " WHERE g.id = :id", p, rs -> {
                 t.put("name", rs.getString("name"));
@@ -327,7 +311,7 @@ public class AdminReportService {
                 t.put("owner", UserSummary.map(rs, "u_"));
                 t.put("deleted", rs.getTimestamp("deleted_at") != null);
             });
-            case "MESSAGE" -> {
+            case MESSAGE -> {
                 jdbc.query("SELECT m.*, " + UserSummary.columns("u", "u_")
                         + " FROM messages m JOIN users u ON u.id = m.sender_id WHERE m.id = :id", p, rs -> {
                     t.put("conversationId", rs.getLong("conversation_id"));
@@ -348,8 +332,6 @@ public class AdminReportService {
                             p, (rs, i) -> contextItem(rs)));
                     t.put("context", context);
                 }
-            }
-            default -> {
             }
         }
         return t;

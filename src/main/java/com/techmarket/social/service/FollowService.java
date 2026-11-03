@@ -10,9 +10,12 @@ import com.techmarket.common.ratelimit.RateLimited;
 import com.techmarket.common.util.SlugUtil;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.notification.event.NotificationEvent;
+import com.techmarket.notification.event.NotificationType;
 import com.techmarket.post.service.ViewerContext;
 import com.techmarket.social.dto.SocialDtos;
 import com.techmarket.user.dto.UserSummary;
+import com.techmarket.user.service.UserLookup;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -24,20 +27,14 @@ import java.util.Map;
 
 /** SOC-01..04. Bạn bè = follow chéo (không có bảng riêng). */
 @Service
+@RequiredArgsConstructor
 public class FollowService {
 
     private final NamedParameterJdbcTemplate jdbc;
     private final BlockService blockService;
     private final ApplicationEventPublisher events;
     private final TimeProvider time;
-
-    public FollowService(NamedParameterJdbcTemplate jdbc, BlockService blockService,
-                         ApplicationEventPublisher events, TimeProvider time) {
-        this.jdbc = jdbc;
-        this.blockService = blockService;
-        this.events = events;
-        this.time = time;
-    }
+    private final UserLookup userLookup;
 
     /** SOC-01. */
     @RateLimited(action = "follow-block", user = "me")
@@ -46,12 +43,7 @@ public class FollowService {
         if (me == targetId) {
             throw new BusinessException(ErrorCode.CANNOT_FOLLOW_SELF);
         }
-        Boolean active = jdbc.queryForObject("""
-                SELECT EXISTS (SELECT 1 FROM users WHERE id = :id AND status = 'ACTIVE' AND deleted_at IS NULL)""",
-                new MapSqlParameterSource("id", targetId), Boolean.class);
-        if (!Boolean.TRUE.equals(active)) {
-            throw new BusinessException(ErrorCode.USER_NOT_FOUND);
-        }
+        userLookup.requireActive(targetId);
         blockService.assertNotBlocked(me, targetId);
         int n = jdbc.update("""
                 INSERT INTO follows (follower_id, following_id, created_at) VALUES (:me, :t, :now)
@@ -61,7 +53,7 @@ public class FollowService {
             throw new BusinessException(ErrorCode.ALREADY_FOLLOWING);
         }
         boolean friend = isFollowing(targetId, me);
-        events.publishEvent(new NotificationEvent(targetId, NotificationEvent.NEW_FOLLOWER, me, "USER", me,
+        events.publishEvent(new NotificationEvent(targetId, NotificationType.NEW_FOLLOWER, me, "USER", me,
                 Map.of("becameFriends", friend)));
         return new SocialDtos.FollowResult(true, friend);
     }

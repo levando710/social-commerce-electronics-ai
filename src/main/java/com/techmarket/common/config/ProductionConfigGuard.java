@@ -1,5 +1,6 @@
 package com.techmarket.common.config;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -13,16 +14,13 @@ import java.util.List;
  */
 @Component
 @Profile("prod")
+@RequiredArgsConstructor
 public class ProductionConfigGuard implements InitializingBean {
 
     static final String DEV_MARKER = "dev-only";
     static final String DEV_ADMIN_PASSWORD = "Admin@12345";
 
     private final AppProperties props;
-
-    public ProductionConfigGuard(AppProperties props) {
-        this.props = props;
-    }
 
     @Override
     public void afterPropertiesSet() {

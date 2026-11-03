@@ -9,6 +9,7 @@ import com.techmarket.common.ratelimit.RateLimited;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.social.dto.SocialDtos;
 import com.techmarket.user.dto.UserSummary;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -20,15 +21,11 @@ import java.util.Set;
 
 /** Quan hệ chặn (mục 5.5) — luôn kiểm tra hai chiều. */
 @Service
+@RequiredArgsConstructor
 public class BlockService {
 
     private final NamedParameterJdbcTemplate jdbc;
     private final TimeProvider time;
-
-    public BlockService(NamedParameterJdbcTemplate jdbc, TimeProvider time) {
-        this.jdbc = jdbc;
-        this.time = time;
-    }
 
     @Transactional(readOnly = true)
     public boolean isBlockedEitherWay(long a, long b) {

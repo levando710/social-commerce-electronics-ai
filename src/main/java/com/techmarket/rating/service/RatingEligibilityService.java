@@ -1,5 +1,6 @@
 package com.techmarket.rating.service;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -10,13 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
  * (tin bị Admin gỡ vẫn tính). Dùng chung cho RATE-02 và relationship.canRate ở USER-03.
  */
 @Service
+@RequiredArgsConstructor
 public class RatingEligibilityService {
 
     private final NamedParameterJdbcTemplate jdbc;
-
-    public RatingEligibilityService(NamedParameterJdbcTemplate jdbc) {
-        this.jdbc = jdbc;
-    }
 
     @Transactional(readOnly = true)
     public boolean canRate(long rater, long ratee) {

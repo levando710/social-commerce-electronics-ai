@@ -1,5 +1,6 @@
 package com.techmarket.common.ratelimit;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.aop.support.AopUtils;
 import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.context.ApplicationContext;
@@ -13,15 +14,11 @@ import java.lang.reflect.Method;
  * trong app.rate-limit.per-user. Sai thì dừng khởi động thay vì giới hạn nhầm người khi chạy.
  */
 @Component
+@RequiredArgsConstructor
 public class RateLimitConfigVerifier implements SmartInitializingSingleton {
 
     private final ApplicationContext context;
     private final RateLimitService rateLimitService;
-
-    public RateLimitConfigVerifier(ApplicationContext context, RateLimitService rateLimitService) {
-        this.context = context;
-        this.rateLimitService = rateLimitService;
-    }
 
     @Override
     public void afterSingletonsInstantiated() {

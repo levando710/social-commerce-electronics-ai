@@ -6,6 +6,7 @@ import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.messaging.ws.WsSessionRegistry;
 import com.techmarket.social.service.BlockService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -28,6 +29,7 @@ import java.util.Set;
  */
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class PresenceService {
 
     public record Presence(long userId, boolean online, Instant lastSeenAt) {
@@ -40,15 +42,6 @@ public class PresenceService {
     private final BlockService blockService;
     private final RealtimePublisher realtime;
     private final TimeProvider time;
-
-    public PresenceService(NamedParameterJdbcTemplate jdbc, WsSessionRegistry registry, BlockService blockService,
-                           RealtimePublisher realtime, TimeProvider time) {
-        this.jdbc = jdbc;
-        this.registry = registry;
-        this.blockService = blockService;
-        this.realtime = realtime;
-        this.time = time;
-    }
 
     /**
      * Vào / rời: ghi last_seen_at rồi đẩy /user/queue/presence cho người liên quan đang online

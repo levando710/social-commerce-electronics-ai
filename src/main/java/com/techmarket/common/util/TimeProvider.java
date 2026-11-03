@@ -1,5 +1,6 @@
 package com.techmarket.common.util;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.time.Clock;
@@ -11,13 +12,10 @@ import java.time.temporal.ChronoUnit;
  * Luôn cắt về mili-giây để cursor (epochMillis_id) so sánh chính xác với giá trị trong DB.
  */
 @Component
+@RequiredArgsConstructor
 public class TimeProvider {
 
     private final Clock clock;
-
-    public TimeProvider(Clock clock) {
-        this.clock = clock;
-    }
 
     public Instant now() {
         return clock.instant().truncatedTo(ChronoUnit.MILLIS);
