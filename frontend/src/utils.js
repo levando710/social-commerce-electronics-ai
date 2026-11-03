@@ -1,0 +1,85 @@
+export const CONDITIONS = {
+  NEW: 'Mới',
+  LIKE_NEW: 'Như mới',
+  GOOD: 'Tốt',
+  FAIR: 'Khá',
+  POOR: 'Kém',
+};
+
+export const POST_STATUS = {
+  AVAILABLE: 'Đang bán',
+  SOLD: 'Đã bán',
+  HIDDEN: 'Đã ẩn',
+  REMOVED: 'Bị gỡ',
+};
+
+export const REPORT_REASONS = {
+  SCAM: 'Lừa đảo',
+  FAKE_INFO: 'Thông tin sai',
+  PROHIBITED_ITEM: 'Hàng cấm',
+  SPAM: 'Spam',
+  HARASSMENT: 'Quấy rối',
+  OTHER: 'Khác',
+};
+
+export function money(v) {
+  if (v === null || v === undefined) return '';
+  return Number(v).toLocaleString('vi-VN') + ' ₫';
+}
+
+export function timeAgo(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const s = Math.floor((Date.now() - d.getTime()) / 1000);
+  if (s < 60) return 'vừa xong';
+  if (s < 3600) return Math.floor(s / 60) + ' phút trước';
+  if (s < 86400) return Math.floor(s / 3600) + ' giờ trước';
+  if (s < 86400 * 7) return Math.floor(s / 86400) + ' ngày trước';
+  return d.toLocaleDateString('vi-VN');
+}
+
+export function dateTime(iso) {
+  return iso ? new Date(iso).toLocaleString('vi-VN') : '';
+}
+
+export function stars(n) {
+  const v = Math.round(Number(n) || 0);
+  return '★'.repeat(v) + '☆'.repeat(5 - v);
+}
+
+/** Mô tả thông báo — server chỉ trả type + data, client tự ghép câu (mục 7.14). */
+export function notificationText(n) {
+  const a = n.actor?.fullName || 'Quản trị viên';
+  const d = n.data || {};
+  switch (n.type) {
+    case 'POST_COMMENTED': return `${a} bình luận bài "${d.postTitle}": ${d.commentExcerpt || ''}`;
+    case 'COMMENT_REPLIED': return `${a} trả lời bình luận của bạn trong "${d.postTitle}": ${d.commentExcerpt || ''}`;
+    case 'NEW_FOLLOWER': return `${a} đã theo dõi bạn${d.becameFriends ? ' — hai bạn đã là bạn bè' : ''}`;
+    case 'RATING_RECEIVED': return `${a} đánh giá bạn ${d.stars} sao`;
+    case 'GROUP_JOIN_REQUESTED': return `${a} xin vào nhóm "${d.groupName}"`;
+    case 'GROUP_JOIN_APPROVED': return `Yêu cầu vào nhóm "${d.groupName}" đã được duyệt`;
+    case 'GROUP_JOIN_REJECTED': return `Yêu cầu vào nhóm "${d.groupName}" bị từ chối`;
+    case 'GROUP_ROLE_CHANGED': return `Vai trò của bạn trong "${d.groupName}" đổi thành ${d.role}`;
+    case 'GROUP_OWNERSHIP_TRANSFERRED': return `Bạn đã trở thành chủ nhóm "${d.groupName}"`;
+    case 'GROUP_MEMBER_REMOVED': return `Bạn đã bị ${d.banned ? 'cấm khỏi' : 'xóa khỏi'} nhóm "${d.groupName}"`;
+    case 'GROUP_POST_REMOVED': return `Bài "${d.postTitle}" bị gỡ khỏi nhóm "${d.groupName}"`;
+    case 'POST_REMOVED_BY_ADMIN': return `Bài "${d.postTitle}" bị quản trị viên gỡ (${d.reason})`;
+    case 'COMMENT_REMOVED_BY_ADMIN': return `Bình luận "${d.commentExcerpt}" bị quản trị viên gỡ (${d.reason})`;
+    case 'REPORT_HANDLED': return `Báo cáo ${d.targetType} của bạn đã được xử lý: ${d.status}`;
+    case 'POST_SHARED': return `${a} đã chia sẻ bài "${d.postTitle}" của bạn${d.groupName ? ` vào nhóm "${d.groupName}"` : ''}`;
+    case 'GROUP_LOCKED': return `Nhóm "${d.groupName}" đã bị khóa`;
+    case 'GROUP_UNLOCKED': return `Nhóm "${d.groupName}" đã được mở khóa`;
+    default: return n.type;
+  }
+}
+
+export function notificationLink(n) {
+  switch (n.targetType) {
+    case 'POST': return `/posts/${n.targetId}`;
+    case 'USER': return `/users/${n.targetId}`;
+    case 'GROUP': return `/groups/${n.targetId}`;
+    case 'RATING': return n.actor ? `/users/${n.actor.id}` : null;
+    case 'REPORT': return '/my-reports';
+    default: return null;
+  }
+}
