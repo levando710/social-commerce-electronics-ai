@@ -5,7 +5,8 @@ COPY .mvn .mvn
 COPY mvnw pom.xml ./
 RUN chmod +x mvnw && ./mvnw -q -B dependency:go-offline
 COPY src src
-RUN ./mvnw -q -B package -DskipTests
+# Checkstyle/JaCoCo/Spotless chạy ở "mvn verify" (CI, máy dev), không cần lúc đóng gói image
+RUN ./mvnw -q -B package -DskipTests -Dcheckstyle.skip -Djacoco.skip
 
 # ---- run ----
 FROM eclipse-temurin:21-jre-jammy
