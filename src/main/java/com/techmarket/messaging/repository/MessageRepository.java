@@ -78,8 +78,8 @@ public class MessageRepository {
         MapSqlParameterSource p = new MapSqlParameterSource("me", me).addValue("limit", page.size())
                 .addValue("offset", page.offset());
         return jdbc.query("SELECT c.id, " + UserSummary.columns("o", "o_") + """
-                , lm.content AS lm_content, lm.type AS lm_type, lm.sender_id AS lm_sender, lm.removed_at AS lm_removed, lm.expires_at AS lm_expires,
-                  lm.created_at AS lm_created, lm.id AS lm_id,
+                , lm.content AS lm_content, lm.type AS lm_type, lm.sender_id AS lm_sender,
+                  lm.removed_at AS lm_removed, lm.expires_at AS lm_expires, lm.created_at AS lm_created, lm.id AS lm_id,
                   (SELECT count(*) FROM messages um WHERE um.conversation_id = c.id AND um.sender_id <> :me
                      AND um.read_at IS NULL AND um.removed_at IS NULL) AS unread
                 FROM conversations c

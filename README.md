@@ -65,11 +65,24 @@ Không có API tạo Admin. Lúc khởi động `AdminSeeder` tạo tài khoản
 
 ```bash
 ./mvnw verify          # cần Docker đang chạy (Testcontainers kéo postgres:16-alpine)
+./mvnw spotless:apply  # sửa khoảng trắng cuối dòng / newline cuối file nếu spotless:check báo lỗi
 ```
 
-102 test tích hợp trên PostgreSQL thật, đặt tên theo mã API (`AUTH04_login_whenWrongPassword5Times_returns429`, ...).
-Thời gian được giả lập bằng `MutableClock` (không `sleep` để test hết hạn OTP/token/khóa); email OTP đọc từ
-`CapturingMailSender`. `StompIntegrationTest` chạy server thật trên cổng ngẫu nhiên.
+`verify` chạy lần lượt:
+
+| Bước | Công cụ | Ghi chú |
+|---|---|---|
+| validate | Checkstyle (`config/checkstyle/checkstyle.xml`) | import thừa, thiếu `{}`, đặt tên, dòng > 140 ký tự… |
+| test | JUnit 5 | test tích hợp + unit test + ArchUnit (`ArchitectureTest`) |
+| verify | JaCoCo | báo cáo `target/site/jacoco/index.html`; dưới 85% dòng → build lỗi |
+| verify | Spotless | chỉ khoảng trắng cuối dòng và newline cuối file |
+
+Test tích hợp chạy trên PostgreSQL thật, đặt tên theo mã API (`AUTH04_login_whenWrongPassword5Times_returns429`, ...).
+Mọi Spring context dùng chung **một** container (`SharedPostgres`). Thời gian được giả lập bằng `MutableClock`
+(không `sleep` để test hết hạn OTP/token/khóa); email OTP đọc từ `CapturingMailSender`. `StompIntegrationTest`
+chạy server thật trên cổng ngẫu nhiên. `ArchitectureTest` giữ quy ước: controller không gọi repository, repository
+không gọi service, `common` không phụ thuộc controller/repository của module, thời gian chỉ lấy qua `TimeProvider`,
+không field injection.
 
 > Nếu IDE (VS Code Java) ghi file `.class` lỗi vào `target/` và test báo "Unresolved compilation problem",
 > chạy `./mvnw clean verify`.
