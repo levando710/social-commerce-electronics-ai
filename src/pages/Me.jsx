@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, tokens } from '../api/client.js';
 import { Avatar, ErrorBox, Field, ImageUploader, Pager, useLoad } from '../components/common.jsx';
 import { PostFeed } from '../components/FeedPost.jsx';
@@ -8,37 +8,32 @@ import { useToast } from '../context/ToastContext.jsx';
 import { POST_STATUS, REPORT_REASONS, dateTime } from '../utils.js';
 
 const TABS = [
-  ['profile', 'Hồ sơ'],
-  ['posts', 'Bài đăng của tôi'],
-  ['saved', 'Đã lưu'],
-  ['friends', 'Bạn bè'],
-  ['blocks', 'Đã chặn'],
-  ['reports', 'Báo cáo của tôi'],
-  ['security', 'Bảo mật'],
+  ['profile', 'Hồ sơ cá nhân'],
+  ['blocks', 'Người đã chặn'],
+  ['security', 'Bảo mật & đăng nhập'],
 ];
+
+/** Link cũ /me?tab=... → trang riêng dùng thanh điều hướng chung. */
+const MOVED = { posts: '/my-posts', saved: '/saved', friends: '/friends', reports: '/my-reports' };
 
 export default function Me() {
   const [sp, setSp] = useSearchParams();
   const tab = sp.get('tab') || 'profile';
+  if (MOVED[tab]) return <Navigate to={MOVED[tab]} replace />;
   return (
-    <div className="fb-home" style={{ gridTemplateColumns: '280px minmax(0, 680px)', justifyContent: 'center' }}>
-      <aside className="fb-side" style={{ display: 'block' }}>
-        <h4>Cài đặt & quản lý</h4>
+    <div className="fb-home nav-page">
+      <aside className="fb-side left settings-nav">
+        <Link to="/" className="item"><span className="icon">‹</span>Quay lại trang chủ</Link>
+        <h4>Cài đặt tài khoản</h4>
         {TABS.map(([k, v]) => (
-          <button key={k} className="item" onClick={() => setSp({ tab: k })}
-            style={{ width: '100%', border: 'none', justifyContent: 'flex-start',
-              background: tab === k ? 'var(--c-200)' : 'transparent', color: 'var(--c-900)' }}>
+          <button key={k} className={'item' + (tab === k ? ' active' : '')} onClick={() => setSp({ tab: k })}>
             {v}
           </button>
         ))}
       </aside>
       <section>
         {tab === 'profile' && <ProfileTab />}
-        {tab === 'posts' && <MyPosts />}
-        {tab === 'saved' && <Saved />}
-        {tab === 'friends' && <Friends />}
         {tab === 'blocks' && <Blocks />}
-        {tab === 'reports' && <MyReports />}
         {tab === 'security' && <Security />}
       </section>
     </div>
@@ -107,7 +102,7 @@ function ProfileTab() {
   );
 }
 
-function MyPosts() {
+export function MyPosts() {
   const [status, setStatus] = useState('');
   const [page, setPage] = useState(0);
   const res = useLoad(() => api.get('/users/me/posts', { status, page, size: 10 }), [status, page]);
@@ -129,7 +124,7 @@ function MyPosts() {
   );
 }
 
-function Saved() {
+export function Saved() {
   const [page, setPage] = useState(0);
   const res = useLoad(() => api.get('/users/me/saved-posts', { page, size: 10 }), [page]);
   return (
@@ -141,7 +136,7 @@ function Saved() {
   );
 }
 
-function Friends() {
+export function Friends() {
   const [q, setQ] = useState('');
   const [page, setPage] = useState(0);
   const res = useLoad(() => api.get('/users/me/friends', { q, page, size: 20 }), [q, page]);
@@ -180,7 +175,7 @@ function Blocks() {
   );
 }
 
-function MyReports() {
+export function MyReports() {
   const [page, setPage] = useState(0);
   const res = useLoad(() => api.get('/reports/me', { page, size: 20 }), [page]);
   return (

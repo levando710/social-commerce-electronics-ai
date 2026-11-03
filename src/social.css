@@ -50,11 +50,17 @@ body { background: var(--c-100); }
 .fb-side { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 88px); overflow-y: auto; }
 .fb-side .item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; color: var(--c-900); font-weight: 500; }
 .fb-side .item:hover { background: var(--c-200); text-decoration: none; }
+.fb-side .item.active { background: var(--c-200); font-weight: 700; }
+.fb-side .item.active .icon { background: var(--c-900); color: #fff; }
+.fb-side button.item { width: 100%; border: none; background: transparent; justify-content: flex-start; font: inherit; cursor: pointer; }
+.fb-side button.item.active { background: var(--c-200); }
+.fb-home.nav-page { grid-template-columns: 280px minmax(0, 680px); justify-content: center; }
 .fb-side .icon { width: 36px; height: 36px; border-radius: 50%; background: var(--c-200); display: inline-flex;
   align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
 .fb-side h4 { margin: 16px 8px 6px; font-size: 15px; color: var(--c-500); font-weight: 600; }
 .fb-side hr { margin: 8px; }
-@media (max-width: 1150px) { .fb-home { grid-template-columns: minmax(0, 620px) 280px; justify-content: center; } .fb-home .left { display: none; } }
+@media (max-width: 1150px) { .fb-home { grid-template-columns: minmax(0, 620px) 280px; justify-content: center; } .fb-home .left { display: none; }
+  .fb-home.nav-page { grid-template-columns: minmax(0, 680px); } .fb-home.nav-page .settings-nav { display: block; position: static; max-height: none; } }
 @media (max-width: 780px) { .fb-home { grid-template-columns: 1fr; } .fb-home .right { display: none; } }
 
 /* ----- Ô đăng bài ----- */

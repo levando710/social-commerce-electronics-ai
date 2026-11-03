@@ -79,7 +79,7 @@ export function notificationLink(n) {
     case 'USER': return `/users/${n.targetId}`;
     case 'GROUP': return `/groups/${n.targetId}`;
     case 'RATING': return n.actor ? `/users/${n.actor.id}` : null;
-    case 'REPORT': return '/me?tab=reports';
+    case 'REPORT': return '/my-reports';
     default: return null;
   }
 }

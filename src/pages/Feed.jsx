@@ -1,46 +1,9 @@
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { Avatar, ErrorBox, LoadMore, PresenceAvatar, useCursorList, useLoad } from '../components/common.jsx';
-import { GroupAvatar, PostFeed } from '../components/FeedPost.jsx';
+import { PostFeed } from '../components/FeedPost.jsx';
+import { MainNav } from '../components/MainNav.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-import { useRealtime } from '../context/RealtimeContext.jsx';
-
-function LeftSidebar() {
-  const { user, isAdmin } = useAuth();
-  const { unreadMessages } = useRealtime();
-  const groups = useLoad(() => (user ? api.get('/groups', { joined: true, size: 10 }) : Promise.resolve(null)), [user?.id]);
-  return (
-    <aside className="fb-side left">
-      {user && <Link to={`/users/${user.id}`} className="item"><Avatar user={user} />{user.fullName}</Link>}
-      <Link to="/search" className="item"><span className="icon">🔍</span>Tìm & lọc bài đăng</Link>
-      <Link to="/groups" className="item"><span className="icon">👥</span>Nhóm</Link>
-      {user && (
-        <>
-          <Link to="/me?tab=friends" className="item"><span className="icon">☺</span>Bạn bè</Link>
-          <Link to="/me?tab=saved" className="item"><span className="icon">🔖</span>Đã lưu</Link>
-          <Link to="/me?tab=posts" className="item"><span className="icon">▤</span>Bài đăng của tôi</Link>
-          <Link to="/messages" className="item">
-            <span className="icon">✉</span>Tin nhắn{unreadMessages > 0 && <span className="badge" style={{ background: '#111', color: '#fff' }}>{unreadMessages}</span>}
-          </Link>
-          <Link to="/me?tab=reports" className="item"><span className="icon">⚑</span>Báo cáo của tôi</Link>
-        </>
-      )}
-      {isAdmin && <Link to="/admin" className="item"><span className="icon">⚖</span>Trang quản trị</Link>}
-      {groups.data?.items?.length > 0 && (
-        <>
-          <hr />
-          <h4>Nhóm của bạn</h4>
-          {groups.data.items.map((g) => (
-            <Link key={g.id} to={`/groups/${g.id}`} className="item">
-              <GroupAvatar group={g} size={36} />
-              {g.name}
-            </Link>
-          ))}
-        </>
-      )}
-    </aside>
-  );
-}
 
 function RightSidebar() {
   const { user } = useAuth();
@@ -100,7 +63,7 @@ export default function Feed() {
   const list = useCursorList((cursor) => api.get('/feed', { cursor, size: 10 }), [user?.id], `feed:${user?.id ?? 'guest'}`);
   return (
     <div className="fb-home">
-      <LeftSidebar />
+      <MainNav showGroups />
       <section>
         <Composer />
         <ErrorBox error={list.error} />

@@ -143,7 +143,7 @@ export default function PostDetail({ modal = false }) {
             )}
             <button className="danger small" onClick={() => confirm('Xóa bài này?') && act(async () => {
               await api.del(`/posts/${post.id}`);
-              navigate('/me?tab=posts');
+              navigate('/my-posts');
             }, 'Đã xóa bài')}>🗑 Xóa</button>
           </div>
         )}

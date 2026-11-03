@@ -9,7 +9,8 @@ import Search from './pages/Search.jsx';
 import PostDetail, { PostModal } from './pages/PostDetail.jsx';
 import PostForm from './pages/PostForm.jsx';
 import Profile from './pages/Profile.jsx';
-import Me from './pages/Me.jsx';
+import Me, { Friends, MyPosts, MyReports, Saved } from './pages/Me.jsx';
+import { NavPage } from './components/MainNav.jsx';
 import Messages from './pages/Messages.jsx';
 import { GroupDetail, Groups } from './pages/Groups.jsx';
 import Notifications from './pages/Notifications.jsx';
@@ -37,9 +38,9 @@ function AccountMenu({ onClose }) {
     <div className="fb-menu" ref={ref} onClick={onClose}>
       <Link to={`/users/${user.id}`} className="item"><Avatar user={user} /><strong>{user.fullName}</strong></Link>
       <hr style={{ margin: '6px 0' }} />
-      <Link to="/me" className="item"><span className="icon">⚙</span>Cài đặt & quản lý</Link>
-      <Link to="/me?tab=posts" className="item"><span className="icon">▤</span>Bài đăng của tôi</Link>
-      <Link to="/me?tab=saved" className="item"><span className="icon">🔖</span>Đã lưu</Link>
+      <Link to="/me" className="item"><span className="icon">⚙</span>Cài đặt tài khoản</Link>
+      <Link to="/my-posts" className="item"><span className="icon">▤</span>Bài đăng của tôi</Link>
+      <Link to="/saved" className="item"><span className="icon">🔖</span>Đã lưu</Link>
       {isAdmin && <Link to="/admin" className="item"><span className="icon">⚖</span>Trang quản trị</Link>}
       <button className="item" onClick={async () => { await logout(); navigate('/'); }}>
         <span className="icon">⎋</span>Đăng xuất
@@ -70,7 +71,7 @@ function TopBar() {
         <nav className="fb-tabs">
           <NavLink to="/" end title="Trang chủ"><span className="ico">⌂</span><span className="label">Trang chủ</span></NavLink>
           <NavLink to="/groups" title="Nhóm"><span className="ico">👥</span><span className="label">Nhóm</span></NavLink>
-          {user && <NavLink to="/me?tab=friends" title="Bạn bè"><span className="ico">☺</span><span className="label">Bạn bè</span></NavLink>}
+          {user && <NavLink to="/friends" title="Bạn bè"><span className="ico">☺</span><span className="label">Bạn bè</span></NavLink>}
         </nav>
 
         <div className="fb-right">
@@ -128,6 +129,10 @@ export default function App() {
           <Route path="/posts/:id/edit" element={<RequireAuth><PostForm /></RequireAuth>} />
           <Route path="/users/:id" element={<Profile />} />
           <Route path="/me" element={<RequireAuth><Me /></RequireAuth>} />
+          <Route path="/friends" element={<RequireAuth><NavPage><Friends /></NavPage></RequireAuth>} />
+          <Route path="/saved" element={<RequireAuth><NavPage><Saved /></NavPage></RequireAuth>} />
+          <Route path="/my-posts" element={<RequireAuth><NavPage><MyPosts /></NavPage></RequireAuth>} />
+          <Route path="/my-reports" element={<RequireAuth><NavPage><MyReports /></NavPage></RequireAuth>} />
           <Route path="/messages" element={<RequireAuth><Messages /></RequireAuth>} />
           <Route path="/messages/:id" element={<RequireAuth><Messages /></RequireAuth>} />
           <Route path="/groups" element={<Groups />} />
