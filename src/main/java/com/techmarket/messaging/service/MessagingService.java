@@ -84,7 +84,7 @@ public class MessagingService {
     }
 
     /** MSG-01. Hội thoại duy nhất theo cặp (user1 < user2). */
-    @RateLimited(action = "conversation-open")
+    @RateLimited(action = "conversation-open", user = "me")
     @Transactional
     public MessagingDtos.ConversationRef open(long me, MessagingDtos.OpenConversation req) {
         long other = req.userId();
@@ -104,7 +104,7 @@ public class MessagingService {
                 "SELECT id, created_at FROM conversations WHERE user1_id = :a AND user2_id = :b", p);
         long convId = ((Number) conv.get("id")).longValue();
         if (req.postId() != null) {
-            postService.requireViewable(req.postId(), viewerFactory.of(new AuthUser(me, null)));
+            postService.requireViewable(req.postId(), viewerFactory.forUser(me));
             List<Row> last = jdbc.query("SELECT * FROM messages WHERE conversation_id = :c ORDER BY id DESC LIMIT 1",
                     new MapSqlParameterSource("c", convId), ROW);
             boolean sameLink = !last.isEmpty() && "POST_LINK".equals(last.get(0).type())
@@ -170,7 +170,7 @@ public class MessagingService {
     }
 
     /** MSG-04 và /app/chat.send. clientMsgId trùng → trả tin cũ (idempotent). */
-    @RateLimited(action = "message-send")
+    @RateLimited(action = "message-send", user = "me")
     @Transactional
     public MessagingDtos.Message send(long me, long conversationId, MessagingDtos.SendMessage req, String channel) {
         Conv c = requireParticipant(me, conversationId);
@@ -216,7 +216,7 @@ public class MessagingService {
                 if (req.postId() == null) {
                     throw BusinessException.validation("postId", "Thiếu bài đăng");
                 }
-                if (!postService.canViewNormal(req.postId(), viewerFactory.of(new AuthUser(me, null)))) {
+                if (!postService.canViewNormal(req.postId(), viewerFactory.forUser(me))) {
                     throw BusinessException.validation("postId", "Bài đăng không tồn tại");
                 }
                 return insertAndPublish(me, c, type, content, null, req.postId(), req.clientMsgId(), expiresAt, channel);
@@ -303,7 +303,7 @@ public class MessagingService {
         List<Long> postIds = rows.stream().filter(r -> r.removedAt() == null).map(Row::postId)
                 .filter(Objects::nonNull).distinct().toList();
         Map<Long, PostDtos.PostSummary> posts = postQueryService
-                .visibleSummaries(postIds, viewerFactory.of(new AuthUser(viewer, null))).stream()
+                .visibleSummaries(postIds, viewerFactory.forUser(viewer)).stream()
                 .collect(Collectors.toMap(PostDtos.PostSummary::id, Function.identity()));
         Instant now = time.now();
         return rows.stream().map(r -> {

@@ -88,7 +88,7 @@ public class RatingService {
     }
 
     /** RATE-02: upsert. */
-    @RateLimited(action = "rating-write")
+    @RateLimited(action = "rating-write", user = "raterId")
     @Transactional
     public RatingDtos.RateResult rate(long raterId, long rateeId, RatingDtos.RateRequest req) {
         if (raterId == rateeId) {
@@ -121,7 +121,7 @@ public class RatingService {
     }
 
     /** RATE-03. */
-    @RateLimited(action = "rating-write")
+    @RateLimited(action = "rating-write", user = "raterId")
     @Transactional
     public void delete(long raterId, long rateeId) {
         int n = jdbc.update("DELETE FROM user_ratings WHERE rater_id = :a AND ratee_id = :b",

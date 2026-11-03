@@ -57,6 +57,10 @@ public class RateLimitService {
         }
     }
 
+    public boolean isConfigured(String action) {
+        return perUser.containsKey(action);
+    }
+
     public boolean enabled() {
         return cfg.enabled();
     }

@@ -102,7 +102,7 @@ public class PostService {
         saveImages(post.getId(), images);
         events.publishEvent(new PostChangedEvent(post.getId(), PostChangedEvent.Type.CREATED));
         metrics.postCreated(req.groupId() != null);
-        return detail(post.getId(), viewerFactory.of(new AuthUser(userId, null)));
+        return detail(post.getId(), viewerFactory.forUser(userId));
     }
 
     /** POST-02: thay toàn bộ ảnh; URL đang thuộc bài được giữ, URL mới phải owned. */
@@ -126,7 +126,7 @@ public class PostService {
         saveImages(postId, images, oldThumbs);
         postRepository.flush();
         events.publishEvent(new PostChangedEvent(postId, PostChangedEvent.Type.UPDATED));
-        return detail(postId, viewerFactory.of(new AuthUser(userId, null)));
+        return detail(postId, viewerFactory.forUser(userId));
     }
 
     /** POST-03. */

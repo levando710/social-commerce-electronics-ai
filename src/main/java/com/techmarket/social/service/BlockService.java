@@ -55,7 +55,7 @@ public class BlockService {
     }
 
     /** BLK-01: insert user_blocks + xóa follow hai chiều trong một transaction. */
-    @RateLimited(action = "follow-block")
+    @RateLimited(action = "follow-block", user = "me")
     @Transactional
     public void block(long me, long targetId) {
         if (me == targetId) {
@@ -76,7 +76,7 @@ public class BlockService {
     }
 
     /** BLK-02: bỏ chặn không khôi phục follow. */
-    @RateLimited(action = "follow-block")
+    @RateLimited(action = "follow-block", user = "me")
     @Transactional
     public void unblock(long me, long targetId) {
         int n = jdbc.update("DELETE FROM user_blocks WHERE blocker_id = :me AND blocked_id = :t",

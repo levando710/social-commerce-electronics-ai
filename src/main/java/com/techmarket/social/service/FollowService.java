@@ -40,7 +40,7 @@ public class FollowService {
     }
 
     /** SOC-01. */
-    @RateLimited(action = "follow-block")
+    @RateLimited(action = "follow-block", user = "me")
     @Transactional
     public SocialDtos.FollowResult follow(long me, long targetId) {
         if (me == targetId) {
@@ -67,7 +67,7 @@ public class FollowService {
     }
 
     /** SOC-02. */
-    @RateLimited(action = "follow-block")
+    @RateLimited(action = "follow-block", user = "me")
     @Transactional
     public void unfollow(long me, long targetId) {
         int n = jdbc.update("DELETE FROM follows WHERE follower_id = :me AND following_id = :t",

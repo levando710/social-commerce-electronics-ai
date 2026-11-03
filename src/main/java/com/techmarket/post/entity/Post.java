@@ -2,15 +2,18 @@ package com.techmarket.post.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -20,6 +23,7 @@ import java.util.Map;
 
 /** search_vector (GENERATED) và các bộ đếm được DB quản lý, không ghi từ Java. */
 @Entity
+@EntityListeners(AuditingEntityListener.class)
 @Table(name = "posts")
 @Getter
 @Setter
@@ -91,17 +95,15 @@ public class Post {
     @Column(name = "save_count", nullable = false, insertable = false, updatable = false)
     private int saveCount;
 
+    @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
     @Column(name = "deleted_at")
     private Instant deletedAt;
 
-    @PreUpdate
-    void preUpdate() {
-        updatedAt = Instant.now();
-    }
 }

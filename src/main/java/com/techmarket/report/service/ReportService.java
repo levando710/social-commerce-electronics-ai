@@ -49,7 +49,7 @@ public class ReportService {
     }
 
     /** RPT-01. Admin không được gửi báo cáo. */
-    @RateLimited(action = "report-create")
+    @RateLimited(action = "report-create", user = "user")
     @Transactional
     public ReportDtos.Created create(AuthUser user, ReportDtos.CreateReport req) {
         if (user.isAdmin()) {
@@ -109,7 +109,7 @@ public class ReportService {
      * Không đạt → 404 TARGET_NOT_FOUND. Báo cáo tin nhắn vẫn được phép khi có quan hệ chặn (Q39).
      */
     private long resolveTargetOwner(long me, String type, long id) {
-        ViewerContext v = viewerFactory.of(new AuthUser(me, null));
+        ViewerContext v = viewerFactory.forUser(me);
         MapSqlParameterSource p = new MapSqlParameterSource("id", id).addValue("me", me)
                 .addValue("now", Jdbc.ts(time.now()));
         List<Long> owner = switch (type) {

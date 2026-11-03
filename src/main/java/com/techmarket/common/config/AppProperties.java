@@ -1,33 +1,43 @@
 package com.techmarket.common.config;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.util.unit.DataSize;
+import org.springframework.validation.annotation.Validated;
 
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
+/** Cấu hình app.* — được validate lúc khởi động (thiếu/sai → ứng dụng không chạy). */
+@Validated
 @ConfigurationProperties(prefix = "app")
 public record AppProperties(
-        Jwt jwt,
-        Otp otp,
-        Login login,
-        RateLimit rateLimit,
-        Upload upload,
+        @Valid @NotNull Jwt jwt,
+        @Valid @NotNull Otp otp,
+        @NotNull Login login,
+        @NotNull RateLimit rateLimit,
+        @NotNull Upload upload,
         Notification notification,
-        Cookie cookie,
+        @NotNull Cookie cookie,
         @DefaultValue("Asia/Ho_Chi_Minh") String timezone,
-        Cors cors,
+        @Valid @NotNull Cors cors,
         Mail mail,
         Admin admin,
         Jobs jobs) {
 
-    public record Jwt(String secret, Duration accessTtl, Duration refreshTtl, Duration refreshReuseGrace,
-                      String issuer) {
+    /** HS256 cần khóa ≥ 256 bit. */
+    public record Jwt(@NotBlank @Size(min = 32) String secret, @NotNull Duration accessTtl,
+                      @NotNull Duration refreshTtl, @NotNull Duration refreshReuseGrace, @NotBlank String issuer) {
     }
 
-    public record Otp(String secret, Duration ttl, int maxAttempts, Duration resendInterval) {
+    public record Otp(@NotBlank @Size(min = 16) String secret, @NotNull Duration ttl, int maxAttempts,
+                      @NotNull Duration resendInterval) {
     }
 
     public record Login(int maxFailed, Duration lockDuration) {
@@ -50,7 +60,7 @@ public record AppProperties(
     public record Cookie(String refreshName, boolean secure) {
     }
 
-    public record Cors(List<String> allowedOrigins) {
+    public record Cors(@NotEmpty List<String> allowedOrigins) {
     }
 
     public record Mail(String from) {
