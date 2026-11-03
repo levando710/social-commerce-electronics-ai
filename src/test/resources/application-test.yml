@@ -1,0 +1,20 @@
+app:
+  rate-limit:
+    enabled: false
+  jobs:
+    enabled: false
+  cookie:
+    secure: false
+  admin:
+    email: admin@techmarket.local
+    password: Admin@12345
+  upload:
+    local-dir: ${java.io.tmpdir}/techmarket-test-uploads
+
+management:
+  server:
+    port: -1
+
+logging:
+  level:
+    com.techmarket: INFO
