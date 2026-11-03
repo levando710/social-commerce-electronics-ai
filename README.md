@@ -128,18 +128,36 @@ com.techmarket
 ├── report/        RPT-01..02
 ├── group/         GRP-01..18, GroupPermissionService
 ├── messaging/     MSG-01..06, STOMP (/app/chat.send, /app/chat.read), đẩy realtime sau commit
-├── notification/  NTF-01..04, tạo thông báo sau commit (chống trùng 1 giờ)
+├── notification/  NTF-01..04, transactional outbox → tạo thông báo sau commit (chống trùng 1 giờ, thử lại)
 └── admin/         ADM-01..07, 12, 13, khóa nhóm, nhật ký thao tác Admin, job dọn upload
 ```
 
 Tài liệu bổ sung: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) (điểm phát sinh ngoài tài liệu thiết kế),
 [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
+## Thông báo: transactional outbox
+
+Service nghiệp vụ chỉ phát `NotificationEvent`. `NotificationOutbox` ghi sự kiện vào bảng `notification_outbox`
+**trong cùng transaction** (BEFORE_COMMIT) → nghiệp vụ rollback thì sự kiện mất theo, commit thì chắc chắn còn.
+
+1. Sau commit, `NotificationOutboxProcessor` xử lý ngay (bất đồng bộ): khóa bản ghi `FOR UPDATE SKIP LOCKED`, tạo
+   thông báo, đánh dấu `processed_at` — cùng một transaction; đẩy realtime chỉ sau khi transaction đó commit.
+2. Lỗi → ghi `attempts` / `last_error`, hẹn thử lại theo backoff 30s, 1m, 2m… (tối đa 1h); quá 8 lần thì dừng và
+   để lại bản ghi để người vận hành xem.
+3. Job mỗi 10 giây quét bản ghi đến hạn (kể cả bản ghi mà đường nhanh bỏ sót do tiến trình chết sau commit).
+   Bản ghi đã xử lý được xóa sau 7 ngày.
+
+```sql
+-- sự kiện bỏ cuộc / đang chờ thử lại
+SELECT id, attempts, last_error, next_attempt_at, payload FROM notification_outbox WHERE processed_at IS NULL;
+```
+
 ## Hạn chế
 
 - **Một instance**: WebSocket dùng simple broker in-memory; rate limit (Bucket4j) và cache (Caffeine) cũng nằm trong
-  bộ nhớ. Chạy nhiều instance cần broker relay (RabbitMQ/ActiveMQ STOMP), rate limit phân tán (Bucket4j + Redis)
-  và cơ chế evict cache chung — ngoài phạm vi giai đoạn này.
+  bộ nhớ. Chạy nhiều instance cần broker relay (RabbitMQ/ActiveMQ STOMP), một `BucketStore` dùng chung (Bucket4j
+  ProxyManager trên Redis/PostgreSQL — chỉ cần thêm implementation, `RateLimitService` không đổi) và cơ chế evict
+  cache chung — ngoài phạm vi giai đoạn này.
 - **Lưu ảnh local** qua `LocalStorageService`; S3/MinIO chỉ cần thêm một implementation của `StorageService`.
 - **Lượt xem bài** tăng mỗi lần gọi POST-04 (trừ chủ bài), chưa chống trùng (Q12).
 - **Phiên WebSocket** bị đóng khi access token hết hạn (quét mỗi 30 giây và kiểm tra ở mỗi frame SEND/SUBSCRIBE);

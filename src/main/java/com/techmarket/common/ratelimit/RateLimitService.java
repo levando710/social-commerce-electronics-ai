@@ -1,14 +1,9 @@
 package com.techmarket.common.ratelimit;
 
-import com.github.benmanes.caffeine.cache.Cache;
-import com.github.benmanes.caffeine.cache.Caffeine;
 import com.techmarket.common.config.AppProperties;
 import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.metrics.AppMetrics;
-import io.github.bucket4j.Bandwidth;
-import io.github.bucket4j.Bucket;
-import io.github.bucket4j.ConsumptionProbe;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -16,7 +11,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Bucket4j in-memory. Bucket lưu trong Caffeine, hết hạn sau khi không dùng (tránh rò rỉ bộ nhớ).
+ * Rate limit kiểu token bucket (Bucket4j). Trạng thái bucket nằm ở {@link BucketStore} (mặc định trong bộ nhớ).
  * Key IP: "ip:&lt;scope&gt;:&lt;ip&gt;". Key user: "user:&lt;action&gt;:&lt;userId&gt;".
  */
 @Service
@@ -43,15 +38,13 @@ public class RateLimitService {
 
     private final AppProperties.RateLimit cfg;
     private final AppMetrics metrics;
+    private final BucketStore store;
     private final Map<String, Limit> perUser = new ConcurrentHashMap<>();
-    private final Cache<String, Bucket> buckets = Caffeine.newBuilder()
-            .expireAfterAccess(Duration.ofDays(1).plusHours(1))
-            .maximumSize(500_000)
-            .build();
 
-    public RateLimitService(AppProperties props, AppMetrics metrics) {
+    public RateLimitService(AppProperties props, AppMetrics metrics, BucketStore store) {
         this.cfg = props.rateLimit();
         this.metrics = metrics;
+        this.store = store;
         if (cfg.perUser() != null) {
             cfg.perUser().forEach((k, v) -> perUser.put(k, Limit.parse(v)));
         }
@@ -85,19 +78,14 @@ public class RateLimitService {
     }
 
     public void reset() {
-        buckets.invalidateAll();
+        store.clear();
     }
 
     private void consumeOrThrow(String key, Limit limit, long cost, String action) {
-        Bucket bucket = buckets.get(key + "|" + limit.capacity() + "/" + limit.period().toSeconds(), k ->
-                Bucket.builder()
-                        .addLimit(Bandwidth.builder().capacity(limit.capacity())
-                                .refillGreedy(limit.capacity(), limit.period()).build())
-                        .build());
-        ConsumptionProbe probe = bucket.tryConsumeAndReturnRemaining(cost);
-        if (!probe.isConsumed()) {
+        BucketStore.Consumption result = store.tryConsume(key, limit, cost);
+        if (!result.consumed()) {
             metrics.rateLimited(action);
-            long seconds = Math.max(1, (probe.getNanosToWaitForRefill() + 999_999_999L) / 1_000_000_000L);
+            long seconds = Math.max(1, (result.nanosToWait() + 999_999_999L) / 1_000_000_000L);
             throw BusinessException.retryAfter(ErrorCode.TOO_MANY_REQUESTS, seconds);
         }
     }
