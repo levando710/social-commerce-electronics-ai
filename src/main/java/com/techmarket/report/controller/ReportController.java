@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -41,8 +42,7 @@ public class ReportController {
     @GetMapping("/me")
     public ApiResponse<PageResponse<ReportDtos.MyReport>> mine(@CurrentUser AuthUser user,
                                                                @RequestParam(required = false) String status,
-                                                               @RequestParam(required = false) Integer page,
-                                                               @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(reportService.mine(user.id(), status, PageQuery.of(page, size)));
+                                                               @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(reportService.mine(user.id(), status, pq));
     }
 }

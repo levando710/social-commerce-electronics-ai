@@ -5,7 +5,7 @@ import com.techmarket.common.security.AuthUser;
 import com.techmarket.common.security.CurrentUser;
 import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.service.ShareService;
-import com.techmarket.post.service.ViewerContextFactory;
+import com.techmarket.post.service.ViewerContext;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -27,16 +27,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class ShareController {
 
     private final ShareService shareService;
-    private final ViewerContextFactory viewerFactory;
 
     @Operation(summary = "Chia sẻ bài lên trang cá nhân hoặc vào nhóm",
             description = "404 POST_NOT_FOUND, 400 VALIDATION_ERROR (bài từ nhóm riêng tư), 403 NOT_GROUP_MEMBER/GROUP_LOCKED")
     @PostMapping("/posts/{id}/shares")
     @ResponseStatus(HttpStatus.CREATED)
-    public ApiResponse<PostDtos.PostSummary> share(@CurrentUser AuthUser user, @PathVariable long id,
+    public ApiResponse<PostDtos.PostSummary> share(@CurrentUser AuthUser user, ViewerContext viewer, @PathVariable long id,
                                                    @Valid @RequestBody(required = false) PostDtos.ShareRequest req) {
         PostDtos.ShareRequest body = req == null ? new PostDtos.ShareRequest(null, null, null) : req;
-        return ApiResponse.ok(shareService.share(user.id(), viewerFactory.of(user), id, body));
+        return ApiResponse.ok(shareService.share(user.id(), viewer, id, body));
     }
 
     @Operation(summary = "Xóa lượt chia sẻ", description = "Người chia sẻ hoặc Admin. 403 FORBIDDEN, 404 NOT_FOUND")

@@ -7,11 +7,12 @@ import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.ratelimit.RateLimited;
 import com.techmarket.common.security.AuthUser;
-import com.techmarket.common.util.SlugUtil;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.group.dto.GroupDtos;
 import com.techmarket.group.entity.GroupRole;
 import com.techmarket.group.entity.JoinRequestStatus;
+import com.techmarket.group.repository.GroupMemberRepository;
+import com.techmarket.group.repository.GroupQueries;
 import com.techmarket.notification.event.NotificationEvent;
 import com.techmarket.notification.event.NotificationType;
 import com.techmarket.post.entity.Post;
@@ -19,7 +20,6 @@ import com.techmarket.post.repository.PostRepository;
 import com.techmarket.post.service.PostService;
 import com.techmarket.upload.entity.UploadPurpose;
 import com.techmarket.upload.service.UploadService;
-import com.techmarket.user.dto.UserSummary;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
@@ -50,6 +50,8 @@ public class GroupService {
     private final PostService postService;
     private final ApplicationEventPublisher events;
     private final TimeProvider time;
+    private final GroupQueries queries;
+    private final GroupMemberRepository members;
 
     // ===== Tạo / sửa / giải tán =====
 
@@ -72,7 +74,7 @@ public class GroupService {
                         .addValue("owner", userId).addValue("now", now), Long.class);
         jdbc.update("INSERT INTO group_members (group_id, user_id, role, joined_at) VALUES (:g, :u, 'OWNER', :now)",
                 new MapSqlParameterSource("g", id).addValue("u", userId).addValue("now", now));
-        return detailOf(id, userId);
+        return queries.detail(id, userId);
     }
 
     /** GRP-02. */
@@ -80,7 +82,7 @@ public class GroupService {
     public GroupDtos.GroupDetail update(long userId, long groupId, GroupDtos.UpdateGroup req) {
         GroupPermissionService.GroupInfo g = perm.requireWritableGroup(groupId);
         perm.requireAdminOrOwner(groupId, userId);
-        if (req.coverUrl() != null && !req.coverUrl().equals(currentCover(groupId))) {
+        if (req.coverUrl() != null && !req.coverUrl().equals(queries.coverUrl(groupId))) {
             uploadService.assertOwnedUrls(userId, List.of(req.coverUrl()), UploadPurpose.GROUP);
         }
         jdbc.update("""
@@ -88,7 +90,7 @@ public class GroupService {
                 WHERE id = :id""", new MapSqlParameterSource("name", req.name().trim())
                 .addValue("desc", req.description()).addValue("cover", req.coverUrl())
                 .addValue("now", Jdbc.ts(time.now())).addValue("id", g.id()));
-        return detailOf(groupId, userId);
+        return queries.detail(groupId, userId);
     }
 
     /** GRP-03: PRIVATE → PUBLIC cần confirm; không tự đổi autoApprove, không tự duyệt yêu cầu chờ (Q15). */
@@ -123,7 +125,7 @@ public class GroupService {
     @Transactional(readOnly = true)
     public GroupDtos.GroupDetail detail(AuthUser user, long groupId) {
         requireReadable(user, groupId);
-        return detailOf(groupId, user == null ? -1 : user.id());
+        return queries.detail(groupId, user == null ? -1 : user.id());
     }
 
     /** Nhóm chưa giải tán; LOCKED → 404 với người ngoài. Trả GroupInfo. */
@@ -151,56 +153,21 @@ public class GroupService {
         if (joined && user == null) {
             throw new BusinessException(ErrorCode.UNAUTHORIZED);
         }
-        long viewer = user == null ? -1 : user.id();
-        StringBuilder from = new StringBuilder(
-                " FROM groups g LEFT JOIN group_members m ON m.group_id = g.id AND m.user_id = :viewer"
-                        + " WHERE g.deleted_at IS NULL");
-        MapSqlParameterSource p = new MapSqlParameterSource("viewer", viewer).addValue("limit", page.size())
-                .addValue("offset", page.offset());
-        if (joined) {
-            from.append(" AND m.user_id IS NOT NULL");
-        } else if (user == null || !user.isAdmin()) {
-            from.append(" AND g.status = 'ACTIVE'");
-        }
-        if (q != null && !q.isBlank()) {
-            from.append(" AND unaccent_immutable(g.name) ILIKE unaccent_immutable(:q)");
-            p.addValue("q", "%" + SlugUtil.likeEscape(q.trim()) + "%");
-        }
-        List<GroupDtos.GroupItem> items = jdbc.query("SELECT g.id, g.name, g.cover_url, g.privacy, g.member_count,"
-                + " m.role" + from + " ORDER BY g.member_count DESC, g.id DESC LIMIT :limit OFFSET :offset", p,
-                (rs, i) -> new GroupDtos.GroupItem(rs.getLong("id"), rs.getString("name"), rs.getString("cover_url"),
-                        rs.getString("privacy"), rs.getInt("member_count"), rs.getString("role")));
-        Long total = jdbc.queryForObject("SELECT count(*) " + from, p, Long.class);
-        return PageResponse.of(items, page, total == null ? 0 : total);
+        return queries.list(user == null ? -1 : user.id(), joined, user != null && user.isAdmin(), q, page);
     }
 
     /** GRP-10: OWNER, ADMIN rồi MEMBER theo joined_at. */
     @Transactional(readOnly = true)
     public PageResponse<GroupDtos.Member> members(AuthUser user, long groupId, String role, String q, PageQuery page) {
         requireContentAccess(user, groupId);
-        StringBuilder from = new StringBuilder(
-                " FROM group_members m JOIN users u ON u.id = m.user_id WHERE m.group_id = :g AND u.deleted_at IS NULL");
-        MapSqlParameterSource p = new MapSqlParameterSource("g", groupId).addValue("limit", page.size())
-                .addValue("offset", page.offset());
+        GroupRole r = null;
         if (role != null && !role.isBlank()) {
-            if (GroupRole.parse(role) == null) {
+            r = GroupRole.parse(role);
+            if (r == null) {
                 throw BusinessException.validation("role", "role phải là OWNER, ADMIN hoặc MEMBER");
             }
-            from.append(" AND m.role = :role");
-            p.addValue("role", role);
         }
-        if (q != null && !q.isBlank()) {
-            from.append(" AND unaccent_immutable(u.full_name) ILIKE unaccent_immutable(:q)");
-            p.addValue("q", "%" + SlugUtil.likeEscape(q.trim()) + "%");
-        }
-        List<GroupDtos.Member> items = jdbc.query("SELECT m.role, m.joined_at, " + UserSummary.columns("u", "u_")
-                + from + " " + """
-                 ORDER BY CASE m.role WHEN 'OWNER' THEN 0 WHEN 'ADMIN' THEN 1 ELSE 2 END, m.joined_at, u.id
-                 LIMIT :limit OFFSET :offset""", p,
-                (rs, i) -> new GroupDtos.Member(UserSummary.map(rs, "u_"), rs.getString("role"),
-                        Jdbc.instant(rs, "joined_at")));
-        Long total = jdbc.queryForObject("SELECT count(*) " + from, p, Long.class);
-        return PageResponse.of(items, page, total == null ? 0 : total);
+        return queries.members(groupId, r, q, page);
     }
 
     // ===== Tham gia =====
@@ -228,7 +195,7 @@ public class GroupService {
             jdbc.update("""
                     INSERT INTO group_join_requests (group_id, user_id, message, status, reviewed_at, created_at)
                     VALUES (:g, :u, :msg, 'APPROVED', :now, :now)""", p);
-            addMember(groupId, userId);
+            members.addMember(groupId, userId, time.now());
             return new GroupDtos.JoinResult("JOINED", null);
         }
         Long requestId = jdbc.queryForObject("""
@@ -263,16 +230,7 @@ public class GroupService {
         if (!JoinRequestStatus.isValid(st)) {
             throw BusinessException.validation("status", "status không hợp lệ");
         }
-        MapSqlParameterSource p = new MapSqlParameterSource("g", groupId).addValue("st", st)
-                .addValue("limit", page.size()).addValue("offset", page.offset());
-        String from = " FROM group_join_requests r JOIN users u ON u.id = r.user_id WHERE r.group_id = :g"
-                + " AND r.status = :st";
-        List<GroupDtos.JoinRequestItem> items = jdbc.query("SELECT r.*, " + UserSummary.columns("u", "u_") + from
-                        + " ORDER BY r.created_at DESC, r.id DESC LIMIT :limit OFFSET :offset", p,
-                (rs, i) -> new GroupDtos.JoinRequestItem(rs.getLong("id"), UserSummary.map(rs, "u_"),
-                        rs.getString("message"), rs.getString("status"), Jdbc.instant(rs, "created_at")));
-        Long total = jdbc.queryForObject("SELECT count(*) " + from, p, Long.class);
-        return PageResponse.of(items, page, total == null ? 0 : total);
+        return queries.requests(groupId, st, page);
     }
 
     /** GRP-09. */
@@ -296,7 +254,7 @@ public class GroupService {
         jdbc.update("""
                 UPDATE group_join_requests SET status = :st, reviewed_by = :by, reviewed_at = :now WHERE id = :id""", p);
         if (approve) {
-            addMember(groupId, requester);
+            members.addMember(groupId, requester, time.now());
         }
         events.publishEvent(new NotificationEvent(requester, approve ? NotificationType.GROUP_JOIN_APPROVED
                 : NotificationType.GROUP_JOIN_REJECTED, userId, "GROUP", groupId, Map.of("groupName", g.name())));
@@ -320,7 +278,7 @@ public class GroupService {
         if (targetRole == ADMIN && role == MEMBER && myRole != OWNER) {
             throw new BusinessException(ErrorCode.ONLY_OWNER_CAN_DEMOTE);
         }
-        setRole(groupId, targetId, role);
+        members.setRole(groupId, targetId, role);
         events.publishEvent(new NotificationEvent(targetId, NotificationType.GROUP_ROLE_CHANGED, userId, "GROUP",
                 groupId, Map.of("groupName", g.name(), "role", role.name())));
         return new GroupDtos.RoleResult(targetId, role);
@@ -334,8 +292,8 @@ public class GroupService {
         if (perm.roleOf(groupId, newOwnerId) != ADMIN) {
             throw new BusinessException(ErrorCode.NEW_OWNER_MUST_BE_ADMIN);
         }
-        setRole(groupId, userId, ADMIN);
-        setRole(groupId, newOwnerId, OWNER);
+        members.setRole(groupId, userId, ADMIN);
+        members.setRole(groupId, newOwnerId, OWNER);
         jdbc.update("UPDATE groups SET owner_id = :o, updated_at = :now WHERE id = :g",
                 new MapSqlParameterSource("o", newOwnerId).addValue("g", groupId).addValue("now", Jdbc.ts(time.now())));
         events.publishEvent(new NotificationEvent(newOwnerId, NotificationType.GROUP_OWNERSHIP_TRANSFERRED, userId,
@@ -353,7 +311,7 @@ public class GroupService {
         }
         GroupRole targetRole = requireTargetMember(groupId, targetId);
         assertCanRemove(myRole, targetRole);
-        deleteMember(groupId, targetId);
+        members.deleteMember(groupId, targetId);
         events.publishEvent(new NotificationEvent(targetId, NotificationType.GROUP_MEMBER_REMOVED, userId, "GROUP",
                 groupId, Map.of("groupName", g.name(), "banned", false)));
     }
@@ -385,7 +343,7 @@ public class GroupService {
             throw new BusinessException(ErrorCode.ALREADY_BANNED);
         }
         if (targetRole != null) {
-            deleteMember(groupId, targetId);
+            members.deleteMember(groupId, targetId);
         }
         jdbc.update("""
                 UPDATE group_join_requests SET status = 'CANCELLED'
@@ -429,7 +387,7 @@ public class GroupService {
         if (role == OWNER) {
             throw new BusinessException(ErrorCode.OWNER_MUST_TRANSFER_FIRST);
         }
-        deleteMember(groupId, userId);
+        members.deleteMember(groupId, userId);
     }
 
     // ===== Nội bộ =====
@@ -447,49 +405,5 @@ public class GroupService {
         if (targetRole == OWNER || (myRole == ADMIN && targetRole == ADMIN)) {
             throw new BusinessException(ErrorCode.CANNOT_REMOVE_ADMIN);
         }
-    }
-
-    private void addMember(long groupId, long userId) {
-        int n = jdbc.update("""
-                INSERT INTO group_members (group_id, user_id, role, joined_at) VALUES (:g, :u, 'MEMBER', :now)
-                ON CONFLICT DO NOTHING""", new MapSqlParameterSource("g", groupId).addValue("u", userId)
-                .addValue("now", Jdbc.ts(time.now())));
-        if (n > 0) {
-            jdbc.update("UPDATE groups SET member_count = member_count + 1 WHERE id = :g",
-                    new MapSqlParameterSource("g", groupId));
-        }
-    }
-
-    private void deleteMember(long groupId, long userId) {
-        int n = jdbc.update("DELETE FROM group_members WHERE group_id = :g AND user_id = :u",
-                new MapSqlParameterSource("g", groupId).addValue("u", userId));
-        if (n > 0) {
-            jdbc.update("UPDATE groups SET member_count = GREATEST(member_count - 1, 0) WHERE id = :g",
-                    new MapSqlParameterSource("g", groupId));
-        }
-    }
-
-    private void setRole(long groupId, long userId, GroupRole role) {
-        jdbc.update("UPDATE group_members SET role = :r WHERE group_id = :g AND user_id = :u",
-                new MapSqlParameterSource("r", role.name()).addValue("g", groupId).addValue("u", userId));
-    }
-
-    private String currentCover(long groupId) {
-        return jdbc.queryForObject("SELECT cover_url FROM groups WHERE id = :g",
-                new MapSqlParameterSource("g", groupId), String.class);
-    }
-
-    private GroupDtos.GroupDetail detailOf(long groupId, long viewerId) {
-        return jdbc.queryForObject("SELECT g.*, m.role AS my_role, " + UserSummary.columns("o", "o_") + """
-                , (SELECT r.status FROM group_join_requests r WHERE r.group_id = g.id AND r.user_id = :v
-                   AND r.status = 'PENDING' LIMIT 1) AS my_request
-                FROM groups g JOIN users o ON o.id = g.owner_id
-                LEFT JOIN group_members m ON m.group_id = g.id AND m.user_id = :v
-                WHERE g.id = :g""", new MapSqlParameterSource("g", groupId).addValue("v", viewerId),
-                (rs, i) -> new GroupDtos.GroupDetail(rs.getLong("id"), rs.getString("name"),
-                        rs.getString("description"), rs.getString("cover_url"), rs.getString("privacy"),
-                        rs.getBoolean("auto_approve"), rs.getInt("member_count"), rs.getString("status"),
-                        UserSummary.map(rs, "o_"), rs.getString("my_role"), rs.getString("my_request"),
-                        Jdbc.instant(rs, "created_at")));
     }
 }

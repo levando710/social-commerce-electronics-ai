@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,9 +42,8 @@ public class ConversationController {
     @Operation(summary = "MSG-02 Danh sách hội thoại")
     @GetMapping
     public ApiResponse<PageResponse<MessagingDtos.ConversationItem>> list(@CurrentUser AuthUser user,
-                                                                          @RequestParam(required = false) Integer page,
-                                                                          @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(messagingService.list(user.id(), PageQuery.of(page, size)));
+                                                                          @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(messagingService.list(user.id(), pq));
     }
 
     @Operation(summary = "MSG-06 Tổng tin chưa đọc")

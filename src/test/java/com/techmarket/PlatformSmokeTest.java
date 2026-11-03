@@ -4,6 +4,8 @@ import com.techmarket.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.hasItems;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -53,6 +55,11 @@ class PlatformSmokeTest extends IntegrationTest {
 
     @Test
     void openApiDocs_available() throws Exception {
-        mvc.perform(get("/v3/api-docs")).andExpect(status().isOk());
+        mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
+                // PageQuery → ?page=&size=; ViewerContext do resolver tạo, không lộ ra tài liệu
+                .andExpect(jsonPath("$.paths['/api/v1/posts/search'].get.parameters[*].name",
+                        hasItems("page", "size", "q")))
+                .andExpect(jsonPath("$.paths['/api/v1/posts/search'].get.parameters[*].name",
+                        not(hasItems("blockedIds"))));
     }
 }

@@ -11,11 +11,12 @@ import com.techmarket.group.entity.GroupRole;
 import com.techmarket.group.service.GroupService;
 import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.service.PostQueryService;
-import com.techmarket.post.service.ViewerContextFactory;
+import com.techmarket.post.service.ViewerContext;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -38,7 +39,6 @@ public class GroupController {
 
     private final GroupService groupService;
     private final PostQueryService postQueryService;
-    private final ViewerContextFactory viewerFactory;
 
     @Operation(summary = "GRP-01 Tạo nhóm")
     @PostMapping
@@ -53,9 +53,7 @@ public class GroupController {
     public ApiResponse<PageResponse<GroupDtos.GroupItem>> list(@CurrentUser AuthUser user,
                                                                @RequestParam(required = false) String q,
                                                                @RequestParam(required = false) Boolean joined,
-                                                               @RequestParam(required = false) Integer page,
-                                                               @RequestParam(required = false) Integer size) {
-        PageQuery pq = PageQuery.of(page, size);
+                                                               @ParameterObject PageQuery pq) {
         return ApiResponse.ok(groupService.list(user, q, Boolean.TRUE.equals(joined), pq));
     }
 
@@ -106,9 +104,7 @@ public class GroupController {
     public ApiResponse<PageResponse<GroupDtos.JoinRequestItem>> requests(@CurrentUser AuthUser user,
                                                                          @PathVariable long id,
                                                                          @RequestParam(required = false) String status,
-                                                                         @RequestParam(required = false) Integer page,
-                                                                         @RequestParam(required = false) Integer size) {
-        PageQuery pq = PageQuery.of(page, size);
+                                                                         @ParameterObject PageQuery pq) {
         return ApiResponse.ok(groupService.requests(user.id(), id, status, pq));
     }
 
@@ -131,9 +127,7 @@ public class GroupController {
     public ApiResponse<PageResponse<GroupDtos.Member>> members(@CurrentUser AuthUser user, @PathVariable long id,
                                                                @RequestParam(required = false) String role,
                                                                @RequestParam(required = false) String q,
-                                                               @RequestParam(required = false) Integer page,
-                                                               @RequestParam(required = false) Integer size) {
-        PageQuery pq = PageQuery.of(page, size);
+                                                               @ParameterObject PageQuery pq) {
         return ApiResponse.ok(groupService.members(user, id, role, q, pq));
     }
 
@@ -193,18 +187,18 @@ public class GroupController {
     @Operation(summary = "Bảng tin các nhóm đã tham gia", description = "Bài AVAILABLE + SOLD từ mọi nhóm của người "
             + "dùng, phân trang cursor; khách nhận danh sách rỗng")
     @GetMapping("/feed")
-    public ApiResponse<CursorResponse<PostDtos.PostSummary>> joinedFeed(@CurrentUser AuthUser user,
+    public ApiResponse<CursorResponse<PostDtos.PostSummary>> joinedFeed(ViewerContext viewer,
                                                                         @RequestParam(required = false) String cursor,
                                                                         @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(postQueryService.joinedGroupsFeed(viewerFactory.of(user), cursor, size));
+        return ApiResponse.ok(postQueryService.joinedGroupsFeed(viewer, cursor, size));
     }
 
     @Operation(summary = "GRP-16 Bảng tin nhóm", description = "403 PRIVATE_GROUP")
     @GetMapping("/{id}/posts")
-    public ApiResponse<CursorResponse<PostDtos.PostSummary>> posts(@CurrentUser AuthUser user, @PathVariable long id,
+    public ApiResponse<CursorResponse<PostDtos.PostSummary>> posts(@CurrentUser AuthUser user, ViewerContext viewer, @PathVariable long id,
                                                                    @RequestParam(required = false) String cursor,
                                                                    @RequestParam(required = false) Integer size) {
         groupService.requireContentAccess(user, id);
-        return ApiResponse.ok(postQueryService.groupPosts(viewerFactory.of(user), id, cursor, size));
+        return ApiResponse.ok(postQueryService.groupPosts(viewer, id, cursor, size));
     }
 }
