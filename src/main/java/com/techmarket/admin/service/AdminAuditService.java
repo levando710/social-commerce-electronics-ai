@@ -4,6 +4,7 @@ import com.techmarket.common.security.AuthUser;
 import com.techmarket.common.util.JsonUtil;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.common.web.ClientInfo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.security.core.Authentication;
@@ -19,20 +20,13 @@ import java.util.Map;
  * cũng rollback. Chỉ ghi các trường thay đổi; không ghi mật khẩu/token/nội dung tin nhắn.
  */
 @Service
+@RequiredArgsConstructor
 public class AdminAuditService {
 
     private final NamedParameterJdbcTemplate jdbc;
     private final JsonUtil json;
     private final ClientInfo clientInfo;
     private final TimeProvider time;
-
-    public AdminAuditService(NamedParameterJdbcTemplate jdbc, JsonUtil json, ClientInfo clientInfo,
-                             TimeProvider time) {
-        this.jdbc = jdbc;
-        this.json = json;
-        this.clientInfo = clientInfo;
-        this.time = time;
-    }
 
     @Transactional(propagation = Propagation.MANDATORY)
     public void log(String action, String targetType, long targetId, Map<String, ?> before, Map<String, ?> after,

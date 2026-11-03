@@ -6,6 +6,7 @@ import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
@@ -127,7 +128,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ErrorResponse> handleMethod(HttpRequestMethodNotSupportedException ex) {
-        return build(ErrorCode.NOT_FOUND, null, null);
+        ErrorCode code = ErrorCode.METHOD_NOT_ALLOWED;
+        ResponseEntity.BodyBuilder builder = ResponseEntity.status(code.status());
+        if (ex.getSupportedHttpMethods() != null) {
+            builder.allow(ex.getSupportedHttpMethods().toArray(HttpMethod[]::new));
+        }
+        return builder.body(ErrorResponse.of(new ApiError(code.name(), code.message(), null, null)));
     }
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)

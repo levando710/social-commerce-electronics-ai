@@ -8,9 +8,11 @@ import com.techmarket.common.security.AuthUser;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.group.service.GroupPermissionService;
 import com.techmarket.notification.event.NotificationEvent;
+import com.techmarket.notification.event.NotificationType;
 import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.entity.Post;
 import com.techmarket.post.entity.PostVisibility;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -26,6 +28,7 @@ import java.util.Map;
  * chia sẻ không làm lộ bài "Bạn bè" hay bài nhóm riêng tư. Không cho chia sẻ bài từ nhóm riêng tư.
  */
 @Service
+@RequiredArgsConstructor
 public class ShareService {
 
     private final NamedParameterJdbcTemplate jdbc;
@@ -34,16 +37,6 @@ public class ShareService {
     private final GroupPermissionService groupPermission;
     private final ApplicationEventPublisher events;
     private final TimeProvider time;
-
-    public ShareService(NamedParameterJdbcTemplate jdbc, PostService postService, PostQueryService postQueryService,
-                        GroupPermissionService groupPermission, ApplicationEventPublisher events, TimeProvider time) {
-        this.jdbc = jdbc;
-        this.postService = postService;
-        this.postQueryService = postQueryService;
-        this.groupPermission = groupPermission;
-        this.events = events;
-        this.time = time;
-    }
 
     /** Dùng chung giới hạn "post-create" (20 lượt / giờ) với đăng bài. */
     @RateLimited(action = "post-create")
@@ -73,7 +66,7 @@ public class ShareService {
         if (groupName != null) {
             data.put("groupName", groupName);
         }
-        events.publishEvent(new NotificationEvent(post.getAuthorId(), NotificationEvent.POST_SHARED, userId, "POST",
+        events.publishEvent(new NotificationEvent(post.getAuthorId(), NotificationType.POST_SHARED, userId, "POST",
                 postId, data));
         return postQueryService.shareItem(shareId, postId, v);
     }

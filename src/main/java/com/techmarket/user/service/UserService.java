@@ -13,12 +13,14 @@ import com.techmarket.user.dto.UserProfileResponse;
 import com.techmarket.user.entity.User;
 import com.techmarket.user.entity.UserStatus;
 import com.techmarket.user.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
@@ -26,15 +28,6 @@ public class UserService {
     private final FollowService followService;
     private final PostQueryService postQueryService;
     private final RatingEligibilityService ratingEligibility;
-
-    public UserService(UserRepository userRepository, UploadService uploadService, FollowService followService,
-                       PostQueryService postQueryService, RatingEligibilityService ratingEligibility) {
-        this.userRepository = userRepository;
-        this.uploadService = uploadService;
-        this.followService = followService;
-        this.postQueryService = postQueryService;
-        this.ratingEligibility = ratingEligibility;
-    }
 
     /** USER-01. */
     @Transactional

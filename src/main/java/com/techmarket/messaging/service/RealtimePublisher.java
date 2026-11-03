@@ -1,5 +1,6 @@
 package com.techmarket.messaging.service;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -10,15 +11,11 @@ import org.springframework.transaction.event.TransactionalEventListener;
 /** Đẩy tin nhắn / read-receipt / unread-count tới /user/{id}/queue/** sau commit (mục 9). */
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class RealtimePublisher {
 
     private final SimpMessagingTemplate template;
     private final MessagingService messagingService;
-
-    public RealtimePublisher(SimpMessagingTemplate template, MessagingService messagingService) {
-        this.template = template;
-        this.messagingService = messagingService;
-    }
 
     public void toUser(long userId, String queue, Object payload) {
         try {

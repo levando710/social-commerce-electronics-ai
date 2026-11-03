@@ -2,12 +2,15 @@ package com.techmarket.notification;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.techmarket.notification.event.NotificationEvent;
+import com.techmarket.notification.event.NotificationType;
+import com.techmarket.notification.service.NotificationOutboxProcessor;
 import com.techmarket.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.time.Duration;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -21,6 +24,8 @@ class NotificationIntegrationTest extends IntegrationTest {
     private ApplicationEventPublisher events;
     @Autowired
     private TransactionTemplate tx;
+    @Autowired
+    private NotificationOutboxProcessor outboxProcessor;
 
     /** Thông báo tạo bất đồng bộ sau commit → chờ tối đa 5 giây. */
     private int awaitCount(TestUser u, String type, int expected) throws InterruptedException {
@@ -103,7 +108,7 @@ class NotificationIntegrationTest extends IntegrationTest {
         mvc.perform(getAs("/api/v1/notifications/unread-count", owner)).andExpect(jsonPath("$.data.count").value(0));
         // sự kiện mới từ actor bị chặn không tạo thông báo
         tx.executeWithoutResult(s -> events.publishEvent(new NotificationEvent(owner.id(),
-                NotificationEvent.NEW_FOLLOWER, x.id(), "USER", x.id(), Map.of())));
+                NotificationType.NEW_FOLLOWER, x.id(), "USER", x.id(), Map.of())));
         settle();
         assertThat(count(owner, "NEW_FOLLOWER")).isZero();
     }
@@ -231,7 +236,7 @@ class NotificationIntegrationTest extends IntegrationTest {
         // target_type không hợp lệ → INSERT thông báo vi phạm CHECK; nghiệp vụ gốc vẫn commit
         tx.executeWithoutResult(s -> {
             jdbc.update("UPDATE users SET bio = 'đã commit' WHERE id = ?", a.id());
-            events.publishEvent(new NotificationEvent(b.id(), NotificationEvent.NEW_FOLLOWER, a.id(), "INVALID",
+            events.publishEvent(new NotificationEvent(b.id(), NotificationType.NEW_FOLLOWER, a.id(), "INVALID",
                     a.id(), Map.of()));
         });
         settle();
@@ -242,5 +247,64 @@ class NotificationIntegrationTest extends IntegrationTest {
         // và lần sau vẫn tạo bình thường
         mvc.perform(authed(post("/api/v1/users/" + b.id() + "/follow"), a)).andExpect(status().isOk());
         assertThat(awaitCount(b, "NEW_FOLLOWER", 1)).isEqualTo(1);
+    }
+
+    private Map<String, Object> outboxRow(TestUser recipient) {
+        return jdbc.queryForMap("""
+                SELECT attempts, last_error, processed_at, id FROM notification_outbox
+                WHERE (payload->>'recipientId')::bigint = ? ORDER BY id DESC LIMIT 1""", recipient.id());
+    }
+
+    @Test
+    void outbox_markedProcessed_afterDelivery() throws Exception {
+        TestUser a = createUser("ob-a");
+        TestUser b = createUser("ob-b");
+        mvc.perform(authed(post("/api/v1/users/" + b.id() + "/follow"), a)).andExpect(status().isOk());
+        assertThat(awaitCount(b, "NEW_FOLLOWER", 1)).isEqualTo(1);
+        Map<String, Object> row = outboxRow(b);
+        assertThat(row.get("processed_at")).isNotNull();
+        assertThat(row.get("attempts")).isEqualTo(0);
+    }
+
+    @Test
+    void outbox_rolledBackBusinessTransaction_leavesNoEvent() throws Exception {
+        TestUser a = createUser("ob-rb-a");
+        TestUser b = createUser("ob-rb-b");
+        tx.executeWithoutResult(s -> {
+            events.publishEvent(new NotificationEvent(b.id(), NotificationType.NEW_FOLLOWER, a.id(), "USER", a.id(),
+                    Map.of()));
+            s.setRollbackOnly();
+        });
+        settle();
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM notification_outbox WHERE (payload->>'recipientId')::bigint = ?""",
+                Integer.class, b.id())).isZero();
+        assertThat(count(b, "NEW_FOLLOWER")).isZero();
+    }
+
+    @Test
+    void outbox_failedDelivery_isRecorded_andRetriedByPoller() throws Exception {
+        TestUser a = createUser("ob-f-a");
+        TestUser b = createUser("ob-f-b");
+        tx.executeWithoutResult(s -> events.publishEvent(new NotificationEvent(b.id(), NotificationType.NEW_FOLLOWER,
+                a.id(), "INVALID", a.id(), Map.of())));
+        settle();
+        Map<String, Object> failed = outboxRow(b);
+        assertThat(failed.get("processed_at")).isNull();
+        assertThat(failed.get("attempts")).isEqualTo(1);
+        assertThat((String) failed.get("last_error")).contains("notifications_target_type_check");
+
+        // chưa đến hạn thử lại → poller bỏ qua
+        long id = ((Number) failed.get("id")).longValue();
+        jdbc.update("UPDATE notification_outbox SET payload = jsonb_set(payload, '{targetType}', '\"USER\"') WHERE id = ?",
+                id);
+        outboxProcessor.processDue(100);
+        assertThat(count(b, "NEW_FOLLOWER")).isZero();
+
+        // sau backoff (30 giây) → poller xử lý thành công
+        clock.advance(Duration.ofSeconds(31));
+        outboxProcessor.processDue(100);
+        assertThat(count(b, "NEW_FOLLOWER")).isEqualTo(1);
+        assertThat(outboxRow(b).get("processed_at")).isNotNull();
     }
 }

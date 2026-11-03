@@ -4,6 +4,7 @@ import com.techmarket.common.config.AppProperties;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.ratelimit.RateLimitService;
 import com.techmarket.common.web.ClientInfo;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -14,6 +15,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -35,7 +37,9 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http, JwtService jwtService,
                                            AccountStatusChecker statusChecker, ErrorResponseWriter errorWriter,
                                            RateLimitService rateLimitService, ClientInfo clientInfo,
-                                           AppProperties props) throws Exception {
+                                           AppProperties props,
+                                           @Value("${management.server.port:-1}") int managementPort,
+                                           @Value("${server.port:8080}") int serverPort) throws Exception {
         JwtAuthFilter jwtFilter = new JwtAuthFilter(jwtService, statusChecker, errorWriter);
         RateLimitFilter rateLimitFilter = new RateLimitFilter(rateLimitService, clientInfo, errorWriter, props);
 
@@ -66,13 +70,22 @@ public class SecurityConfig {
                                 API + "/groups/*/posts").permitAll()
                         .requestMatchers("/files/**", "/ws", "/ws/**").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        // Actuator chỉ chạy trên cổng quản trị riêng (8081), không public ra internet
-                        .requestMatchers("/actuator/**").permitAll()
+                        // Actuator: mở không cần đăng nhập CHỈ khi request đến từ cổng quản trị riêng
+                        // (không public ra internet); nếu chạy chung cổng với API thì phải là ADMIN.
+                        .requestMatchers(managementPortMatcher(managementPort, serverPort)).permitAll()
+                        .requestMatchers("/actuator/**").hasRole("ADMIN")
                         .requestMatchers(API + "/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(jwtFilter, RateLimitFilter.class);
         return http.build();
+    }
+
+    /** Khớp request /actuator/** đi vào cổng quản trị riêng (khác cổng API). */
+    static RequestMatcher managementPortMatcher(int managementPort, int serverPort) {
+        return request -> managementPort > 0 && managementPort != serverPort
+                && request.getLocalPort() == managementPort
+                && request.getRequestURI().startsWith("/actuator");
     }
 
     private CorsConfigurationSource corsSource(AppProperties props) {

@@ -10,6 +10,8 @@ import com.techmarket.messaging.service.MessagingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,13 +27,10 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Messaging")
 @RestController
 @RequestMapping("/api/v1/conversations")
+@RequiredArgsConstructor
 public class ConversationController {
 
     private final MessagingService messagingService;
-
-    public ConversationController(MessagingService messagingService) {
-        this.messagingService = messagingService;
-    }
 
     @Operation(summary = "MSG-01 Mở hội thoại", description = "400 CANNOT_CHAT_SELF, 403 BLOCKED_RELATIONSHIP")
     @PostMapping
@@ -43,9 +42,8 @@ public class ConversationController {
     @Operation(summary = "MSG-02 Danh sách hội thoại")
     @GetMapping
     public ApiResponse<PageResponse<MessagingDtos.ConversationItem>> list(@CurrentUser AuthUser user,
-                                                                          @RequestParam(required = false) Integer page,
-                                                                          @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(messagingService.list(user.id(), PageQuery.of(page, size)));
+                                                                          @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(messagingService.list(user.id(), pq));
     }
 
     @Operation(summary = "MSG-06 Tổng tin chưa đọc")

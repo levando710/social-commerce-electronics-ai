@@ -4,12 +4,14 @@ import com.techmarket.common.api.ApiResponse;
 import com.techmarket.common.api.PageQuery;
 import com.techmarket.common.security.AuthUser;
 import com.techmarket.common.security.CurrentUser;
-import com.techmarket.post.service.ViewerContextFactory;
+import com.techmarket.post.service.ViewerContext;
 import com.techmarket.rating.dto.RatingDtos;
 import com.techmarket.rating.service.RatingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,24 +25,17 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Ratings")
 @RestController
 @RequestMapping("/api/v1/users/{id}")
+@RequiredArgsConstructor
 public class RatingController {
 
     private final RatingService ratingService;
-    private final ViewerContextFactory viewerFactory;
-
-    public RatingController(RatingService ratingService, ViewerContextFactory viewerFactory) {
-        this.ratingService = ratingService;
-        this.viewerFactory = viewerFactory;
-    }
 
     @Operation(summary = "RATE-01 Đánh giá của người dùng")
     @GetMapping("/ratings")
-    public ApiResponse<RatingDtos.RatingList> list(@CurrentUser AuthUser user, @PathVariable long id,
+    public ApiResponse<RatingDtos.RatingList> list(ViewerContext viewer, @PathVariable long id,
                                                    @RequestParam(required = false) Integer stars,
-                                                   @RequestParam(required = false) Integer page,
-                                                   @RequestParam(required = false) Integer size) {
-        PageQuery pq = PageQuery.of(page, size);
-        return ApiResponse.ok(ratingService.list(viewerFactory.of(user), id, stars, pq));
+                                                   @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(ratingService.list(viewer, id, stars, pq));
     }
 
     @Operation(summary = "RATE-02 Đánh giá / sửa đánh giá", description = "400 CANNOT_RATE_SELF/INVALID_STARS, "

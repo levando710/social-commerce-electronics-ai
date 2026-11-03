@@ -8,6 +8,7 @@ import com.techmarket.upload.entity.UploadPurpose;
 import com.techmarket.upload.service.UploadService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,13 +23,10 @@ import java.util.List;
 @Tag(name = "Upload")
 @RestController
 @RequestMapping("/api/v1/uploads")
+@RequiredArgsConstructor
 public class UploadController {
 
     private final UploadService uploadService;
-
-    public UploadController(UploadService uploadService) {
-        this.uploadService = uploadService;
-    }
 
     @Operation(summary = "UPL-01 Upload ảnh", description = "multipart: files (hoặc files[]), purpose. "
             + "400 TOO_MANY_FILES/VALIDATION_ERROR, 413 FILE_TOO_LARGE, 415 UNSUPPORTED_FILE_TYPE")

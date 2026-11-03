@@ -6,6 +6,7 @@ import com.techmarket.user.entity.UserLockHistory;
 import com.techmarket.user.entity.UserStatus;
 import com.techmarket.user.repository.UserLockHistoryRepository;
 import com.techmarket.user.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,20 +16,13 @@ import java.util.List;
 
 /** Khóa/mở khóa tài khoản và tự mở khóa khi hết hạn. */
 @Service
+@RequiredArgsConstructor
 public class UserLockService {
 
     private final UserRepository userRepository;
     private final UserLockHistoryRepository historyRepository;
     private final UserStatusCache statusCache;
     private final TimeProvider time;
-
-    public UserLockService(UserRepository userRepository, UserLockHistoryRepository historyRepository,
-                           UserStatusCache statusCache, TimeProvider time) {
-        this.userRepository = userRepository;
-        this.historyRepository = historyRepository;
-        this.statusCache = statusCache;
-        this.time = time;
-    }
 
     /**
      * LOCKED có locked_until đã qua → ACTIVE, ghi history AUTO_EXPIRE (không ghi audit).

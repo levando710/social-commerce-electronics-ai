@@ -9,17 +9,19 @@ import com.techmarket.common.metrics.AppMetrics;
 import com.techmarket.common.ratelimit.RateLimited;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.messaging.dto.MessagingDtos;
+import com.techmarket.messaging.repository.MessageRepository;
+import com.techmarket.messaging.repository.MessageRepository.MessageRow;
 import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.service.PostQueryService;
 import com.techmarket.post.service.PostService;
 import com.techmarket.post.service.ViewerContextFactory;
-import com.techmarket.common.security.AuthUser;
 import com.techmarket.social.service.BlockService;
 import com.techmarket.upload.entity.UploadPurpose;
 import com.techmarket.upload.service.UploadService;
 import com.techmarket.user.dto.UserSummary;
+import com.techmarket.user.service.UserLookup;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -30,12 +32,14 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /** MSG-01..06 + WS-01 (REST và STOMP dùng chung service). */
 @Service
+@RequiredArgsConstructor
 public class MessagingService {
 
     private record Conv(long id, long user1, long user2) {
@@ -45,20 +49,11 @@ public class MessagingService {
         }
     }
 
-    private record Row(long id, long conversationId, long senderId, String type, String content, String imageUrl,
-                       Long postId, Instant readAt, Instant removedAt, Instant createdAt, UUID clientMsgId,
-                       Instant expiresAt) {
-    }
-
-    private static final RowMapper<Row> ROW = (rs, i) -> new Row(rs.getLong("id"), rs.getLong("conversation_id"),
-            rs.getLong("sender_id"), rs.getString("type"), rs.getString("content"), rs.getString("image_url"),
-            Jdbc.longOrNull(rs, "post_id"), Jdbc.instant(rs, "read_at"), Jdbc.instant(rs, "removed_at"),
-            Jdbc.instant(rs, "created_at"), (UUID) rs.getObject("client_msg_id"), Jdbc.instant(rs, "expires_at"));
-
     private static final int MIN_TTL_SECONDS = 5;
     private static final int MAX_TTL_SECONDS = 7 * 24 * 3600;
 
     private final NamedParameterJdbcTemplate jdbc;
+    private final MessageRepository messages;
     private final BlockService blockService;
     private final PostService postService;
     private final PostQueryService postQueryService;
@@ -67,33 +62,17 @@ public class MessagingService {
     private final ApplicationEventPublisher events;
     private final AppMetrics metrics;
     private final TimeProvider time;
-
-    public MessagingService(NamedParameterJdbcTemplate jdbc, BlockService blockService, PostService postService,
-                            PostQueryService postQueryService, ViewerContextFactory viewerFactory,
-                            UploadService uploadService, ApplicationEventPublisher events, AppMetrics metrics,
-                            TimeProvider time) {
-        this.jdbc = jdbc;
-        this.blockService = blockService;
-        this.postService = postService;
-        this.postQueryService = postQueryService;
-        this.viewerFactory = viewerFactory;
-        this.uploadService = uploadService;
-        this.events = events;
-        this.metrics = metrics;
-        this.time = time;
-    }
+    private final UserLookup userLookup;
 
     /** MSG-01. Hội thoại duy nhất theo cặp (user1 < user2). */
-    @RateLimited(action = "conversation-open")
+    @RateLimited(action = "conversation-open", user = "me")
     @Transactional
     public MessagingDtos.ConversationRef open(long me, MessagingDtos.OpenConversation req) {
         long other = req.userId();
         if (other == me) {
             throw new BusinessException(ErrorCode.CANNOT_CHAT_SELF);
         }
-        if (!isActiveUser(other)) {
-            throw new BusinessException(ErrorCode.USER_NOT_FOUND);
-        }
+        userLookup.requireActive(other);
         blockService.assertNotBlocked(me, other);
         MapSqlParameterSource p = new MapSqlParameterSource("a", Math.min(me, other))
                 .addValue("b", Math.max(me, other)).addValue("now", Jdbc.ts(time.now()));
@@ -104,11 +83,10 @@ public class MessagingService {
                 "SELECT id, created_at FROM conversations WHERE user1_id = :a AND user2_id = :b", p);
         long convId = ((Number) conv.get("id")).longValue();
         if (req.postId() != null) {
-            postService.requireViewable(req.postId(), viewerFactory.of(new AuthUser(me, null)));
-            List<Row> last = jdbc.query("SELECT * FROM messages WHERE conversation_id = :c ORDER BY id DESC LIMIT 1",
-                    new MapSqlParameterSource("c", convId), ROW);
-            boolean sameLink = !last.isEmpty() && "POST_LINK".equals(last.get(0).type())
-                    && Objects.equals(last.get(0).postId(), req.postId());
+            postService.requireViewable(req.postId(), viewerFactory.forUser(me));
+            boolean sameLink = messages.last(convId)
+                    .filter(m -> "POST_LINK".equals(m.type()) && Objects.equals(m.postId(), req.postId()))
+                    .isPresent();
             if (!sameLink) {
                 Conv c = new Conv(convId, Math.min(me, other), Math.max(me, other));
                 insertAndPublish(me, c, "POST_LINK", null, null, req.postId(), null, null, "rest");
@@ -121,36 +99,7 @@ public class MessagingService {
     /** MSG-02. Một truy vấn gộp (LATERAL) — không N+1. */
     @Transactional(readOnly = true)
     public PageResponse<MessagingDtos.ConversationItem> list(long me, PageQuery page) {
-        MapSqlParameterSource p = new MapSqlParameterSource("me", me).addValue("limit", page.size())
-                .addValue("offset", page.offset());
-        List<MessagingDtos.ConversationItem> items = jdbc.query("SELECT c.id, " + UserSummary.columns("o", "o_") + """
-                , lm.content AS lm_content, lm.type AS lm_type, lm.sender_id AS lm_sender, lm.removed_at AS lm_removed, lm.expires_at AS lm_expires,
-                  lm.created_at AS lm_created, lm.id AS lm_id,
-                  (SELECT count(*) FROM messages um WHERE um.conversation_id = c.id AND um.sender_id <> :me
-                     AND um.read_at IS NULL AND um.removed_at IS NULL) AS unread
-                FROM conversations c
-                JOIN users o ON o.id = CASE WHEN c.user1_id = :me THEN c.user2_id ELSE c.user1_id END
-                LEFT JOIN LATERAL (SELECT * FROM messages m WHERE m.conversation_id = c.id
-                                   ORDER BY m.id DESC LIMIT 1) lm ON TRUE
-                WHERE c.user1_id = :me OR c.user2_id = :me
-                ORDER BY c.last_message_at DESC NULLS LAST, c.id DESC
-                LIMIT :limit OFFSET :offset""", p, (rs, i) -> {
-            MessagingDtos.LastMessage last = null;
-            rs.getLong("lm_id");
-            if (!rs.wasNull()) {
-                boolean removed = rs.getTimestamp("lm_removed") != null;
-                Instant exp = Jdbc.instant(rs, "lm_expires");
-                boolean expired = exp != null && !exp.isAfter(time.now());
-                last = new MessagingDtos.LastMessage(removed || expired ? null : rs.getString("lm_content"),
-                        rs.getString("lm_type"), rs.getLong("lm_sender"), removed, Jdbc.instant(rs, "lm_created"),
-                        expired);
-            }
-            return new MessagingDtos.ConversationItem(rs.getLong("id"), UserSummary.map(rs, "o_"), last,
-                    rs.getLong("unread"));
-        });
-        Long total = jdbc.queryForObject(
-                "SELECT count(*) FROM conversations WHERE user1_id = :me OR user2_id = :me", p, Long.class);
-        return PageResponse.of(items, page, total == null ? 0 : total);
+        return PageResponse.of(messages.conversations(me, page, time.now()), page, messages.countConversations(me));
     }
 
     /** MSG-03: mới → cũ, phân trang theo beforeId. Vẫn đọc được lịch sử khi có chặn (Q18). */
@@ -158,10 +107,7 @@ public class MessagingService {
     public MessagingDtos.MessagePage messages(long me, long conversationId, Long beforeId, Integer size) {
         requireParticipant(me, conversationId);
         int limit = PageQuery.clampSize(size, 30);
-        MapSqlParameterSource p = new MapSqlParameterSource("c", conversationId).addValue("before", beforeId)
-                .addValue("limit", limit + 1);
-        List<Row> rows = jdbc.query("SELECT * FROM messages WHERE conversation_id = :c"
-                + (beforeId == null ? "" : " AND id < :before") + " ORDER BY id DESC LIMIT :limit", p, ROW);
+        List<MessageRow> rows = messages.page(conversationId, beforeId, limit + 1);
         boolean hasMore = rows.size() > limit;
         if (hasMore) {
             rows = rows.subList(0, limit);
@@ -170,19 +116,18 @@ public class MessagingService {
     }
 
     /** MSG-04 và /app/chat.send. clientMsgId trùng → trả tin cũ (idempotent). */
-    @RateLimited(action = "message-send")
+    @RateLimited(action = "message-send", user = "me")
     @Transactional
     public MessagingDtos.Message send(long me, long conversationId, MessagingDtos.SendMessage req, String channel) {
         Conv c = requireParticipant(me, conversationId);
         if (req.clientMsgId() != null) {
-            List<Row> existing = jdbc.query("SELECT * FROM messages WHERE sender_id = :me AND client_msg_id = :cid",
-                    new MapSqlParameterSource("me", me).addValue("cid", req.clientMsgId()), ROW);
-            if (!existing.isEmpty()) {
-                return toDtos(existing, me).get(0);
+            Optional<MessageRow> existing = messages.findByClientMsgId(me, req.clientMsgId());
+            if (existing.isPresent()) {
+                return toDto(existing.get(), me);
             }
         }
         long other = c.other(me);
-        if (!isActiveUser(other)) {
+        if (!userLookup.isActive(other)) {
             throw new BusinessException(ErrorCode.FORBIDDEN);
         }
         blockService.assertNotBlocked(me, other);
@@ -216,7 +161,7 @@ public class MessagingService {
                 if (req.postId() == null) {
                     throw BusinessException.validation("postId", "Thiếu bài đăng");
                 }
-                if (!postService.canViewNormal(req.postId(), viewerFactory.of(new AuthUser(me, null)))) {
+                if (!postService.canViewNormal(req.postId(), viewerFactory.forUser(me))) {
                     throw BusinessException.validation("postId", "Bài đăng không tồn tại");
                 }
                 return insertAndPublish(me, c, type, content, null, req.postId(), req.clientMsgId(), expiresAt, channel);
@@ -256,54 +201,39 @@ public class MessagingService {
     /** Job mỗi phút: xóa hẳn nội dung tin nhắn tự hủy đã hết hạn. Trả số tin đã xóa nội dung. */
     @Transactional
     public int purgeExpiredContent() {
-        return jdbc.update("""
-                UPDATE messages SET content = NULL, image_url = NULL, post_id = NULL
-                WHERE expires_at <= :now
-                  AND (content IS NOT NULL OR image_url IS NOT NULL OR post_id IS NOT NULL)""",
-                new MapSqlParameterSource("now", Jdbc.ts(time.now())));
+        return messages.purgeExpiredContent(time.now());
     }
 
     /** MSG-06: một truy vấn, dùng idx_messages_unread. */
     @Transactional(readOnly = true)
     public MessagingDtos.UnreadCount unreadCount(long me) {
-        return jdbc.queryForObject("""
-                SELECT count(*) AS total, count(DISTINCT m.conversation_id) AS convs
-                FROM conversations c JOIN messages m ON m.conversation_id = c.id
-                WHERE (c.user1_id = :me OR c.user2_id = :me) AND m.sender_id <> :me
-                  AND m.read_at IS NULL AND m.removed_at IS NULL""", new MapSqlParameterSource("me", me),
-                (rs, i) -> new MessagingDtos.UnreadCount(rs.getLong("total"), rs.getLong("convs")));
+        return messages.unreadCount(me);
     }
 
     private MessagingDtos.Message insertAndPublish(long me, Conv c, String type, String content, String imageUrl,
                                                    Long postId, UUID clientMsgId, Instant expiresAt,
                                                    String channel) {
-        Instant now = time.now();
-        MapSqlParameterSource p = new MapSqlParameterSource("c", c.id()).addValue("me", me).addValue("type", type)
-                .addValue("content", content).addValue("img", imageUrl).addValue("post", postId)
-                .addValue("cid", clientMsgId).addValue("now", Jdbc.ts(now)).addValue("exp", Jdbc.ts(expiresAt));
-        List<Row> inserted = jdbc.query("""
-                INSERT INTO messages (conversation_id, sender_id, type, content, image_url, post_id, client_msg_id,
-                  created_at, expires_at)
-                VALUES (:c, :me, :type, :content, :img, :post, :cid, :now, :exp)
-                ON CONFLICT (sender_id, client_msg_id) WHERE client_msg_id IS NOT NULL DO NOTHING
-                RETURNING *""", p, ROW);
+        Optional<MessageRow> inserted = messages.insert(c.id(), me, type, content, imageUrl, postId, clientMsgId,
+                time.now(), expiresAt);
         if (inserted.isEmpty()) {
             // gửi trùng đồng thời cùng clientMsgId
-            return toDtos(jdbc.query("SELECT * FROM messages WHERE sender_id = :me AND client_msg_id = :cid", p, ROW),
-                    me).get(0);
+            return toDto(messages.findByClientMsgId(me, clientMsgId).orElseThrow(), me);
         }
-        jdbc.update("UPDATE conversations SET last_message_at = :now WHERE id = :c", p);
-        MessagingDtos.Message dto = toDtos(inserted, me).get(0);
+        MessagingDtos.Message dto = toDto(inserted.get(), me);
         metrics.messageSent(channel, type);
         events.publishEvent(new RealtimeEvents.MessageSent(dto, me, c.other(me)));
         return dto;
     }
 
-    private List<MessagingDtos.Message> toDtos(List<Row> rows, long viewer) {
-        List<Long> postIds = rows.stream().filter(r -> r.removedAt() == null).map(Row::postId)
+    private MessagingDtos.Message toDto(MessageRow row, long viewer) {
+        return toDtos(List.of(row), viewer).get(0);
+    }
+
+    private List<MessagingDtos.Message> toDtos(List<MessageRow> rows, long viewer) {
+        List<Long> postIds = rows.stream().filter(r -> r.removedAt() == null).map(MessageRow::postId)
                 .filter(Objects::nonNull).distinct().toList();
         Map<Long, PostDtos.PostSummary> posts = postQueryService
-                .visibleSummaries(postIds, viewerFactory.of(new AuthUser(viewer, null))).stream()
+                .visibleSummaries(postIds, viewerFactory.forUser(viewer)).stream()
                 .collect(Collectors.toMap(PostDtos.PostSummary::id, Function.identity()));
         Instant now = time.now();
         return rows.stream().map(r -> {
@@ -330,12 +260,6 @@ public class MessagingService {
             throw new BusinessException(ErrorCode.NOT_PARTICIPANT);
         }
         return c;
-    }
-
-    private boolean isActiveUser(long id) {
-        return Boolean.TRUE.equals(jdbc.queryForObject("""
-                SELECT EXISTS (SELECT 1 FROM users WHERE id = :id AND status = 'ACTIVE' AND deleted_at IS NULL)""",
-                new MapSqlParameterSource("id", id), Boolean.class));
     }
 
     private UserSummary userSummary(long id) {

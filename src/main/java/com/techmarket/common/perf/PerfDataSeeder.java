@@ -1,5 +1,6 @@
 package com.techmarket.common.perf;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -19,6 +20,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Component
 @Profile("perf")
 @Order(100)
+@RequiredArgsConstructor
 public class PerfDataSeeder implements ApplicationRunner {
 
     private static final int USERS = 10_000;
@@ -35,12 +37,6 @@ public class PerfDataSeeder implements ApplicationRunner {
     private final JdbcTemplate jdbc;
     private final TransactionTemplate tx;
     private final PasswordEncoder passwordEncoder;
-
-    public PerfDataSeeder(JdbcTemplate jdbc, TransactionTemplate tx, PasswordEncoder passwordEncoder) {
-        this.jdbc = jdbc;
-        this.tx = tx;
-        this.passwordEncoder = passwordEncoder;
-    }
 
     @Override
     public void run(ApplicationArguments args) {

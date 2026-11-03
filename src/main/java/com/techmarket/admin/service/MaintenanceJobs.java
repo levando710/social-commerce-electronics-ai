@@ -2,6 +2,7 @@ package com.techmarket.admin.service;
 
 import com.techmarket.messaging.service.MessagingService;
 import com.techmarket.upload.service.UploadService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -9,15 +10,11 @@ import org.springframework.stereotype.Component;
 /** Dọn upload mồ côi (mục 11) và nội dung tin nhắn tự hủy. Job tài khoản ở AuthJobs, thông báo ở NotificationJobs. */
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class MaintenanceJobs {
 
     private final UploadService uploadService;
     private final MessagingService messagingService;
-
-    public MaintenanceJobs(UploadService uploadService, MessagingService messagingService) {
-        this.uploadService = uploadService;
-        this.messagingService = messagingService;
-    }
 
     /** Tin nhắn tự hủy: xóa hẳn nội dung khỏi DB khi hết hạn (client đã ẩn ngay lúc hết giờ). */
     @Scheduled(fixedDelay = 60_000L, initialDelay = 30_000L)

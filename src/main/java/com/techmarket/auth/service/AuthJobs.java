@@ -4,6 +4,7 @@ import com.techmarket.auth.repository.OtpCodeRepository;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.user.repository.UserRepository;
 import com.techmarket.user.service.UserLockService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -17,6 +18,7 @@ import java.util.List;
 /** Job định kỳ liên quan tài khoản & phiên (mục 11). Lịch theo múi giờ Asia/Ho_Chi_Minh. */
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class AuthJobs {
 
     private static final String ZONE = "Asia/Ho_Chi_Minh";
@@ -27,16 +29,6 @@ public class AuthJobs {
     private final UserRepository userRepository;
     private final NamedParameterJdbcTemplate jdbc;
     private final TimeProvider time;
-
-    public AuthJobs(UserLockService lockService, TokenService tokenService, OtpCodeRepository otpRepository,
-                    UserRepository userRepository, NamedParameterJdbcTemplate jdbc, TimeProvider time) {
-        this.lockService = lockService;
-        this.tokenService = tokenService;
-        this.otpRepository = otpRepository;
-        this.userRepository = userRepository;
-        this.jdbc = jdbc;
-        this.time = time;
-    }
 
     @Scheduled(fixedDelay = 5 * 60 * 1000L, initialDelay = 60 * 1000L)
     public void unlockExpiredAccounts() {

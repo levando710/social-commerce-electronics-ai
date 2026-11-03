@@ -13,7 +13,6 @@ import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.entity.PostStatus;
 import com.techmarket.post.service.PostQueryService;
 import com.techmarket.post.service.ViewerContext;
-import com.techmarket.post.service.ViewerContextFactory;
 import com.techmarket.social.dto.SocialDtos;
 import com.techmarket.social.service.BlockService;
 import com.techmarket.social.service.FollowService;
@@ -24,6 +23,7 @@ import com.techmarket.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,18 +47,15 @@ public class UserController {
     private final FollowService followService;
     private final BlockService blockService;
     private final PostQueryService postQueryService;
-    private final ViewerContextFactory viewerFactory;
     private final PresenceService presenceService;
 
     public UserController(UserService userService, FollowService followService, BlockService blockService,
-                          PostQueryService postQueryService, ViewerContextFactory viewerFactory,
-                          PresenceService presenceService) {
+                          PostQueryService postQueryService, PresenceService presenceService) {
         this.presenceService = presenceService;
         this.userService = userService;
         this.followService = followService;
         this.blockService = blockService;
         this.postQueryService = postQueryService;
-        this.viewerFactory = viewerFactory;
     }
 
     @Operation(summary = "USER-01 Cập nhật hồ sơ")
@@ -77,36 +74,32 @@ public class UserController {
 
     @Operation(summary = "POST-07 Bài của tôi")
     @GetMapping("/me/posts")
-    public ApiResponse<PageResponse<PostDtos.PostSummary>> myPosts(@CurrentUser AuthUser user,
+    public ApiResponse<PageResponse<PostDtos.PostSummary>> myPosts(ViewerContext viewer,
                                                                    @RequestParam(required = false) PostStatus status,
-                                                                   @RequestParam(required = false) Integer page,
-                                                                   @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(postQueryService.myPosts(viewerFactory.of(user), status, PageQuery.of(page, size)));
+                                                                   @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(postQueryService.myPosts(viewer, status, pq));
     }
 
     @Operation(summary = "SOC-04 Bạn bè (follow chéo)")
     @GetMapping("/me/friends")
     public ApiResponse<PageResponse<UserSummary>> friends(@CurrentUser AuthUser user,
                                                           @RequestParam(required = false) String q,
-                                                          @RequestParam(required = false) Integer page,
-                                                          @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(followService.friends(user.id(), q, PageQuery.of(page, size)));
+                                                          @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(followService.friends(user.id(), q, pq));
     }
 
     @Operation(summary = "SOC-07 Bài đã lưu")
     @GetMapping("/me/saved-posts")
-    public ApiResponse<PageResponse<PostDtos.PostSummary>> savedPosts(@CurrentUser AuthUser user,
-                                                                      @RequestParam(required = false) Integer page,
-                                                                      @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(postQueryService.savedPosts(viewerFactory.of(user), PageQuery.of(page, size)));
+    public ApiResponse<PageResponse<PostDtos.PostSummary>> savedPosts(ViewerContext viewer,
+                                                                      @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(postQueryService.savedPosts(viewer, pq));
     }
 
     @Operation(summary = "BLK-03 Danh sách đã chặn")
     @GetMapping("/me/blocks")
     public ApiResponse<PageResponse<SocialDtos.BlockedUser>> blocks(@CurrentUser AuthUser user,
-                                                                   @RequestParam(required = false) Integer page,
-                                                                   @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(blockService.list(user.id(), PageQuery.of(page, size)));
+                                                                   @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(blockService.list(user.id(), pq));
     }
 
     @Operation(summary = "Trạng thái hoạt động", description = "ids: tối đa 100 người. Cần đăng nhập. Người có quan hệ "
@@ -122,21 +115,18 @@ public class UserController {
 
     @Operation(summary = "USER-03 Trang cá nhân", description = "404 USER_NOT_FOUND (kể cả khi có quan hệ chặn)")
     @GetMapping("/{id}")
-    public ApiResponse<UserDtos.PublicProfile> profile(@CurrentUser AuthUser user, @PathVariable long id) {
-        return ApiResponse.ok(userService.profile(id, viewerFactory.of(user)));
+    public ApiResponse<UserDtos.PublicProfile> profile(ViewerContext viewer, @PathVariable long id) {
+        return ApiResponse.ok(userService.profile(id, viewer));
     }
 
     @Operation(summary = "USER-04 Bài đăng của người dùng")
     @GetMapping("/{id}/posts")
-    public ApiResponse<PageResponse<PostDtos.PostSummary>> userPosts(@CurrentUser AuthUser user, @PathVariable long id,
+    public ApiResponse<PageResponse<PostDtos.PostSummary>> userPosts(ViewerContext v, @PathVariable long id,
                                                                      @RequestParam(required = false) PostStatus status,
-                                                                     @RequestParam(required = false) Integer page,
-                                                                     @RequestParam(required = false) Integer size) {
+                                                                     @ParameterObject PageQuery pq) {
         if (status != null && status != PostStatus.AVAILABLE && status != PostStatus.SOLD) {
             throw BusinessException.validation("status", "status phải là AVAILABLE hoặc SOLD");
         }
-        PageQuery pq = PageQuery.of(page, size);
-        ViewerContext v = viewerFactory.of(user);
         userService.requireViewable(id, v);
         return ApiResponse.ok(postQueryService.userPosts(v, id, status, pq));
     }
@@ -144,28 +134,25 @@ public class UserController {
     @Operation(summary = "Dòng thời gian trang cá nhân", description = "Bài đang bán / đã bán và các lượt chia sẻ "
             + "của người dùng, phân trang cursor. 404 USER_NOT_FOUND")
     @GetMapping("/{id}/timeline")
-    public ApiResponse<CursorResponse<PostDtos.PostSummary>> timeline(@CurrentUser AuthUser user, @PathVariable long id,
+    public ApiResponse<CursorResponse<PostDtos.PostSummary>> timeline(ViewerContext v, @PathVariable long id,
                                                                       @RequestParam(required = false) String cursor,
                                                                       @RequestParam(required = false) Integer size) {
-        ViewerContext v = viewerFactory.of(user);
         userService.requireViewable(id, v);
         return ApiResponse.ok(postQueryService.timeline(v, id, cursor, size));
     }
 
     @Operation(summary = "SOC-03 Người theo dõi")
     @GetMapping("/{id}/followers")
-    public ApiResponse<PageResponse<UserSummary>> followers(@CurrentUser AuthUser user, @PathVariable long id,
-                                                            @RequestParam(required = false) Integer page,
-                                                            @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(follows(user, id, true, page, size));
+    public ApiResponse<PageResponse<UserSummary>> followers(ViewerContext v, @PathVariable long id,
+                                                            @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(follows(v, id, true, pq));
     }
 
     @Operation(summary = "SOC-03 Đang theo dõi")
     @GetMapping("/{id}/following")
-    public ApiResponse<PageResponse<UserSummary>> following(@CurrentUser AuthUser user, @PathVariable long id,
-                                                            @RequestParam(required = false) Integer page,
-                                                            @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(follows(user, id, false, page, size));
+    public ApiResponse<PageResponse<UserSummary>> following(ViewerContext v, @PathVariable long id,
+                                                            @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(follows(v, id, false, pq));
     }
 
     @Operation(summary = "SOC-01 Theo dõi", description = "400 CANNOT_FOLLOW_SELF, 403 BLOCKED_RELATIONSHIP, "
@@ -196,9 +183,7 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    private PageResponse<UserSummary> follows(AuthUser user, long id, boolean followers, Integer page, Integer size) {
-        PageQuery pq = PageQuery.of(page, size);
-        ViewerContext v = viewerFactory.of(user);
+    private PageResponse<UserSummary> follows(ViewerContext v, long id, boolean followers, PageQuery pq) {
         userService.requireViewable(id, v);
         return followService.list(v, id, followers, pq);
     }

@@ -2,6 +2,8 @@ package com.techmarket.group.service;
 
 import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
+import com.techmarket.group.entity.GroupRole;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -12,11 +14,8 @@ import java.util.List;
 /** Quyền trong nhóm (mục 5.6). */
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class GroupPermissionService {
-
-    public static final String OWNER = "OWNER";
-    public static final String ADMIN = "ADMIN";
-    public static final String MEMBER = "MEMBER";
 
     public record GroupInfo(long id, String name, String privacy, String status, long ownerId, boolean autoApprove) {
 
@@ -30,10 +29,6 @@ public class GroupPermissionService {
     }
 
     private final NamedParameterJdbcTemplate jdbc;
-
-    public GroupPermissionService(NamedParameterJdbcTemplate jdbc) {
-        this.jdbc = jdbc;
-    }
 
     /** Nhóm chưa giải tán; không có → 404 GROUP_NOT_FOUND. */
     public GroupInfo requireGroup(long groupId) {
@@ -58,41 +53,41 @@ public class GroupPermissionService {
     }
 
     /** OWNER / ADMIN / MEMBER hoặc null. */
-    public String roleOf(long groupId, long userId) {
+    public GroupRole roleOf(long groupId, long userId) {
         List<String> r = jdbc.queryForList("SELECT role FROM group_members WHERE group_id = :g AND user_id = :u",
                 new MapSqlParameterSource("g", groupId).addValue("u", userId), String.class);
-        return r.isEmpty() ? null : r.get(0);
+        return r.isEmpty() ? null : GroupRole.valueOf(r.get(0));
     }
 
     public boolean isMember(long groupId, long userId) {
         return roleOf(groupId, userId) != null;
     }
 
-    public String requireMember(long groupId, long userId) {
-        String role = roleOf(groupId, userId);
+    public GroupRole requireMember(long groupId, long userId) {
+        GroupRole role = roleOf(groupId, userId);
         if (role == null) {
             throw new BusinessException(ErrorCode.NOT_GROUP_MEMBER);
         }
         return role;
     }
 
-    public String requireAdminOrOwner(long groupId, long userId) {
-        String role = roleOf(groupId, userId);
-        if (!OWNER.equals(role) && !ADMIN.equals(role)) {
+    public GroupRole requireAdminOrOwner(long groupId, long userId) {
+        GroupRole role = roleOf(groupId, userId);
+        if (role == null || !role.isManager()) {
             throw new BusinessException(ErrorCode.NOT_GROUP_ADMIN);
         }
         return role;
     }
 
     public void requireOwner(long groupId, long userId) {
-        if (!OWNER.equals(roleOf(groupId, userId))) {
+        if (roleOf(groupId, userId) != GroupRole.OWNER) {
             throw new BusinessException(ErrorCode.NOT_GROUP_OWNER);
         }
     }
 
     public boolean isAdminOrOwner(long groupId, long userId) {
-        String role = roleOf(groupId, userId);
-        return OWNER.equals(role) || ADMIN.equals(role);
+        GroupRole role = roleOf(groupId, userId);
+        return role != null && role.isManager();
     }
 
     /** id OWNER + ADMIN của nhóm (nhận thông báo GROUP_JOIN_REQUESTED). */

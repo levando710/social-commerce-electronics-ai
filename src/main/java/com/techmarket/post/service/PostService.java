@@ -22,13 +22,13 @@ import com.techmarket.post.repository.PostImageRepository;
 import com.techmarket.post.repository.PostRepository;
 import com.techmarket.upload.entity.UploadPurpose;
 import com.techmarket.upload.service.UploadService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -39,6 +39,7 @@ import java.util.Objects;
 import java.util.Set;
 
 @Service
+@RequiredArgsConstructor
 public class PostService {
 
     private final PostRepository postRepository;
@@ -54,26 +55,6 @@ public class PostService {
     private final AppMetrics metrics;
     private final JsonUtil json;
     private final TimeProvider time;
-
-    public PostService(PostRepository postRepository, PostImageRepository imageRepository,
-                       CatalogService catalogService, GroupPermissionService groupPermission,
-                       UploadService uploadService, PostVisibilityService visibility,
-                       ViewerContextFactory viewerFactory, AdminAuditService audit, NamedParameterJdbcTemplate jdbc,
-                       ApplicationEventPublisher events, AppMetrics metrics, JsonUtil json, TimeProvider time) {
-        this.postRepository = postRepository;
-        this.imageRepository = imageRepository;
-        this.catalogService = catalogService;
-        this.groupPermission = groupPermission;
-        this.uploadService = uploadService;
-        this.visibility = visibility;
-        this.viewerFactory = viewerFactory;
-        this.audit = audit;
-        this.jdbc = jdbc;
-        this.events = events;
-        this.metrics = metrics;
-        this.json = json;
-        this.time = time;
-    }
 
     /** POST-01. */
     @RateLimited(action = "post-create")
@@ -102,7 +83,7 @@ public class PostService {
         saveImages(post.getId(), images);
         events.publishEvent(new PostChangedEvent(post.getId(), PostChangedEvent.Type.CREATED));
         metrics.postCreated(req.groupId() != null);
-        return detail(post.getId(), viewerFactory.of(new AuthUser(userId, null)));
+        return detail(post.getId(), viewerFactory.forUser(userId));
     }
 
     /** POST-02: thay toàn bộ ảnh; URL đang thuộc bài được giữ, URL mới phải owned. */
@@ -126,7 +107,7 @@ public class PostService {
         saveImages(postId, images, oldThumbs);
         postRepository.flush();
         events.publishEvent(new PostChangedEvent(postId, PostChangedEvent.Type.UPDATED));
-        return detail(postId, viewerFactory.of(new AuthUser(userId, null)));
+        return detail(postId, viewerFactory.forUser(userId));
     }
 
     /** POST-03. */
@@ -234,48 +215,12 @@ public class PostService {
 
     /** Bước 1 của POST-01: specs (mục 6.4), số ảnh 1–10 không trùng. Trả danh sách ảnh. */
     private List<String> validateRequest(PostDtos.PostRequest req) {
-        validateSpecs(req.specs());
+        PostSpecsValidator.validate(req.specs(), json::write);
         List<String> images = req.imageUrls() == null ? List.of() : req.imageUrls();
         if (images.isEmpty() || images.size() > 10 || new HashSet<>(images).size() != images.size()) {
             throw new BusinessException(ErrorCode.INVALID_IMAGE_COUNT);
         }
         return images;
-    }
-
-    private void validateSpecs(Map<String, Object> specs) {
-        if (specs == null) {
-            return;
-        }
-        if (json.write(specs).getBytes(StandardCharsets.UTF_8).length > 4096) {
-            throw BusinessException.validation("specs", "specs tối đa 4 KB");
-        }
-        for (Map.Entry<String, Object> e : specs.entrySet()) {
-            Object v = e.getValue();
-            if (v != null && !(v instanceof String) && !(v instanceof Number) && !(v instanceof Boolean)) {
-                throw BusinessException.validation("specs." + e.getKey(), "Chỉ chấp nhận string/number/boolean/null");
-            }
-        }
-        positiveInt(specs, "ramGb");
-        positiveInt(specs, "storageGb");
-        Object battery = specs.get("batteryHealth");
-        if (battery != null && (!(battery instanceof Number n) || n.doubleValue() < 0 || n.doubleValue() > 100)) {
-            throw BusinessException.validation("specs.batteryHealth", "batteryHealth phải từ 0 đến 100");
-        }
-        Object screen = specs.get("screenInch");
-        if (screen != null && (!(screen instanceof Number n) || n.doubleValue() <= 0)) {
-            throw BusinessException.validation("specs.screenInch", "screenInch phải > 0");
-        }
-    }
-
-    private static void positiveInt(Map<String, Object> specs, String key) {
-        Object v = specs.get(key);
-        if (v == null) {
-            return;
-        }
-        boolean ok = (v instanceof Integer || v instanceof Long) && ((Number) v).longValue() > 0;
-        if (!ok) {
-            throw BusinessException.validation("specs." + key, key + " phải là số nguyên dương");
-        }
     }
 
     private void saveImages(long postId, List<String> urls) {

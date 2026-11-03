@@ -4,6 +4,7 @@ import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.security.AccountStatusChecker;
 import com.techmarket.common.security.JwtService;
 import com.techmarket.common.util.TimeProvider;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
@@ -21,20 +22,13 @@ import java.time.Instant;
  * Frame SEND/SUBSCRIBE sau khi token hết hạn cũng bị từ chối.
  */
 @Component
+@RequiredArgsConstructor
 public class StompAuthInterceptor implements ChannelInterceptor {
 
     private final JwtService jwtService;
     private final AccountStatusChecker statusChecker;
     private final WsSessionRegistry registry;
     private final TimeProvider time;
-
-    public StompAuthInterceptor(JwtService jwtService, AccountStatusChecker statusChecker, WsSessionRegistry registry,
-                                TimeProvider time) {
-        this.jwtService = jwtService;
-        this.statusChecker = statusChecker;
-        this.registry = registry;
-        this.time = time;
-    }
 
     @Override
     public Message<?> preSend(Message<?> message, MessageChannel channel) {

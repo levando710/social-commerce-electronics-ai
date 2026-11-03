@@ -15,6 +15,8 @@ import com.techmarket.user.entity.UserStatus;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,20 +39,13 @@ import java.util.List;
 @Tag(name = "Admin")
 @RestController
 @RequestMapping("/api/v1/admin")
+@RequiredArgsConstructor
 public class AdminController {
 
     private final AdminUserService userService;
     private final AdminReportService reportService;
     private final AdminCatalogService catalogService;
     private final AdminStatsService statsService;
-
-    public AdminController(AdminUserService userService, AdminReportService reportService,
-                           AdminCatalogService catalogService, AdminStatsService statsService) {
-        this.userService = userService;
-        this.reportService = reportService;
-        this.catalogService = catalogService;
-        this.statsService = statsService;
-    }
 
     // ===== Users =====
 
@@ -59,9 +54,8 @@ public class AdminController {
     public ApiResponse<PageResponse<AdminDtos.UserRow>> users(@RequestParam(required = false) String q,
                                                               @RequestParam(required = false) UserStatus status,
                                                               @RequestParam(required = false) UserRole role,
-                                                              @RequestParam(required = false) Integer page,
-                                                              @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(userService.list(q, status, role, PageQuery.of(page, size)));
+                                                              @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(userService.list(q, status, role, pq));
     }
 
     @Operation(summary = "ADM-03 Chi tiết người dùng")
@@ -84,9 +78,8 @@ public class AdminController {
     public ApiResponse<PageResponse<AdminDtos.ReportRow>> reports(@RequestParam(required = false) String status,
                                                                   @RequestParam(required = false) String targetType,
                                                                   @RequestParam(required = false) String reason,
-                                                                  @RequestParam(required = false) Integer page,
-                                                                  @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(reportService.list(status, targetType, reason, PageQuery.of(page, size)));
+                                                                  @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(reportService.list(status, targetType, reason, pq));
     }
 
     @Operation(summary = "ADM-05 Chi tiết báo cáo")
@@ -158,9 +151,8 @@ public class AdminController {
     @GetMapping("/brands")
     public ApiResponse<PageResponse<AdminDtos.BrandItem>> brands(@RequestParam(required = false) String q,
                                                                  @RequestParam(required = false) Boolean isActive,
-                                                                 @RequestParam(required = false) Integer page,
-                                                                 @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(catalogService.brands(q, isActive, PageQuery.of(page, size)));
+                                                                 @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(catalogService.brands(q, isActive, pq));
     }
 
     @Operation(summary = "ADM-07 Tạo thương hiệu", description = "logoUrl phải upload qua UPL-01 với purpose=BRAND; "
@@ -197,9 +189,8 @@ public class AdminController {
     @GetMapping("/models")
     public ApiResponse<PageResponse<AdminDtos.ModelItem>> models(@RequestParam(required = false) String q,
                                                                  @RequestParam(required = false) Boolean isActive,
-                                                                 @RequestParam(required = false) Integer page,
-                                                                 @RequestParam(required = false) Integer size) {
-        return ApiResponse.ok(catalogService.models(q, isActive, PageQuery.of(page, size)));
+                                                                 @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(catalogService.models(q, isActive, pq));
     }
 
     @Operation(summary = "ADM-07 Tạo model")
@@ -248,8 +239,8 @@ public class AdminController {
             @RequestParam(required = false) String targetType, @RequestParam(required = false) Long targetId,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
-            @RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
+            @ParameterObject PageQuery pq) {
         return ApiResponse.ok(statsService.auditLogs(adminId, action, targetType, targetId, from, to,
-                PageQuery.of(page, size)));
+                pq));
     }
 }

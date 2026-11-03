@@ -7,6 +7,7 @@ import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.messaging.dto.MessagingDtos;
 import com.techmarket.messaging.service.MessagingService;
 import com.techmarket.messaging.ws.StompUser;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.handler.annotation.MessageExceptionHandler;
@@ -22,15 +23,11 @@ import java.util.Map;
 /** WS-01: /app/chat.send, /app/chat.read — gọi cùng service với MSG-04 / MSG-05. */
 @Slf4j
 @Controller
+@RequiredArgsConstructor
 public class ChatStompController {
 
     private final MessagingService messagingService;
     private final ObjectMapper mapper;
-
-    public ChatStompController(MessagingService messagingService, ObjectMapper mapper) {
-        this.messagingService = messagingService;
-        this.mapper = mapper;
-    }
 
     @MessageMapping("/chat.send")
     public void send(@Payload MessagingDtos.SendMessage req, Principal principal) {

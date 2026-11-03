@@ -2,6 +2,8 @@ package com.techmarket.post.service;
 
 import com.techmarket.common.security.AuthUser;
 import com.techmarket.social.service.BlockService;
+import com.techmarket.user.entity.UserRole;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Component;
@@ -9,14 +11,17 @@ import org.springframework.stereotype.Component;
 import java.util.HashSet;
 
 @Component
+@RequiredArgsConstructor
 public class ViewerContextFactory {
 
     private final BlockService blockService;
     private final NamedParameterJdbcTemplate jdbc;
 
-    public ViewerContextFactory(BlockService blockService, NamedParameterJdbcTemplate jdbc) {
-        this.blockService = blockService;
-        this.jdbc = jdbc;
+    /** ViewerContext cho một userId (đọc role thật từ DB) — dùng trong service khi chỉ có id người dùng. */
+    public ViewerContext forUser(long userId) {
+        String role = jdbc.queryForObject("SELECT role FROM users WHERE id = :u",
+                new MapSqlParameterSource("u", userId), String.class);
+        return of(new AuthUser(userId, UserRole.valueOf(role)));
     }
 
     public ViewerContext of(AuthUser user) {

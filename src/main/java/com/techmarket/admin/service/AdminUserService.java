@@ -19,6 +19,7 @@ import com.techmarket.user.entity.UserStatus;
 import com.techmarket.user.repository.UserLockHistoryRepository;
 import com.techmarket.user.repository.UserRepository;
 import com.techmarket.user.service.UserStatusCache;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,7 @@ import java.util.Map;
 
 /** ADM-01..03 và logic khóa dùng chung cho ADM-06 LOCK_USER. */
 @Service
+@RequiredArgsConstructor
 public class AdminUserService {
 
     /** Số báo cáo NHẬN ĐƯỢC (Q20): về user, bài hoặc bình luận của user. */
@@ -49,19 +51,6 @@ public class AdminUserService {
     private final AdminAuditService audit;
     private final NamedParameterJdbcTemplate jdbc;
     private final TimeProvider time;
-
-    public AdminUserService(UserRepository userRepository, UserLockHistoryRepository historyRepository,
-                            UserStatusCache statusCache, TokenService tokenService, WsSessionRegistry wsRegistry,
-                            AdminAuditService audit, NamedParameterJdbcTemplate jdbc, TimeProvider time) {
-        this.userRepository = userRepository;
-        this.historyRepository = historyRepository;
-        this.statusCache = statusCache;
-        this.tokenService = tokenService;
-        this.wsRegistry = wsRegistry;
-        this.audit = audit;
-        this.jdbc = jdbc;
-        this.time = time;
-    }
 
     /** ADM-01. */
     @Transactional(readOnly = true)

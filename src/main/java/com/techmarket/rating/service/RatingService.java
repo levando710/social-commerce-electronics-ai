@@ -9,14 +9,16 @@ import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.ratelimit.RateLimited;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.notification.event.NotificationEvent;
+import com.techmarket.notification.event.NotificationType;
 import com.techmarket.post.service.ViewerContext;
 import com.techmarket.rating.dto.RatingDtos;
 import com.techmarket.social.service.BlockService;
 import com.techmarket.user.dto.UserSummary;
 import com.techmarket.user.entity.User;
-import com.techmarket.user.entity.UserStatus;
 import com.techmarket.user.repository.UserRepository;
+import com.techmarket.user.service.UserLookup;
 import com.techmarket.user.service.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -31,6 +33,7 @@ import java.util.Map;
 
 /** RATE-01..04. rating_avg/rating_count luôn tính lại từ DB bằng một câu UPDATE. */
 @Service
+@RequiredArgsConstructor
 public class RatingService {
 
     private static final RowMapper<RatingDtos.Rating> MAPPER = (rs, i) -> new RatingDtos.Rating(rs.getLong("id"),
@@ -39,23 +42,12 @@ public class RatingService {
 
     private final NamedParameterJdbcTemplate jdbc;
     private final UserRepository userRepository;
+    private final UserLookup userLookup;
     private final UserService userService;
     private final BlockService blockService;
     private final RatingEligibilityService eligibility;
     private final ApplicationEventPublisher events;
     private final TimeProvider time;
-
-    public RatingService(NamedParameterJdbcTemplate jdbc, UserRepository userRepository, UserService userService,
-                         BlockService blockService, RatingEligibilityService eligibility,
-                         ApplicationEventPublisher events, TimeProvider time) {
-        this.jdbc = jdbc;
-        this.userRepository = userRepository;
-        this.userService = userService;
-        this.blockService = blockService;
-        this.eligibility = eligibility;
-        this.events = events;
-        this.time = time;
-    }
 
     /** RATE-01: summary tính trên toàn bộ dữ liệu; danh sách ẩn rater bị khóa/xóa/có quan hệ chặn. */
     @Transactional(readOnly = true)
@@ -88,7 +80,7 @@ public class RatingService {
     }
 
     /** RATE-02: upsert. */
-    @RateLimited(action = "rating-write")
+    @RateLimited(action = "rating-write", user = "raterId")
     @Transactional
     public RatingDtos.RateResult rate(long raterId, long rateeId, RatingDtos.RateRequest req) {
         if (raterId == rateeId) {
@@ -97,7 +89,7 @@ public class RatingService {
         if (req.stars() < 1 || req.stars() > 5) {
             throw new BusinessException(ErrorCode.INVALID_STARS);
         }
-        requireActive(rateeId);
+        userLookup.requireActive(rateeId);
         blockService.assertNotBlocked(raterId, rateeId);
         if (!eligibility.canRate(raterId, rateeId)) {
             throw new BusinessException(ErrorCode.RATING_NOT_ALLOWED);
@@ -114,14 +106,14 @@ public class RatingService {
                         .addValue("comment", req.comment()).addValue("now", Jdbc.ts(time.now())));
         userRepository.recalcRating(rateeId);
         if (previous.isEmpty() || previous.get(0) != req.stars().intValue()) {
-            events.publishEvent(new NotificationEvent(rateeId, NotificationEvent.RATING_RECEIVED, raterId, "RATING",
+            events.publishEvent(new NotificationEvent(rateeId, NotificationType.RATING_RECEIVED, raterId, "RATING",
                     raterId, Map.of("stars", req.stars())));
         }
         return result(raterId, rateeId);
     }
 
     /** RATE-03. */
-    @RateLimited(action = "rating-write")
+    @RateLimited(action = "rating-write", user = "raterId")
     @Transactional
     public void delete(long raterId, long rateeId) {
         int n = jdbc.update("DELETE FROM user_ratings WHERE rater_id = :a AND ratee_id = :b",
@@ -150,10 +142,5 @@ public class RatingService {
                 new MapSqlParameterSource("id", rateeId));
         return new RatingDtos.RateResult(find(raterId, rateeId).orElseThrow(), (BigDecimal) agg.get("rating_avg"),
                 ((Number) agg.get("rating_count")).intValue());
-    }
-
-    private void requireActive(long userId) {
-        userRepository.findById(userId).filter(u -> !u.isDeleted() && u.getStatus() == UserStatus.ACTIVE)
-                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
     }
 }

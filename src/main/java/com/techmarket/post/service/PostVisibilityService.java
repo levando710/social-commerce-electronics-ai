@@ -1,6 +1,7 @@
 package com.techmarket.post.service;
 
 import com.techmarket.common.db.SqlArrays;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -14,16 +15,13 @@ import org.springframework.transaction.annotation.Transactional;
  * từ {@link #params}. Điều kiện trạng thái riêng của từng danh sách (vd chỉ AVAILABLE) do nơi gọi thêm.
  */
 @Service
+@RequiredArgsConstructor
 public class PostVisibilityService {
 
     public static final String FROM = " FROM posts p JOIN users u ON u.id = p.author_id"
             + " LEFT JOIN groups g ON g.id = p.group_id ";
 
     private final NamedParameterJdbcTemplate jdbc;
-
-    public PostVisibilityService(NamedParameterJdbcTemplate jdbc) {
-        this.jdbc = jdbc;
-    }
 
     public String predicate(ViewerContext v, ViewMode mode) {
         if (v.admin() && mode == ViewMode.ADMIN_DETAIL) {

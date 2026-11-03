@@ -9,11 +9,13 @@ import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.entity.PostCondition;
 import com.techmarket.post.service.PostQueryService;
 import com.techmarket.post.service.PostService;
-import com.techmarket.post.service.ViewerContextFactory;
+import com.techmarket.post.service.ViewerContext;
 import com.techmarket.social.service.SavedPostService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -33,20 +35,12 @@ import java.util.List;
 @Tag(name = "Posts")
 @RestController
 @RequestMapping("/api/v1/posts")
+@RequiredArgsConstructor
 public class PostController {
 
     private final PostService postService;
     private final PostQueryService postQueryService;
     private final SavedPostService savedPostService;
-    private final ViewerContextFactory viewerFactory;
-
-    public PostController(PostService postService, PostQueryService postQueryService,
-                          SavedPostService savedPostService, ViewerContextFactory viewerFactory) {
-        this.postService = postService;
-        this.postQueryService = postQueryService;
-        this.savedPostService = savedPostService;
-        this.viewerFactory = viewerFactory;
-    }
 
     @Operation(summary = "POST-01 Đăng bài", description = "400 INVALID_IMAGE_COUNT/INVALID_IMAGE_URL/MODEL_MISMATCH,"
             + " 404 CATEGORY/BRAND/MODEL/GROUP_NOT_FOUND, 403 GROUP_LOCKED/NOT_GROUP_MEMBER")
@@ -60,15 +54,14 @@ public class PostController {
     @Operation(summary = "POST-08 Tìm kiếm", description = "400 INVALID_PRICE_RANGE")
     @GetMapping("/search")
     public ApiResponse<PageResponse<PostDtos.PostSummary>> search(
-            @CurrentUser AuthUser user,
+            ViewerContext viewer,
             @RequestParam(required = false) String q, @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) Long brandId, @RequestParam(required = false) Long modelId,
             @RequestParam(required = false) Long minPrice, @RequestParam(required = false) Long maxPrice,
             @RequestParam(required = false) List<PostCondition> condition,
             @RequestParam(required = false) String location, @RequestParam(required = false) String sort,
-            @RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
-        PageQuery pq = PageQuery.of(page, size);
-        return ApiResponse.ok(postQueryService.search(viewerFactory.of(user), new PostDtos.SearchParams(q, categoryId,
+            @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(postQueryService.search(viewer, new PostDtos.SearchParams(q, categoryId,
                 brandId, modelId, minPrice, maxPrice, condition, location, sort), pq));
     }
 
@@ -108,8 +101,8 @@ public class PostController {
 
     @Operation(summary = "SOC-05 Lưu bài", description = "404 POST_NOT_FOUND, 409 ALREADY_SAVED")
     @PostMapping("/{id}/save")
-    public ResponseEntity<Void> save(@CurrentUser AuthUser user, @PathVariable long id) {
-        savedPostService.save(viewerFactory.of(user), id);
+    public ResponseEntity<Void> save(ViewerContext viewer, @PathVariable long id) {
+        savedPostService.save(viewer, id);
         return ResponseEntity.noContent().build();
     }
 

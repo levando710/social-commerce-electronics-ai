@@ -15,16 +15,15 @@ import com.techmarket.notification.dto.NotificationDtos;
 import com.techmarket.notification.event.NotificationEvent;
 import com.techmarket.social.service.BlockService;
 import com.techmarket.user.dto.UserSummary;
-import lombok.extern.slf4j.Slf4j;
+import com.techmarket.user.service.UserLookup;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.event.TransactionPhase;
-import org.springframework.transaction.event.TransactionalEventListener;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -32,7 +31,6 @@ import java.util.List;
 import java.util.Set;
 
 /** Mục 7.14 — tạo thông báo sau commit, NTF-01..04, dọn dữ liệu cũ. */
-@Slf4j
 @Service
 public class NotificationService {
 
@@ -47,16 +45,18 @@ public class NotificationService {
     private final AppMetrics metrics;
     private final JsonUtil json;
     private final TimeProvider time;
+    private final UserLookup userLookup;
     private final RowMapper<NotificationDtos.Item> mapper;
 
     public NotificationService(NamedParameterJdbcTemplate jdbc, BlockService blockService, RealtimePublisher realtime,
-                               AppMetrics metrics, JsonUtil json, TimeProvider time) {
+                               AppMetrics metrics, JsonUtil json, TimeProvider time, UserLookup userLookup) {
         this.jdbc = jdbc;
         this.blockService = blockService;
         this.realtime = realtime;
         this.metrics = metrics;
         this.json = json;
         this.time = time;
+        this.userLookup = userLookup;
         this.mapper = (rs, i) -> new NotificationDtos.Item(rs.getLong("id"), rs.getString("type"),
                 UserSummary.map(rs, "a_"), rs.getString("target_type"), Jdbc.longOrNull(rs, "target_id"),
                 json.readMap(rs.getString("data")), rs.getTimestamp("read_at") != null,
@@ -64,35 +64,23 @@ public class NotificationService {
     }
 
     /**
-     * Lắng nghe sau commit, chạy bất đồng bộ trong transaction riêng. Mọi lỗi chỉ log — không làm hỏng
-     * nghiệp vụ gốc (đã commit).
+     * Tạo (hoặc gộp) thông báo cho một sự kiện, gọi từ {@link NotificationOutboxProcessor} trong transaction của
+     * nó. Bỏ qua khi người nhận = actor, người nhận không ACTIVE, hoặc có quan hệ chặn. Lỗi được ném ra để outbox
+     * thử lại. Đẩy realtime chỉ sau khi transaction commit.
      */
-    @Async
-    @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
-    @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void onEvent(NotificationEvent e) {
-        try {
-            create(e);
-        } catch (RuntimeException ex) {
-            log.warn("Không tạo được thông báo {}: {}", e.type(), ex.getMessage());
-        }
-    }
-
-    private void create(NotificationEvent e) {
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void deliver(NotificationEvent e) {
         if (e.actorId() != null && e.actorId() == e.recipientId()) {
             return;
         }
-        Boolean active = jdbc.queryForObject("""
-                SELECT EXISTS (SELECT 1 FROM users WHERE id = :id AND status = 'ACTIVE' AND deleted_at IS NULL)""",
-                new MapSqlParameterSource("id", e.recipientId()), Boolean.class);
-        if (!Boolean.TRUE.equals(active)) {
+        if (!userLookup.isActive(e.recipientId())) {
             return;
         }
         if (e.actorId() != null && blockService.isBlockedEitherWay(e.actorId(), e.recipientId())) {
             return;
         }
         Instant now = time.now();
-        MapSqlParameterSource p = new MapSqlParameterSource("r", e.recipientId()).addValue("type", e.type())
+        MapSqlParameterSource p = new MapSqlParameterSource("r", e.recipientId()).addValue("type", e.type().name())
                 .addValue("actor", e.actorId()).addValue("tt", e.targetType()).addValue("tid", e.targetId())
                 .addValue("data", json.write(e.data() == null ? java.util.Map.of() : e.data()))
                 .addValue("now", Jdbc.ts(now)).addValue("since", Jdbc.ts(now.minus(Duration.ofHours(1))));
@@ -110,15 +98,21 @@ public class NotificationService {
             id = jdbc.queryForObject("""
                     INSERT INTO notifications (recipient_id, type, actor_id, target_type, target_id, data, created_at)
                     VALUES (:r, :type, :actor, :tt, :tid, CAST(:data AS jsonb), :now) RETURNING id""", p, Long.class);
-            metrics.notificationCreated(e.type());
+            metrics.notificationCreated(e.type().name());
         } else {
             id = updated.get(0);
         }
         NotificationDtos.Item item = jdbc.queryForObject("SELECT n.*, " + UserSummary.columns("a", "a_")
                 + " FROM notifications n LEFT JOIN users a ON a.id = n.actor_id WHERE n.id = :id",
                 new MapSqlParameterSource("id", id), mapper);
-        realtime.toUser(e.recipientId(), "/queue/notifications", item);
-        realtime.toUser(e.recipientId(), "/queue/notification-count", unreadCount(e.recipientId()));
+        NotificationDtos.Count count = unreadCount(e.recipientId());
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                realtime.toUser(e.recipientId(), "/queue/notifications", item);
+                realtime.toUser(e.recipientId(), "/queue/notification-count", count);
+            }
+        });
     }
 
     /** NTF-01: cursor như bảng tin. */

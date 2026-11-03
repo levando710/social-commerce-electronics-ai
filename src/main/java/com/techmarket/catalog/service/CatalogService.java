@@ -12,6 +12,7 @@ import com.techmarket.catalog.repository.ProductModelRepository;
 import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.util.SlugUtil;
+import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,7 @@ import java.util.stream.Collectors;
 
 /** CAT-01..03 (công khai) + kiểm tra danh mục khi tạo/sửa bài. Cache Caffeine 5 phút, evict khi Admin sửa. */
 @Service
+@RequiredArgsConstructor
 public class CatalogService {
 
     private final CategoryRepository categoryRepository;
@@ -36,14 +38,6 @@ public class CatalogService {
             .expireAfterWrite(Duration.ofMinutes(5))
             .maximumSize(2_000)
             .build();
-
-    public CatalogService(CategoryRepository categoryRepository, BrandRepository brandRepository,
-                          ProductModelRepository modelRepository, NamedParameterJdbcTemplate jdbc) {
-        this.categoryRepository = categoryRepository;
-        this.brandRepository = brandRepository;
-        this.modelRepository = modelRepository;
-        this.jdbc = jdbc;
-    }
 
     public void evictCache() {
         cache.invalidateAll();
