@@ -97,7 +97,11 @@ public final class PostDtos {
     public record VisibilityRequest(@NotNull PostVisibility visibility) {
     }
 
-    public record StatusRequest(@NotNull PostStatus status) {
+    /** buyerId is optional and only meaningful when marking a post sold. */
+    public record StatusRequest(@NotNull PostStatus status, Long buyerId) {
+    }
+
+    public record BuyerCandidate(long id, String fullName) {
     }
 
     public record VisibilityResult(long id, PostVisibility visibility) {

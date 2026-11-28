@@ -1,0 +1,10 @@
+{
+  "batteryHealthPercent": [0, 100],
+  "newBatteryMinimumPercent": 95,
+  "screenToleranceInch": 0.1,
+  "unlabeledPhoneStorageMinimumGb": 64,
+  "categories": {
+    "dien-thoai": {"ramGb": [0.125, 64], "storageGb": [0.125, 4096], "screenInch": [1, 12], "minimumPriceVnd": 100000},
+    "laptop": {"ramGb": [0.5, 512], "storageGb": [1, 32768], "screenInch": [5, 24], "minimumPriceVnd": 300000}
+  }
+}

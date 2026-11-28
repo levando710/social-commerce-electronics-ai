@@ -15,6 +15,7 @@ import com.techmarket.messaging.dto.MessagingDtos;
 import com.techmarket.messaging.service.RealtimeEvents;
 import com.techmarket.notification.event.NotificationEvent;
 import com.techmarket.notification.event.NotificationType;
+import com.techmarket.group.service.GroupPostAccessChangedEvent;
 import com.techmarket.post.service.PostChangedEvent;
 import com.techmarket.report.model.ReportAction;
 import com.techmarket.report.model.ReportStatus;
@@ -260,6 +261,7 @@ public class AdminReportService {
     private void setGroupStatus(long groupId, String status, String name, long ownerId, String old, String note) {
         jdbc.update("UPDATE groups SET status = :st, updated_at = :now WHERE id = :id",
                 new MapSqlParameterSource("st", status).addValue("id", groupId).addValue("now", Jdbc.ts(time.now())));
+        events.publishEvent(new GroupPostAccessChangedEvent(groupId));
         boolean locked = "LOCKED".equals(status);
         audit.log(locked ? "GROUP_LOCKED" : "GROUP_UNLOCKED", "GROUP", groupId, Map.of("status", old),
                 Map.of("status", status), note);

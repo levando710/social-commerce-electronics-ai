@@ -6,6 +6,8 @@ export const CONDITIONS = {
   POOR: 'Kém',
 };
 
+export const CONNECTIVITY = { wired: 'Có dây', wireless: 'Không dây' };
+
 export const POST_STATUS = {
   AVAILABLE: 'Đang bán',
   SOLD: 'Đã bán',

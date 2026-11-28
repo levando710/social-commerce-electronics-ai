@@ -22,6 +22,32 @@ services:
       - "1025:1025"   # SMTP
       - "8025:8025"   # Web UI xem email OTP
 
+  ai-service:
+    build: ../ai-service
+    environment:
+      # Development default. Set AI_SERVICE_TOKEN for deployments.
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-dev-only-ai-token-change-me}
+      AI_DB_PATH: /app/data/ai.sqlite3
+      AI_ENCODERS: local
+      AI_FILES_PUBLIC_BASE: http://localhost:8080/files
+      AI_FILES_INTERNAL_BASE: http://app:8080/files
+      AI_LLM_API_KEY: ${AI_LLM_API_KEY:-}
+      AI_LLM_MODEL: ${AI_LLM_MODEL:-}
+      AI_LLM_BASE_URL: ${AI_LLM_BASE_URL:-}
+      AI_LLM_TIMEOUT_SECONDS: ${AI_LLM_TIMEOUT_SECONDS:-}
+      AI_LLM_MAX_OUTPUT_TOKENS: ${AI_LLM_MAX_OUTPUT_TOKENS:-}
+      AI_LLM_DAILY_REQUEST_LIMIT: ${AI_LLM_DAILY_REQUEST_LIMIT:-}
+    volumes:
+      - ai-data:/app/data
+      # Price models exported by the research repository; without them price hints are off.
+      - ../ai-service/price_model:/app/price_model:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, sys, urllib.request; data = json.load(urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)); sys.exit(data['retrieval']['encoderStatus'] == 'loading')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 60s
+
   app:
     build: .
     depends_on:
@@ -44,6 +70,9 @@ services:
       UPLOAD_DIR: /app/uploads
       UPLOAD_BASE_URL: http://localhost:8080/files
       COOKIE_SECURE: "false"
+      AI_ENABLED: "true"
+      AI_BASE_URL: http://ai-service:8001
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-dev-only-ai-token-change-me}
     ports:
       - "8080:8080"
       - "127.0.0.1:8081:8081"   # cổng quản trị, chỉ bind localhost
@@ -63,3 +92,4 @@ services:
 volumes:
   pgdata:
   uploads:
+  ai-data:

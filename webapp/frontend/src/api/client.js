@@ -80,11 +80,13 @@ async function request(method, url, body, opts = {}) {
   const isForm = body instanceof FormData;
   if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
   if (tokens.access && !opts.anonymous) headers.Authorization = 'Bearer ' + tokens.access;
+  if (opts.stream) headers.Accept = 'text/event-stream, application/json';
 
   const res = await fetch(BASE + url, {
     method,
     headers,
     credentials: 'include',
+    signal: opts.signal,
     body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
   });
 
@@ -102,9 +104,10 @@ async function request(method, url, body, opts = {}) {
     }
   }
 
-  if (res.status === 204) return null;
+  if (opts.stream && res.ok && res.headers.get('Content-Type')?.includes('text/event-stream')) return res;
+  if (res.status === 204 && !opts.stream) return null;
   const json = await res.json().catch(() => null);
-  if (!res.ok || !json || json.success === false) throw new ApiError(res.status, json?.error);
+  if (opts.stream || !res.ok || !json || json.success === false) throw new ApiError(res.status, json?.error);
   return json.data;
 }
 

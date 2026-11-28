@@ -1,9 +1,39 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
+import AiProductCard from '../components/AiProductCard.jsx';
 import { Avatar, ErrorBox, LoadMore, PresenceAvatar, useCursorList, useLoad } from '../components/common.jsx';
 import { PostFeed } from '../components/FeedPost.jsx';
 import { MainNav } from '../components/MainNav.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+
+const RECOMMENDATION_LIMIT = 3;
+
+function Recommendations() {
+  // Chế độ mô hình đồ thị là thử nghiệm: mặc định tắt.
+  const [graph, setGraph] = useState(false);
+  const { data } = useLoad(() => api.get('/ai/recommendations', { limit: RECOMMENDATION_LIMIT, graph }), [graph]);
+  if (!data || (!graph && !data.results.length)) return null;
+  return (
+    <section className="card ai-recommendations">
+      <h2>Gợi ý cho bạn</h2>
+      <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 13, marginBottom: 8 }}>
+        <input type="checkbox" checked={graph} onChange={(e) => setGraph(e.target.checked)} style={{ width: 'auto' }} />
+        Dùng mô hình đồ thị đã huấn luyện (thử nghiệm)
+      </label>
+      {data.mode === 'graph' && (
+        <p className="muted" style={{ fontSize: 12, marginTop: 0 }}>
+          Mô hình học trên dữ liệu Amazon, chưa chứng minh gợi ý tốt hơn cách mặc định.
+        </p>
+      )}
+      <div className="ai-products">
+        {data.results.map(({ postId, post, reason }) => (
+          <AiProductCard key={postId} post={post}><div className="small">{reason}</div></AiProductCard>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function RightSidebar() {
   const { user } = useAuth();
@@ -66,6 +96,7 @@ export default function Feed() {
       <MainNav showGroups />
       <section>
         <Composer />
+        {user && <Recommendations key={user.id} />}
         <ErrorBox error={list.error} />
         <PostFeed items={list.items} empty={list.loading ? 'Đang tải bảng tin…' : 'Chưa có bài nào trên bảng tin'} />
         <LoadMore list={list} />

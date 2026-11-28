@@ -100,21 +100,14 @@ public class DemoDataSeeder implements ApplicationRunner {
                     new String[]{"Đen"}),
             new Product("laptop", "ASUS", "ZenBook 14 UX425", "ZenBook 14 UX425", 9_000_000, "Core i5-1135G7", 8, 512, 14.0,
                     new String[]{"Xám", "Xanh"}),
-            new Product("may-tinh-bang", "Apple", "iPad Air 5", "iPad Air 5 WiFi", 11_000_000, "Apple M1", 8, 64, 10.9,
-                    new String[]{"Xanh dương", "Tím", "Xám"}),
-            new Product("may-tinh-bang", "Samsung", "Galaxy Tab S8", "Galaxy Tab S8", 10_000_000, "Snapdragon 8 Gen 1", 8, 128, 11.0,
+            new Product("tai-nghe", "Apple", "AirPods Pro 2", "AirPods Pro 2", 3_900_000, null, null, null, null,
+                    new String[]{"Trắng"}),
+            new Product("tai-nghe", "Sony", "WH-1000XM5", "Sony WH-1000XM5", 5_500_000, null, null, null, null,
                     new String[]{"Đen", "Bạc"}),
-            new Product("dong-ho-thong-minh", "Apple", "Apple Watch Series 8", "Apple Watch Series 8 45mm", 6_500_000, null,
-                    null, 32, 1.9, new String[]{"Đen", "Bạc", "Đỏ"}),
-            new Product("phu-kien", "Apple", null, "AirPods Pro 2", 3_900_000, null, null, null, null, new String[]{"Trắng"}),
-            new Product("phu-kien", "Samsung", null, "Củ sạc nhanh Samsung 25W chính hãng", 250_000, null, null, null, null,
-                    new String[]{"Đen", "Trắng"}),
-            new Product("phu-kien", "Xiaomi", null, "Pin dự phòng Xiaomi 20000mAh", 350_000, null, null, null, null,
-                    new String[]{"Đen", "Trắng"}),
-            new Product("phu-kien", "Lenovo", null, "Chuột không dây Lenovo", 300_000, null, null, null, null,
-                    new String[]{"Đen"}),
-            new Product("phu-kien", "ASUS", null, "Bàn phím cơ ASUS ROG Strix", 1_900_000, null, null, null, null,
-                    new String[]{"Đen"}),
+            new Product("tai-nghe", "JBL", "Tune 510BT", "JBL Tune 510BT", 700_000, null, null, null, null,
+                    new String[]{"Đen", "Trắng", "Xanh"}),
+            new Product("tai-nghe", "Samsung", "Galaxy Buds2 Pro", "Galaxy Buds2 Pro", 2_200_000, null, null, null, null,
+                    new String[]{"Đen", "Trắng", "Tím"}),
     };
 
     private static final String[] TITLE_SUFFIX = {"đẹp keng", "zin 100%", "fullbox", "giá tốt", "pin trâu",
@@ -267,9 +260,9 @@ public class DemoDataSeeder implements ApplicationRunner {
                 {"Đồ công nghệ Hà Nội", "Mua bán đồ công nghệ khu vực Hà Nội, ưu tiên giao dịch trực tiếp.", "PUBLIC"},
                 {"Đồ công nghệ Sài Gòn", "Chợ đồ công nghệ cũ TP HCM.", "PUBLIC"},
                 {"Hội săn deal MacBook", "Chia sẻ deal MacBook mới và cũ. Bài bán phải kèm số lần sạc pin.", "PUBLIC"},
-                {"Phụ kiện chính hãng", "Sạc, cáp, tai nghe, chuột, bàn phím chính hãng.", "PUBLIC"},
+                {"Hội tai nghe Việt Nam", "Mua bán và trao đổi tai nghe chụp tai, tai nghe không dây.", "PUBLIC"},
                 {"Thanh lý nội bộ công ty ABC", "Nhóm kín thanh lý đồ dùng nội bộ, chỉ nhân viên công ty.", "PRIVATE"},
-                {"Gaming Gear Việt Nam", "Nhóm kín cho game thủ: chuột, phím, tai nghe, laptop gaming.", "PRIVATE"}};
+                {"Game thủ Việt Nam", "Nhóm kín cho game thủ: laptop gaming và tai nghe chơi game.", "PRIVATE"}};
         List<Long> ids = new ArrayList<>();
         List<Long> active = users.subList(0, users.size() - 1);
         for (int gi = 0; gi < defs.length; gi++) {
@@ -383,7 +376,10 @@ public class DemoDataSeeder implements ApplicationRunner {
         if (p.screen() != null) {
             sb.append(",\"screenInch\":").append(p.screen());
         }
-        if (!"phu-kien".equals(p.category())) {
+        if ("tai-nghe".equals(p.category())) {
+            boolean noiseCancelling = p.name().contains("Pro") || p.name().contains("1000X");
+            sb.append(",\"connectivity\":\"wireless\",\"noiseCancelling\":").append(noiseCancelling);
+        } else {
             sb.append(",\"batteryHealth\":").append(battery);
         }
         return sb.append('}').toString();
@@ -650,22 +646,6 @@ public class DemoDataSeeder implements ApplicationRunner {
                 g.fillRoundRect(cx - 330, 470, 660, 28, 14, 14);
                 g.setColor(gray(dark - 10 < 0 ? 0 : dark - 10));
                 g.fillRect(cx - 60, 470, 120, 8);
-            }
-            case "may-tinh-bang" -> {
-                g.setColor(gray(dark));
-                g.fillRoundRect(cx - 190, 110, 380, 500, 36, 36);
-                g.setColor(gray(75 + angle * 20));
-                g.fillRoundRect(cx - 170, 130, 340, 460, 20, 20);
-            }
-            case "dong-ho-thong-minh" -> {
-                g.setColor(gray(dark + 30));
-                g.fillRoundRect(cx - 55, 70, 110, 600, 30, 30);
-                g.setColor(gray(dark));
-                g.fillRoundRect(cx - 110, 220, 220, 270, 60, 60);
-                g.setColor(gray(60));
-                g.fillRoundRect(cx - 92, 238, 184, 234, 46, 46);
-                g.setColor(gray(dark));
-                g.fillRoundRect(cx + 105, 300, 16, 50, 6, 6);
             }
             default -> {
                 g.setColor(gray(dark + 160));

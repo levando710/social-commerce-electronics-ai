@@ -35,6 +35,18 @@ app:
       rating-write: 20/1h
       group-create: 5/1d
       group-join: 30/1h
+      ai-search: 30/1m
+      ai-recommendations: 30/1m
+      ai-searches: 60/1m
+      ai-price: 30/1m
+      ai-chat: 10/1m
+      ai-reindex: 3/1h
+  ai:
+    enabled: ${AI_ENABLED:false}
+    base-url: ${AI_BASE_URL:http://localhost:8001}
+    token: ${AI_SERVICE_TOKEN:}
+    connect-timeout: ${AI_CONNECT_TIMEOUT:2s}
+    read-timeout: ${AI_READ_TIMEOUT:20s}
   upload:
     max-file-size: 5MB
     allowed-types: [image/jpeg, image/png, image/webp]

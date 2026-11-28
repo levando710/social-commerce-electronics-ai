@@ -104,7 +104,10 @@ public enum ErrorCode {
     TOO_MANY_REQUESTS(HttpStatus.TOO_MANY_REQUESTS, "Bạn thao tác quá nhanh, vui lòng thử lại sau"),
 
     // 500
-    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Đã có lỗi xảy ra");
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Đã có lỗi xảy ra"),
+
+    // 503
+    AI_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Dịch vụ AI hiện không khả dụng");
 
     private final HttpStatus status;
     private final String message;

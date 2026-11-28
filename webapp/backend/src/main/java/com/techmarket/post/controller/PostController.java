@@ -89,7 +89,14 @@ public class PostController {
     @PatchMapping("/{id}/status")
     public ApiResponse<PostDtos.StatusResult> status(@CurrentUser AuthUser user, @PathVariable long id,
                                                      @Valid @RequestBody PostDtos.StatusRequest req) {
-        return ApiResponse.ok(postService.changeStatus(user.id(), id, req.status()));
+        return ApiResponse.ok(postService.changeStatus(user.id(), id, req.status(), req.buyerId()));
+    }
+
+    @Operation(summary = "Người đã nhắn về bài này (chỉ chủ bài), để chọn người mua")
+    @GetMapping("/{id}/buyer-candidates")
+    public ApiResponse<List<PostDtos.BuyerCandidate>> buyerCandidates(@CurrentUser AuthUser user,
+                                                                      @PathVariable long id) {
+        return ApiResponse.ok(postService.buyerCandidates(user.id(), id));
     }
 
     @Operation(summary = "POST-06 Xóa bài", description = "Chủ bài hoặc Admin. 403 NOT_POST_OWNER")

@@ -1,0 +1,24 @@
+{
+  "version": "1.5.0",
+  "a": 0.2,
+  "b": 0.1,
+  "c": 0.8,
+  "k0": 60,
+  "channel_depth": 100,
+  "weights": {
+    "bm25": 1.0,
+    "text": 1.0,
+    "image": 0.5
+  },
+  "recommendation": {
+    "text_weight": 0.5,
+    "view_weight": 1.0,
+    "save_weight": 3.0,
+    "history_limit": 50,
+    "message_weight": 4.0,
+    "category_weight": 0.3,
+    "spec_weight": 0.4,
+    "search_weight": 0.3,
+    "search_limit": 5
+  }
+}

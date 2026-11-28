@@ -11,6 +11,7 @@ import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.util.SlugUtil;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.messaging.ws.WsSessionRegistry;
+import com.techmarket.user.service.UserPostAccessChangedEvent;
 import com.techmarket.user.dto.UserSummary;
 import com.techmarket.user.entity.User;
 import com.techmarket.user.entity.UserLockHistory;
@@ -20,6 +21,7 @@ import com.techmarket.user.repository.UserLockHistoryRepository;
 import com.techmarket.user.repository.UserRepository;
 import com.techmarket.user.service.UserStatusCache;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -51,6 +53,7 @@ public class AdminUserService {
     private final AdminAuditService audit;
     private final NamedParameterJdbcTemplate jdbc;
     private final TimeProvider time;
+    private final ApplicationEventPublisher events;
 
     /** ADM-01. */
     @Transactional(readOnly = true)
@@ -123,6 +126,7 @@ public class AdminUserService {
             userRepository.flush();
             statusCache.evict(targetId);
             audit.log("USER_UNLOCKED", "USER", targetId, before, Map.of("status", "ACTIVE"), null);
+            events.publishEvent(new UserPostAccessChangedEvent(targetId));
         }
         return new AdminDtos.LockResult(u.getId(), u.getStatus(), u.getLockedUntil());
     }
@@ -152,6 +156,7 @@ public class AdminUserService {
         after.put("lockedUntil", lockedUntil);
         after.put("reportId", reportId);
         audit.log("USER_LOCKED", "USER", targetId, before, after, reason);
+        events.publishEvent(new UserPostAccessChangedEvent(targetId));
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
             public void afterCommit() {

@@ -106,6 +106,9 @@ public class GroupService {
         jdbc.update("UPDATE groups SET privacy = :p, auto_approve = :a, updated_at = :now WHERE id = :id",
                 new MapSqlParameterSource("p", privacy).addValue("a", auto).addValue("now", Jdbc.ts(time.now()))
                         .addValue("id", groupId));
+        if (req.privacy() != null) {
+            events.publishEvent(new GroupPostAccessChangedEvent(groupId));
+        }
         return new GroupDtos.SettingsResult(privacy, auto);
     }
 
@@ -117,6 +120,7 @@ public class GroupService {
         MapSqlParameterSource p = new MapSqlParameterSource("id", groupId).addValue("now", Jdbc.ts(time.now()));
         jdbc.update("UPDATE groups SET deleted_at = :now WHERE id = :id", p);
         jdbc.update("UPDATE group_join_requests SET status = 'CANCELLED' WHERE group_id = :id AND status = 'PENDING'", p);
+        events.publishEvent(new GroupPostAccessChangedEvent(groupId));
     }
 
     // ===== Xem =====

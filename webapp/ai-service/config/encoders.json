@@ -1,0 +1,10 @@
+{
+  "models": {
+    "text": {"name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"},
+    "image": {"name": "sentence-transformers/clip-ViT-B-32", "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"},
+    "imageQuery": {"name": "sentence-transformers/clip-ViT-B-32-multilingual-v1", "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"}
+  },
+  "maxImagesPerPost": 4,
+  "indexBudgetSeconds": 8,
+  "queryBudgetSeconds": 4
+}

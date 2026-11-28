@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
@@ -50,6 +51,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorResponse> handleBusiness(BusinessException ex) {
         ResponseEntity.BodyBuilder builder = ResponseEntity.status(ex.getStatus());
+        if (ex.getCode() == ErrorCode.AI_UNAVAILABLE) {
+            builder.contentType(MediaType.APPLICATION_JSON);
+        }
         Object retryAfter = ex.getExtra().get("retryAfter");
         if (retryAfter != null) {
             builder.header(HttpHeaders.RETRY_AFTER, String.valueOf(retryAfter));

@@ -7,6 +7,7 @@ import { RealtimeProvider } from './context/RealtimeContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
 import './styles.css';
 import './social.css';
+import './ai.css';
 
 // Ứng dụng tự khôi phục vị trí cuộn của bảng tin (xem useCursorList), không để trình duyệt tự cuộn khi Back.
 if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';

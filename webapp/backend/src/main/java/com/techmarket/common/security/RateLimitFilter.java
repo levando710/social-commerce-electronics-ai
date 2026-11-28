@@ -15,7 +15,8 @@ import java.io.IOException;
 
 /**
  * Giới hạn theo IP (mục 4.5): /api/v1/auth/** 10 request/phút; request không có token tới API công khai
- * 300 request/phút.
+ * 300 request/phút. Riêng GET /auth/me kèm token không phải chỗ dò mật khẩu và trang nào mở lại cũng gọi, nên dùng
+ * giới hạn rộng riêng (bằng mức của API công khai) thay cho mức 10 request/phút.
  */
 public class RateLimitFilter extends OncePerRequestFilter {
 
@@ -42,7 +43,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String ip = clientInfo.ip(request);
         try {
-            if (request.getRequestURI().startsWith("/api/v1/auth/")) {
+            if (isSessionCheck(request)) {
+                service.checkIp("session", ip, cfg.publicGetPerMinute());
+            } else if (request.getRequestURI().startsWith("/api/v1/auth/")) {
                 service.checkIp("auth", ip, cfg.authPerMinute());
             } else if (request.getHeader(HttpHeaders.AUTHORIZATION) == null) {
                 service.checkIp("public-get", ip, cfg.publicGetPerMinute());
@@ -52,5 +55,10 @@ public class RateLimitFilter extends OncePerRequestFilter {
             return;
         }
         chain.doFilter(request, response);
+    }
+
+    private static boolean isSessionCheck(HttpServletRequest request) {
+        return "GET".equals(request.getMethod()) && "/api/v1/auth/me".equals(request.getRequestURI())
+                && request.getHeader(HttpHeaders.AUTHORIZATION) != null;
     }
 }

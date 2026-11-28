@@ -19,6 +19,11 @@ class PlatformSmokeTest extends IntegrationTest {
                 SELECT count(*) FROM categories WHERE slug IN
                   ('dien-thoai', 'laptop', 'may-tinh-bang', 'phu-kien', 'dong-ho-thong-minh')""", Integer.class))
                 .isEqualTo(5);
+        // Other tests add their own categories to the shared database, so only the seeded ones are checked.
+        assertThat(jdbc.queryForList("""
+                SELECT slug FROM categories WHERE is_active AND slug IN
+                  ('dien-thoai', 'laptop', 'tai-nghe', 'may-tinh-bang', 'phu-kien', 'dong-ho-thong-minh')
+                ORDER BY slug""", String.class)).containsExactly("dien-thoai", "laptop", "tai-nghe");
         assertThat(jdbc.queryForObject("""
                 SELECT count(*) FROM brands WHERE name IN
                   ('Apple', 'Samsung', 'Xiaomi', 'OPPO', 'Dell', 'HP', 'Lenovo', 'ASUS')""", Integer.class))

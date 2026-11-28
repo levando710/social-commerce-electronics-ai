@@ -4,12 +4,14 @@ import { api } from '../api/client.js';
 import { Avatar, Field, ImageUploader, Loading, invalidateLists, useLoad } from '../components/common.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import PriceHint from '../components/PriceHint.jsx';
+import { SPEC_FIELDS, readSpecs } from '../specs.js';
 import { CONDITIONS } from '../utils.js';
 
 const EMPTY = {
   title: '', description: '', price: '', condition: 'LIKE_NEW', conditionPercent: '', categoryId: '', brandId: '',
-  modelId: '', location: '', accessories: '', visibility: 'PUBLIC', groupId: '',
-  specs: { cpu: '', ramGb: '', storageGb: '', screenInch: '', batteryHealth: '', color: '' },
+  categorySlug: '', modelId: '', location: '', accessories: '', visibility: 'PUBLIC', groupId: '',
+  specs: {},
 };
 
 /** POST-01 / POST-02 — tạo hoặc sửa bài đăng (mỗi bài là một sản phẩm đang bán). */
@@ -36,9 +38,9 @@ export default function PostForm() {
     api.get(`/posts/${id}`).then((p) => {
       setForm({
         title: p.title, description: p.description || '', price: p.price, condition: p.condition,
-        conditionPercent: p.conditionPercent ?? '', categoryId: p.category.id, brandId: p.brand.id,
+        conditionPercent: p.conditionPercent ?? '', categoryId: p.category.id, categorySlug: p.category.slug, brandId: p.brand.id,
         modelId: p.model?.id || '', location: p.location || '', accessories: p.accessories || '',
-        visibility: p.visibility, groupId: p.group?.id || '', specs: { ...EMPTY.specs, ...p.specs },
+        visibility: p.visibility, groupId: p.group?.id || '', specs: { ...p.specs },
       });
       setImages(p.images.map((i) => ({ url: i.url, thumbnailUrl: i.url })));
       setLoaded(true);
@@ -50,15 +52,11 @@ export default function PostForm() {
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const setSpec = (k) => (e) => setForm({ ...form, specs: { ...form.specs, [k]: e.target.value } });
   const flatCats = (categories.data || []).flatMap((c) => [c, ...c.children.map((ch) => ({ ...ch, name: '— ' + ch.name }))]);
+  const specFields = SPEC_FIELDS[form.categorySlug] || [];
 
   const submit = async (e) => {
     e.preventDefault();
-    const specs = {};
-    Object.entries(form.specs).forEach(([k, v]) => {
-      if (v === '' || v === null || v === undefined) return;
-      specs[k] = ['ramGb', 'storageGb', 'batteryHealth'].includes(k) ? parseInt(v, 10)
-        : k === 'screenInch' ? parseFloat(v) : v;
-    });
+    const specs = readSpecs(form.specs, form.categorySlug);
     const body = {
       title: form.title, description: form.description || null, price: Number(form.price), condition: form.condition,
       conditionPercent: form.conditionPercent === '' ? null : Number(form.conditionPercent),
@@ -127,7 +125,11 @@ export default function PostForm() {
         </div>
         <div className="field-row">
           <Field label="Danh mục *">
-            <select required value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: e.target.value, brandId: '', modelId: '' })}>
+            <select required value={form.categoryId} onChange={(e) => {
+              const categoryId = e.target.value;
+              const category = flatCats.find((c) => String(c.id) === categoryId);
+              setForm({ ...form, categoryId, categorySlug: category?.slug || '', brandId: '', modelId: '' });
+            }}>
               <option value="">— Chọn —</option>
               {flatCats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
@@ -145,16 +147,40 @@ export default function PostForm() {
             </select>
           </Field>
         </div>
-        <Field label="Thông số">
-          <div className="field-row">
-            <input placeholder="CPU" value={form.specs.cpu} onChange={setSpec('cpu')} />
-            <input placeholder="RAM (GB)" type="number" min={1} value={form.specs.ramGb} onChange={setSpec('ramGb')} />
-            <input placeholder="Bộ nhớ (GB)" type="number" min={1} value={form.specs.storageGb} onChange={setSpec('storageGb')} />
-            <input placeholder="Màn hình (inch)" type="number" step="0.1" min={0} value={form.specs.screenInch} onChange={setSpec('screenInch')} />
-            <input placeholder="Pin (%)" type="number" min={0} max={100} value={form.specs.batteryHealth} onChange={setSpec('batteryHealth')} />
-            <input placeholder="Màu" value={form.specs.color} onChange={setSpec('color')} />
-          </div>
-        </Field>
+        {specFields.length > 0 ? (
+          <fieldset style={{ border: 0, padding: 0, margin: '0 0 12px' }}>
+            <legend style={{ fontWeight: 600, fontSize: 14, marginBottom: 6 }}>Thông số (bỏ trống nếu không rõ)</legend>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 10 }}>
+              {specFields.map(({ key, label, options, number, min, max, step, hint }) => (
+                <label key={key} style={{ fontSize: 13 }}>
+                  {label}
+                  {options ? (
+                    <select value={String(form.specs[key] ?? '')} onChange={setSpec(key)}>
+                      <option value="">Chưa xác định</option>
+                      {options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+                    </select>
+                  ) : (
+                    <input type={number ? 'number' : 'text'} min={min} max={max} step={step} placeholder={hint}
+                      maxLength={number ? undefined : 120} value={form.specs[key] ?? ''} onChange={setSpec(key)} />
+                  )}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ) : <p className="muted">Chọn danh mục để nhập thông số.</p>}
+        <PriceHint
+          listing={{
+            categorySlug: form.categorySlug,
+            title: form.title,
+            description: form.description || null,
+            brand: (brands.data || []).find((b) => String(b.id) === String(form.brandId))?.name || null,
+            model: (models.data || []).find((m) => String(m.id) === String(form.modelId))?.name || null,
+            condition: form.condition,
+            conditionPercent: form.conditionPercent === '' ? null : Number(form.conditionPercent),
+            specs: readSpecs(form.specs, form.categorySlug),
+          }}
+          onUse={(price) => setForm((current) => ({ ...current, price }))}
+        />
         <div className="field-row">
           <Field label="Khu vực"><input maxLength={100} value={form.location} onChange={set('location')} /></Field>
           <Field label="Phụ kiện kèm theo"><input maxLength={500} value={form.accessories} onChange={set('accessories')} /></Field>

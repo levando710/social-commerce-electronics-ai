@@ -15,6 +15,7 @@ import Messages from './pages/Messages.jsx';
 import { GroupDetail, Groups } from './pages/Groups.jsx';
 import Notifications from './pages/Notifications.jsx';
 import Admin from './pages/Admin.jsx';
+import AiAssistant from './pages/AiAssistant.jsx';
 
 function RequireAuth({ children, admin }) {
   const { user, ready } = useAuth();
@@ -71,6 +72,9 @@ function TopBar() {
         <nav className="fb-tabs">
           <NavLink to="/" end title="Trang chủ"><span className="ico">⌂</span><span className="label">Trang chủ</span></NavLink>
           <NavLink to="/groups" title="Nhóm"><span className="ico">👥</span><span className="label">Nhóm</span></NavLink>
+          <NavLink to="/assistant" aria-label="Trợ lý mua sắm" title="Trợ lý mua sắm">
+            <span className="ico" aria-hidden="true">✦</span><span className="label">Trợ lý mua sắm</span>
+          </NavLink>
           {user && <NavLink to="/friends" title="Bạn bè"><span className="ico">☺</span><span className="label">Bạn bè</span></NavLink>}
         </nav>
 
@@ -119,6 +123,7 @@ export default function App() {
         <Routes location={background || location}>
           <Route path="/" element={<Feed />} />
           <Route path="/search" element={<Search />} />
+          <Route path="/assistant" element={<RequireAuth><AiAssistant /></RequireAuth>} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/verify" element={<VerifyEmail />} />

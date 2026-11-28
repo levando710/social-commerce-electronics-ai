@@ -1,0 +1,66 @@
+# TechMarket AI Service
+
+Dịch vụ FastAPI nội bộ cho TechMarket. Dịch vụ lưu chỉ mục bài đăng, tương tác và ràng buộc hội thoại trong SQLite. BM25 tìm bài theo văn bản đã bỏ dấu tiếng Việt. Công thức RRF và các ràng buộc mềm quyết định thứ tự kết quả. Gợi ý dựa trên nội dung, loại hàng, cấu hình và giá của những bài người dùng đã quan tâm.
+
+## Chạy cục bộ
+
+Từ thư mục `webapp/`, chạy bằng Python 3.10+ với các thư viện trong `requirements.txt` đã có sẵn. Ví dụ PowerShell dùng môi trường Python của dự án.
+
+```powershell
+Set-Location ai-service
+$env:AI_SERVICE_TOKEN = 'local-dev-token'
+$env:AI_DB_PATH = 'ai.sqlite3'
+python -m uvicorn main:app --host 127.0.0.1 --port 8001
+```
+
+Spring Boot gửi cùng token trong header `X-AI-Token` khi gọi API `/v1`. Dùng token riêng của môi trường triển khai thay cho giá trị ví dụ.
+
+| Biến môi trường | Ý nghĩa |
+| --- | --- |
+| `AI_SERVICE_TOKEN` | Token nội bộ. Thiếu hoặc rỗng trả HTTP 503 cho `/v1`. Token thiếu hoặc sai khi dịch vụ đã cấu hình trả HTTP 401. |
+| `AI_DB_PATH` | Đường dẫn file SQLite, mặc định là `ai.sqlite3` trong thư mục làm việc. Dùng đường dẫn tuyệt đối nếu chạy từ nhiều thư mục. |
+| `AI_LLM_API_KEY`, `AI_LLM_MODEL` | Bật LLM khi cả hai có giá trị. Xem [cấu hình LLM](../docs/AI_INTEGRATION.md#bật-mô-hình-ngôn-ngữ) để chọn nhà cung cấp và hạn mức. |
+
+## API và các quy ước bổ sung
+
+Hợp đồng chính nằm trong [tài liệu tích hợp](../docs/AI_INTEGRATION.md). Các phản hồi HTTP của API và `/health` gửi phiên bản trong header `X-Ranking-Version`, lấy từ `config/ranking.json`. Sửa cấu hình thì tăng phiên bản và khởi động lại dịch vụ.
+
+| API | Chi tiết |
+| --- | --- |
+| `GET /health` | Công khai. Trả số bài trong chỉ mục, tình trạng truy hồi, `mode` theo cấu hình và `model` là tên mô hình LLM hoặc `null`. |
+| `PUT /v1/posts/{postId}` | Trả 204. Mỗi lần PUT thay toàn bộ dữ liệu bài. Chỉ lập chỉ mục bài `AVAILABLE`, `PUBLIC`. Với bài có `groupId`, Spring gửi thêm `groupPrivacy: "PUBLIC"` để đưa bài vào chỉ mục. Nếu nhóm thiếu thông tin quyền riêng tư hoặc có quyền riêng tư khác `PUBLIC`, bài được gỡ khỏi chỉ mục. |
+| `DELETE /v1/posts/{postId}` | Trả 204, kể cả khi bài đã vắng khỏi chỉ mục. |
+| `POST /v1/events` | Nhận `{"userId":3,"postId":5,"type":"VIEW"}` và trả 204. Chấp nhận tương tác đến trước bản cập nhật chỉ mục. |
+| `POST /v1/search` | Trả `{"constraints":[...],"results":[...]}`. `userId` có thể bỏ qua vì tìm kiếm dùng truy vấn và ràng buộc. |
+| `GET /v1/recommendations?userId=3&limit=10` | Trả `{"results":[{"postId":5,"score":0.5,"reason":"..."}]}`. |
+| `POST /v1/chat` | Trả SSE theo thứ tự `constraints`, `results`, `token`, `evidence`, `done`. Hai sự kiện đầu chứa mảng tương ứng từ tìm kiếm. Dịch vụ lưu ràng buộc theo cặp `(userId, sessionId)`. `done.mode` phản ánh chế độ đã sinh câu trả lời. |
+
+- Tìm kiếm và gợi ý có `limit` mặc định 10, nhận giá trị từ 1 đến 100. Chat trả tối đa 10 bài. Dùng `updatedAt` mới nhất rồi `postId` lớn nhất để xử lý đồng điểm. Thời gian thiếu múi giờ được hiểu là UTC và bài thiếu `updatedAt` đứng sau bài có thời gian.
+- BM25 dùng tiêu đề, mô tả, danh mục, thương hiệu, mẫu máy, tình trạng và địa điểm. Mọi bài trong chỉ mục được xét ràng buộc, kể cả bài có điểm BM25 bằng 0. Bài đó nhận điểm RRF bằng 0. Nếu truy vấn không có ràng buộc, trạng thái bài là `SATISFIED`.
+- Một khoảng giá dùng hai ràng buộc `price` có toán tử `gte` và `lte`. Khi lượt chat mới có giá, cả hai đầu của khoảng cũ được thay bằng các điều kiện giá mới. Các giới hạn dùng so sánh bao gồm hai đầu theo ví dụ của đặc tả. Giá tính bằng VND, hỗ trợ đơn vị ngắn như `tr` và `k`. Cụm giá cần đơn vị tiền hoặc nhãn như `giá` hay `budget`. Nếu khoảng chỉ ghi một đơn vị, đơn vị đó áp dụng cho cả hai đầu.
+- Số tiền không kèm từ so sánh được hiểu là mức trần (“laptop 10 triệu” → `price <= 10000000`). “khoảng”, “tầm”, “xấp xỉ” được hiểu là khoảng ±15%.
+- Dòng sản phẩm suy ra hãng (iPhone → Apple, Galaxy → Samsung…). Hãng bị phủ định (“không phải Samsung”) không tạo ràng buộc. Câu hỏi về phụ kiện (ốp lưng, sạc, cáp…) nhận danh mục `phu-kien`, không nhận danh mục của thiết bị đi kèm.
+- RAM, bộ nhớ và sức khỏe pin mặc định là ngưỡng tối thiểu. Kích thước màn hình mặc định so sánh bằng. Quy đổi 1 TB thành 1024 GB. TB đứng riêng được hiểu là dung lượng lưu trữ và GB đứng riêng được bỏ qua để tránh nhầm RAM với bộ nhớ. Việc nhận diện danh mục dựa trên các tên phổ biến của ba nhóm trong đặc tả. Thương hiệu được nhận diện từ danh sách tên phổ biến và các bài hiện có. Số mẫu máy vẫn dùng làm từ khóa BM25.
+- Kiểm tra ràng buộc dùng trường có cấu trúc của bài. Thiếu trường hoặc sai kiểu cho trạng thái `UNKNOWN`. Bằng chứng gồm tiêu đề, giá và các trường được kiểm tra. Giá trị `null` xuất hiện trong câu trả lời dưới dạng “chưa xác định”.
+- Gợi ý dùng bài đã xem, đang lưu, đã nhắn người bán (`MESSAGE`) và điều kiện của các lần tìm gần đây (bảng `searches`, không lưu câu gõ). `UNSAVE` hủy tín hiệu lưu; `COMMENT` được ghi lại nhưng chưa dùng. Điểm là cosine nội dung cộng ba thành phần loại hàng, cấu hình–giá và lần tìm (trọng số trong `config/ranking.json`, đặt bằng tay). Bài đã quan tâm và bài của chính người dùng không được gợi ý; bài cùng mẫu chỉ giữ một ở đầu.
+- “15 củ”, “5tr5”, “8/128”, “đt” được hiểu; iPhone, MacBook, AirPods… suy ra luôn loại hàng. Đổi loại hàng trong cùng cuộc trò chuyện chỉ giữ ràng buộc giá.
+
+## Chạy kiểm thử
+
+Trong `ai-service/`, chạy các bài kiểm thử `unittest` và `TestClient`. Kiểm thử dùng file SQLite tạm.
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## Gợi ý giá (`POST /v1/price-estimate`)
+
+Ước lượng giá **rao bán** cho bài đang soạn. Mô hình không nằm trong mã nguồn; xuất từ kho nghiên cứu:
+
+```
+python pricing/src/run.py train_listing_prices --export webapp/ai-service/price_model
+```
+
+Compose gắn thư mục `price_model/` vào container ở chế độ chỉ đọc; sau khi xuất, khởi động lại `ai-service`. Thiếu mô hình thì endpoint trả `{"available": false}` và các chức năng khác vẫn chạy; `/health` liệt kê các ngành đã nạp ở `priceCategories`. `listing_features.py` được chép từ kho nghiên cứu, không sửa tay ở đây.
+
+Mô hình học từ tin rao của bên thứ ba có tuyên bố `ai-train=no`: không commit, không công bố.

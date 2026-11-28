@@ -29,7 +29,8 @@ public record AppProperties(
         @Valid @NotNull Cors cors,
         Mail mail,
         Admin admin,
-        Jobs jobs) {
+        Jobs jobs,
+        @DefaultValue Ai ai) {
 
     /** HS256 cần khóa ≥ 256 bit. */
     public record Jwt(@NotBlank @Size(min = 32) String secret, @NotNull Duration accessTtl,
@@ -70,5 +71,12 @@ public record AppProperties(
     }
 
     public record Jobs(@DefaultValue("true") boolean enabled) {
+    }
+
+    public record Ai(@DefaultValue("false") boolean enabled,
+                     @DefaultValue("http://localhost:8001") String baseUrl,
+                     String token,
+                     @DefaultValue("2s") Duration connectTimeout,
+                     @DefaultValue("20s") Duration readTimeout) {
     }
 }

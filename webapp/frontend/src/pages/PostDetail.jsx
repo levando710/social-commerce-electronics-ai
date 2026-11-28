@@ -6,10 +6,60 @@ import Comments from '../components/Comments.jsx';
 import { PostHead, ShareButton, useMessageSeller } from '../components/FeedPost.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { CONDITIONS, POST_STATUS, money, timeAgo, dateTime } from '../utils.js';
+import { SPEC_FIELDS, SPEC_LABELS } from '../specs.js';
+import { CONDITIONS, CONNECTIVITY, POST_STATUS, money, timeAgo, dateTime } from '../utils.js';
 
-const SPEC_LABELS = { cpu: 'CPU', ramGb: 'RAM (GB)', storageGb: 'Bộ nhớ (GB)', gpu: 'GPU', screenInch: 'Màn hình (inch)',
-  batteryHealth: 'Pin (%)', color: 'Màu' };
+/** Các thông số có giá trị, theo thứ tự của form ngành hàng đó; khóa lạ đứng cuối. */
+function orderedSpecs(specs, categorySlug) {
+  const order = (SPEC_FIELDS[categorySlug] || []).map((f) => f.key);
+  const rank = (key) => (order.includes(key) ? order.indexOf(key) : order.length);
+  return Object.entries(specs || {}).filter(([, v]) => v !== null && v !== '').sort(([a], [b]) => rank(a) - rank(b));
+}
+
+function labelFor(key, categorySlug) {
+  return (SPEC_FIELDS[categorySlug] || []).find((f) => f.key === key)?.label || SPEC_LABELS[key] || key;
+}
+
+/** Đánh dấu đã bán; nếu có người từng nhắn về bài thì cho chọn người mua (không bắt buộc). */
+function MarkSold({ postId, act }) {
+  const [candidates, setCandidates] = useState(null);
+  const [buyerId, setBuyerId] = useState('');
+  const sell = (id) => act(async () => {
+    await api.patch(`/posts/${postId}/status`, { status: 'SOLD', buyerId: id ? Number(id) : null });
+    setCandidates(null);
+  }, 'Đã đánh dấu đã bán');
+  const toast = useToast();
+  // Không đi qua `act` khi chỉ hỏi danh sách: `act` tải lại bài và sẽ xóa mất hộp chọn vừa mở.
+  const start = async () => {
+    try {
+      const found = await api.get(`/posts/${postId}/buyer-candidates`);
+      if (found.length) setCandidates(found);
+      else await sell('');
+    } catch (e) {
+      toast.error(e);
+    }
+  };
+  if (!candidates) return <button className="secondary small" onClick={start}>→ {POST_STATUS.SOLD}</button>;
+  return (
+    <span className="row" style={{ gap: 8 }}>
+      <label style={{ fontSize: 13 }}>
+        Bán cho ai?{' '}
+        <select value={buyerId} onChange={(e) => setBuyerId(e.target.value)} style={{ width: 'auto' }}>
+          <option value="">Không ghi nhận</option>
+          {candidates.map((c) => <option key={c.id} value={c.id}>{c.fullName}</option>)}
+        </select>
+      </label>
+      <button className="small" onClick={() => sell(buyerId)}>Xác nhận đã bán</button>
+      <button className="ghost small" onClick={() => setCandidates(null)}>Hủy</button>
+    </span>
+  );
+}
+
+function specValue(key, value) {
+  if (key === 'connectivity') return CONNECTIVITY[value] ?? String(value);
+  if (key === 'noiseCancelling' && typeof value === 'boolean') return value ? 'Có' : 'Không';
+  return String(value);
+}
 
 /**
  * Bài viết mở dạng lớp phủ trên trang đang xem (feed, tìm kiếm, trang cá nhân…): trang nền giữ nguyên.
@@ -103,8 +153,8 @@ export default function PostDetail({ modal = false }) {
             <dt>Danh mục</dt><dd>{post.category.name}</dd>
             <dt>Thương hiệu</dt><dd>{post.brand.name}</dd>
             {post.model && <><dt>Model</dt><dd>{post.model.name}{post.model.releaseYear && ` (${post.model.releaseYear})`}</dd></>}
-            {Object.entries(post.specs || {}).filter(([, v]) => v !== null && v !== '').map(([k, v]) => (
-              <Fragment key={k}><dt>{SPEC_LABELS[k] || k}</dt><dd>{String(v)}</dd></Fragment>
+            {orderedSpecs(post.specs, post.category.slug).map(([k, v]) => (
+              <Fragment key={k}><dt>{labelFor(k, post.category.slug)}</dt><dd>{specValue(k, v)}</dd></Fragment>
             ))}
             {post.accessories && <><dt>Phụ kiện</dt><dd>{post.accessories}</dd></>}
           </dl>
@@ -129,7 +179,8 @@ export default function PostDetail({ modal = false }) {
             {post.status !== 'REMOVED' && (
               <>
                 <Link to={`/posts/${post.id}/edit`} className="btn secondary small">✎ Sửa</Link>
-                {['AVAILABLE', 'SOLD', 'HIDDEN'].filter((s) => s !== post.status).map((s) => (
+                {post.status !== 'SOLD' && <MarkSold postId={post.id} act={act} />}
+                {['AVAILABLE', 'HIDDEN'].filter((s) => s !== post.status).map((s) => (
                   <button key={s} className="secondary small" onClick={() => act(() => api.patch(`/posts/${post.id}/status`, { status: s }),
                     'Đã đổi trạng thái')}>→ {POST_STATUS[s]}</button>
                 ))}

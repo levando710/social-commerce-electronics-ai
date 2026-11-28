@@ -74,9 +74,9 @@ public class CatalogService {
                     ? "SELECT id, name, logo_url FROM brands WHERE is_active ORDER BY lower(name)"
                     : """
                     SELECT b.id, b.name, b.logo_url FROM brands b
-                    WHERE b.is_active AND EXISTS (SELECT 1 FROM product_models m
-                      WHERE m.brand_id = b.id AND m.category_id = :cat AND m.is_active)
-                    ORDER BY lower(b.name)""";
+                    WHERE b.is_active AND (b.name = 'Khác' OR EXISTS (SELECT 1 FROM product_models m
+                      WHERE m.brand_id = b.id AND m.category_id = :cat AND m.is_active))
+                    ORDER BY b.name = 'Khác', lower(b.name)""";
             return List.copyOf(jdbc.query(sql, new MapSqlParameterSource("cat", categoryId),
                     (rs, i) -> new CatalogDtos.BrandItem(rs.getLong("id"), rs.getString("name"),
                             rs.getString("logo_url"))));

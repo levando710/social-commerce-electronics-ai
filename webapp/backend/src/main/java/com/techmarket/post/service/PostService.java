@@ -55,6 +55,7 @@ public class PostService {
     private final AppMetrics metrics;
     private final JsonUtil json;
     private final TimeProvider time;
+    private final PostSaleService sales;
 
     /** POST-01. */
     @RateLimited(action = "post-create")
@@ -126,14 +127,22 @@ public class PostService {
     /** POST-05: AVAILABLE / SOLD / HIDDEN; REMOVED gửi lên → 400. */
     @RateLimited(action = "post-update")
     @Transactional
-    public PostDtos.StatusResult changeStatus(long userId, long postId, PostStatus status) {
+    public PostDtos.StatusResult changeStatus(long userId, long postId, PostStatus status, Long buyerId) {
         if (status == PostStatus.REMOVED) {
             throw BusinessException.validation("status", "Trạng thái phải là AVAILABLE, SOLD hoặc HIDDEN");
         }
         Post post = requireOwnedEditable(userId, postId);
         post.setStatus(status);
+        sales.apply(postId, status, buyerId);
         events.publishEvent(new PostChangedEvent(postId, PostChangedEvent.Type.STATUS_CHANGED));
         return new PostDtos.StatusResult(postId, status);
+    }
+
+    /** Những người chủ bài có thể chọn làm người mua. */
+    @Transactional(readOnly = true)
+    public List<PostDtos.BuyerCandidate> buyerCandidates(long userId, long postId) {
+        requireOwnedEditable(userId, postId);
+        return sales.candidates(postId);
     }
 
     /** POST-06: chủ bài hoặc Admin; Admin xóa bài người khác → audit POST_DELETED. */
@@ -170,6 +179,9 @@ public class PostService {
         PostDtos.PostDetail d = detail(postId, v);
         if (!d.isOwner()) {
             postRepository.incrementViewCount(postId);
+            if (user != null) {
+                events.publishEvent(new PostInteractionEvent(user.id(), postId, PostInteractionEvent.Type.VIEW));
+            }
         }
         return d;
     }

@@ -211,12 +211,20 @@ public class PostQueryService {
 
     /** Bước (b): nạp PostSummary cho các id, giữ nguyên thứ tự. Một truy vấn. */
     public List<PostDtos.PostSummary> summaries(List<Long> ids, ViewerContext v) {
+        return loadSummaries(ids, new MapSqlParameterSource("vId", v.viewerId()), "");
+    }
+
+    /** Kiểm tra quyền xem và nạp các bài AVAILABLE trong cùng một truy vấn. */
+    public List<PostDtos.PostSummary> visibleAvailableSummaries(List<Long> ids, ViewerContext v) {
+        return loadSummaries(ids, visibility.params(v),
+                " AND p.status = 'AVAILABLE' AND " + visibility.predicate(v, ViewMode.NORMAL));
+    }
+
+    private List<PostDtos.PostSummary> loadSummaries(List<Long> ids, MapSqlParameterSource p, String extraWhere) {
         if (ids.isEmpty()) {
             return List.of();
         }
-        MapSqlParameterSource p = new MapSqlParameterSource()
-                .addValue("ids", SqlArrays.bigint(ids), SqlArrays.arrayType())
-                .addValue("vId", v.viewerId());
+        p.addValue("ids", SqlArrays.bigint(ids), SqlArrays.arrayType());
         Map<Long, PostDtos.PostSummary> byId = new HashMap<>();
         jdbc.query("SELECT p.id, p.title, p.price, p.condition, p.location, p.status, p.visibility,"
                 + " p.comment_count, p.created_at, g.id AS g_id, g.name AS g_name, g.cover_url AS g_cover, "
@@ -227,8 +235,7 @@ public class PostQueryService {
                         ORDER BY pi.sort_order LIMIT 5) AS img_thumbs
                 , (SELECT count(*) FROM post_images pi WHERE pi.post_id = p.id) AS img_count
                 , EXISTS (SELECT 1 FROM saved_posts s WHERE s.user_id = :vId AND s.post_id = p.id) AS saved
-                FROM posts p JOIN users u ON u.id = p.author_id LEFT JOIN groups g ON g.id = p.group_id
-                WHERE p.id = ANY(:ids)""", p, rs -> {
+                """ + PostVisibilityService.FROM + "WHERE p.id = ANY(:ids)" + extraWhere, p, rs -> {
             long gid = rs.getLong("g_id");
             PostDtos.GroupRef group = rs.wasNull() ? null : new PostDtos.GroupRef(gid, rs.getString("g_name"),
                     rs.getString("g_cover"));

@@ -18,6 +18,7 @@ import com.techmarket.notification.event.NotificationEvent;
 import com.techmarket.notification.event.NotificationType;
 import com.techmarket.post.entity.Post;
 import com.techmarket.post.repository.PostRepository;
+import com.techmarket.post.service.PostInteractionEvent;
 import com.techmarket.post.service.PostService;
 import com.techmarket.post.service.ViewerContext;
 import com.techmarket.social.service.BlockService;
@@ -110,6 +111,7 @@ public class CommentService {
         c.setUpdatedAt(now);
         c = repository.save(c);
         postRepository.addCommentCount(postId, 1);
+        events.publishEvent(new PostInteractionEvent(userId, postId, PostInteractionEvent.Type.COMMENT));
 
         Map<String, Object> data = new HashMap<>();
         data.put("postTitle", post.getTitle());

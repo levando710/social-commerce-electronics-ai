@@ -12,6 +12,7 @@ import com.techmarket.messaging.dto.MessagingDtos;
 import com.techmarket.messaging.repository.MessageRepository;
 import com.techmarket.messaging.repository.MessageRepository.MessageRow;
 import com.techmarket.post.dto.PostDtos;
+import com.techmarket.post.service.PostInteractionEvent;
 import com.techmarket.post.service.PostQueryService;
 import com.techmarket.post.service.PostService;
 import com.techmarket.post.service.ViewerContextFactory;
@@ -90,10 +91,20 @@ public class MessagingService {
             if (!sameLink) {
                 Conv c = new Conv(convId, Math.min(me, other), Math.max(me, other));
                 insertAndPublish(me, c, "POST_LINK", null, null, req.postId(), null, null, "rest");
+                // Asking the seller about their post is a strong sign of interest in it.
+                if (isAuthor(other, req.postId())) {
+                    events.publishEvent(new PostInteractionEvent(me, req.postId(), PostInteractionEvent.Type.MESSAGE));
+                }
             }
         }
         return new MessagingDtos.ConversationRef(convId, userSummary(other), ((Timestamp) conv.get("created_at"))
                 .toInstant());
+    }
+
+    private boolean isAuthor(long userId, long postId) {
+        return Boolean.TRUE.equals(jdbc.queryForObject(
+                "SELECT EXISTS (SELECT 1 FROM posts WHERE id = :post AND author_id = :author)",
+                new MapSqlParameterSource("post", postId).addValue("author", userId), Boolean.class));
     }
 
     /** MSG-02. Một truy vấn gộp (LATERAL) — không N+1. */

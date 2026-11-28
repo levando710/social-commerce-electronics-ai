@@ -1,0 +1,32 @@
+# Tạo bài đăng minh hoạ
+
+Chuẩn bị metadata Amazon Reviews 2023 dạng JSONL hoặc JSONL.GZ trên máy. Nên dùng
+các tệp thuộc nhóm Electronics và Cell Phones and Accessories.
+
+```powershell
+python scripts/seed_demo_listings.py --metadata meta_Electronics.jsonl.gz meta_Cell_Phones_and_Accessories.jsonl.gz --dry-run
+python scripts/seed_demo_listings.py --metadata meta_Electronics.jsonl.gz meta_Cell_Phones_and_Accessories.jsonl.gz
+```
+
+Bật backend với hồ sơ `demo` để dùng tài khoản mặc định `an.nguyen@demo.local`.
+Có thể đổi tài khoản qua `--email` và `--password`. Địa chỉ mặc định là
+`http://localhost:8080`. Dùng `--base-url` để đổi cổng trên localhost hoặc 127.0.0.1.
+
+Dùng `--seed` để lặp lại mẫu với cùng tệp và cùng danh mục thương hiệu.
+`--per-group` mặc định là 25, `--vnd-rate` mặc định là 25000 VND/USD.
+`--dry-run` in mẫu dựa trên danh mục thương hiệu mặc định và chạy hoàn toàn cục bộ.
+Khi đăng thật, script dùng thương hiệu đang hoạt động trên backend, bỏ qua mục
+thiếu thương hiệu phù hợp hoặc trùng tiêu đề với bài hiện có của tài khoản.
+Một lượt đăng đầy đủ có thể mất nhiều thời gian vì script chờ theo phản hồi
+`Retry-After` của backend.
+
+## Bổ sung thông số cho bài minh hoạ
+
+`enrich_demo_specs.py` đọc tiêu đề các bài minh hoạ và thêm CPU, card đồ họa, hệ điều hành, độ phân giải, camera, pin…
+khi tiêu đề ghi rõ đúng một giá trị. Không ghi đè thông số đã có. Chạy thử trước bằng `--dry-run`; mỗi tài khoản đã
+đăng bài là một tham số `--email`.
+
+```powershell
+python scripts/enrich_demo_specs.py --dry-run --email an.nguyen@demo.local --email binh.tran@demo.local
+```
+

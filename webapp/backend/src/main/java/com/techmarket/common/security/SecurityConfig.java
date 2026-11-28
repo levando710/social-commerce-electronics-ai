@@ -4,6 +4,7 @@ import com.techmarket.common.config.AppProperties;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.ratelimit.RateLimitService;
 import com.techmarket.common.web.ClientInfo;
+import jakarta.servlet.DispatcherType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -75,6 +76,8 @@ public class SecurityConfig {
                         .requestMatchers(managementPortMatcher(managementPort, serverPort)).permitAll()
                         .requestMatchers("/actuator/**").hasRole("ADMIN")
                         .requestMatchers(API + "/admin/**").hasRole("ADMIN")
+                        .requestMatchers(request -> request.getDispatcherType() == DispatcherType.ASYNC
+                                && (request.getContextPath() + API + "/ai/chat").equals(request.getRequestURI())).permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(jwtFilter, RateLimitFilter.class);

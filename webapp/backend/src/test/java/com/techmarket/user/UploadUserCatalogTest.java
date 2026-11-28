@@ -198,9 +198,11 @@ class UploadUserCatalogTest extends IntegrationTest {
                 .andExpect(jsonPath("$.data[?(@.slug == 'dien-thoai')]").exists());
         mvc.perform(get("/api/v1/brands").param("categoryId", String.valueOf(categoryId("laptop"))))
                 .andExpect(jsonPath("$.data[?(@.name == 'Dell')]").exists())
+                .andExpect(jsonPath("$.data[?(@.name == 'Acer')]").exists())
+                .andExpect(jsonPath("$.data[?(@.name == 'Khác')]").exists())
                 .andExpect(jsonPath("$.data[?(@.name == 'Samsung')]").doesNotExist());
         mvc.perform(get("/api/v1/models").param("brandId", String.valueOf(brandId("Apple"))).param("q", "iphone"))
-                .andExpect(jsonPath("$.data.length()").value(2))
+                .andExpect(jsonPath("$.data.length()").value(5))
                 .andExpect(jsonPath("$.data[0].releaseYear").isNumber());
     }
 

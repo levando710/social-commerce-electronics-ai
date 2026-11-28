@@ -7,6 +7,7 @@ import com.techmarket.user.entity.UserStatus;
 import com.techmarket.user.repository.UserLockHistoryRepository;
 import com.techmarket.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +24,7 @@ public class UserLockService {
     private final UserLockHistoryRepository historyRepository;
     private final UserStatusCache statusCache;
     private final TimeProvider time;
+    private final ApplicationEventPublisher events;
 
     /**
      * LOCKED có locked_until đã qua → ACTIVE, ghi history AUTO_EXPIRE (không ghi audit).
@@ -45,6 +47,7 @@ public class UserLockService {
         h.setCreatedAt(now);
         historyRepository.save(h);
         statusCache.evict(user.getId());
+        events.publishEvent(new UserPostAccessChangedEvent(user.getId()));
         return true;
     }
 

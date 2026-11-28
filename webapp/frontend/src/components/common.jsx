@@ -176,7 +176,8 @@ export function LoadMore({ list }) {
   const sentinel = useRef(null);
   const loadRef = useRef(list.loadMore);
   loadRef.current = list.loadMore;
-  const canLoad = list.hasMore && !list.loading && !list.error;
+  // The first page is loaded by useCursorList itself; loading it here as well would list the same posts twice.
+  const canLoad = list.items.length > 0 && list.hasMore && !list.loading && !list.error;
 
   useEffect(() => {
     if (!canLoad || !sentinel.current) return undefined;

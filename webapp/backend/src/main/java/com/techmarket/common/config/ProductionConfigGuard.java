@@ -44,6 +44,10 @@ public class ProductionConfigGuard implements InitializingBean {
         if (!p.cookie().secure()) {
             out.add("COOKIE_SECURE phải bật (true) khi chạy prod");
         }
+        String aiToken = p.ai().token();
+        if (aiToken != null && (aiToken.contains(DEV_MARKER) || "local-dev-token".equals(aiToken))) {
+            out.add("AI_SERVICE_TOKEN đang là giá trị mặc định dev");
+        }
         return out;
     }
 }

@@ -18,6 +18,7 @@ export function MainNav({ showGroups = false }) {
       {user && <NavLink to={`/users/${user.id}`} className={itemClass}><Avatar user={user} />{user.fullName}</NavLink>}
       <NavLink to="/" end className={itemClass}><span className="icon">⌂</span>Trang chủ</NavLink>
       <NavLink to="/search" className={itemClass}><span className="icon">🔍</span>Tìm & lọc bài đăng</NavLink>
+      <NavLink to="/assistant" className={itemClass}><span className="icon" aria-hidden="true">✦</span>Trợ lý mua sắm</NavLink>
       <NavLink to="/groups" className={itemClass}><span className="icon">👥</span>Nhóm</NavLink>
       {user && (
         <>

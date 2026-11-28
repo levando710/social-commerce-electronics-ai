@@ -175,6 +175,44 @@ class PostIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void buyerIsOptionalAndOnlySomeoneWhoAskedAboutThePost() throws Exception {
+        TestUser seller = createUser("sale-s");
+        TestUser buyer = createUser("sale-b");
+        TestUser stranger = createUser("sale-x");
+        long id = createPost(seller);
+        String candidates = "/api/v1/posts/" + id + "/buyer-candidates";
+        String status = "/api/v1/posts/" + id + "/status";
+
+        mvc.perform(authed(postJson("/api/v1/conversations", Map.of("userId", seller.id(), "postId", id)), buyer))
+                .andExpect(status().isOk());
+        mvc.perform(getAs(candidates, seller)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(1))
+                .andExpect(jsonPath("$.data[0].id").value(buyer.id()));
+        mvc.perform(getAs(candidates, buyer)).andExpect(status().isForbidden());
+
+        mvc.perform(authed(patchJson(status, Map.of("status", "SOLD", "buyerId", stranger.id())), seller))
+                .andExpect(status().isBadRequest());
+        assertThat(sales(id)).isZero();
+        assertThat(jdbc.queryForObject("SELECT status FROM posts WHERE id = ?", String.class, id))
+                .isEqualTo("AVAILABLE");
+        mvc.perform(authed(patchJson(status, Map.of("status", "HIDDEN", "buyerId", buyer.id())), seller))
+                .andExpect(status().isBadRequest());
+
+        mvc.perform(authed(patchJson(status, Map.of("status", "SOLD", "buyerId", buyer.id())), seller))
+                .andExpect(status().isOk());
+        assertThat(jdbc.queryForObject("SELECT buyer_id FROM post_sales WHERE post_id = ?", Long.class, id))
+                .isEqualTo(buyer.id());
+        mvc.perform(authed(patchJson(status, Map.of("status", "AVAILABLE")), seller)).andExpect(status().isOk());
+        assertThat(sales(id)).isZero();
+        mvc.perform(authed(patchJson(status, Map.of("status", "SOLD")), seller)).andExpect(status().isOk());
+        assertThat(sales(id)).isZero();
+    }
+
+    private int sales(long postId) {
+        return jdbc.queryForObject("SELECT count(*) FROM post_sales WHERE post_id = ?", Integer.class, postId);
+    }
+
+    @Test
     void visibilityMatrix_privateGroup() throws Exception {
         TestUser owner = createUser("pg-o");
         TestUser member = createUser("pg-m");

@@ -7,11 +7,13 @@ nhắn tin realtime, thông báo và trang quản trị.
 |---|---|
 | [backend/](backend/) | Java 21, Spring Boot 3.5, PostgreSQL 16, Flyway, JWT, STOMP WebSocket — xem [backend/README.md](backend/README.md) |
 | [frontend/](frontend/) | React 18 + Vite, giao diện đơn sắc kiểu mạng xã hội |
+| [ai-service/](ai-service/) | FastAPI: tìm kiếm có kiểm ràng buộc, trợ lý hội thoại, gợi ý bài đăng, gợi ý giá |
+| [scripts/](scripts/) | Tạo bài đăng minh họa |
 
 ## Chạy nhanh
 
 ```bash
-# backend + PostgreSQL + Mailpit (Docker)
+# backend + dịch vụ AI + PostgreSQL + Mailpit (Docker)
 cd backend && docker compose up -d --build
 
 # frontend (http://localhost:3000, proxy /api, /files, /ws → 8080)

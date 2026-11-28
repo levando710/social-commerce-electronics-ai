@@ -5,9 +5,11 @@ import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.post.repository.PostRepository;
+import com.techmarket.post.service.PostInteractionEvent;
 import com.techmarket.post.service.PostService;
 import com.techmarket.post.service.ViewerContext;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -22,6 +24,7 @@ public class SavedPostService {
     private final PostService postService;
     private final PostRepository postRepository;
     private final TimeProvider time;
+    private final ApplicationEventPublisher events;
 
     @Transactional
     public void save(ViewerContext v, long postId) {
@@ -35,6 +38,7 @@ public class SavedPostService {
             throw new BusinessException(ErrorCode.ALREADY_SAVED);
         }
         postRepository.addSaveCount(postId, 1);
+        events.publishEvent(new PostInteractionEvent(v.viewerId(), postId, PostInteractionEvent.Type.SAVE));
     }
 
     /** Idempotent; có xóa thì giảm save_count. */
@@ -44,6 +48,7 @@ public class SavedPostService {
                 new MapSqlParameterSource("u", userId).addValue("p", postId));
         if (n > 0) {
             postRepository.addSaveCount(postId, -1);
+            events.publishEvent(new PostInteractionEvent(userId, postId, PostInteractionEvent.Type.UNSAVE));
         }
     }
 }

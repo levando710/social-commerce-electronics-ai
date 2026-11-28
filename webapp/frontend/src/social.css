@@ -42,6 +42,16 @@ body { background: var(--c-100); }
   .fb-tabs a { min-width: 56px; }
   .fb-tabs a .label { display: none; }
 }
+@media (max-width: 760px) {
+  .fb-top-inner { grid-template-columns: minmax(0, 1fr) auto; height: auto; padding: 6px 10px 0; gap: 4px; }
+  .fb-left form { min-width: 0; }
+  .fb-search { width: 100%; }
+  .fb-right { gap: 4px; }
+  .fb-right .fb-circle, .fb-right .fb-circle .avatar { width: 32px; height: 32px; }
+  .fb-tabs { grid-column: 1 / -1; grid-row: 2; height: 48px; }
+  .fb-tabs a { flex: 1; min-width: 0; padding: 0 4px; text-align: center; }
+  .fb-tabs a .label { display: block; line-height: 1.1; }
+}
 
 /* ----- Trang ----- */
 .fb-page { max-width: 1320px; margin: 0 auto; padding: 16px; }

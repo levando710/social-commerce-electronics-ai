@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { ErrorBox, Field, Pager, useLoad } from '../components/common.jsx';
 import { PostFeed } from '../components/FeedPost.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import { CONDITIONS } from '../utils.js';
 
 /** POST-08 — tìm kiếm bài đăng: bộ lọc bên trái, kết quả là bảng tin đã lọc (cùng dạng post, không lưới). */
@@ -39,6 +40,15 @@ export default function Search() {
   };
 
   const flatCats = (categories.data || []).flatMap((c) => [c, ...c.children.map((ch) => ({ ...ch, name: '— ' + ch.name }))]);
+  // Báo cho phần gợi ý biết người dùng đang tìm gì. Lỗi ở đây không ảnh hưởng tới việc tìm kiếm.
+  const { user } = useAuth();
+  const q = get('q');
+  const categorySlug = flatCats.find((c) => String(c.id) === get('categoryId'))?.slug;
+  useEffect(() => {
+    if (!user || (!q && !categorySlug)) return;
+    api.post('/ai/searches', { query: q.slice(0, 200), categorySlug: categorySlug || null }).catch(() => {});
+  }, [user?.id, q, categorySlug]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const toggleCond = (k) => setForm((f) => ({
     ...f, condition: f.condition?.includes(k) ? f.condition.filter((x) => x !== k) : [...(f.condition || []), k],
   }));

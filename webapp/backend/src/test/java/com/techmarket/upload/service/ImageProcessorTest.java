@@ -18,7 +18,7 @@ class ImageProcessorTest {
     private final ImageProcessor processor = new ImageProcessor(new AppProperties(null, null, null, null,
             new AppProperties.Upload(DataSize.ofMegabytes(5), List.of("image/jpeg", "image/png", "image/webp"),
                     "http://localhost/files", "./uploads", 40_000_000L, 2048, 400, 0.85),
-            null, null, "Asia/Ho_Chi_Minh", null, null, null, null));
+            null, null, "Asia/Ho_Chi_Minh", null, null, null, null, null));
 
     @Test
     void detectsTypeByMagicBytes() {
