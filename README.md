@@ -7,7 +7,24 @@
 - **Học tương phản đồ thị (GCL)** để tăng độ bền khi thiếu tương tác.
 - **Co-Guiding:** cơ chế để kết quả truy hồi và gợi ý hướng dẫn lẫn nhau, cùng các biến thể học kết hợp.
 
-Ngoài ra có một mô-đun định giá tin đăng điện thoại (CatBoost, khoảng giá và độ tin cậy) tách riêng trong `pricing/`.
+Ngoài ra có một mô-đun định giá tin đăng (CatBoost, khoảng giá và độ tin cậy) tách riêng trong `pricing/`, và một nền tảng mạng xã hội thương mại chạy được trong [`webapp/`](webapp/README.md) tích hợp tìm kiếm, trợ lý, gợi ý và gợi ý giá.
+
+## Nền tảng web
+
+```powershell
+cd webapp/backend
+$env:SPRING_PROFILES_ACTIVE = 'dev,demo'
+docker compose up -d --build
+cd ../frontend
+npm install
+npm run dev      # http://localhost:3000
+```
+
+Cần Docker và Node.js. Lần đóng gói đầu tải các bộ mã hóa nên lâu. Phần nền mạng xã hội phát triển từ TechMarket (xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); chi tiết tích hợp ở [webapp/docs/AI_INTEGRATION.md](webapp/docs/AI_INTEGRATION.md).
+
+## Thí nghiệm theo ba nhóm hàng
+
+Điện thoại, laptop và tai nghe: truy hồi có kiểm ràng buộc (C1, C2) và gợi ý (C3, C5). Giao thức ghi trước nằm ở `config/experiments/`; cách chạy lại ở [mục 3.0 của REPRODUCIBILITY](docs/REPRODUCIBILITY.md). Theo tiêu chí đặt trước, C1 đạt so với BM25 và truy hồi lai không kiểm; C2, C3 và C5 không đạt.
 
 Kết quả, phương pháp và phân tích giới hạn được trình bày trong [báo cáo](docs/reports/BAO_CAO_NGHIEN_CUU_GNN_GCL_MULTIMODAL_RAG.md) (chương 1–2); đề cương ở [docs/requirements](docs/requirements/De_cuong_Mang_xa_hoi_thuong_mai_do_dien_tu.md).
 
@@ -40,7 +57,8 @@ DATN/
 │   ├── docs/                   # Mô tả phương pháp, hình gốc (SVG, draw.io), tài liệu tham khảo
 │   ├── data/fixtures/          # Tập nhỏ phục vụ kiểm thử
 │   └── requirements/
-├── pricing/                    # Mô-đun định giá điện thoại
+├── pricing/                    # Mô-đun định giá
+├── webapp/                     # Nền tảng web: backend, frontend, dịch vụ AI
 ├── tools/, tests/              # Kiểm tra cấu trúc và số liệu báo cáo
 ├── config/                     # Đăng ký module và ánh xạ đường dẫn
 └── requirements/               # Nhóm cài đặt chung

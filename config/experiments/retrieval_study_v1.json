@@ -1,0 +1,113 @@
+{
+  "name": "retrieval_study_v1",
+  "status": "frozen on 2026-11-27, after a code-model review and a 12-query format pilot that is not part of the study, before any study query was generated and before any system was evaluated",
+  "proposals": ["C1_soft_constraint_scoring", "C2_query_adaptive_fusion"],
+  "claim_scope": "synthetic known-item retrieval on a static public catalog",
+  "catalog": {
+    "items": "all items of product_groups_v1 labelled phone, laptop or headphones by Amazon category path",
+    "expected_counts": {"phone": 980, "laptop": 2587, "headphones": 5289},
+    "search_space": "one catalog holding the three groups together",
+    "text": "title, store/brand, features, description and an allow-list of detail fields; no reviews, no ratings",
+    "image": "the main-view CLIP vector already in group_features_v1",
+    "families": "items sharing a case-normalised title or a main-image URL are one family"
+  },
+  "queries": {
+    "language": "English (the catalog is English)",
+    "secondary_language": "a Vietnamese rewrite of every test query, reported separately, never used for any choice",
+    "per_group": {"train": 160, "validation": 100, "test": 260},
+    "types": {
+      "specification": "states numbers with units or explicit capabilities",
+      "appearance": "states colour or visible form",
+      "brand": "names the brand or product line",
+      "need": "describes a use or need without brand or numbers"
+    },
+    "type_share": "exactly one quarter of every group and part",
+    "targets": "one catalog item per query; at most one target per family across all parts; seed 20261127",
+    "eligibility": {
+      "all": "has an image and at least two usable attributes",
+      "usable_attributes": {
+        "common": ["brand", "color", "price"],
+        "phone": ["storage_gb", "ram_gb", "screen_inch"],
+        "laptop": ["storage_gb", "ram_gb", "screen_inch"],
+        "headphones": ["connectivity", "noise_cancelling", "form_factor"]
+      },
+      "extraction": "prepare_search_catalog.py; a phone RAM above 16 GB is treated as mistyped and unknown; noise_cancelling is true only when the title or features state it and is otherwise unknown",
+      "missing": "an attribute that is absent, or that two fields state differently, is unknown and is never guessed",
+      "type_specific": {"specification": "at least one numeric or capability attribute", "appearance": "a colour or form factor", "brand": "a brand", "need": "at least one usable feature phrase"}
+    },
+    "generator": "a large language model through the Codex command line; model, reasoning effort, prompt and raw output are stored",
+    "generator_input": "a fact card with the group, the required attributes and at most three short feature phrases that contain no digit and no brand; never the title, model number, identifier or description",
+    "constraints_requested": "0-3 attributes of the target per query (need queries may have none); stored as diagnostics only",
+    "leakage_checks": "reject a query sharing 5 or more consecutive words with any indexed text of the target, or containing a model number or identifier; at most two regenerations, then the next eligible family replaces the target; every rejection is logged by type",
+    "provenance_statement": "synthetic queries written by a language model, not queries from real users"
+  },
+  "judging": {
+    "judges": "one language model now, stated as a single model judge; a second judge from another provider is added when an API key exists and is reported separately without replacing the first",
+    "step_1": "from the query text alone, list its explicit requirements; this list is fixed before any listing is shown and is the requirement set used by every metric",
+    "step_2": "for a pooled (query, listing) pair, label each requirement satisfied, violated or unknown from the full listing text, and relevance 0, 1 or 2",
+    "blindness": "judges never see the target, the generator's attributes, the guard's attribute table or parser, or which system returned the listing; pairs are shuffled",
+    "validation_pool": "100 validation queries with at least one explicit requirement (stratified by group); union of the top 10 of every C1 candidate setting and C1 baseline",
+    "test_pool_c1": "200 test queries with at least one explicit requirement, chosen at random by group before any system runs; union of the top 10 of the chosen C1 setting, tuned BM25, the unguarded hybrid and both hard filters",
+    "test_pool_c2": "120 test queries stratified by group and type, including queries without requirements; union of the top 10 of C2 and its strongest baseline",
+    "deduplication": "one judgment per (query, listing)",
+    "budget": "a 10-query pilot measures time and tokens before the full pools are judged",
+    "human_audit": "two team members independently label the same blinded union of the tuned BM25, unguarded hybrid and C1 top 10 for at least 100 test queries; kappa is quadratic-weighted for relevance and unweighted for requirement status, between the two people and between each person and the model judge; disagreements are discussed and the agreed label is reported beside the model result. These labels are never produced or filled in by a model."
+  },
+  "channels": {
+    "bm25": "k1 in {0.6, 0.9, 1.2, 1.5, 2.0}, b in {0.3, 0.5, 0.75, 0.9}: 20 settings",
+    "bm25f": "fields title, brand, attributes, body; 20 settings: the field weights (title, brand, attributes) in {(1,1,1), (2,1,1), (4,1,1), (2,2,2), (4,2,2)} with body 1, crossed with (k1, b) in {(0.9,0.5), (1.2,0.75), (1.5,0.75), (2.0,0.9)}",
+    "text_minilm": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "text_strong": "intfloat/multilingual-e5-base with its query and passage prefixes",
+    "image": "CLIP ViT-B/32 text query against the item image vector"
+  },
+  "fusion": {
+    "rrf_k0": 60,
+    "depth": 100,
+    "combinations": "the best bm25 or bm25f setting of each family, either text encoder, and image: 4 lexical-encoder combinations evaluated as hybrids",
+    "weight_grid": "each of the three channels in {0, 0.25, 0.5, 1, 2}; the all-zero vector is excluded and proportional vectors are counted once",
+    "ties": "higher score, then more channels containing the item, then item identifier",
+    "k0_sensitivity": "{10, 30, 60, 100} on validation, reported only"
+  },
+  "selection": "unless a proposal states its own rule: highest validation NDCG@10 of the target, ties by Recall@10, then the setting listed first; train queries only fit the C2 selector; test is run once with every locked system together",
+  "C1_soft_constraint_scoring": {
+    "base": "the fixed-weight hybrid with the highest validation NDCG@10",
+    "guard_input": "requirements parsed from the query by the system's own parser; attributes from structured catalog fields",
+    "score": "rrf / max_rrf + a * satisfied - b * unknown - c * violated; max_rrf is the score of an item ranked first by every channel with a positive weight; the counts are numbers of parsed requirements",
+    "grid": {"a": [0.05, 0.2], "b": [0.025, 0.1], "c": [0.2, 0.8], "constraint": "b < c", "fallback": "the unguarded base"},
+    "selection_rule": "among settings whose validation Recall@10 is at least the unguarded base minus 0.03, the highest judged primary metric on the validation pool, ties by NDCG@10; if no setting passes, the unguarded base is selected and C1 is reported as not achieved",
+    "baselines": ["tuned bm25", "unguarded base", "hard filter dropping violated items", "hard filter dropping violated and unknown items"],
+    "primary_metric": "judged queries: number of the 10 result slots holding a listing judged to satisfy every explicit requirement, divided by 10; an empty slot counts as not satisfied",
+    "item_state": "violated if any requirement is violated; otherwise unknown if any is unknown; otherwise satisfied",
+    "safety_gate": "non-inferiority of Recall@10 on all test queries: the lower end of the paired 95% bootstrap interval of (C1 - unguarded base) is above -0.03; otherwise the gate is reported as failed or inconclusive",
+    "margin_reason": "0.03 is less than half of the 0.079 recall loss of the hard guard in the previous report",
+    "success": "the primary metric is higher than both tuned BM25 and the unguarded base after Holm adjustment, and the safety gate passes; a claim over the strongest baseline also requires beating whichever baseline passing the same recall rule had the highest judged validation value",
+    "secondary": ["violated, unknown and empty shares of the top 10", "per-requirement shares", "NDCG@10", "rule-based shares (diagnostic only: they use the guard's own table)"],
+    "ablation": "at the chosen setting: set b = 0, set c = 0, set a = 0, one at a time and together in pairs; plus the generator's attributes in place of parsed requirements (parser upper bound)"
+  },
+  "C2_query_adaptive_fusion": {
+    "channels": "the three channels of the best fixed-weight hybrid, with the same candidates, depth and tie rules",
+    "features": ["has a number with a unit", "has an appearance word", "has a known brand", "number of words", "names the product group"],
+    "selector": "per channel, a model predicts from the query features whether that channel ranks the target in its top 10 (train queries); query weight = start weight * (predicted probability / mean train probability) ** gamma; the start weight is the best fixed weight, or 0.25 when that is zero",
+    "models": {"logistic_regression_C": [0.1, 1, 10], "decision_tree_max_depth": [2, 3, 4]},
+    "gamma": [0.5, 1, 2],
+    "fallback": "the best fixed-weight hybrid, chosen if no selector beats it on validation",
+    "seeds": "five seeds (42-46); each fits the selector on an 80% sample of the train queries; one value per query is the mean over seeds; the seed standard deviation is reported",
+    "baselines": ["tuned bm25", "tuned bm25f", "each text encoder", "image", "equal-weight RRF", "fixed weights 1;1;0.5", "best fixed-weight hybrid"],
+    "strongest_baseline": "the baseline with the highest validation NDCG@10",
+    "primary_metric": "NDCG@10 of the target on all test queries",
+    "success": "higher than the strongest baseline after Holm adjustment, with a positive paired 95% interval",
+    "secondary": ["graded NDCG@10 on test_pool_c2 (gain 0, 1, 3 for labels 0, 1, 2; ideal ranking from the pooled labels of that query)", "Recall@10", "mean reciprocal rank"],
+    "ablation": ["drop one feature at a time", "constant selector without query features"],
+    "robustness": "50 test queries rewritten by team members in their own words, reported separately"
+  },
+  "statistics": {
+    "unit": "query",
+    "uncertainty": "paired bootstrap over queries (10000 resamples, 95% interval) and paired sign-flip permutation p-values (100000 flips)",
+    "effect_size": "mean paired difference and its standardised value, with the number of queries that differ",
+    "multiple_comparisons": "Holm over three primary comparisons: C1 vs tuned BM25, C1 vs unguarded base, C2 vs strongest baseline",
+    "power_note": "with 780 test queries and 10% discordant hit/miss pairs the paired 95% half-width for Recall@10 is about 0.022",
+    "deterministic": "C1 and every fixed system are deterministic and are reported as such instead of repeating seeds",
+    "slices": ["all", "phone", "laptop", "headphones", "each query type"]
+  },
+  "reporting": "results are reported whether or not a proposal succeeds"
+}

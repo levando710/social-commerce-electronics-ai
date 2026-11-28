@@ -4,7 +4,9 @@
 
 `rag/` nghiên cứu tư vấn hội thoại và gợi ý: chuẩn hóa catalog → embedding chữ/ảnh → đồ thị và chỉ mục → hiểu truy vấn → truy hồi/kiểm ràng buộc → Co-Guiding → câu trả lời và danh sách gợi ý. Lịch sử visitor được lưu riêng dữ liệu benchmark; người dùng công khai trong tập nghiên cứu không được gán thành người đang truy cập web.
 
-`pricing/` định giá tin điện thoại: chuẩn hóa mô tả → đặc trưng → mô hình dự báo giá/khoảng giá → độ tin cậy. Module có đường dẫn và môi trường riêng. Chưa có một hợp đồng API hợp nhất triển khai hai module thành dịch vụ web sản xuất.
+`pricing/` định giá tin điện thoại: chuẩn hóa mô tả → đặc trưng → mô hình dự báo giá/khoảng giá → độ tin cậy. Module có đường dẫn và môi trường riêng. 
+
+`webapp/` là nền tảng web: Spring Boot giữ nghiệp vụ và quyền xem, dịch vụ AI (FastAPI) lập chỉ mục bài đăng, truy hồi, kiểm ràng buộc, gợi ý, sinh câu trả lời và gợi ý giá; hợp đồng giữa hai phần ghi ở `webapp/docs/AI_INTEGRATION.md`. Đây là bản chạy thử trên một máy, chưa phải dịch vụ sản xuất.
 
 ## Tổ chức mã và tài sản
 

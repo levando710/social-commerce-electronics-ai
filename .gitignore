@@ -55,3 +55,9 @@ rag/docs/research_figures/chapter_preview/
 rag/exports/
 
 # Keep source, documentation, manifests and lightweight experiment reports.
+
+# Local Maven repository of the web platform
+/webapp/.m2/
+
+# Local knowledge graph; holds converted copies of private documents
+/graphify-out/

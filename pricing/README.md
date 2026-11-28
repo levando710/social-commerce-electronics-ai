@@ -27,6 +27,27 @@ powershell -NoProfile -File tools/Run-Pricing.ps1
 
 Môi trường thực nghiệm Windows/Python 3.10 được ghi trong `requirements/requirements-windows-lock.txt`; nhóm dependency tối thiểu ở `requirements/requirements.txt`. Các script so sánh và Optuna cần thêm `requirements/requirements-experiments.txt`.
 
+## Thu thập laptop và tai nghe
+
+```powershell
+.venvs/pricing/Scripts/python.exe -B pricing/src/run.py get_listings --dry-run
+.venvs/pricing/Scripts/python.exe -B pricing/src/run.py get_listings
+```
+
+Thu xoay vòng theo hãng/khu vực, lưu dần và chạy tiếp được. Tin bị đánh dấu vẫn nằm trong CSV thô; tập sạch cân bằng được xuất riêng. Chạy với `--help` để xem giới hạn số yêu cầu, thời gian và thư mục đầu ra. Các lệnh này không huấn luyện và không thay đổi dữ liệu điện thoại.
+
+## Định giá ba ngành hàng cho nền tảng web
+
+```powershell
+.venvs/pricing/Scripts/python.exe -B pricing/src/run.py clean_listings
+.venvs/pricing/Scripts/python.exe -B pricing/src/run.py train_listing_prices
+.venvs/pricing/Scripts/python.exe -B pricing/src/run.py train_listing_prices --export webapp/ai-service/price_model
+```
+
+Giao thức ghi trong `config/experiments/price_listing_v1.json`; kết quả ở `pricing/artifacts/price_listing_v1/` và không bị ghi đè (muốn chạy lại thì chọn `--output` khác). Huấn luyện mất khoảng một giờ trên CPU 4 luồng. Chỉ ngành đạt ngưỡng mới được xuất. Đặc trưng nằm ở `features/listing_features.py` (chỉ dùng thư viện chuẩn) và được chép nguyên sang dịch vụ AI.
+
+Dữ liệu lấy từ tin rao công khai của Chợ Tốt. `robots.txt` của trang ghi `ai-train=no`: không công bố, không đưa dữ liệu hay mô hình lên kho mã, và cần được trang cho phép trước khi dùng ngoài đồ án.
+
 ## Train và đánh giá
 
 ```powershell

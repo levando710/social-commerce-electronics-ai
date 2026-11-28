@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm tay truy hồi</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 16px; background: #f6f6f6; color: #222; }
+header { position: sticky; top: 0; background: #f6f6f6; padding: 8px 0; border-bottom: 1px solid #ccc; }
+button { margin: 2px; padding: 6px 10px; border: 1px solid #888; border-radius: 4px; background: #fff; cursor: pointer; }
+button.on { background: #1b5e9a; border-color: #1b5e9a; color: #fff; }
+.card { background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin: 12px 0; }
+.card.done { border-color: #2e7d32; border-width: 2px; }
+.requirement { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+.requirement span { min-width: 220px; font-weight: bold; }
+.text { white-space: pre-wrap; font-size: 14px; }
+.hint { color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div>Người chấm: <input id="name" placeholder="Họ tên"> <b id="progress"></b></div>
+  <div>
+    <button id="previous">Câu trước</button>
+    <button id="next">Câu sau</button>
+    <button id="unfinished">Đến câu chưa xong</button>
+    <button id="save">Tải file nhãn</button>
+    <label>Nạp lại file nhãn <input type="file" id="load" accept=".json"></label>
+  </div>
+</header>
+<details open>
+  <summary><b>Cách chấm (đọc trước khi bắt đầu)</b></summary>
+  <ul>
+    <li>Mỗi người chấm riêng, không trao đổi, không hỏi mô hình AI.</li>
+    <li>Chỉ dựa vào phần chữ của sản phẩm hiện trên trang này.</li>
+    <li>Từng yêu cầu: <b>Đạt</b> = phần chữ cho thấy đáp ứng; <b>Không đạt</b> = phần chữ cho thấy không đáp ứng;
+      <b>Không rõ</b> = phần chữ không nói tới. Giá không ghi thì là Không rõ.</li>
+    <li>Mức liên quan: <b>2</b> = người mua sẽ cân nhắc nghiêm túc; <b>1</b> = có liên quan nhưng thiếu điểm quan trọng;
+      <b>0</b> = không liên quan.</li>
+    <li>Nhãn tự lưu trong trình duyệt này. Thỉnh thoảng bấm "Tải file nhãn" để giữ bản sao.</li>
+  </ul>
+</details>
+<main id="main"></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent);
+const storeKey = 'audit-' + data.audit_id + '-' + data.mode;
+const names = { satisfied: 'Đạt', violated: 'Không đạt', unknown: 'Không rõ' };
+const key = (query, item) => query + '|' + item;
+let labels = {};
+let position = 0;
+try {
+  const kept = JSON.parse(localStorage.getItem(storeKey));
+  if (kept) { labels = kept.labels; document.getElementById('name').value = kept.labeler; }
+} catch (error) { /* the page works without browser storage */ }
+
+function entry(query, item) {
+  const id = key(query.query_id, item.item_id);
+  if (!labels[id]) {
+    const preset = item.preset || {};
+    labels[id] = {
+      states: query.requirements.map((_, i) => (preset.states ? preset.states[i] : null)),
+      relevance: preset.relevance ?? null
+    };
+  }
+  return labels[id];
+}
+const complete = (query, item) => {
+  const label = entry(query, item);
+  return label.relevance !== null && label.states.every(state => state !== null);
+};
+const queryDone = query => query.items.every(item => complete(query, item));
+
+function persist() {
+  try {
+    localStorage.setItem(storeKey, JSON.stringify({ labeler: document.getElementById('name').value, labels }));
+  } catch (error) { /* the page works without browser storage */ }
+}
+function add(parent, tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  parent.appendChild(node);
+  return node;
+}
+function choices(parent, options, current, pick) {
+  for (const [value, text] of options) {
+    const button = add(parent, 'button', text, current === value ? 'on' : '');
+    button.addEventListener('click', () => { pick(value); persist(); draw(); });
+  }
+}
+function progress() {
+  let done = 0, total = 0;
+  for (const query of data.queries) {
+    for (const item of query.items) { total += 1; if (complete(query, item)) done += 1; }
+  }
+  document.getElementById('progress').textContent =
+    ` Câu ${position + 1}/${data.queries.length} · đã chấm ${done}/${total} sản phẩm`;
+}
+function draw() {
+  const query = data.queries[position];
+  const main = document.getElementById('main');
+  main.textContent = '';
+  add(main, 'h2', query.query_vi || query.query);
+  add(main, 'div', 'Câu gốc: ' + query.query, 'hint');
+  query.items.forEach((item, number) => {
+    const label = entry(query, item);
+    const card = add(main, 'div', undefined, 'card' + (complete(query, item) ? ' done' : ''));
+    add(card, 'h3', `${number + 1}. ${item.listing.title}`);
+    const price = item.listing.price_us_dollars;
+    add(card, 'div', `Hãng: ${item.listing.brand || 'không ghi'} · Giá (USD): ${price === 'not stated' ? 'không ghi' : price}`);
+    const more = add(card, 'details');
+    more.open = true;
+    add(more, 'summary', 'Mô tả sản phẩm');
+    for (const field of ['features', 'description', 'details']) {
+      const value = item.listing[field];
+      const text = typeof value === 'string' ? value : Object.entries(value || {})
+        .map(([name, part]) => `${name}: ${typeof part === 'string' ? part : JSON.stringify(part)}`).join('\n');
+      if (text) add(more, 'p', text, 'text');
+    }
+    if (item.note) add(card, 'p', item.note, 'hint');
+    query.requirements.forEach((requirement, index) => {
+      const row = add(card, 'div', undefined, 'requirement');
+      add(row, 'span', requirement);
+      choices(row, Object.entries(names), label.states[index], value => { label.states[index] = value; });
+    });
+    const row = add(card, 'div', undefined, 'requirement');
+    add(row, 'span', 'Mức liên quan');
+    choices(row, [[2, '2'], [1, '1'], [0, '0']], label.relevance, value => { label.relevance = value; });
+  });
+  progress();
+}
+function go(to) {
+  position = Math.max(0, Math.min(data.queries.length - 1, to));
+  draw();
+  window.scrollTo(0, 0);
+}
+document.getElementById('previous').addEventListener('click', () => go(position - 1));
+document.getElementById('next').addEventListener('click', () => go(position + 1));
+document.getElementById('unfinished').addEventListener('click', () => {
+  const found = data.queries.findIndex(query => !queryDone(query));
+  if (found < 0) alert('Đã chấm xong tất cả. Hãy tải file nhãn.'); else go(found);
+});
+document.getElementById('name').addEventListener('input', persist);
+document.getElementById('save').addEventListener('click', () => {
+  const labeler = document.getElementById('name').value.trim();
+  if (!labeler) { alert('Hãy ghi họ tên người chấm trước.'); return; }
+  const rows = [];
+  for (const query of data.queries) {
+    for (const item of query.items) {
+      if (complete(query, item)) rows.push({ key: [query.query_id, item.item_id], ...entry(query, item) });
+    }
+  }
+  const content = JSON.stringify({ audit_id: data.audit_id, mode: data.mode, labeler, labels: rows });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+  link.download = `${data.mode}_${labeler.replace(/\s+/g, '_')}.json`;
+  link.click();
+});
+document.getElementById('load').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const saved = JSON.parse(await file.text());
+  if (saved.audit_id !== data.audit_id || saved.mode !== data.mode) { alert('File này thuộc phiếu chấm khác.'); return; }
+  document.getElementById('name').value = saved.labeler;
+  for (const row of saved.labels) labels[key(...row.key)] = { states: row.states, relevance: row.relevance };
+  persist();
+  draw();
+});
+draw();
+</script>
+</body>
+</html>

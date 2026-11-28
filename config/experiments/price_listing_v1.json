@@ -1,0 +1,29 @@
+{
+  "name": "price_listing_v1",
+  "written_before_training": "2026-11-28",
+  "label": "asking price of public sale listings, not confirmed transaction prices",
+  "data_source": "gateway.chotot.com public listings; www.chotot.com/robots.txt states Content-Signal ai-train=no",
+  "split": {"seed": 20261128, "train": 0.7, "validation": 0.15, "test": 0.15, "unit": "near-duplicate group"},
+  "selection": "lowest validation median APE among the baseline and the CatBoost candidates; test is read once",
+  "seeds": [1, 2, 3, 4, 5],
+  "iterations": 3000,
+  "learning_rate": 0.05,
+  "early_stopping": 100,
+  "title_tokens": 150,
+  "line_min_count": 5,
+  "range_quantiles": [0.2, 0.8],
+  "candidates": [
+    {"name": "fields_rmse_d6", "tokens": false, "loss": "RMSE", "depth": 6},
+    {"name": "fields_rmse_d8", "tokens": false, "loss": "RMSE", "depth": 8},
+    {"name": "fields_mae_d6", "tokens": false, "loss": "MAE", "depth": 6},
+    {"name": "fields_mae_d8", "tokens": false, "loss": "MAE", "depth": 8},
+    {"name": "title_rmse_d6", "tokens": true, "loss": "RMSE", "depth": 6},
+    {"name": "title_rmse_d8", "tokens": true, "loss": "RMSE", "depth": 8},
+    {"name": "title_mae_d6", "tokens": true, "loss": "MAE", "depth": 6},
+    {"name": "title_mae_d8", "tokens": true, "loss": "MAE", "depth": 8}
+  ],
+  "gate": {
+    "rule": "mean test median APE of the selected method is at most the limit and not worse than the baseline",
+    "max_median_ape": {"laptop": 0.25, "phone": 0.25, "headphones": 0.35}
+  }
+}

@@ -36,6 +36,52 @@ Tài liệu này liệt kê cách chạy lại từng thực nghiệm trong báo
 
 Tên lệnh được gọi qua `rag/src/run.py <tên>` (ví dụ `rag/src/run.py evaluate_vogue_retrieval --phase text`); `--help` liệt kê tham số. Danh sách lệnh đăng ký ở `config/python_modules.json`.
 
+### 3.0. Hai nghiên cứu theo ba nhóm hàng (điện thoại, laptop, tai nghe)
+
+Giao thức được ghi trước và đóng băng trong `config/experiments/`. Số liệu theo nhóm: [reports/thong_ke_ba_nhom.md](reports/thong_ke_ba_nhom.md).
+
+**Gợi ý (C3, C5), `group_study_v1.json`.** Cần GPU; đã chạy trên Kaggle T4 x2. Seed dò tham số 42, seed cuối 42–46. Dò tham số 84 lượt mất khoảng 4,6 giờ.
+
+| Bước | Lệnh |
+|---|---|
+| Metadata và split | `fetch_amazon_group_metadata`, `build_group_catalog`, `prepare_product_groups` |
+| Vector văn bản và ảnh | `package_kaggle_features`, rồi chạy notebook; kết quả đặt ở `rag/artifacts/cache/group_features_v1` |
+| Dò tham số trên validation | `package_kaggle_training --phases tune ...` |
+| Chạy cuối, chấm test một lần | `package_kaggle_training --phases reference final --previous <notebook dò tham số> ...` |
+| Cold-start (C3) | `package_kaggle_training --phases cold --previous <notebook cuối> ...` |
+| Phân tích | `analyze_group_study` |
+
+`package_kaggle_training` chỉ tạo thư mục tải lên; đẩy bằng `kaggle kernels push`. Dataset và notebook để riêng tư.
+
+**Truy hồi (C1, C2), `retrieval_study_v1.json`.** Chạy được trên CPU (mã hóa e5 mất vài giờ trên máy 4 luồng). `<codex>` là đường dẫn chương trình Codex dùng làm mô hình ngôn ngữ; truy vấn và nhãn là của mô hình, không phải của người.
+
+```text
+rag/src/run.py prepare_search_catalog
+rag/src/run.py generate_search_queries --codex <codex>
+rag/src/run.py translate_search_queries --codex <codex>
+rag/src/run.py evaluate_retrieval_study --stage encode
+rag/src/run.py judge_retrieval_study --stage requirements --codex <codex>
+rag/src/run.py evaluate_retrieval_study --stage tune
+rag/src/run.py judge_retrieval_study --stage validation --codex <codex>
+rag/src/run.py evaluate_retrieval_study --stage lock
+rag/src/run.py evaluate_retrieval_study --stage test        # chỉ chạy một lần
+rag/src/run.py judge_retrieval_study --stage test --codex <codex>
+rag/src/run.py evaluate_retrieval_study --stage analyse
+rag/src/run.py evaluate_retrieval_study --stage vietnamese  # báo cáo phụ
+```
+
+**Chấm tay bởi hai người.** Sau bước `test`:
+
+```text
+rag/src/run.py prepare_retrieval_audit
+rag/src/run.py score_retrieval_audit --first <file của người 1> --second <file của người 2>
+rag/src/run.py score_retrieval_audit --first <...> --second <...> --agreed <file thống nhất>
+```
+
+Lệnh đầu tạo `human_audit/labelling.html` trong thư mục kết quả: mỗi người mở bằng trình duyệt, chấm riêng rồi tải file nhãn. Trang không hiện hệ nào trả kết quả, thứ hạng hay nhãn của mô hình. Lệnh thứ hai tính kappa và tạo `resolve.html` gồm các cặp hai người chấm khác nhau. Nhãn chỉ do người điền.
+
+Mô hình mã hóa của hai nghiên cứu này ghi cùng revision trong mã nguồn và trong manifest của kết quả (`intfloat/multilingual-e5-base` revision `d128750597153bb5987e10b1c3493a34e5a4502a`).
+
 ### 3.1. Chuỗi Electronics
 
 ```powershell

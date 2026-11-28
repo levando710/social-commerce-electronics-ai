@@ -1,0 +1,71 @@
+{
+  "name": "group_study_v1",
+  "status": "written before any model was trained on this split; frozen before tuning started",
+  "timing_change": "batch size raised from 4096 to 8192 after a two-epoch timing run that reported no accuracy, to fit the weekly GPU quota",
+  "split": "product_groups_v1",
+  "features": "group_features_v1",
+  "groups": ["phone", "laptop", "headphones"],
+  "candidates": "full catalog; items the user already saw are removed",
+  "min_items_per_spec_value": 2,
+  "graph_note": "specification values carried by a single item are left out of the typed graphs (148,571 of 180,334 values); decided from the graph structure before any training",
+  "negatives": "uniform over items with a training interaction, excluding the user's own training items",
+  "learned_methods": ["lightgcn", "vbpr", "bm3", "graph_text_only", "graph_multimodal", "graph_multimodal_gcl", "graph_gated"],
+  "reference_methods": ["popularity", "content_profile", "content_profile_cold"],
+  "ablation_methods": {"graph_shared_gate": "graph_gated"},
+  "content_profile_text_weights": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "base": {"dim": 64, "layers": 2, "learning_rate": 0.001, "reg": 0.0001, "ssl_weight": 0.05, "batch_size": 8192},
+  "grid": [
+    {},
+    {"dim": 16},
+    {"dim": 32},
+    {"dim": 128},
+    {"learning_rate": 0.005},
+    {"learning_rate": 0.01},
+    {"reg": 0.00001},
+    {"reg": 0.001},
+    {"layers": 1},
+    {"layers": 3},
+    {"dim": 128, "learning_rate": 0.005},
+    {"dim": 16, "learning_rate": 0.005}
+  ],
+  "grid_without_layers": {
+    "methods": ["vbpr"],
+    "replace": [{"layers": 1}, {"layers": 3}],
+    "with": [{"dim": 32, "learning_rate": 0.005}, {"dim": 128, "reg": 0.001}]
+  },
+  "training": {"max_epochs": 200, "eval_every": 5, "patience": 5},
+  "tuning_seed": 42,
+  "selection": "highest validation NDCG@10 over all validation targets, ties by HR@10; test is not computed while tuning",
+  "final_seeds": [42, 43, 44, 45, 46],
+  "report": {
+    "slices": ["all", "phone", "laptop", "headphones", "three_groups", "warm", "cold"],
+    "metrics": ["hr@10", "ndcg@10", "hr@20", "ndcg@20"],
+    "uncertainty": "per-user values averaged over seeds; paired bootstrap over users, 10000 resamples, 95% interval; paired sign-flip permutation test for p-values, 100000 flips; paired effect size and number of users that differ",
+    "multiple_comparisons": "Holm correction across the primary comparisons below"
+  },
+  "primary_comparisons": {
+    "C3_cold_start": {
+      "metric": "hr@10",
+      "slice": "cold",
+      "base_model": "the learned method with the highest mean validation NDCG@10 over the final seeds",
+      "mapping": "ridge regression from normalised text and image vectors plus the image mask to the trained item vector and bias, fitted on items with a training interaction; predictions rescaled to the mean norm of those items times a scale",
+      "ridge_lambdas": [0.1, 1.0, 10.0, 100.0],
+      "scales": [0.5, 0.75, 1.0, 1.25, 1.5, 2.0],
+      "ablation": ["text and image", "text only", "image only"],
+      "baselines": ["content_profile_cold", "popularity"],
+      "baseline_note": "popularity cannot place a cold item in the top 10 (structural zero); content_profile_cold has its text weight chosen on validation cold HR@10",
+      "non_inferiority": "on test warm targets: the 2.5% bootstrap bound of mapped ndcg@10 - 0.95 * base ndcg@10 exceeds zero",
+      "selection": "on validation: highest cold hr@10 among settings whose warm ndcg@10 stays within 5% of the base model"
+    },
+    "C5_group_modality_gate": {
+      "metric": "ndcg@10",
+      "slice": ["phone", "laptop", "headphones"],
+      "model": "graph_gated: graph_multimodal with one text gate and one image gate per product group",
+      "baselines": ["graph_multimodal", "graph_text_only"],
+      "note": "a finding that images help in no group is a valid result",
+      "control": "graph_shared_gate (one gate for all items, setting of graph_gated): supplementary test of whether per-group gates add anything"
+    }
+  },
+  "scope": "transductive: items without training interactions are part of the catalog known during training; per-user chronological split without a global time cut",
+  "retrieval_proposals": "C1 (soft constraint scoring) and C2 (query-adaptive fusion) get their own protocol before their queries are generated"
+}

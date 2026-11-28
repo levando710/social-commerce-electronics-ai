@@ -13,6 +13,8 @@ tools/** text eol=lf
 tests/** text eol=lf
 requirements/** text eol=lf
 config/** text eol=lf
+# Registered protocols are checked by hash: keep their bytes.
+config/experiments/** -text
 
 # These files are covered by experiment/checkpoint hashes, including source snapshots.
 rag/** -text
