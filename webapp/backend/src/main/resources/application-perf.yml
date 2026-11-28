@@ -1,0 +1,8 @@
+# Profile sinh dữ liệu hiệu năng: SPRING_PROFILES_ACTIVE=dev,perf (chỉ chạy khi DB chưa có bài đăng)
+app:
+  rate-limit:
+    enabled: false
+
+logging:
+  level:
+    com.techmarket: INFO

@@ -1,0 +1,13 @@
+app:
+  cookie:
+    secure: false
+
+springdoc:
+  swagger-ui:
+    enabled: true
+  api-docs:
+    enabled: true
+
+logging:
+  level:
+    com.techmarket: DEBUG

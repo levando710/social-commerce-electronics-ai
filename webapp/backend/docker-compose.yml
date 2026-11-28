@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    command: ["postgres", "-c", "jit=off"]
+    environment:
+      POSTGRES_DB: techmarket
+      POSTGRES_USER: techmarket
+      POSTGRES_PASSWORD: techmarket
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U techmarket -d techmarket"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI xem email OTP
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      # thêm demo để sinh dữ liệu kiểm thử: SPRING_PROFILES_ACTIVE=dev,demo docker compose up -d --build app
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: jdbc:postgresql://postgres:5432/techmarket
+      DB_USERNAME: techmarket
+      DB_PASSWORD: techmarket
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-dev-only-secret-change-me-0123456789}
+      OTP_SECRET: ${OTP_SECRET:-dev-only-otp-secret-change-me}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@techmarket.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@12345}
+      UPLOAD_DIR: /app/uploads
+      UPLOAD_BASE_URL: http://localhost:8080/files
+      COOKIE_SECURE: "false"
+    ports:
+      - "8080:8080"
+      - "127.0.0.1:8081:8081"   # cổng quản trị, chỉ bind localhost
+    volumes:
+      - uploads:/app/uploads
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["monitoring"]
+    depends_on:
+      - app
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+volumes:
+  pgdata:
+  uploads:

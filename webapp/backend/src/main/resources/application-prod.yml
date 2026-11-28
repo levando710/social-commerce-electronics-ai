@@ -1,0 +1,14 @@
+app:
+  cookie:
+    secure: true
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs

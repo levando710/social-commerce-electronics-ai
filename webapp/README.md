@@ -1,0 +1,22 @@
+# TechMarket
+
+Sàn mua bán đồ công nghệ cũ kết hợp mạng xã hội: mỗi bài đăng là một sản phẩm, có bảng tin, nhóm, bạn bè,
+nhắn tin realtime, thông báo và trang quản trị.
+
+| Thư mục | Nội dung |
+|---|---|
+| [backend/](backend/) | Java 21, Spring Boot 3.5, PostgreSQL 16, Flyway, JWT, STOMP WebSocket — xem [backend/README.md](backend/README.md) |
+| [frontend/](frontend/) | React 18 + Vite, giao diện đơn sắc kiểu mạng xã hội |
+
+## Chạy nhanh
+
+```bash
+# backend + PostgreSQL + Mailpit (Docker)
+cd backend && docker compose up -d --build
+
+# frontend (http://localhost:3000, proxy /api, /files, /ws → 8080)
+cd frontend && npm install && npm run dev
+```
+
+Dữ liệu demo: chạy backend với profile `demo` (30 tài khoản `*@demo.local`, mật khẩu `Password1`) — chi tiết trong
+[backend/README.md](backend/README.md).
