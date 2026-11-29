@@ -106,7 +106,7 @@ function JoinedGroupsFeed({ hasGroups }) {
       <h2 className="ui-groups-title">Bảng tin của bạn</h2>
       <p className="ui-groups-sub">Bài viết mới từ các nhóm bạn đã tham gia</p>
       <ErrorBox error={list.error} />
-      <PostFeed items={list.items} empty={list.loading ? 'Đang tải…'
+      <PostFeed items={list.items} empty={list.waiting ? 'Đang tải…'
         : hasGroups ? 'Các nhóm của bạn chưa có bài viết nào' : 'Tham gia nhóm để xem bài viết tại đây — chọn "Khám phá" bên trái.'} />
       <LoadMore list={list} />
     </div>
@@ -429,7 +429,7 @@ function GroupPosts({ group, manager }) {
     <>
       <ErrorBox error={list.error} />
       <PostFeed
-        items={list.items} empty={list.loading ? 'Đang tải…' : 'Nhóm chưa có bài viết'}
+        items={list.items} empty={list.waiting ? 'Đang tải…' : 'Nhóm chưa có bài viết'}
         extraMenu={manager ? (post) => [{ id: 'ungroup', label: 'Gỡ khỏi nhóm', icon: 'x', danger: true, onSelect: () => setRemoving(post) }] : undefined}
       />
       <LoadMore list={list} />

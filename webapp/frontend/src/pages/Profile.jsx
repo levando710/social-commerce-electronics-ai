@@ -270,7 +270,7 @@ function Timeline({ userId }) {
   return (
     <div className="ui-profile-posts__timeline">
       <ErrorBox error={list.error} />
-      <PostFeed items={list.items} empty={list.loading ? 'Đang tải…' : 'Chưa có bài viết nào'} />
+      <PostFeed items={list.items} empty={list.waiting ? 'Đang tải…' : 'Chưa có bài viết nào'} />
       <LoadMore list={list} />
     </div>
   );

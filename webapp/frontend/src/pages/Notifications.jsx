@@ -69,8 +69,8 @@ export default function Notifications() {
           <Chip selected={unreadOnly} onClick={() => setUnreadOnly(true)}>Chưa đọc</Chip>
         </div>
         <ErrorBox error={list.error} />
-        {list.items.length === 0 && list.loading && <p className="ui-list-note" role="status">Đang tải…</p>}
-        {list.items.length === 0 && !list.loading && !list.error && (
+        {list.items.length === 0 && list.waiting && <p className="ui-list-note" role="status">Đang tải…</p>}
+        {list.items.length === 0 && !list.waiting && !list.error && (
           <EmptyState
             icon="bell"
             title={unreadOnly ? 'Không còn thông báo chưa đọc' : 'Bạn chưa có thông báo nào'}

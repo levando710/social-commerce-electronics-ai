@@ -106,14 +106,12 @@ const EMPTY_FEED = (
 export default function Feed() {
   const { user } = useAuth();
   const list = useCursorList((cursor) => api.get('/feed', { cursor, size: 10 }), [user?.id], `feed:${user?.id ?? 'guest'}`);
-  // Not "empty" before the first answer.
-  const waiting = list.loading || (list.hasMore && !list.error);
   return (
     <FeedLayout left={<MainNav showGroups />} right={<RightRail />}>
       <Composer />
       {user && <Recommendations key={user.id} />}
       <ErrorBox error={list.error} />
-      <PostFeed items={list.items} empty={waiting ? 'Đang tải bảng tin…' : EMPTY_FEED} />
+      <PostFeed items={list.items} empty={list.waiting ? 'Đang tải bảng tin…' : EMPTY_FEED} />
       <LoadMore list={list} />
     </FeedLayout>
   );
