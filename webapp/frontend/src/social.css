@@ -1,7 +1,6 @@
 /* ======================================================================
    Bố cục kiểu mạng xã hội (Facebook-like), giữ tông đơn sắc
    ====================================================================== */
-body { background: var(--c-100); }
 
 /* ----- Thanh trên cùng ----- */
 .fb-top { position: sticky; top: 0; z-index: 30; background: var(--c-0); border-bottom: 1px solid var(--c-200);

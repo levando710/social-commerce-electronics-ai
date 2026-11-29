@@ -1,0 +1,111 @@
+/* TechMarket design tokens — theme "01 · Mint Trust" (light only).
+   This is the only file that may contain raw colors, font sizes, radii or shadows.
+   Names and values follow webapp/docs/DESIGN_INVENTORY.md sections 2.1–2.5. */
+:root {
+  /* Colors — Style tile and SVG measurements (inventory 2.1) */
+  --color-primary: #0E9F6E;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: #E6F4EE;
+  --color-price: #0E9F6E;
+  --color-ai: #6D5EF6;
+  --color-on-ai: #FFFFFF;
+  --color-ai-soft: #ECEAFE;
+  --color-text: #0E1F1A;
+  --color-text-muted: #5B6F68;
+  --color-text-inverse: #FFFFFF;
+  --color-bg: #F6FAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E3F1EC;
+  --color-surface-subtle: #F6FAF8;
+  --color-border: #DCE7E2;
+  --color-danger: #E5484D;
+  --color-danger-soft: #FCE9EA;
+  --color-danger-border: #F3C9CB;
+  --color-warning: #D97706;
+  --color-warning-soft: #FDF1DF;
+  --color-rating: #D97706;
+  --color-neutral-soft: #EAF0ED;
+  --color-media-bg: #13241F;
+  --color-overlay: rgba(14, 31, 26, 0.55);
+  --color-overlay-strong: rgba(14, 31, 26, 0.6);
+  --opacity-disabled: 0.45;
+
+  /* Typography — Style tile; sizes inferred from glyph heights (inventory 2.2) */
+  --font-family-base: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-badge: 11px;
+  --font-size-meta: 12px;
+  --font-size-label: 13px;
+  --font-size-body: 14px;
+  --font-size-body-lg: 15px;
+  --font-size-subtitle: 16px;
+  --font-size-title-card: 17px;
+  --font-size-title-section: 18px;
+  --font-size-title-modal: 20px;
+  --font-size-title-page: 24px;
+  --font-size-title-auth: 26px;
+  --font-size-display-sm: 28px;
+  --font-size-display: 36px;
+  --font-size-display-lg: 40px;
+  --line-height-tight: 1.25;
+  --line-height-base: 1.45;
+
+  /* Spacing, 4px grid — SVG measurements (inventory 2.3) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+
+  /* Layout and control sizes (inventory 2.3) */
+  --layout-max-width: 1280px;
+  --header-height: 56px;
+  --sidebar-width: 300px;
+  --sidebar-width-wide: 340px;
+  --sidebar-width-admin: 260px;
+  --chatlist-width: 360px;
+  --rail-width: 300px;
+  --feed-width: 600px;
+  --gutter: 24px;
+  --control-height: 43px;
+  --button-height: 36px;
+  --button-height-sm: 29px;
+  --icon-button-size: 40px;
+  --icon-button-size-sm: 36px;
+  --icon-size: 20px;
+  --avatar-xs: 24px;
+  --avatar-sm: 32px;
+  --avatar-md: 40px;
+  --avatar-lg: 56px;
+  --avatar-xl: 128px;
+
+  /* Radii — SVG rx values (inventory 2.4) */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-bubble: 18px;
+  --radius-bubble-tail: 4px;
+  --radius-modal: 20px;
+  --radius-hero: 24px;
+  --radius-pill: 9999px;
+
+  /* Shadows and borders — SVG <filter> values (inventory 2.5) */
+  --shadow-card: 0 2px 8px rgba(13, 31, 26, 0.06);
+  --shadow-auth: 0 12px 32px rgba(13, 31, 26, 0.06);
+  --shadow-popover: 0 12px 32px rgba(13, 31, 26, 0.20);
+  --shadow-modal: 0 12px 32px rgba(13, 31, 26, 0.25);
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+  --border-width-heavy: 2px;
+}
