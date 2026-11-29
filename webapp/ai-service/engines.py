@@ -87,6 +87,27 @@ class Retriever(Protocol):
     def search(self, query: str, limit: int) -> list[tuple[int, float]]: ...
 
 
+COLD_START_REASON = "Bài mới nhất vì chưa có lịch sử xem hoặc lưu dùng được."
+SIMILAR_REASON = "Nội dung bài gần với bài bạn đã quan tâm."
+CATEGORY_REASON = "Có danh mục hoặc thương hiệu trùng với bài bạn đã quan tâm."
+NEWEST_REASON = "Bài mới theo thời gian cập nhật."
+SEARCH_REASON = "Khớp với nội dung bạn vừa tìm."
+SPECS_REASON = "Cấu hình và giá gần với món bạn đã quan tâm."
+GRAPH_NO_DATA_REASON = "Mô hình đồ thị cần bài bạn đã xem hoặc lưu có đủ dữ liệu."
+GRAPH_REASON = "Theo mô hình đồ thị đã huấn luyện (thử nghiệm)."
+# A stable code for each reason, so that callers need not compare the Vietnamese text.
+REASON_BASIS = {
+    COLD_START_REASON: "newest",
+    SIMILAR_REASON: "similar",
+    CATEGORY_REASON: "category",
+    NEWEST_REASON: "newest",
+    SEARCH_REASON: "search",
+    SPECS_REASON: "specs",
+    GRAPH_NO_DATA_REASON: "graph",
+    GRAPH_REASON: "graph",
+}
+
+
 class Recommender(Protocol):
     def recommend(self, userId: int, limit: int) -> list[tuple[int, float, str]]: ...
 
@@ -276,8 +297,7 @@ class ContentRecommender:
                    "MESSAGE": self.config.message_weight}
         recent = [(post_id, weights[kind]) for post_id, kind in history[-self.config.history_limit:]]
         if not recent and (graph is not None or not searches):
-            reason = "Bài mới nhất vì chưa có lịch sử xem hoặc lưu dùng được."
-            return [(post_id, 0.0, reason) for post_id in candidates[:limit]]
+            return [(post_id, 0.0, COLD_START_REASON) for post_id in candidates[:limit]]
 
         if graph is not None:
             return self._by_graph(graph, posts, vectors, candidates, recent, limit)
@@ -304,17 +324,16 @@ class ContentRecommender:
                      + self.config.search_weight * searched)
             if length > 0 and post_id in items:
                 tier, score = 1, float(profile @ items[post_id]) / length + extra
-                reason = "Nội dung bài gần với bài bạn đã quan tâm."
+                reason = SIMILAR_REASON
             else:
                 matched = sum(fields[feature] for feature in _features(post)) / total if total else 0.0
                 # without any history vector, every listing is compared the same way
                 tier, score = 0, matched + extra
-                reason = ("Có danh mục hoặc thương hiệu trùng với bài bạn đã quan tâm."
-                          if matched else "Bài mới theo thời gian cập nhật.")
+                reason = CATEGORY_REASON if matched else NEWEST_REASON
             if searched >= 0.5:
-                reason = "Khớp với nội dung bạn vừa tìm."
+                reason = SEARCH_REASON
             elif alike >= 0.7:
-                reason = "Cấu hình và giá gần với món bạn đã quan tâm."
+                reason = SPECS_REASON
             ranked.append((tier, score, post_id, reason))
         ranked.sort(key=lambda entry: (entry[0], entry[1]), reverse=True)
         return self._one_per_product(posts, [(post_id, score, reason) for _, score, post_id, reason in ranked], limit)
@@ -323,11 +342,9 @@ class ContentRecommender:
         items = graph.item_vectors(vectors)
         liked = [(items[post_id], weight) for post_id, weight in recent if post_id in items]
         if not liked:
-            reason = "Mô hình đồ thị cần bài bạn đã xem hoặc lưu có đủ dữ liệu."
-            return [(post_id, 0.0, reason) for post_id in candidates[:limit]]
+            return [(post_id, 0.0, GRAPH_NO_DATA_REASON) for post_id in candidates[:limit]]
         profile = sum(vector * weight for vector, weight in liked) / sum(weight for _, weight in liked)
-        reason = "Theo mô hình đồ thị đã huấn luyện (thử nghiệm)."
-        ranked = sorted(((post_id, float(profile @ items[post_id]), reason) for post_id in candidates
+        ranked = sorted(((post_id, float(profile @ items[post_id]), GRAPH_REASON) for post_id in candidates
                          if post_id in items), key=lambda entry: entry[1], reverse=True)
         return self._one_per_product(posts, ranked, limit)
 

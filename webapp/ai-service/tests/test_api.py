@@ -112,6 +112,20 @@ class ApiTests(unittest.TestCase):
                 client.post("/v1/events", json={**event, "type": "VIEW"})
                 self.assertGreater(client.get(url).json()["results"][0]["score"], 0)
 
+    def test_each_recommendation_names_the_basis_of_its_reason(self):
+        with patch.dict("os.environ", self.environment, clear=True):
+            with TestClient(self.app, headers=HEADERS) as client:
+                client.put("/v1/posts/1", json=POST)
+                client.put("/v1/posts/2", json={**POST, "updatedAt": "2026-11-26T11:00:00Z"})
+
+                def bases(user_id):
+                    reply = client.get(f"/v1/recommendations?userId={user_id}").json()
+                    return {entry["postId"]: entry["basis"] for entry in reply["results"]}
+
+                self.assertEqual(bases(7), {2: "newest", 1: "newest"})
+                client.post("/v1/searches", json={"userId": 8, "query": "laptop dell"})
+                self.assertEqual(bases(8), {2: "search", 1: "search"})
+
     def test_chat_evidence_session_restart_and_user_isolation(self):
         chat = {"userId": 7, "sessionId": "s", "message": "laptop Dell RAM 16GB từ 5 đến 8tr"}
         with patch.dict("os.environ", self.environment, clear=True):
