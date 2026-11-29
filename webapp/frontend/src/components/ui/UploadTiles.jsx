@@ -10,8 +10,9 @@ const REJECTED = ['FILE_TOO_LARGE', 'UNSUPPORTED_FILE_TYPE'];
 /**
  * Picked images as tiles plus the dashed "Thêm ảnh" tile (UPL-01). value = [{ url, thumbnailUrl }].
  * A refused file gets a red tile and an explanation until the next pick.
+ * `compact` draws the square 88px tiles of the post form with a "+ n/max" tile; `invalid` marks it in red.
  */
-export default function UploadTiles({ purpose, value, onChange, max, onBusyChange }) {
+export default function UploadTiles({ purpose, value, onChange, max, onBusyChange, compact = false, invalid = false }) {
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const [rejected, setRejected] = useState(null); // the message about the refused files
@@ -41,7 +42,7 @@ export default function UploadTiles({ purpose, value, onChange, max, onBusyChang
 
   return (
     <>
-      <div className="ui-tiles">
+      <div className={`ui-tiles${compact ? ' ui-tiles--compact' : ''}${invalid ? ' ui-tiles--invalid' : ''}`}>
         {value.map((img, i) => (
           <div className="ui-tiles__tile" key={img.url}>
             <Icon name="image" size="lg" />
@@ -63,8 +64,12 @@ export default function UploadTiles({ purpose, value, onChange, max, onBusyChang
         {value.length < max && (
           <FilePicker onFiles={pick} multiple={max > 1}>
             {(open) => (
-              <button type="button" className="ui-tiles__add" disabled={busy} onClick={open}>
-                <Icon name="upload" size="md" />{busy ? 'Đang tải…' : 'Thêm ảnh'}
+              <button
+                type="button" className="ui-tiles__add" disabled={busy} onClick={open}
+                aria-label={compact ? `Thêm ảnh (${value.length}/${max})` : undefined}
+              >
+                <Icon name={compact ? 'plus' : 'upload'} size="md" />
+                {busy ? 'Đang tải…' : compact ? `${value.length}/${max}` : 'Thêm ảnh'}
               </button>
             )}
           </FilePicker>
