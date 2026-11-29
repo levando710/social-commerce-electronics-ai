@@ -1,57 +1,55 @@
-import { NavLink } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { api } from '../api/client.js';
-import { Avatar, useLoad } from './common.jsx';
-import { GroupAvatar } from './FeedPost.jsx';
+import { useLoad } from './common.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
-
-const itemClass = ({ isActive }) => 'item' + (isActive ? ' active' : '');
+import { NavPageLayout } from './layout/PageLayouts.jsx';
+import SideNav, { NavItem, SideNavSection } from './layout/SideNav.jsx';
+import Avatar from './ui/Avatar.jsx';
+import GroupAvatar from './ui/GroupAvatar.jsx';
 
 /** Thanh điều hướng bên trái dùng chung cho trang chủ và các trang cá nhân (bạn bè, đã lưu, bài của tôi…). */
 export function MainNav({ showGroups = false }) {
   const { user, isAdmin } = useAuth();
+  const { pathname } = useLocation();
   const groups = useLoad(
     () => (user && showGroups ? api.get('/groups', { joined: true, size: 10 }) : Promise.resolve(null)),
     [user?.id, showGroups],
   );
+  // TODO(backend): the "Nhóm" counter of the design has no data source, so no badge is shown.
   return (
-    <aside className="fb-side left">
-      {user && <NavLink to={`/users/${user.id}`} className={itemClass}><Avatar user={user} />{user.fullName}</NavLink>}
-      <NavLink to="/" end className={itemClass}><span className="icon">⌂</span>Trang chủ</NavLink>
-      <NavLink to="/search" className={itemClass}><span className="icon">🔍</span>Tìm & lọc bài đăng</NavLink>
-      <NavLink to="/assistant" className={itemClass}><span className="icon" aria-hidden="true">✦</span>Trợ lý mua sắm</NavLink>
-      <NavLink to="/groups" className={itemClass}><span className="icon">👥</span>Nhóm</NavLink>
+    <SideNav aria-label="Lối đi">
+      {user && <NavItem strong to={`/users/${user.id}`} lead={<Avatar user={user} size={32} />} label={user.fullName} />}
+      {pathname !== '/' && <NavItem to="/" end icon="home" label="Bảng tin" />}
+      {user && <NavItem to="/friends" icon="users" label="Bạn bè" />}
+      <NavItem to="/groups" icon="users" label="Nhóm" />
+      <NavItem to="/search" icon="shopping-bag" label="Chợ đồ cũ" />
       {user && (
         <>
-          <NavLink to="/friends" className={itemClass}><span className="icon">☺</span>Bạn bè</NavLink>
-          <NavLink to="/saved" className={itemClass}><span className="icon">🔖</span>Đã lưu</NavLink>
-          <NavLink to="/my-posts" className={itemClass}><span className="icon">▤</span>Bài đăng của tôi</NavLink>
-          <NavLink to="/my-reports" className={itemClass}><span className="icon">⚑</span>Báo cáo của tôi</NavLink>
-          <NavLink to="/me" className={itemClass}><span className="icon">⚙</span>Cài đặt tài khoản</NavLink>
+          <NavItem to="/saved" icon="bookmark" label="Đã lưu" />
+          <NavItem to="/my-posts" icon="tag" label="Bài đăng của tôi" />
         </>
       )}
-      {isAdmin && <NavLink to="/admin" className={itemClass}><span className="icon">⚖</span>Trang quản trị</NavLink>}
-      {groups.data?.items?.length > 0 && (
+      <NavItem to="/assistant" tone="ai" icon="sparkles" label="Chat với AI" />
+      {user && (
         <>
-          <hr />
-          <h4>Nhóm của bạn</h4>
-          {groups.data.items.map((g) => (
-            <NavLink key={g.id} to={`/groups/${g.id}`} className={itemClass}>
-              <GroupAvatar group={g} size={36} />
-              {g.name}
-            </NavLink>
-          ))}
+          <NavItem to="/my-reports" icon="flag" label="Báo cáo của tôi" />
+          {/* TODO(design): not in the design sidebar; kept from the previous navigation. */}
+          <NavItem to="/me" icon="lock" label="Cài đặt tài khoản" />
         </>
       )}
-    </aside>
+      {isAdmin && <NavItem to="/admin" icon="bar-chart" label="Trang quản trị" />}
+      {groups.data?.items?.length > 0 && (
+        <SideNavSection title="Lối tắt của bạn">
+          {groups.data.items.map((g) => (
+            <NavItem key={g.id} to={`/groups/${g.id}`} lead={<GroupAvatar group={g} size={36} />} label={g.name} />
+          ))}
+        </SideNavSection>
+      )}
+    </SideNav>
   );
 }
 
 /** Bố cục 2 cột: thanh điều hướng chung bên trái + nội dung. */
 export function NavPage({ children }) {
-  return (
-    <div className="fb-home nav-page">
-      <MainNav />
-      <section>{children}</section>
-    </div>
-  );
+  return <NavPageLayout nav={<MainNav />}>{children}</NavPageLayout>;
 }

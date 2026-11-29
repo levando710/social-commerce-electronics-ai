@@ -54,7 +54,7 @@ export function Login() {
   };
 
   return (
-    <div className="narrow card">
+    <div>
       <h1>Đăng nhập</h1>
       <form onSubmit={submit}>
         <Field label="Email">
@@ -97,7 +97,7 @@ export function Register() {
     }
   };
   return (
-    <div className="narrow card">
+    <div>
       <h1>Đăng ký</h1>
       <form onSubmit={submit}>
         <Field label="Họ tên">
@@ -137,7 +137,7 @@ export function VerifyEmail() {
     }
   };
   return (
-    <div className="narrow card">
+    <div>
       <h1>Xác thực email</h1>
       <MailHint />
       <form onSubmit={submit}>
@@ -171,7 +171,7 @@ export function ForgotPassword() {
     }
   };
   return (
-    <div className="narrow card">
+    <div>
       <h1>Quên mật khẩu</h1>
       <MailHint />
       <form onSubmit={submit}>
@@ -200,7 +200,7 @@ export function ResetPassword() {
     }
   };
   return (
-    <div className="narrow card">
+    <div>
       <h1>Đặt lại mật khẩu</h1>
       <MailHint />
       <form onSubmit={submit}>
