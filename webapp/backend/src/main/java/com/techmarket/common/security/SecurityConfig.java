@@ -62,6 +62,7 @@ public class SecurityConfig {
                                 API + "/auth/reset-password").permitAll()
                         // các route /users/me/** luôn cần đăng nhập (đặt trước pattern công khai /users/*)
                         .requestMatchers(API + "/users/me", API + "/users/me/**").authenticated()
+                        .requestMatchers(API + "/users/search", API + "/users/suggestions").authenticated()
                         .requestMatchers(HttpMethod.GET,
                                 API + "/users/*", API + "/users/*/posts", API + "/users/*/followers",
                                 API + "/users/*/following", API + "/users/*/ratings", API + "/users/*/timeline",
