@@ -5,6 +5,7 @@ import { api } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { usePostState } from '../hooks/usePostState.js';
+import { useToggleReaction } from '../hooks/useToggleReaction.js';
 import { invalidateLists, patchPost } from '../postStore.js';
 import { money } from '../utils.js';
 import { PresenceAvatar, ReportDialog } from './common.jsx';
@@ -51,6 +52,7 @@ export default function FeedPost({ post, onChanged, nested = false }) {
   const share = useShareDialog(post);
   const [reporting, setReporting] = useState(false);
   const { isSaved, commentCount } = usePostState(post);
+  const reaction = useToggleReaction(post);
   const author = post.author;
   const isOwner = !!user && user.id === author.id;
 
@@ -77,6 +79,7 @@ export default function FeedPost({ post, onChanged, nested = false }) {
       <PostCard
         post={post}
         nested={nested}
+        {...reaction}
         isSaved={isSaved}
         commentCount={commentCount}
         onToggleSave={toggleSave}

@@ -204,4 +204,8 @@
   --listing-thumb-height: 90px;
   --group-cover-height: 110px;
   --contact-row-height: 46px;
+
+  /* Reaction effect (UI_PLAN WP7; owner decision, not in the design) */
+  --motion-pop-duration: 250ms;
+  --motion-pop-scale: 1.3;
 }

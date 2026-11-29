@@ -30,13 +30,13 @@ export default function UiKitCards() {
   return (
     <div className="ui-kit__cards">
       <div id="kit-post" style={{ maxWidth: 600 }}>
-        <PostCard post={post} commentCount={12} isSaved={false} onToggleSave={noop} onMessage={noop}
+        <PostCard post={post} isReacted reactionCount={24} onToggleReaction={noop} commentCount={12} isSaved={false} onToggleSave={noop} onMessage={noop}
           menuItems={[{ id: 'a', label: 'Chia sẻ', icon: 'share' }]} />
         <SharedPostCard
           share={{ user: author, createdAt: post.createdAt, caption: 'Máy này giá ổn nè', visibility: 'PUBLIC' }}
           avatar={<Avatar user={author} />}
         >
-          <PostCard nested post={{ ...post, images: [], imageCount: 0 }} commentCount={0} isSaved onToggleSave={noop} />
+          <PostCard nested post={{ ...post, images: [], imageCount: 0 }} isReacted={false} reactionCount={0} onToggleReaction={noop} commentCount={0} isSaved onToggleSave={noop} />
         </SharedPostCard>
         <CommentItem user={{ id: 2, fullName: 'Lan Phạm' }} content="Máy còn bảo hành không bạn? Mình ở Đống Đa, qua xem được không?"
           time="15 phút" actions={[{ label: 'Trả lời' }, { label: 'Báo cáo' }]} />
