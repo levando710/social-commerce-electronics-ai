@@ -1,0 +1,11 @@
+.ui-share-preview {
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); margin-bottom: var(--space-3);
+  border-radius: var(--radius-lg); background: var(--color-surface-subtle); overflow-wrap: anywhere;
+}
+.ui-share-preview img {
+  width: var(--share-thumb-size); height: var(--share-thumb-size); flex-shrink: 0; object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.ui-share-preview div { color: var(--color-text-muted); font-size: var(--font-size-meta); }
+.ui-share-preview strong { color: var(--color-text); font-size: var(--font-size-body); }
+.ui-share-preview__note { margin: 0 0 var(--space-3); color: var(--color-text-muted); font-size: var(--font-size-meta); }

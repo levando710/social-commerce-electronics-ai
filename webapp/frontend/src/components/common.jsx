@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
+import { invalidateLists, listCache, patchItems, subscribePosts } from '../postStore.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { REPORT_REASONS, timeAgo } from '../utils.js';
 import { usePresence } from '../context/RealtimeContext.jsx';
 import UiAvatar from './ui/Avatar.jsx';
 import UiModal from './ui/Modal.jsx';
+import Icon from './ui/Icon.jsx';
 
 export { default as Field } from './ui/Field.jsx';
 
@@ -98,10 +100,9 @@ export function Pager({ page, onChange }) {
 }
 
 /**
- * Bộ nhớ của các danh sách cursor (bảng tin, bảng tin nhóm): bài đã tải, cursor và vị trí cuộn.
+ * Bộ nhớ của các danh sách cursor (bảng tin, bảng tin nhóm): bài đã tải, cursor và vị trí cuộn (postStore.js).
  * Quay lại danh sách (đóng bài, bấm Back…) thì khôi phục đúng chỗ đang xem thay vì tải lại từ đầu.
  */
-const listCache = new Map();
 const LIST_CACHE_TTL = 10 * 60 * 1000;
 
 function freshCache(key) {
@@ -109,10 +110,7 @@ function freshCache(key) {
   return c && Date.now() - c.loadedAt < LIST_CACHE_TTL ? c : null;
 }
 
-/** Bỏ bộ nhớ các danh sách có key bắt đầu bằng prefix (vd sau khi đăng/sửa/xóa bài). */
-export function invalidateLists(prefix = '') {
-  [...listCache.keys()].filter((k) => k.startsWith(prefix)).forEach((k) => listCache.delete(k));
-}
+export { invalidateLists };
 
 /** Danh sách phân trang cursor (bảng tin, bảng tin nhóm, thông báo). cacheKey: ghi nhớ trạng thái khi rời trang. */
 export function useCursorList(fetchPage, deps, cacheKey) {
@@ -147,10 +145,13 @@ export function useCursorList(fetchPage, deps, cacheKey) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
-  // Ghi nhớ dữ liệu mỗi khi danh sách thay đổi.
+  // A post changed elsewhere (overlay, another card): keep the mounted list in step.
+  useEffect(() => subscribePosts((postId, patch) => setItems((old) => patchItems(old, postId, patch))), []);
+
+  // Ghi nhớ dữ liệu mỗi khi danh sách thay đổi. Mục đã bị invalidateLists() bỏ thì không tạo lại.
   useEffect(() => {
-    if (!cacheKey || !items.length) return;
-    const c = listCache.get(cacheKey) || { loadedAt: Date.now(), scrollY: 0 };
+    const c = cacheKey && listCache.get(cacheKey);
+    if (!c || !items.length) return;
     listCache.set(cacheKey, { ...c, items, cursor, hasMore });
   }, [cacheKey, items, cursor, hasMore]);
 
@@ -247,10 +248,9 @@ export function Modal({ title, onClose, children }) {
   return <UiModal title={title} onClose={onClose}>{children}</UiModal>;
 }
 
-/** RPT-01 — nút báo cáo vi phạm cho mọi loại đối tượng. */
-export function ReportButton({ targetType, targetId, label = 'Báo cáo', className = 'ghost small' }) {
+/** RPT-01 — hộp báo cáo vi phạm cho mọi loại đối tượng. */
+export function ReportDialog({ targetType, targetId, onClose }) {
   const toast = useToast();
-  const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('SCAM');
   const [description, setDescription] = useState('');
   const [images, setImages] = useState([]);
@@ -259,35 +259,43 @@ export function ReportButton({ targetType, targetId, label = 'Báo cáo', classN
     try {
       await api.post('/reports', { targetType, targetId, reason, description, imageUrls: images.map((i) => i.url) });
       toast.push('Đã gửi báo cáo, quản trị viên sẽ xem xét');
-      setOpen(false);
+      onClose();
     } catch (err) {
       toast.error(err);
     }
   };
   return (
+    <Modal title={`Báo cáo ${targetType}`} onClose={onClose}>
+      <form onSubmit={submit}>
+        <div className="field">
+          <label>Lý do</label>
+          <select value={reason} onChange={(e) => setReason(e.target.value)}>
+            {Object.entries(REPORT_REASONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label>Mô tả</label>
+          <textarea maxLength={1000} value={description} onChange={(e) => setDescription(e.target.value)} />
+        </div>
+        <div className="field">
+          <label>Ảnh bằng chứng (tối đa 2)</label>
+          <ImageUploader purpose="REPORT" value={images} onChange={setImages} max={2} />
+        </div>
+        <button className="full">Gửi báo cáo</button>
+      </form>
+    </Modal>
+  );
+}
+
+/** Nút mở hộp báo cáo. */
+export function ReportButton({ targetType, targetId, label = 'Báo cáo', className = 'ghost small' }) {
+  const [open, setOpen] = useState(false);
+  return (
     <>
-      <button className={className} onClick={() => setOpen(true)}>⚑ {label}</button>
-      {open && (
-        <Modal title={`Báo cáo ${targetType}`} onClose={() => setOpen(false)}>
-          <form onSubmit={submit}>
-            <div className="field">
-              <label>Lý do</label>
-              <select value={reason} onChange={(e) => setReason(e.target.value)}>
-                {Object.entries(REPORT_REASONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </div>
-            <div className="field">
-              <label>Mô tả</label>
-              <textarea maxLength={1000} value={description} onChange={(e) => setDescription(e.target.value)} />
-            </div>
-            <div className="field">
-              <label>Ảnh bằng chứng (tối đa 2)</label>
-              <ImageUploader purpose="REPORT" value={images} onChange={setImages} max={2} />
-            </div>
-            <button className="full">Gửi báo cáo</button>
-          </form>
-        </Modal>
-      )}
+      <button type="button" className={className} onClick={() => setOpen(true)}>
+        <Icon name="flag" size="sm" /> {label}
+      </button>
+      {open && <ReportDialog targetType={targetType} targetId={targetId} onClose={() => setOpen(false)} />}
     </>
   );
 }

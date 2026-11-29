@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { timeAgo } from '../utils.js';
-import { Avatar, ReportButton } from './common.jsx';
+import { timeShort } from '../utils.js';
+import { ReportDialog } from './common.jsx';
+import CommentComposer from './post/CommentComposer.jsx';
+import CommentItem from './post/CommentItem.jsx';
+import Button from './ui/Button.jsx';
 
 /** CMT-01..04 dạng bình luận mạng xã hội: bình luận gốc + 1 cấp trả lời. */
-export default function Comments({ postId, onCountChange }) {
+export default function Comments({ postId, onCountChange, autoFocus = false }) {
   const { user } = useAuth();
   const toast = useToast();
   const [page, setPage] = useState(null);
@@ -41,18 +44,14 @@ export default function Comments({ postId, onCountChange }) {
   return (
     <div>
       {page.items.map((c) => (
-        <CommentItem key={c.id} postId={postId} comment={c} onCountChange={onCountChange}
+        <Comment key={c.id} postId={postId} comment={c} onCountChange={onCountChange}
           onDeleted={() => setPage((old) => ({ ...old, items: old.items.filter((x) => x.id !== c.id) }))} />
       ))}
       {page.page + 1 < page.totalPages && (
         <button className="ghost small" onClick={() => load(page.page + 1, true)}>Xem thêm bình luận</button>
       )}
       {user ? (
-        <form className="fb-comment-input" onSubmit={send}>
-          <Avatar user={user} />
-          <input placeholder="Viết bình luận…" maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} />
-          <button className="small" disabled={!text.trim()}>Gửi</button>
-        </form>
+        <CommentComposer user={user} value={text} onChange={setText} onSubmit={send} autoFocus={autoFocus} />
       ) : (
         <div className="muted" style={{ marginTop: 8 }}><Link to="/login">Đăng nhập</Link> để bình luận</div>
       )}
@@ -60,7 +59,7 @@ export default function Comments({ postId, onCountChange }) {
   );
 }
 
-function CommentItem({ postId, comment, onDeleted, onCountChange, isReply }) {
+function Comment({ postId, comment, onDeleted, onCountChange, isReply }) {
   const { user } = useAuth();
   const toast = useToast();
   const [c, setC] = useState(comment);
@@ -69,6 +68,7 @@ function CommentItem({ postId, comment, onDeleted, onCountChange, isReply }) {
   const [replies, setReplies] = useState(null);
   const [replyText, setReplyText] = useState('');
   const [replying, setReplying] = useState(false);
+  const [reporting, setReporting] = useState(false);
 
   const loadReplies = async () => {
     try {
@@ -101,6 +101,7 @@ function CommentItem({ postId, comment, onDeleted, onCountChange, isReply }) {
 
   const reply = async (e) => {
     e.preventDefault();
+    if (!replyText.trim()) return;
     try {
       const r = await api.post(`/posts/${postId}/comments`, { content: replyText, parentId: c.id });
       setReplies((old) => [...(old || []), r]);
@@ -112,51 +113,54 @@ function CommentItem({ postId, comment, onDeleted, onCountChange, isReply }) {
     }
   };
 
-  return (
-    <div>
-      <div className="fb-comment">
-        <Link to={`/users/${c.user.id}`}><Avatar user={c.user} /></Link>
-        <div style={{ minWidth: 0, flex: 1 }}>
-          {editing ? (
-            <div className="row">
-              <input value={editText} maxLength={1000} onChange={(e) => setEditText(e.target.value)} style={{ flex: 1 }} />
-              <button className="small" onClick={save}>Lưu</button>
-              <button className="secondary small" onClick={() => setEditing(false)}>Hủy</button>
-            </div>
-          ) : (
-            <div className="bubble-c">
-              <Link to={`/users/${c.user.id}`} className="who">{c.user.fullName}</Link>
-              <div>{c.content}</div>
-            </div>
-          )}
-          <div className="acts">
-            <span>{timeAgo(c.createdAt)}{c.isEdited && ' · đã sửa'}</span>
-            {user && !isReply && <button onClick={() => { setReplying(true); if (!replies) loadReplies(); }}>Trả lời</button>}
-            {user?.id === c.user.id && <button onClick={() => setEditing(true)}>Sửa</button>}
-            {c.canDelete && <button onClick={remove}>Xóa</button>}
-            {user && user.id !== c.user.id && <ReportButton targetType="COMMENT" targetId={c.id} className="ghost small" />}
-          </div>
-          {!isReply && c.replyCount > 0 && !replies && (
-            <div className="acts"><button onClick={loadReplies}>↳ Xem {c.replyCount} phản hồi</button></div>
-          )}
-        </div>
-      </div>
-      {!isReply && (replies || replying) && (
-        <div className="fb-replies">
-          {(replies || []).map((r) => (
-            <CommentItem key={r.id} postId={postId} comment={r} isReply onCountChange={onCountChange}
-              onDeleted={() => setReplies((old) => old.filter((x) => x.id !== r.id))} />
-          ))}
-          {replying && (
-            <form className="fb-comment-input" onSubmit={reply}>
-              <Avatar user={user} />
-              <input autoFocus placeholder={`Trả lời ${c.user.fullName}…`} maxLength={1000} value={replyText}
-                onChange={(e) => setReplyText(e.target.value)} />
-              <button className="small" disabled={!replyText.trim()}>Gửi</button>
-            </form>
-          )}
-        </div>
-      )}
+  const actions = [
+    user && !isReply && { label: 'Trả lời', onClick: () => { setReplying(true); if (!replies) loadReplies(); } },
+    user && user.id !== c.user.id && { label: 'Báo cáo', onClick: () => setReporting(true) },
+    user?.id === c.user.id && { label: 'Sửa', onClick: () => setEditing(true) },
+    c.canDelete && { label: 'Xóa', onClick: remove },
+  ];
+
+  const editor = editing && (
+    <div className="ui-comment__editor">
+      <input
+        value={editText} maxLength={1000} autoFocus aria-label="Nội dung bình luận"
+        onChange={(e) => setEditText(e.target.value)}
+      />
+      <Button size="sm" onClick={save}>Lưu</Button>
+      <Button size="sm" variant="secondary" onClick={() => setEditing(false)}>Hủy</Button>
     </div>
+  );
+
+  const showReplies = !isReply && (replies || replying);
+
+  return (
+    <>
+      <CommentItem
+        user={c.user}
+        content={c.content}
+        editor={editor || undefined}
+        time={<>{timeShort(c.createdAt)}{c.isEdited && ' · đã sửa'}</>}
+        actions={actions}
+        footer={!isReply && c.replyCount > 0 && !replies && (
+          <button type="button" className="ui-comment__action" onClick={loadReplies}>Xem {c.replyCount} phản hồi</button>
+        )}
+      >
+        {showReplies && (
+          <>
+            {(replies || []).map((r) => (
+              <Comment key={r.id} postId={postId} comment={r} isReply onCountChange={onCountChange}
+                onDeleted={() => setReplies((old) => old.filter((x) => x.id !== r.id))} />
+            ))}
+            {replying && (
+              <CommentComposer
+                user={user} autoFocus placeholder={`Trả lời ${c.user.fullName}…`}
+                value={replyText} onChange={setReplyText} onSubmit={reply}
+              />
+            )}
+          </>
+        )}
+      </CommentItem>
+      {reporting && <ReportDialog targetType="COMMENT" targetId={c.id} onClose={() => setReporting(false)} />}
+    </>
   );
 }

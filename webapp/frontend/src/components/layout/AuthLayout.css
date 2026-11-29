@@ -33,6 +33,10 @@
   line-height: var(--line-height-tight);
 }
 .ui-auth__lead { margin: 0; max-width: 32em; color: var(--color-text-muted); font-size: var(--font-size-body-lg); }
+.ui-auth__products {
+  display: grid; grid-template-columns: repeat(2, minmax(0, var(--product-card-width)));
+  gap: var(--space-4); margin-top: var(--space-5);
+}
 .ui-auth__features { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
 .ui-auth__features li { display: flex; align-items: center; gap: var(--control-gap); font-size: var(--font-size-body); }
 .ui-auth__feature-icon {

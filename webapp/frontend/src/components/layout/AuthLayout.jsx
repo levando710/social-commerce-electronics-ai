@@ -1,5 +1,9 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
+import { api } from '../../api/client.js';
 import { BRAND } from '../../brand.js';
+import { CONDITIONS, money, timeShort } from '../../utils.js';
+import { useLoad } from '../common.jsx';
+import ProductCard from '../post/ProductCard.jsx';
 import Button from '../ui/Button.jsx';
 import Icon from '../ui/Icon.jsx';
 import './AuthLayout.css';
@@ -28,6 +32,28 @@ const FEATURE_LINES = [
   { icon: 'shield', text: 'Đánh giá sao, chặn & báo cáo để giao dịch an toàn' },
 ];
 
+/** The two newest public posts as example cards; the block is hidden when there are none (Q13). */
+function HeroProducts() {
+  const feed = useLoad(() => api.get('/feed', { size: 2 }).catch(() => null), []);
+  const items = feed.data?.items?.slice(0, 2);
+  if (!items?.length) return null;
+  return (
+    <div className="ui-auth__products">
+      {items.map((p) => (
+        <ProductCard
+          key={p.share ? `s${p.share.id}` : `p${p.id}`}
+          to={`/posts/${p.id}`}
+          image={p.thumbnailUrl}
+          badge={CONDITIONS[p.condition]}
+          price={money(p.price)}
+          title={p.title}
+          meta={[p.location, timeShort(p.createdAt)].filter(Boolean).join(' · ')}
+        />
+      ))}
+    </div>
+  );
+}
+
 /** Full page frame of the auth screens: no app header, hero block on the left, form card on the right. */
 export default function AuthLayout() {
   const { pathname } = useLocation();
@@ -53,6 +79,7 @@ export default function AuthLayout() {
           <p className="ui-auth__lead">
             Theo dõi người bán uy tín, tham gia nhóm cùng sở thích, hỏi AI để chọn máy đúng nhu cầu và giá hợp lý.
           </p>
+          <HeroProducts />
           <ul className="ui-auth__features">
             {FEATURE_LINES.map((f) => (
               <li key={f.icon}>
