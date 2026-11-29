@@ -40,7 +40,7 @@
 .ui-profile-posts__title { margin: 0; font-size: var(--font-size-title-modal); font-weight: var(--font-weight-bold); }
 .ui-profile-posts__chips { display: flex; gap: var(--space-2); }
 .ui-profile-posts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--control-padding-x); }
-.ui-profile-posts__timeline { width: 100%; max-width: var(--feed-width); margin: 0 auto; }
+.ui-profile-posts__timeline { min-width: 0; }
 
 .ui-profile-missing { max-width: var(--centered-width); margin: 0 auto; border-radius: var(--radius-lg); background: var(--color-surface); }
 
