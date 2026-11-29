@@ -32,7 +32,7 @@ export function CardMenu({ items, label = 'Tuỳ chọn bài viết' }) {
  */
 export default function PostCard({
   post, isReacted, reactionCount, onToggleReaction, isSaved, commentCount, onToggleSave, onMessage, menuItems,
-  nested = false,
+  onGuestComment, nested = false,
 }) {
   // TODO(backend): PostSummary has no description, viewCount or saveCount; those parts stay hidden.
   return (
@@ -64,6 +64,7 @@ export default function PostCard({
         postId={post.id}
         isReacted={isReacted} reactionCount={reactionCount} onToggleReaction={onToggleReaction}
         isSaved={isSaved} onToggleSave={onToggleSave} onMessage={onMessage}
+        onGuestComment={onGuestComment}
       />
     </article>
   );

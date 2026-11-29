@@ -186,6 +186,17 @@
   --auth-card-padding: 36px;
   --auth-gap: 56px;
   --auth-feature-icon-size: 32px;
+  /* Post detail (flow 02, screen 2) */
+  --detail-media-width: 620px;
+  --detail-height: 909px;
+  --detail-image-height: 440px;
+  --detail-thumb-width: 82px;
+  --detail-thumb-height: 62px;
+  --detail-state-height: 320px;
+  /* Report dialog tiles (flow 02, screen 3) */
+  --upload-tile-width: 120px;
+  --upload-tile-height: 96px;
+  --upload-remove-size: 22px;
   /* Edit profile form (flow 03, screen 5) */
   --profile-form-cover-height: 150px;
   --z-header: 30;

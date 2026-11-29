@@ -15,13 +15,22 @@ export const POST_STATUS = {
   REMOVED: 'Bị gỡ',
 };
 
+// All backend codes, worded as in the report dialog of the design where they mean the same (Q7).
 export const REPORT_REASONS = {
-  SCAM: 'Lừa đảo',
-  FAKE_INFO: 'Thông tin sai',
+  SCAM: 'Lừa đảo, yêu cầu đặt cọc',
+  FAKE_INFO: 'Hàng giả / không đúng mô tả',
   PROHIBITED_ITEM: 'Hàng cấm',
-  SPAM: 'Spam',
-  HARASSMENT: 'Quấy rối',
+  SPAM: 'Giá ảo, spam',
+  HARASSMENT: 'Quấy rối, nội dung phản cảm',
   OTHER: 'Khác',
+};
+
+export const REPORT_TARGETS = {
+  POST: 'bài đăng',
+  COMMENT: 'bình luận',
+  USER: 'người dùng',
+  GROUP: 'nhóm',
+  MESSAGE: 'tin nhắn',
 };
 
 export function money(v) {

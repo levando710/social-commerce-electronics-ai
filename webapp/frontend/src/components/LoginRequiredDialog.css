@@ -1,0 +1,12 @@
+.ui-modal.ui-login-required { text-align: center; }
+.ui-login-required__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--state-icon-size); height: var(--state-icon-size); border-radius: var(--radius-pill);
+  background: var(--color-primary-soft); color: var(--color-primary);
+  font-size: var(--font-size-title-page); font-weight: var(--font-weight-bold);
+}
+.ui-login-required__title { margin: var(--space-4) 0 0; font-size: var(--font-size-title-section); font-weight: var(--font-weight-bold); }
+.ui-login-required__text { margin: var(--space-3) 0 0; color: var(--color-text-muted); }
+.ui-login-required__actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--control-gap); margin-top: var(--space-4);
+}
