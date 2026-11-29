@@ -103,7 +103,8 @@ REASON_BASIS = {
     NEWEST_REASON: "newest",
     SEARCH_REASON: "search",
     SPECS_REASON: "specs",
-    GRAPH_NO_DATA_REASON: "graph",
+    # the graph model had nothing to go on: these are only the newest listings
+    GRAPH_NO_DATA_REASON: "newest",
     GRAPH_REASON: "graph",
 }
 
