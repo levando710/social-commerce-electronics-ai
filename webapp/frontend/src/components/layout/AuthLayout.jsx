@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { api } from '../../api/client.js';
-import { BRAND } from '../../brand.js';
+import Logo from './Logo.jsx';
 import { CONDITIONS, money, timeShort } from '../../utils.js';
 import { useLoad } from '../common.jsx';
 import ProductCard from '../post/ProductCard.jsx';
@@ -63,8 +63,7 @@ export default function AuthLayout() {
     <div className="ui-auth">
       <header className="ui-auth__top">
         <Link to="/" className="ui-auth__brand">
-          <span className="ui-auth__logo">{BRAND.short}</span>
-          <span className="ui-auth__name">{BRAND.name}</span>
+          <Logo />
         </Link>
         {screen.prompt && (
           <div className="ui-auth__prompt">

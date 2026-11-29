@@ -1,3 +1,2 @@
-// Product name and monogram, the only place they are spelled out in the UI.
-// TODO(design): the design says "TechSwap"/"TS"; the product keeps its own name (Q1).
-export const BRAND = { name: 'TechMarket', short: 'TM' };
+// Product name, the only place it is spelled out in the UI. `parts` splits the wordmark into its two colours.
+export const BRAND = { name: 'TechSwap', parts: ['Tech', 'Swap'] };
