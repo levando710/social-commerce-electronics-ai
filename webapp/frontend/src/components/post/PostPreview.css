@@ -5,7 +5,7 @@
   position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
   height: var(--preview-image-height); background: var(--color-surface-2); color: var(--color-primary);
 }
-.ui-post-preview__image img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.ui-post-preview__image img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; background: var(--color-surface); }
 .ui-post-preview__body { padding: var(--space-5); overflow-wrap: anywhere; }
 .ui-post-preview__label {
   margin: 0 0 var(--space-2); color: var(--color-text-muted);

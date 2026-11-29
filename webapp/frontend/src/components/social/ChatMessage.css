@@ -4,11 +4,11 @@
 .ui-msg--mine .ui-msg__body { align-items: flex-end; }
 .ui-msg__text { white-space: pre-wrap; }
 .ui-msg__image img {
-  width: var(--chat-image-width); height: var(--chat-image-height); object-fit: cover;
+  width: var(--chat-image-width); height: var(--chat-image-height); object-fit: contain; background: var(--color-surface);
   border-radius: var(--radius-2xl); background: var(--color-surface-2);
 }
 .ui-msg__post, .ui-msg__post:hover { display: flex; align-items: center; gap: var(--space-2); color: inherit; }
-.ui-msg__post img { width: var(--share-thumb-size); height: var(--share-thumb-size); border-radius: var(--radius-sm); object-fit: cover; }
+.ui-msg__post img { width: var(--share-thumb-size); height: var(--share-thumb-size); border-radius: var(--radius-sm); object-fit: contain; background: var(--color-surface); }
 .ui-msg__countdown {
   display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-text-muted);
   font-size: var(--font-size-meta); font-variant-numeric: tabular-nums;
