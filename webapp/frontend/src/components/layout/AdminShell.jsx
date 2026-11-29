@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import { BRAND } from '../../brand.js';
@@ -10,6 +10,10 @@ import AccountMenu from './AccountMenu.jsx';
 import SideNav, { NavItem } from './SideNav.jsx';
 import './AppHeader.css';
 import './AdminShell.css';
+
+const AdminCounts = createContext(() => {});
+/** Refreshes the pending-report badge of the sidebar after a report was handled. */
+export const useRefreshCounts = () => useContext(AdminCounts);
 
 /** Admin frame: its own header and a plain-icon sidebar. */
 export default function AdminShell({ children }) {
@@ -57,7 +61,9 @@ export default function AdminShell({ children }) {
             />
           ))}
         </SideNav>
-        <section className="ui-admin__content">{children}</section>
+        <section className="ui-admin__content">
+          <AdminCounts.Provider value={stats.reload}>{children}</AdminCounts.Provider>
+        </section>
       </div>
     </div>
   );
