@@ -146,7 +146,10 @@ export function useCursorList(fetchPage, deps, cacheKey) {
     return () => window.removeEventListener('scroll', onScroll);
   }, [cacheKey]);
 
-  return { items, setItems, hasMore, loading, error, loadMore: () => load(false), reload: () => load(true) };
+  // True until there is an answer to show: lists must not call themselves empty before that.
+  const waiting = loading || (hasMore && !error);
+
+  return { items, setItems, hasMore, loading, waiting, error, loadMore: () => load(false), reload: () => load(true) };
 }
 
 /**
