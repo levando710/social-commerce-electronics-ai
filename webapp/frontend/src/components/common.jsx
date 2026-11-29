@@ -80,7 +80,8 @@ const LIST_CACHE_TTL = 10 * 60 * 1000;
 
 function freshCache(key) {
   const c = key ? listCache.get(key) : null;
-  return c && Date.now() - c.loadedAt < LIST_CACHE_TTL ? c : null;
+  // An empty list is cached without items; it is loaded again.
+  return c?.items && Date.now() - c.loadedAt < LIST_CACHE_TTL ? c : null;
 }
 
 export { invalidateLists };
