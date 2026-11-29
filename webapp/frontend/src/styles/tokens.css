@@ -197,6 +197,15 @@
   --upload-tile-width: 120px;
   --upload-tile-height: 96px;
   --upload-remove-size: 22px;
+  --recommendation-min: 150px;
+  /* Profile, rating and friends (flow 03) */
+  --profile-cover-height: 220px;
+  --profile-side-width: 340px;
+  --profile-text-min: 240px;
+  --rating-star-input: 40px;
+  --rating-bar-height: 8px;
+  --rating-comment-height: 110px;
+  --friends-search-width: 259px;
   /* Edit profile form (flow 03, screen 5) */
   --profile-form-cover-height: 150px;
   --z-header: 30;

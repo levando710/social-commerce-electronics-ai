@@ -1,134 +1,264 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/client.js';
-import { Avatar, ErrorBox, Field, LoadMore, Loading, Modal, Pager, PresenceAvatar, ReportButton, presenceText, useCursorList, useLoad } from '../components/common.jsx';
-import { usePresence } from '../context/RealtimeContext.jsx';
+import { ErrorBox, LoadMore, Loading, Pager, ReportDialog, presenceText, useCursorList, useLoad } from '../components/common.jsx';
 import { PostFeed } from '../components/FeedPost.jsx';
-import { Composer } from './Feed.jsx';
+import { useRequireLogin } from '../components/LoginRequiredDialog.jsx';
+import CommentItem from '../components/post/CommentItem.jsx';
+import PostLink from '../components/post/PostLink.jsx';
+import ProductCard from '../components/post/ProductCard.jsx';
+import BlockConfirmDialog from '../components/profile/BlockConfirmDialog.jsx';
+import EditProfileModal from '../components/profile/EditProfileModal.jsx';
+import ProfileHeader from '../components/profile/ProfileHeader.jsx';
+import RateModal from '../components/profile/RateModal.jsx';
+import RatingStars from '../components/profile/RatingStars.jsx';
+import RatingSummary from '../components/profile/RatingSummary.jsx';
+import UserRow from '../components/social/UserRow.jsx';
+import Button from '../components/ui/Button.jsx';
+import Card from '../components/ui/Card.jsx';
+import Chip from '../components/ui/Chip.jsx';
+import EmptyState from '../components/ui/EmptyState.jsx';
+import Icon from '../components/ui/Icon.jsx';
+import IconButton from '../components/ui/IconButton.jsx';
+import PopoverMenu from '../components/ui/PopoverMenu.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { usePresence } from '../context/RealtimeContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { stars, timeAgo } from '../utils.js';
+import { invalidateLists } from '../postStore.js';
+import { CONDITIONS, money, timeShort } from '../utils.js';
 
-/** USER-03 — trang cá nhân kiểu mạng xã hội. */
+/** USER-03 — trang cá nhân. Hồ sơ của mình dùng đúng bố cục này, chỉ khác hàng nút. */
 export default function Profile() {
   const { id } = useParams();
+  return <ProfilePage key={id} id={id} />;
+}
+
+function ProfilePage({ id }) {
+  const { user } = useAuth();
+  const isMe = !!user && String(user.id) === id;
+  // My own page follows the edits made in the "Chỉnh sửa hồ sơ" dialog (here or from the account menu).
+  const edited = isMe ? JSON.stringify([user.fullName, user.bio, user.location, user.avatarUrl, user.coverUrl]) : '';
+  const profile = useLoad(() => api.get(`/users/${id}`), [id, user?.id, edited]);
+  const [tab, setTab] = useState('posts');
+
+  if (profile.error) {
+    if (profile.error.status !== 404 && profile.error.status !== 403) return <ErrorBox error={profile.error} />;
+    return (
+      <div className="ui-profile-missing">
+        <EmptyState
+          icon="user" tone="warning" title="Trang này không khả dụng"
+          text="Liên kết có thể đã hỏng hoặc trang đã bị gỡ."
+          actions={<Button as={Link} to="/" variant="secondary" icon="home">Về Bảng tin</Button>}
+        />
+      </div>
+    );
+  }
+  const p = profile.data;
+  if (!p) return <Loading />;
+
+  const tabs = [
+    { id: 'posts', label: 'Bài đăng' },
+    { id: 'ratings', label: 'Đánh giá', count: p.ratingCount },
+    { id: 'about', label: 'Giới thiệu' },
+    // TODO(design): the two follower lists are not in the design; kept as extra tabs (Q5).
+    { id: 'followers', label: 'Người theo dõi', count: p.followerCount },
+    { id: 'following', label: 'Đang theo dõi', count: p.followingCount },
+  ];
+
+  return (
+    <>
+      <ProfileHeader
+        profile={p} tabs={tabs} tab={tab} onTabChange={setTab}
+        actions={isMe ? <OwnerActions /> : <VisitorActions profile={p} onChanged={profile.reload} />}
+      />
+      <div className="ui-profile-body">
+        <aside className="ui-profile-body__side">
+          <Intro profile={p} />
+          <RatingPanel profile={p} />
+        </aside>
+        <section className="ui-profile-body__main">
+          {tab === 'posts' && <UserPosts userId={p.id} />}
+          {tab === 'ratings' && <Ratings userId={p.id} />}
+          {tab === 'about' && <Intro profile={p} />}
+          {tab === 'followers' && <UserList key="followers" url={`/users/${p.id}/followers`} />}
+          {tab === 'following' && <UserList key="following" url={`/users/${p.id}/following`} />}
+        </section>
+      </div>
+    </>
+  );
+}
+
+function OwnerActions() {
+  const [editing, setEditing] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" icon="pencil" onClick={() => setEditing(true)}>Chỉnh sửa hồ sơ</Button>
+      <Button as={Link} to="/posts/new" icon="plus">Đăng bán</Button>
+      {editing && <EditProfileModal onClose={() => setEditing(false)} />}
+    </>
+  );
+}
+
+function VisitorActions({ profile, onChanged }) {
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
-  const [tab, setTab] = useState('posts');
-  const profile = useLoad(() => api.get(`/users/${id}`), [id, user?.id]);
-  const [rateOpen, setRateOpen] = useState(false);
+  const requireLogin = useRequireLogin();
+  const [dialog, setDialog] = useState(null); // 'rate' | 'report' | 'block'
+  const [busy, setBusy] = useState(false);
+  const rel = profile.relationship;
+  const following = !!rel?.isFollowing;
+  const close = () => setDialog(null);
 
-  if (profile.loading && !profile.data) return <Loading />;
-  if (profile.error) return <div className="fb-center"><ErrorBox error={profile.error} /></div>;
-  const p = profile.data;
-  const rel = p.relationship;
-  const isMe = user && user.id === p.id;
-
-  const act = async (fn, msg) => {
+  const act = async (fn, message) => {
+    setBusy(true);
     try {
       await fn();
-      if (msg) toast.push(msg);
-      profile.reload();
+      invalidateLists();
+      if (message) toast.push(message);
+      onChanged();
+    } catch (e) {
+      toast.error(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const toggleFollow = () => {
+    if (!user) return requireLogin();
+    return following
+      ? act(() => api.del(`/users/${profile.id}/follow`), 'Đã bỏ theo dõi')
+      : act(() => api.post(`/users/${profile.id}/follow`), 'Đã theo dõi');
+  };
+
+  const message = async () => {
+    if (!user) return requireLogin();
+    try {
+      const c = await api.post('/conversations', { userId: profile.id });
+      navigate(`/messages/${c.id}`);
     } catch (e) {
       toast.error(e);
     }
   };
 
+  const block = async () => {
+    setBusy(true);
+    try {
+      await api.post(`/users/${profile.id}/block`);
+      invalidateLists();
+      toast.push('Đã chặn');
+      navigate('/');
+    } catch (e) {
+      toast.error(e);
+      setBusy(false);
+      close();
+    }
+  };
+
+  // TODO(backend): there is no share-profile API; the link is copied.
+  const copyLink = async () => {
+    const link = `${window.location.origin}/users/${profile.id}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      toast.push('Đã sao chép liên kết trang cá nhân');
+    } catch {
+      toast.push(link);
+    }
+  };
+
   return (
     <>
-      <div className="cover-wrap">
-        <div className="cover-inner">
-          {p.coverUrl ? <img className="cover" src={p.coverUrl} alt="" /> : <div className="cover" />}
-          <div className="cover-info">
-            <PresenceAvatar user={p} size="lg" />
-            <div className="text">
-              <h1>{p.fullName}</h1>
-              <ProfilePresence userId={p.id} />
-              <div className="muted" style={{ fontSize: 15 }}>
-                {p.followerCount} người theo dõi · {p.followingCount} đang theo dõi · {p.postCount} bài đăng
-                {' · '}<span className="stars">{stars(p.ratingAvg)}</span> {Number(p.ratingAvg).toFixed(1)} ({p.ratingCount})
-              </div>
-              {rel?.isFriend && <span className="tag dark" style={{ marginTop: 6 }}>Bạn bè</span>}
-              {rel && !rel.isFriend && rel.isFollowedBy && <span className="tag" style={{ marginTop: 6 }}>Đang theo dõi bạn</span>}
-            </div>
-            <div className="row">
-              {isMe && <Link to="/posts/new" className="btn">＋ Tạo bài đăng</Link>}
-              {isMe && <Link to="/me" className="btn secondary">✎ Chỉnh sửa trang cá nhân</Link>}
-              {rel && (
-                <>
-                  {rel.isFollowing
-                    ? <button className="secondary" onClick={() => act(() => api.del(`/users/${p.id}/follow`), 'Đã bỏ theo dõi')}>✓ Đang theo dõi</button>
-                    : <button onClick={() => act(() => api.post(`/users/${p.id}/follow`), 'Đã theo dõi')}>＋ Theo dõi</button>}
-                  <button className="secondary" onClick={async () => {
-                    try {
-                      const c = await api.post('/conversations', { userId: p.id });
-                      navigate(`/messages/${c.id}`);
-                    } catch (e) { toast.error(e); }
-                  }}>✉ Nhắn tin</button>
-                  <button className="secondary" disabled={!rel.canRate} onClick={() => setRateOpen(true)}
-                    title={rel.canRate ? '' : 'Chỉ đánh giá được người đã nhắn tin qua lại với bạn'}>★ Đánh giá</button>
-                  <button className="ghost" onClick={() => confirm(`Chặn ${p.fullName}? Hai bên sẽ không thấy nhau.`)
-                    && act(async () => { await api.post(`/users/${p.id}/block`); navigate('/'); }, 'Đã chặn')}>⛔ Chặn</button>
-                  {!isAdmin && <ReportButton targetType="USER" targetId={p.id} />}
-                </>
-              )}
-            </div>
-          </div>
-          <div className="cover-tabs">
-            {[['posts', 'Bài viết'], ['ratings', 'Đánh giá'], ['followers', 'Người theo dõi'], ['following', 'Đang theo dõi']].map(([k, v]) => (
-              <button key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{v}</button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="profile-body">
-        <aside className="card">
-          <h2>Giới thiệu</h2>
-          {p.bio ? <p style={{ whiteSpace: 'pre-wrap' }}>{p.bio}</p> : <p className="muted">Chưa có giới thiệu</p>}
-          {p.location && <p>📍 Sống tại <strong>{p.location}</strong></p>}
-          <p>★ Điểm uy tín <strong>{Number(p.ratingAvg).toFixed(1)}</strong>/5 từ {p.ratingCount} đánh giá</p>
-        </aside>
-        <section>
-          {tab === 'posts' && (
-            <>
-              {isMe && <Composer />}
-              <UserPosts userId={p.id} />
-            </>
-          )}
-          {tab === 'ratings' && <Ratings userId={p.id} />}
-          {tab === 'followers' && <UserList url={`/users/${p.id}/followers`} />}
-          {tab === 'following' && <UserList url={`/users/${p.id}/following`} />}
-        </section>
-      </div>
-
-      {rateOpen && <RateModal userId={p.id} onClose={() => { setRateOpen(false); profile.reload(); }} />}
+      <Button
+        variant={following ? 'secondary' : 'primary'} icon={following ? 'user-check' : 'user-plus'}
+        disabled={busy} onClick={toggleFollow}
+      >
+        {following ? 'Đang theo dõi' : 'Theo dõi'}
+      </Button>
+      <Button icon="message-square" onClick={message}>Nhắn tin</Button>
+      {rel && (
+        <Button
+          variant="soft" icon="star" disabled={!rel.canRate} onClick={() => setDialog('rate')}
+          title={rel.canRate ? undefined : 'Chỉ đánh giá được người đã nhắn tin qua lại với bạn'}
+        >
+          Đánh giá
+        </Button>
+      )}
+      <PopoverMenu
+        label="Tuỳ chọn trang cá nhân"
+        trigger={(props) => <IconButton icon="more-horizontal" label="Tuỳ chọn trang cá nhân" size="sm" {...props} />}
+        items={[
+          { id: 'share', label: 'Chia sẻ trang cá nhân', icon: 'share', onSelect: copyLink },
+          user && !isAdmin && { id: 'report', label: 'Báo cáo người dùng', icon: 'flag', onSelect: () => setDialog('report') },
+          user && { id: 'block', label: 'Chặn', icon: 'ban', danger: true, onSelect: () => setDialog('block') },
+        ]}
+      />
+      {dialog === 'rate' && <RateModal person={profile} onClose={() => { close(); onChanged(); }} />}
+      {dialog === 'report' && (
+        <ReportDialog
+          targetType="USER" targetId={profile.id} onClose={close}
+          preview={{ image: profile.avatarUrl, title: profile.fullName, sub: profile.location }}
+        />
+      )}
+      {dialog === 'block' && <BlockConfirmDialog name={profile.fullName} busy={busy} onConfirm={block} onCancel={close} />}
     </>
   );
 }
 
-function ProfilePresence({ userId }) {
-  const p = usePresence(userId);
-  const text = presenceText(p);
-  return text ? <div className={'presence-text' + (p?.online ? ' on' : '')} style={{ fontSize: 14 }}>{text}</div> : null;
+function Intro({ profile }) {
+  const presence = usePresence(profile.id);
+  const activity = presenceText(presence);
+  return (
+    <Card variant="panel">
+      <h2 className="ui-panel-title">Giới thiệu</h2>
+      {profile.bio
+        ? <p className="ui-profile-intro__bio">{profile.bio}</p>
+        : <p className="ui-note">Chưa có giới thiệu</p>}
+      {profile.location && (
+        <div className="ui-profile-intro__line"><Icon name="map-pin" size="sm" />{profile.location}</div>
+      )}
+      {/* TODO(backend): response time and verified email are not part of PublicProfile, so they are hidden. */}
+      {activity && <div className="ui-profile-intro__line"><Icon name="clock" size="sm" />{activity}</div>}
+    </Card>
+  );
 }
 
-/** Tab "Bài viết": mặc định là dòng thời gian (bài đăng + lượt chia sẻ, lướt vô hạn); lọc trạng thái → USER-04. */
+function RatingPanel({ profile }) {
+  const res = useLoad(
+    () => api.get(`/users/${profile.id}/ratings`, { page: 0, size: 1 }),
+    [profile.id, profile.ratingCount, profile.ratingAvg],
+  );
+  if (!res.data) return <ErrorBox error={res.error} />;
+  return (
+    <Card variant="panel">
+      <h2 className="ui-panel-title">Đánh giá</h2>
+      <RatingSummary summary={res.data.summary} />
+    </Card>
+  );
+}
+
+const FILTERS = [
+  { status: '', chip: 'Tất cả', title: 'Dòng thời gian' },
+  { status: 'AVAILABLE', chip: 'Đang bán', title: 'Bài đang bán' },
+  { status: 'SOLD', chip: 'Đã bán', title: 'Bài đã bán' },
+];
+
+/**
+ * Tab "Bài đăng". TODO(design): "Tất cả" keeps the timeline (posts + shares) of the previous page,
+ * the two status filters show the product grid of the design.
+ */
 function UserPosts({ userId }) {
   const [status, setStatus] = useState('');
   return (
     <>
-      <div className="card row" style={{ marginBottom: 16 }}>
-        <strong>{status ? 'Bài đăng bán' : 'Dòng thời gian'}</strong>
-        <span className="spacer" />
-        <select value={status} onChange={(e) => setStatus(e.target.value)} style={{ width: 'auto' }}>
-          <option value="">Tất cả (kèm bài đã chia sẻ)</option>
-          <option value="AVAILABLE">Đang bán</option>
-          <option value="SOLD">Đã bán</option>
-        </select>
+      <div className="ui-profile-posts__head">
+        <h2 className="ui-profile-posts__title">{FILTERS.find((f) => f.status === status).title}</h2>
+        <div className="ui-profile-posts__chips">
+          {FILTERS.map((f) => (
+            <Chip key={f.chip} selected={status === f.status} onClick={() => setStatus(f.status)}>{f.chip}</Chip>
+          ))}
+        </div>
       </div>
-      {status ? <PostsByStatus userId={userId} status={status} /> : <Timeline userId={userId} />}
+      {status ? <PostsByStatus key={status} userId={userId} status={status} /> : <Timeline userId={userId} />}
     </>
   );
 }
@@ -138,21 +268,31 @@ function Timeline({ userId }) {
   const list = useCursorList((cursor) => api.get(`/users/${userId}/timeline`, { cursor, size: 10 }), [userId, user?.id],
     `timeline:${userId}:${user?.id ?? 'guest'}`);
   return (
-    <>
+    <div className="ui-profile-posts__timeline">
       <ErrorBox error={list.error} />
       <PostFeed items={list.items} empty={list.loading ? 'Đang tải…' : 'Chưa có bài viết nào'} />
       <LoadMore list={list} />
-    </>
+    </div>
   );
 }
 
 function PostsByStatus({ userId, status }) {
   const [page, setPage] = useState(0);
-  const res = useLoad(() => api.get(`/users/${userId}/posts`, { status, page, size: 10 }), [userId, status, page]);
+  const res = useLoad(() => api.get(`/users/${userId}/posts`, { status, page, size: 9 }), [userId, status, page]);
   return (
     <>
       <ErrorBox error={res.error} />
-      <PostFeed items={res.data?.items} />
+      {res.data?.items.length === 0 && <p className="ui-list-note">Chưa có bài đăng nào</p>}
+      <div className="ui-profile-posts__grid">
+        {res.data?.items.map((post) => (
+          <ProductCard
+            key={post.id} as={PostLink} id={post.id} image={post.thumbnailUrl || post.images?.[0]?.url}
+            badge={post.status === 'SOLD' ? 'Đã bán' : CONDITIONS[post.condition]}
+            price={money(post.price)} title={post.title}
+            meta={[post.location, timeShort(post.createdAt)].filter(Boolean).join(' · ')}
+          />
+        ))}
+      </div>
       <Pager page={res.data} onChange={setPage} />
     </>
   );
@@ -164,34 +304,17 @@ function Ratings({ userId }) {
   if (!res.data) return <ErrorBox error={res.error} />;
   const { summary, items } = res.data;
   return (
-    <div className="card">
-      <h2>Đánh giá · {Number(summary.avg).toFixed(1)} ★ ({summary.count})</h2>
-      {['5', '4', '3', '2', '1'].map((s) => (
-        <div key={s} className="row small" style={{ marginBottom: 4 }}>
-          <span style={{ width: 30 }}>{s} ★</span>
-          <div style={{ flex: 1, background: 'var(--c-100)', borderRadius: 2 }}>
-            <div className="bar" style={{ width: summary.count ? `${(summary.distribution[s] / summary.count) * 100}%` : 0 }} />
-          </div>
-          <span className="muted" style={{ width: 30 }}>{summary.distribution[s]}</span>
-        </div>
-      ))}
-      <hr />
-      {items.items.length === 0 && <div className="muted">Chưa có đánh giá</div>}
+    <Card variant="panel">
+      <h2 className="ui-panel-title">Đánh giá ({summary.count})</h2>
+      {items.items.length === 0 && <p className="ui-note">Chưa có đánh giá</p>}
       {items.items.map((r) => (
-        <div key={r.id} className="fb-comment">
-          <Link to={`/users/${r.rater.id}`}><Avatar user={r.rater} /></Link>
-          <div>
-            <div className="bubble-c">
-              <Link to={`/users/${r.rater.id}`} className="who">{r.rater.fullName}</Link>
-              <div className="stars">{stars(r.stars)}</div>
-              {r.comment && <div>{r.comment}</div>}
-            </div>
-            <div className="acts"><span>{timeAgo(r.updatedAt)}</span></div>
-          </div>
-        </div>
+        <CommentItem
+          key={r.id} user={r.rater} time={timeShort(r.updatedAt)}
+          content={<><RatingStars value={r.stars} />{r.comment && <div>{r.comment}</div>}</>}
+        />
       ))}
       <Pager page={items} onChange={setPage} />
-    </div>
+    </Card>
   );
 }
 
@@ -199,54 +322,13 @@ function UserList({ url }) {
   const [page, setPage] = useState(0);
   const res = useLoad(() => api.get(url, { page, size: 20 }), [url, page]);
   return (
-    <div className="card">
+    <Card variant="panel">
       <ErrorBox error={res.error} />
-      {res.data?.items.length === 0 && <div className="muted">Chưa có ai</div>}
+      {res.data?.items.length === 0 && <p className="ui-note">Chưa có ai</p>}
       {res.data?.items.map((u) => (
-        <Link key={u.id} to={`/users/${u.id}`} className="contact"><Avatar user={u} />{u.fullName}</Link>
+        <UserRow key={u.id} user={u} sub={u.ratingAvg > 0 ? `★ ${Number(u.ratingAvg).toFixed(1)}` : undefined} />
       ))}
       <Pager page={res.data} onChange={setPage} />
-    </div>
-  );
-}
-
-function RateModal({ userId, onClose }) {
-  const toast = useToast();
-  const mine = useLoad(() => api.get(`/users/${userId}/rating/me`).catch(() => null), [userId]);
-  const [starsVal, setStars] = useState(null);
-  const [comment, setComment] = useState(null);
-  const s = starsVal ?? mine.data?.stars ?? 5;
-  const c = comment ?? mine.data?.comment ?? '';
-  return (
-    <Modal title="Đánh giá người dùng" onClose={onClose}>
-      <Field label="Số sao">
-        <div className="row">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} type="button" className={n <= s ? '' : 'secondary'} onClick={() => setStars(n)}>★</button>
-          ))}
-        </div>
-      </Field>
-      <Field label="Nhận xét">
-        <textarea maxLength={1000} value={c} onChange={(e) => setComment(e.target.value)} />
-      </Field>
-      <div className="row">
-        <button onClick={async () => {
-          try {
-            await api.put(`/users/${userId}/rating`, { stars: s, comment: c || null });
-            toast.push('Đã lưu đánh giá');
-            onClose();
-          } catch (e) { toast.error(e); }
-        }}>Lưu đánh giá</button>
-        {mine.data && (
-          <button className="danger" onClick={async () => {
-            try {
-              await api.del(`/users/${userId}/rating`);
-              toast.push('Đã xóa đánh giá');
-              onClose();
-            } catch (e) { toast.error(e); }
-          }}>Xóa đánh giá</button>
-        )}
-      </div>
-    </Modal>
+    </Card>
   );
 }

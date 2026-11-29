@@ -4,7 +4,7 @@
   max-width: calc(var(--layout-max-width) - 2 * var(--space-4)); margin: 0 auto;
 }
 .ui-nav-layout {
-  display: grid; align-items: start; justify-content: space-between; column-gap: var(--gutter);
+  display: grid; align-items: start; justify-content: start; column-gap: var(--gutter);
   grid-template-columns: var(--sidebar-width) minmax(0, var(--nav-page-content-width));
   max-width: calc(var(--layout-max-width) - 2 * var(--space-4)); margin: 0 auto;
 }

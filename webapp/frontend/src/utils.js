@@ -69,11 +69,6 @@ export function dateTime(iso) {
   return iso ? new Date(iso).toLocaleString('vi-VN') : '';
 }
 
-export function stars(n) {
-  const v = Math.round(Number(n) || 0);
-  return '★'.repeat(v) + '☆'.repeat(5 - v);
-}
-
 /** Mô tả thông báo — server chỉ trả type + data, client tự ghép câu (mục 7.14). */
 export function notificationText(n) {
   const a = n.actor?.fullName || 'Quản trị viên';

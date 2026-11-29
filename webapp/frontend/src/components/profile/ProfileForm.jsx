@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { api } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
+import { invalidateLists } from '../../postStore.js';
 import { fieldErrors } from '../auth/password.js';
 import Alert from '../ui/Alert.jsx';
 import Avatar from '../ui/Avatar.jsx';
@@ -62,6 +63,7 @@ export default function ProfileForm({ onCancel, onSaved }) {
         ...form, bio: form.bio || null, phone: form.phone || null, location: form.location || null,
       });
       if (images.avatarUrl || images.coverUrl) await api.patch('/users/me/images', images);
+      invalidateLists();
       await reload();
       setImages({});
       toast.push('Đã lưu hồ sơ');
