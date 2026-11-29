@@ -37,6 +37,13 @@ export default function PostCard({
   // TODO(backend): PostSummary has no description, viewCount or saveCount; those parts stay hidden.
   return (
     <article className={`ui-post-card${nested ? ' ui-post-card--nested' : ''}`}>
+      {/* TODO(design): the recommendation line is not in the design (inventory 6). */}
+      {post.recommendation && (
+        <p className="ui-post-card__recommendation">
+          <Icon name="sparkles" size="sm" />
+          <span>Gợi ý cho bạn · {post.recommendation.reason}</span>
+        </p>
+      )}
       <header className="ui-post-card__head">
         <PostHeader post={post} />
         <StatusBadge tone={STATUS_TONE[post.status]}>{POST_STATUS[post.status]}</StatusBadge>

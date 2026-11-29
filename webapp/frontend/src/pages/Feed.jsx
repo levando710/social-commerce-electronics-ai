@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { ErrorBox, LoadMore, useCursorList, useLoad } from '../components/common.jsx';
@@ -6,53 +5,16 @@ import { PostFeed } from '../components/FeedPost.jsx';
 import { FeedLayout } from '../components/layout/PageLayouts.jsx';
 import { MainNav } from '../components/MainNav.jsx';
 import Composer from '../components/post/Composer.jsx';
-import PostLink from '../components/post/PostLink.jsx';
-import ProductCard from '../components/post/ProductCard.jsx';
 import AiPromptCard from '../components/social/AiPromptCard.jsx';
 import ContactRow from '../components/social/ContactRow.jsx';
 import FollowSuggestions from '../components/social/FollowSuggestions.jsx';
 import UserRow from '../components/social/UserRow.jsx';
 import Button from '../components/ui/Button.jsx';
-import Card from '../components/ui/Card.jsx';
-import Checkbox from '../components/ui/Checkbox.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import GroupAvatar from '../components/ui/GroupAvatar.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { usePresence } from '../context/RealtimeContext.jsx';
-import { CONDITIONS, money } from '../utils.js';
 import './Feed.css';
-
-const RECOMMENDATION_LIMIT = 3;
-
-/** TODO(design): recommendations are not in the design; a card with small product cards (inventory 6). */
-function Recommendations() {
-  // Chế độ mô hình đồ thị là thử nghiệm: mặc định tắt.
-  const [graph, setGraph] = useState(false);
-  const { data } = useLoad(() => api.get('/ai/recommendations', { limit: RECOMMENDATION_LIMIT, graph }), [graph]);
-  if (!data || (!graph && !data.results.length)) return null;
-  return (
-    <Card as="section" variant="raised" className="ui-recommendations">
-      <h2 className="ui-recommendations__title">Gợi ý cho bạn</h2>
-      <Checkbox checked={graph} onChange={(e) => setGraph(e.target.checked)}>
-        Dùng mô hình đồ thị đã huấn luyện (thử nghiệm)
-      </Checkbox>
-      {data.mode === 'graph' && (
-        <p className="ui-note">Mô hình học trên dữ liệu Amazon, chưa chứng minh gợi ý tốt hơn cách mặc định.</p>
-      )}
-      <div className="ui-recommendations__grid">
-        {data.results.map(({ postId, post, reason }) => (
-          <div key={postId} className="ui-recommendations__item">
-            <ProductCard
-              as={PostLink} id={post.id} image={post.thumbnailUrl || post.images?.[0]?.url}
-              badge={CONDITIONS[post.condition]} price={money(post.price)} title={post.title} meta={post.location}
-            />
-            <p className="ui-note">{reason}</p>
-          </div>
-        ))}
-      </div>
-    </Card>
-  );
-}
 
 function Contact({ user }) {
   return <ContactRow user={user} online={!!usePresence(user.id)?.online} />;
@@ -110,7 +72,6 @@ export default function Feed() {
   return (
     <FeedLayout left={<MainNav showGroups />} right={<RightRail />}>
       <Composer />
-      {user && <Recommendations key={user.id} />}
       <ErrorBox error={list.error} />
       <PostFeed items={list.items} empty={list.waiting ? 'Đang tải bảng tin…' : EMPTY_FEED} />
       <LoadMore list={list} />
