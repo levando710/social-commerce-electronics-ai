@@ -1,0 +1,9 @@
+.ui-bubble {
+  min-width: 0; padding: var(--control-gap) var(--control-padding-x); border-radius: var(--radius-bubble);
+  font-size: var(--font-size-body); overflow-wrap: anywhere;
+}
+.ui-bubble--mine { background: var(--color-primary); color: var(--color-on-primary); }
+.ui-bubble--theirs { background: var(--color-surface-2); color: var(--color-text); }
+.ui-bubble--mine.ui-bubble--tail { border-bottom-right-radius: var(--radius-bubble-tail); }
+.ui-bubble--theirs.ui-bubble--tail { border-bottom-left-radius: var(--radius-bubble-tail); }
+.ui-bubble--muted { background: var(--color-neutral-soft); color: var(--color-text-muted); font-style: italic; }

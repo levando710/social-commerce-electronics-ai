@@ -233,6 +233,16 @@
   --postform-tile-size: 88px;
   --preview-image-height: 430px;
 
+  /* Marketplace and assistant (UI_PLAN WP12; flow 05) */
+  --market-card-width: 204px;
+  --ai-history-width: 300px;
+  --ai-header-height: 69px;
+  --ai-history-item-height: 38px;
+  --ai-answer-width: 620px;
+  --ai-source-width: 299px;
+  --ai-source-thumb: 56px;
+  --ai-input-height: 57px;
+
   /* Reaction effect (UI_PLAN WP7; owner decision, not in the design) */
   --motion-pop-duration: 250ms;
   --motion-pop-scale: 1.3;

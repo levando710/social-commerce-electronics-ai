@@ -1,10 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { streamChat } from '../api/ai.js';
 import { api } from '../api/client.js';
 import AiProductCard from '../components/AiProductCard.jsx';
-import { NavPage } from '../components/MainNav.jsx';
+import MessageBubble from '../components/social/MessageBubble.jsx';
+import Alert from '../components/ui/Alert.jsx';
+import Button from '../components/ui/Button.jsx';
+import EmptyState from '../components/ui/EmptyState.jsx';
+import Icon from '../components/ui/Icon.jsx';
+import IconButton from '../components/ui/IconButton.jsx';
+import PopoverMenu from '../components/ui/PopoverMenu.jsx';
+import StatusBadge from '../components/ui/StatusBadge.jsx';
+import { BRAND } from '../brand.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { CONNECTIVITY, money } from '../utils.js';
+import './AiAssistant.css';
 
 const SESSION_ID_WORDS = 4;
 const LABELS = {
@@ -15,7 +25,8 @@ const LABELS = {
 const CATEGORIES = { 'dien-thoai': 'Điện thoại', laptop: 'Máy tính xách tay', 'tai-nghe': 'Tai nghe', 'ngoai-pham-vi': 'Ngoài ba ngành hàng của sàn' };
 const OPERATORS = { eq: '=', gte: '≥', lte: '≤' };
 const UNITS = { ramGb: ' GB', storageGb: ' GB', batteryHealth: '%', screenInch: ' inch' };
-const STATES = { SATISFIED: '✓ Đã xác minh', UNKNOWN: '? Chưa xác định', VIOLATED: '✕ Vi phạm' };
+const STATES = { SATISFIED: 'Đã xác minh', UNKNOWN: 'Chưa xác định', VIOLATED: 'Vi phạm' };
+const STATE_TONES = { SATISFIED: 'success', UNKNOWN: 'warning', VIOLATED: 'danger' };
 const CHANNELS = { bm25: 'Từ khoá', text: 'Ngữ nghĩa', image: 'Hình ảnh' };
 const SOURCE_LABELS = {
   ...LABELS, title: 'Tiêu đề', description: 'Mô tả', categorySlug: 'Danh mục',
@@ -80,14 +91,14 @@ function ResultCard({ result, evidence }) {
   const otherEvidence = evidence.filter(({ field }) => !checks.some((check) => checkedField(check) === field));
   return (
     <AiProductCard post={post}>
-      {STATES[result.state] && <div><span className="tag ai-tag">{STATES[result.state]}</span></div>}
+      {STATES[result.state] && <StatusBadge tone={STATE_TONES[result.state]}>{STATES[result.state]}</StatusBadge>}
       {messages.length > 0 && (
-        <div className="ai-card-warning">
-          <strong>⚠ Thông số nghi vấn</strong>
+        <div className="ui-ai__suspect">
+          <strong><Icon name="alert-triangle" size="sm" />Thông số nghi vấn</strong>
           <ul>{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>
         </div>
       )}
-      <details className="ai-evidence">
+      <details className="ui-ai__evidence">
         <summary>Bằng chứng đối chiếu</summary>
         {checks.length ? (
           <ul>
@@ -113,7 +124,7 @@ function ResultCard({ result, evidence }) {
           <p>Kênh tìm thấy bài đăng: {channels.map(([key, label]) => `${label} (hạng ${result.channels[key]})`).join(', ')}</p>
         )}
         {citedImage && (
-          <figure className="ai-cited-image">
+          <figure className="ui-ai__cited">
             <img src={citedUrl} alt="" loading="lazy" referrerPolicy="no-referrer" />
             <figcaption>Ảnh khớp nhất với câu hỏi — không dùng để xác minh thông số</figcaption>
           </figure>
@@ -131,41 +142,74 @@ const WARNING_TEXTS = new Map([
   ['llm_daily_limit', 'Dịch vụ AI đã đạt giới hạn lượt gọi mô hình trong ngày.'],
 ]);
 
-function Turn({ turn }) {
+function Turn({ turn, onRetry }) {
   const warnings = new Set(turn.done?.warnings?.map((warning) =>
     WARNING_TEXTS.get(warning) ?? 'Dịch vụ AI đã báo cảnh báo khi xử lý lượt này.'));
   if (turn.done?.mode === 'template') warnings.add('Dịch vụ đã dùng chế độ trả lời theo mẫu.');
   if (turn.done && !turn.answer?.trim()) {
     warnings.add('Câu trả lời có thể bị giữ lại nếu có kết quả nằm ngoài quyền xem của bạn.');
   }
+  const answered = turn.constraints || turn.answer || turn.results || warnings.size > 0;
+  const retry = onRetry && (
+    <Button variant="secondary" icon="refresh" block onClick={onRetry}>Thử lại</Button>
+  );
   return (
-    <article className="card stack ai-turn">
-      <h2 className="ai-message">Bạn: {turn.message}</h2>
-      {turn.constraints && (
-        <div>
-          <h3>Ràng buộc đã hiểu</h3>
-          {turn.constraints.length ? (
-            <ul className="row ai-chips">
-              {turn.constraints.map(({ name, operator, value }) => (
-                <li key={`${name}:${operator}`} className="tag ai-tag">
-                  {LABELS[name] ?? name} {OPERATORS[operator]} {displayValue(name, value)}
-                </li>
-              ))}
-            </ul>
-          ) : <p>Chưa nhận diện ràng buộc nào.</p>}
+    <article className="ui-ai__turn">
+      <MessageBubble mine className="ui-ai__question">
+        <span className="ui-sr-only">Bạn: </span>{turn.message}
+      </MessageBubble>
+
+      {(answered || !turn.error) && (
+        <div className="ui-ai__reply">
+          <span className="ui-ai__avatar" aria-hidden="true"><Icon name="sparkles" size="sm" /></span>
+          <div className="ui-ai__answer">
+            {!answered && <p className="ui-note">Trợ lý đang xử lý yêu cầu…</p>}
+            {turn.constraints && (
+              <div className="ui-ai__constraints">
+                <h3>Ràng buộc đã hiểu</h3>
+                {turn.constraints.length ? (
+                  <ul>
+                    {turn.constraints.map(({ name, operator, value }) => (
+                      <li key={`${name}:${operator}`}>
+                        <StatusBadge tone="ai">{LABELS[name] ?? name} {OPERATORS[operator]} {displayValue(name, value)}</StatusBadge>
+                      </li>
+                    ))}
+                  </ul>
+                ) : <p className="ui-note">Chưa nhận diện ràng buộc nào.</p>}
+              </div>
+            )}
+            {turn.answer && <p className="ui-ai__text">{turn.answer}</p>}
+            {warnings.size > 0 && (
+              <ul className="ui-ai__warnings">{[...warnings].map((warning) => <li key={warning}>{warning}</li>)}</ul>
+            )}
+            {turn.results && (
+              turn.results.length ? (
+                <div>
+                  <h3 className="ui-ai__sources-title">Nguồn tham khảo</h3>
+                  <div className="ui-ai__sources">
+                    {turn.results.map((result) => <ResultCard key={result.postId} result={result}
+                      evidence={(turn.evidence ?? []).filter(({ postId }) => postId === result.postId)} />)}
+                  </div>
+                </div>
+              ) : <p className="ui-note">Không có bài đăng để hiển thị.</p>
+            )}
+          </div>
         </div>
       )}
-      {turn.answer && <p className="ai-message">{turn.answer}</p>}
-      {turn.error && <p role="alert">{turn.error}</p>}
-      {warnings.size > 0 && <ul className="ai-warnings">{[...warnings].map((warning) => <li key={warning}>{warning}</li>)}</ul>}
-      {turn.results && (
-        turn.results.length ? (
-          <div className="ai-products">
-            {turn.results.map((result) => <ResultCard key={result.postId} result={result}
-              evidence={(turn.evidence ?? []).filter(({ postId }) => postId === result.postId)} />)}
-          </div>
-        ) : <p>Không có bài đăng để hiển thị.</p>
-      )}
+      {/* TODO(backend): the answer carries no follow-up suggestions, so the chips of the design are hidden. */}
+
+      {turn.error && (turn.limited ? (
+        // TODO(backend): there is only the per-minute rate limit, no daily allowance for guests.
+        <div className="ui-ai__failure">
+          <Alert tone="ai" title="Bạn đang hỏi quá nhanh">{turn.error}</Alert>
+          {retry}
+        </div>
+      ) : (
+        <div className="ui-ai__failure">
+          <Alert tone="danger" title="Không thể trả lời lúc này">{turn.error}</Alert>
+          {retry}
+        </div>
+      ))}
     </article>
   );
 }
@@ -173,6 +217,30 @@ function Turn({ turn }) {
 export default function AiAssistant() {
   const { user } = useAuth();
   return <AssistantSession key={user.id} storageKey={`techmarket.ai.lastSession.${user.id}`} />;
+}
+
+/** One entry of the history, with its menu. */
+function HistoryItem({ title, current, disabled, deleteDisabled, onOpen, onDelete }) {
+  const label = `Tuỳ chọn cuộc trò chuyện ${title}`;
+  return (
+    <li className={`ui-ai__item${current ? ' ui-ai__item--current' : ''}`}>
+      <button type="button" className="ui-ai__open" aria-current={current ? 'true' : undefined} disabled={disabled}
+        onClick={onOpen} title={title}>
+        <Icon name="message-square" size="sm" />
+        <span>{title}</span>
+      </button>
+      {/* TODO(design): the design has no way to delete a conversation. */}
+      <PopoverMenu
+        label={label}
+        items={[{ id: 'delete', label: 'Xoá', icon: 'trash', danger: true, disabled: deleteDisabled, onSelect: onDelete }]}
+        trigger={(props) => (
+          <button type="button" className="ui-ai__more" aria-label={label} title="Tuỳ chọn" {...props}>
+            <Icon name="more-horizontal" size="sm" />
+          </button>
+        )}
+      />
+    </li>
+  );
 }
 
 function conversationUrl(sessionId) {
@@ -184,8 +252,11 @@ function pauseForHistory() {
 }
 
 function AssistantSession({ storageKey }) {
+  const [params] = useSearchParams();
+  // "Hỏi AI" of the marketplace brings its question: it is filled in, not sent, in a new conversation.
+  const [asked] = useState(() => (params.get('q') || '').slice(0, MAX_MESSAGE_LENGTH));
   const [sessionId, setSessionId] = useState(newSessionId);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(asked);
   const [turns, setTurns] = useState([]);
   const [busy, setBusy] = useState(false);
   const [opening, setOpening] = useState(false);
@@ -197,6 +268,13 @@ function AssistantSession({ storageKey }) {
   const request = useRef(null);
   const detailRequest = useRef(null);
   const input = useRef(null);
+  const scroller = useRef(null);
+  // Follow the answer while it streams, unless the reader scrolled up.
+  const follow = useRef(true);
+
+  useEffect(() => {
+    if (follow.current && scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
+  }, [turns]);
 
   const open = useCallback(async (id, restoring = false) => {
     detailRequest.current?.abort();
@@ -235,12 +313,12 @@ function AssistantSession({ storageKey }) {
 
   useEffect(() => {
     const last = localStorage.getItem(storageKey);
-    if (last) void open(last, true);
+    if (last && !asked) void open(last, true);
     return () => {
       request.current?.abort();
       detailRequest.current?.abort();
     };
-  }, [open, storageKey]);
+  }, [open, storageKey, asked]);
 
   useEffect(() => {
     let active = true;
@@ -281,14 +359,19 @@ function AssistantSession({ storageKey }) {
     }
   };
 
-  const send = async (e) => {
+  const submit = (e) => {
     e.preventDefault();
-    const text = message.trim();
+    void send(message.trim());
+  };
+
+  // `retry` replaces the failed last turn and leaves the draft alone.
+  const send = async (text, retry = false) => {
     if (!text || request.current || opening || deleting) return;
     const controller = new AbortController();
     request.current = controller;
-    setMessage('');
-    setTurns((old) => [...old, { message: text, answer: '' }]);
+    follow.current = true;
+    if (!retry) setMessage('');
+    setTurns((old) => [...(retry ? old.slice(0, -1) : old), { message: text, answer: '' }]);
     setBusy(true);
 
     const updateTurn = (patch) => {
@@ -315,9 +398,10 @@ function AssistantSession({ storageKey }) {
         });
       }
     } catch (error) {
-      updateTurn(() => ({ error: error.code === 'AI_UNAVAILABLE'
+      const limited = error.status === 429;
+      updateTurn(() => ({ limited, error: error.code === 'AI_UNAVAILABLE'
         ? 'Trợ lý mua sắm tạm thời không khả dụng. Vui lòng thử lại sau.'
-        : 'Không thể nhận đầy đủ câu trả lời. Vui lòng thử lại.' }));
+        : limited ? error.message : 'Không thể nhận đầy đủ câu trả lời. Vui lòng thử lại.' }));
     } finally {
       if (request.current === controller && !controller.signal.aborted) {
         request.current = null;
@@ -327,50 +411,69 @@ function AssistantSession({ storageKey }) {
   };
 
   return (
-    <NavPage>
-      <div className="stack">
-        <div className="row between ai-heading">
-          <h1>Trợ lý mua sắm</h1>
-          <button type="button" className="secondary" disabled={busy || deleting} onClick={reset}>Cuộc trò chuyện mới</button>
-        </div>
-        <details className="card ai-history" open>
-          <summary>Lịch sử trò chuyện</summary>
-          {historyError && <p role="alert">{historyError}</p>}
-          {history?.items.length === 0 && <p>Chưa có cuộc trò chuyện nào.</p>}
-          {history?.items.length > 0 && (
-            <ul>
-              {history.items.map(({ sessionId: id, title }) => (
-                <li key={id}>
-                  <button type="button" className="secondary ai-history-title" aria-current={id === sessionId ? 'true' : undefined}
-                    disabled={busy || deleting} onClick={() => open(id)}>{title || 'Cuộc trò chuyện'}</button>
-                  <button type="button" className="secondary" aria-label={`Xoá cuộc trò chuyện ${title}`}
-                    disabled={busy || opening || deleting} onClick={() => remove(id)}>Xoá</button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {history?.totalPages > 1 && (
-            <div className="row">
-              <button type="button" className="secondary" disabled={page === 0}
-                onClick={() => setPage(page - 1)}>Mới hơn</button>
-              <button type="button" className="secondary" disabled={page >= history.totalPages - 1}
-                onClick={() => setPage(page + 1)}>Cũ hơn</button>
-            </div>
-          )}
-        </details>
-        {opening && <p role="status">Đang mở cuộc trò chuyện…</p>}
-        {turns.map((turn, index) => <Turn key={index} turn={turn} />)}
-        <form className="card" onSubmit={send}>
-          <label htmlFor="ai-message">Bạn muốn tìm sản phẩm gì?</label>
-          <div className="ai-compose">
-            <input id="ai-message" ref={input} value={message} onChange={(e) => setMessage(e.target.value)}
-              placeholder="Ví dụ: Laptop RAM 16 GB dưới 15 triệu" maxLength={MAX_MESSAGE_LENGTH} required />
-            <button aria-disabled={busy || opening || deleting}>{busy ? 'Đang gửi…' : 'Gửi'}</button>
+    <div className="ui-ai">
+      <aside className="ui-ai__history">
+        <h2 className="ui-ai__history-title">Lịch sử hỏi đáp</h2>
+        {historyError && <p className="ui-ai__history-error" role="alert">{historyError}</p>}
+        {history?.items.length === 0 && <p className="ui-note">Chưa có cuộc trò chuyện nào.</p>}
+        {history?.items.length > 0 && (
+          <ul>
+            {history.items.map(({ sessionId: id, title }) => (
+              <HistoryItem key={id} title={title || 'Cuộc trò chuyện'} current={id === sessionId}
+                disabled={busy || deleting} deleteDisabled={busy || opening || deleting}
+                onOpen={() => { follow.current = true; open(id); }} onDelete={() => remove(id)} />
+            ))}
+          </ul>
+        )}
+        {history?.totalPages > 1 && (
+          <div className="ui-pager">
+            <Button variant="secondary" size="sm" disabled={page === 0} onClick={() => setPage(page - 1)}>Mới hơn</Button>
+            <Button variant="secondary" size="sm" disabled={page >= history.totalPages - 1}
+              onClick={() => setPage(page + 1)}>Cũ hơn</Button>
           </div>
-          <div role="status" className="small">{busy ? 'Trợ lý đang xử lý yêu cầu…'
-            : turns.at(-1)?.done ? 'Trợ lý đã xử lý xong yêu cầu.' : ''}</div>
+        )}
+      </aside>
+
+      <section className="ui-ai__main">
+        <header className="ui-ai__header">
+          <span className="ui-ai__badge" aria-hidden="true"><Icon name="sparkles" size="md" /></span>
+          <div className="ui-ai__heading">
+            <h1>Trợ lý AI {BRAND.name}</h1>
+            <p>Tư vấn dựa trên bài đăng công khai đang bán</p>
+          </div>
+          <Button variant="secondary" size="sm" icon="plus" disabled={busy || deleting} onClick={reset}>
+            Cuộc trò chuyện mới
+          </Button>
+        </header>
+
+        <div
+          className="ui-ai__scroll" ref={scroller}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+          }}
+        >
+          {opening && <p className="ui-list-note" role="status">Đang mở cuộc trò chuyện…</p>}
+          {/* TODO(design): the design has no empty conversation. */}
+          {!opening && turns.length === 0 && (
+            <EmptyState icon="sparkles" title="Bạn muốn tìm sản phẩm gì?" text="Ví dụ: Laptop RAM 16 GB dưới 15 triệu" />
+          )}
+          {turns.map((turn, index) => (
+            <Turn key={index} turn={turn}
+              onRetry={turn.error && index === turns.length - 1 && !busy ? () => send(turn.message, true) : undefined} />
+          ))}
+        </div>
+
+        <form className="ui-ai__compose" onSubmit={submit}>
+          <input id="ai-message" ref={input} value={message} onChange={(e) => setMessage(e.target.value)}
+            aria-label="Bạn muốn tìm sản phẩm gì?" placeholder="Hỏi về sản phẩm, cấu hình, mức giá…"
+            maxLength={MAX_MESSAGE_LENGTH} required autoComplete="off" />
+          <IconButton type="submit" variant="ai" icon="send" label={busy ? 'Đang gửi…' : 'Gửi'}
+            aria-disabled={busy || opening || deleting} />
         </form>
-      </div>
-    </NavPage>
+        <div role="status" className="ui-sr-only">{busy ? 'Trợ lý đang xử lý yêu cầu…'
+          : turns.at(-1)?.done ? 'Trợ lý đã xử lý xong yêu cầu.' : ''}</div>
+      </section>
+    </div>
   );
 }

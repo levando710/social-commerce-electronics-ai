@@ -25,7 +25,7 @@ const UiKit = import.meta.env.DEV ? lazy(() => import('./pages/dev/UiKit.jsx')) 
 // Screens that bring their own frame instead of the app header.
 const AUTH_PATHS = ['/login', '/register', '/verify', '/forgot-password', '/reset-password'];
 // Screens whose columns reach the edges of the window (no page padding).
-const FULL_BLEED = /^\/(posts\/new|posts\/\d+\/edit)$/;
+const FULL_BLEED = /^\/(posts\/new|posts\/\d+\/edit|search|assistant)$/;
 
 function RequireAuth({ children, admin }) {
   const { user, ready } = useAuth();
