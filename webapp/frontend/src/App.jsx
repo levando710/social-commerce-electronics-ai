@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import AppHeader from './components/layout/AppHeader.jsx';
 import AuthLayout from './components/layout/AuthLayout.jsx';
+import SessionExpiredDialog from './components/SessionExpiredDialog.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { ForgotPassword, Login, Register, ResetPassword, VerifyEmail } from './pages/Auth.jsx';
 import Feed from './pages/Feed.jsx';
@@ -47,6 +48,7 @@ export default function App() {
   return (
     <>
       {!ownFrame && <AppHeader />}
+      <SessionExpiredDialog />
       <main className={ownFrame ? undefined : 'fb-page'}>
         <Routes location={background || location}>
           <Route path="/" element={<Feed />} />

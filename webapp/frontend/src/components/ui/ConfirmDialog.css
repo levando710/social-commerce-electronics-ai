@@ -14,3 +14,8 @@
 .ui-confirm__bullets { display: grid; gap: var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
 .ui-confirm__bullets li { display: flex; align-items: flex-start; gap: var(--control-gap); }
 .ui-confirm__bullets .ui-icon { margin-top: var(--border-width-heavy); color: var(--color-primary); }
+
+/* Single-answer dialogs of the state cards (session expired, login required). */
+.ui-confirm--centered { text-align: center; }
+.ui-confirm--centered .ui-confirm__icon { margin: 0 auto; }
+.ui-confirm--centered .ui-modal__footer { justify-content: center; }

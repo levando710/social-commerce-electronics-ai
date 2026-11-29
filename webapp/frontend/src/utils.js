@@ -45,6 +45,17 @@ export function timeShort(iso) {
   return timeAgo(iso).replace(/ trước$/, '');
 }
 
+export function dateOnly(iso) {
+  return iso ? new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+}
+
+/** minhanh@gmail.com → m*****h@gmail.com */
+export function maskEmail(email) {
+  const [name, domain] = String(email).split('@');
+  if (!domain) return email;
+  return `${name[0]}*****${name.length > 1 ? name.at(-1) : ''}@${domain}`;
+}
+
 export function dateTime(iso) {
   return iso ? new Date(iso).toLocaleString('vi-VN') : '';
 }

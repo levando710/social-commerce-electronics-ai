@@ -1,0 +1,5 @@
+/* Small text blocks shared by the converted screens. */
+.ui-panel-title { margin: 0 0 var(--space-4); font-size: var(--font-size-title-section); font-weight: var(--font-weight-bold); }
+.ui-panel-alert { margin-top: var(--space-4); }
+.ui-note { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-label); }
+.ui-stack { display: flex; flex-direction: column; gap: var(--space-5); }

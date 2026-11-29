@@ -48,8 +48,6 @@
   padding: var(--auth-card-padding); min-width: 0; border-radius: var(--radius-hero);
   background: var(--color-surface); border: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-auth);
 }
-/* The forms keep their previous markup until the auth screens are redesigned (WP8). */
-.ui-auth__card h1 { margin: 0 0 var(--space-4); font-size: var(--font-size-title-auth); font-weight: var(--font-weight-bold); }
 
 /* TODO(design): no narrow layout in the design; the hero is dropped (Q4). */
 @media (max-width: 1050px) {

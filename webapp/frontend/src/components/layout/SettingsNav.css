@@ -1,0 +1,8 @@
+.ui-settings-nav {
+  padding: var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+}
+.ui-settings-nav__title { margin: 0 0 var(--space-2); font-size: var(--font-size-title-modal); font-weight: var(--font-weight-bold); }
+.ui-settings-nav__divider {
+  width: 100%; margin: var(--space-1) 0; border: 0; border-top: var(--border-width) solid var(--color-border);
+}

@@ -5,6 +5,10 @@
   color: var(--color-text); font-size: var(--font-size-body-lg); font-weight: var(--font-weight-medium);
 }
 .ui-nav-item:hover { text-decoration: none; background: var(--color-primary-soft); } /* TODO(design): hover (Q9) */
+button.ui-nav-item {
+  width: 100%; margin: 0; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer;
+}
+button.ui-nav-item:hover { background: var(--color-primary-soft); }
 .ui-nav-item--compact { min-height: var(--nav-item-height-compact); border-radius: var(--radius-lg); }
 .ui-nav-item--strong { font-weight: var(--font-weight-semibold); }
 .ui-nav-item__icon {
