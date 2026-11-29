@@ -43,3 +43,13 @@ python refresh_demo_photos.py --hearts    # đổi ảnh bài và ảnh nhóm, t
 
 Chạy lại không đổi bài đã có ảnh mới (nhưng `--hearts` chỉ thả tim cho bài vừa đổi ảnh).
 
+## Tài liệu tri thức của trợ lý (`load_knowledge.py`)
+
+Tải các file `.md` trong `docs/knowledge/` lên trợ lý bằng tài khoản admin của hệ thống chạy trên máy:
+
+```powershell
+python scripts/load_knowledge.py            # bỏ qua tài liệu đã có
+python scripts/load_knowledge.py --replace  # nạp lại sau khi sửa file
+```
+
+Cũng có thể thêm, xem, xóa tài liệu ở trang quản trị, mục Knowledge Base.

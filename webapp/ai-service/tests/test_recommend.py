@@ -73,6 +73,20 @@ class ContentRecommenderTests(unittest.TestCase):
         # post 1 was only saved, so after the unsave it is no longer history and may be recommended again
         self.assertEqual(self.ids(), [4, 3, 1])
 
+    def test_a_heart_counts_between_a_view_and_a_save(self):
+        self.post(1, text=[1, 0])
+        self.post(2, text=[0, 1])
+        self.post(3, text=[1, 0], title="a")
+        self.post(4, text=[0, 1], title="b")
+        self.store.record_event(USER, 2, "VIEW")
+        self.store.record_event(USER, 1, "LIKE")
+        self.assertEqual(self.ids(), [3, 4])
+        self.store.record_event(USER, 2, "SAVE")
+        self.assertEqual(self.ids(), [4, 3])
+        self.store.record_event(USER, 1, "UNLIKE")
+        # post 1 only had the heart, so without it the post is no longer history
+        self.assertEqual(self.ids(), [4, 3, 1])
+
     def test_images_take_part_in_the_score(self):
         self.post(1, text=[1, 0], image=[1, 0])
         self.post(2, text=[1, 0], image=[1, 0], title="a")

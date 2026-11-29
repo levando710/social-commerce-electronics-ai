@@ -30,6 +30,8 @@ Hợp đồng chính nằm trong [tài liệu tích hợp](../docs/AI_INTEGRATIO
 | `GET /health` | Công khai. Trả số bài trong chỉ mục, tình trạng truy hồi, `mode` theo cấu hình và `model` là tên mô hình LLM hoặc `null`. |
 | `PUT /v1/posts/{postId}` | Trả 204. Mỗi lần PUT thay toàn bộ dữ liệu bài. Chỉ lập chỉ mục bài `AVAILABLE`, `PUBLIC`. Với bài có `groupId`, Spring gửi thêm `groupPrivacy: "PUBLIC"` để đưa bài vào chỉ mục. Nếu nhóm thiếu thông tin quyền riêng tư hoặc có quyền riêng tư khác `PUBLIC`, bài được gỡ khỏi chỉ mục. |
 | `DELETE /v1/posts/{postId}` | Trả 204, kể cả khi bài đã vắng khỏi chỉ mục. |
+| `PUT /v1/documents/{documentId}` | Nhận `{"title","content"}` (Markdown hoặc chữ thường, tối đa 100.000 ký tự), cắt thành đoạn tối đa 900 ký tự theo tiêu đề và trả 204. Thay toàn bộ tài liệu cũ cùng mã. |
+| `DELETE /v1/documents/{documentId}` | Trả 204. |
 | `POST /v1/events` | Nhận `{"userId":3,"postId":5,"type":"VIEW"}` và trả 204. Chấp nhận tương tác đến trước bản cập nhật chỉ mục. |
 | `POST /v1/search` | Trả `{"constraints":[...],"results":[...]}`. `userId` có thể bỏ qua vì tìm kiếm dùng truy vấn và ràng buộc. |
 | `GET /v1/recommendations?userId=3&limit=10` | Trả `{"mode":"content","results":[{"postId":5,"score":0.5,"reason":"...","basis":"similar"}]}`. `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` (chưa có lịch sử, không trùng gì, hoặc mô hình đồ thị thiếu dữ liệu) hoặc `graph` (mô hình đồ thị thật sự xếp hạng). |
@@ -42,8 +44,17 @@ Hợp đồng chính nằm trong [tài liệu tích hợp](../docs/AI_INTEGRATIO
 - Dòng sản phẩm suy ra hãng (iPhone → Apple, Galaxy → Samsung…). Hãng bị phủ định (“không phải Samsung”) không tạo ràng buộc. Câu hỏi về phụ kiện (ốp lưng, sạc, cáp…) nhận danh mục `phu-kien`, không nhận danh mục của thiết bị đi kèm.
 - RAM, bộ nhớ và sức khỏe pin mặc định là ngưỡng tối thiểu. Kích thước màn hình mặc định so sánh bằng. Quy đổi 1 TB thành 1024 GB. TB đứng riêng được hiểu là dung lượng lưu trữ và GB đứng riêng được bỏ qua để tránh nhầm RAM với bộ nhớ. Việc nhận diện danh mục dựa trên các tên phổ biến của ba nhóm trong đặc tả. Thương hiệu được nhận diện từ danh sách tên phổ biến và các bài hiện có. Số mẫu máy vẫn dùng làm từ khóa BM25.
 - Kiểm tra ràng buộc dùng trường có cấu trúc của bài. Thiếu trường hoặc sai kiểu cho trạng thái `UNKNOWN`. Bằng chứng gồm tiêu đề, giá và các trường được kiểm tra. Giá trị `null` xuất hiện trong câu trả lời dưới dạng “chưa xác định”.
-- Gợi ý dùng bài đã xem, đang lưu, đã nhắn người bán (`MESSAGE`) và điều kiện của các lần tìm gần đây (bảng `searches`, không lưu câu gõ). `UNSAVE` hủy tín hiệu lưu; `COMMENT` được ghi lại nhưng chưa dùng. Điểm là cosine nội dung cộng ba thành phần loại hàng, cấu hình–giá và lần tìm (trọng số trong `config/ranking.json`, đặt bằng tay). Bài đã quan tâm và bài của chính người dùng không được gợi ý; bài cùng mẫu chỉ giữ một ở đầu.
+- Gợi ý dùng bài đã xem, đang thả tim (`LIKE`, nặng hơn xem và nhẹ hơn lưu), đang lưu, đã nhắn người bán (`MESSAGE`) và điều kiện của các lần tìm gần đây (bảng `searches`, không lưu câu gõ). `UNSAVE` hủy tín hiệu lưu, `UNLIKE` hủy tín hiệu tim; `COMMENT` được ghi lại nhưng chưa dùng. Điểm là cosine nội dung cộng ba thành phần loại hàng, cấu hình–giá và lần tìm (trọng số trong `config/ranking.json`, đặt bằng tay). Bài đã quan tâm và bài của chính người dùng không được gợi ý; bài cùng mẫu chỉ giữ một ở đầu.
 - “15 củ”, “5tr5”, “8/128”, “đt” được hiểu; iPhone, MacBook, AirPods… suy ra luôn loại hàng. Đổi loại hàng trong cùng cuộc trò chuyện chỉ giữ ràng buộc giá.
+
+## Tài liệu tri thức của trợ lý
+
+Admin thêm tài liệu ở trang Knowledge Base; backend giữ bản gốc và gửi sang đây (`knowledge.py`).
+
+- `/v1/chat` trả lời từ tài liệu khi câu hỏi có dạng hỏi cách làm (“làm sao”, “thế nào”, “có nên”…), không có điều kiện giá, và một đoạn trùng ít nhất hai từ và một nửa số từ có nghĩa với câu hỏi. Còn lại vẫn là tìm bài đăng như trước.
+- Chỉ so theo từ (BM25), chưa dùng tìm theo ngữ nghĩa. Danh sách từ và ngưỡng đặt bằng tay, chưa đánh giá.
+- Trả lời vẫn đủ các sự kiện SSE, với `constraints`, `results`, `evidence` rỗng và không đổi ràng buộc của cuộc trò chuyện. `done.mode` là `knowledge` (trích nguyên đoạn) hoặc `knowledge_llm`.
+- Có LLM thì gửi câu hỏi và tối đa 3 đoạn. Câu trả lời có liên kết hoặc `NO_ANSWER` bị bỏ và thay bằng đoạn trích.
 
 ## Chạy kiểm thử
 

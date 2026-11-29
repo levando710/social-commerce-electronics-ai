@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "a": 0.2,
   "b": 0.1,
   "c": 0.8,
@@ -13,6 +13,7 @@
   "recommendation": {
     "text_weight": 0.5,
     "view_weight": 1.0,
+    "like_weight": 2.0,
     "save_weight": 3.0,
     "history_limit": 50,
     "message_weight": 4.0,

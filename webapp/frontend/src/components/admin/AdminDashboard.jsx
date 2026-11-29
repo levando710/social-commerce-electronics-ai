@@ -126,7 +126,6 @@ export default function AdminDashboard() {
 
 /**
  * POST /admin/ai/reindex.
- * TODO(design): this card belongs to the Knowledge Base screen, which has no backend yet (Q2).
  * TODO(backend): no API tells how many posts are indexed or when.
  */
 function ReindexCard() {
@@ -136,7 +135,7 @@ function ReindexCard() {
     setBusy(true);
     try {
       const r = await api.post('/admin/ai/reindex');
-      toast.push(`Đã đồng bộ ${r.indexed} bài đăng`);
+      toast.push(`Đã đồng bộ ${r.indexed} bài đăng và ${r.documents} tài liệu`);
     } catch (e) {
       toast.error(e);
     } finally {
@@ -147,8 +146,8 @@ function ReindexCard() {
     <Card variant="raised" className="ui-admin-reindex">
       <span className="ui-admin-reindex__icon"><Icon name="database" size="md" /></span>
       <span>
-        <strong>Vector bài đăng</strong>
-        <span>Đồng bộ lại dữ liệu tìm kiếm của chatbot</span>
+        <strong>Chỉ mục chatbot</strong>
+        <span>Đồng bộ lại bài đăng và tài liệu tri thức</span>
       </span>
       <Button variant="ai" size="sm" icon="refresh" disabled={busy} onClick={reindex}>
         {busy ? 'Đang đồng bộ…' : 'Đồng bộ lại'}

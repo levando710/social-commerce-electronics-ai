@@ -28,7 +28,7 @@ export default function AdminShell({ children }) {
     { to: '/admin/reports', icon: 'flag', label: 'Báo cáo vi phạm', badge: stats.data?.totals?.pendingReports },
     { to: '/admin/users', icon: 'users', label: 'Người dùng' },
     { to: '/admin/catalog', icon: 'layout-grid', label: 'Danh mục & model' },
-    // TODO(backend): no API for pricing data or the knowledge base; their screens do not exist yet.
+    // TODO(backend): no API for pricing data; its screen is an empty frame behind a flag.
     FEATURES.pricingAdmin && { to: '/admin/pricing', icon: 'database', label: 'Dữ liệu định giá' },
     FEATURES.knowledgeBase && { to: '/admin/knowledge', icon: 'book', label: 'Knowledge Base' },
     // TODO(design): the two pages below exist in the app but not in the design (Q5).

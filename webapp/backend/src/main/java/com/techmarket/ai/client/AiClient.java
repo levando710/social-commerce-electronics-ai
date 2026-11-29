@@ -29,6 +29,7 @@ import java.util.function.Supplier;
 public class AiClient {
 
     private static final String POSTS = "/v1/posts/{postId}";
+    private static final String DOCUMENTS = "/v1/documents/{documentId}";
 
     private final AppProperties.Ai settings;
     private final RestClient http;
@@ -134,6 +135,15 @@ public class AiClient {
 
     public void deletePost(long postId) {
         call(() -> http.delete().uri(POSTS, postId).retrieve().toBodilessEntity());
+    }
+
+    public void putDocument(long documentId, Object payload) {
+        call(() -> http.put().uri(DOCUMENTS, documentId).contentType(MediaType.APPLICATION_JSON).body(payload)
+                .retrieve().toBodilessEntity());
+    }
+
+    public void deleteDocument(long documentId) {
+        call(() -> http.delete().uri(DOCUMENTS, documentId).retrieve().toBodilessEntity());
     }
 
     public void interaction(PostInteractionEvent event) {

@@ -2,6 +2,6 @@
 export const FEATURES = {
   ocr: false,
   pricingAdmin: false,
-  knowledgeBase: false,
+  knowledgeBase: true,
   sessions: false,
 };

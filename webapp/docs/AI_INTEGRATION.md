@@ -25,7 +25,7 @@ Mọi đường dẫn `/v1/**` yêu cầu header `X-AI-Token` bằng biến môi
 | GET | `/health` | trạng thái, số bài trong chỉ mục, chế độ trả lời, tên mô hình LLM và thông tin các kênh truy hồi |
 | PUT | `/v1/posts/{postId}` | thêm hoặc cập nhật một bài (idempotent) |
 | DELETE | `/v1/posts/{postId}` | gỡ bài |
-| POST | `/v1/events` | ghi tương tác `VIEW`, `SAVE`, `UNSAVE`, `COMMENT`, `MESSAGE` (nhắn người bán về bài) |
+| POST | `/v1/events` | ghi tương tác `VIEW`, `SAVE`, `UNSAVE`, `LIKE`, `UNLIKE` (thả/bỏ tim), `COMMENT`, `MESSAGE` (nhắn người bán về bài) |
 | POST | `/v1/searches` | `{userId, query, categorySlug?}`: ghi điều kiện hiểu được từ lần tìm ngoài trợ lý |
 | POST | `/v1/search` | tìm kiếm có kiểm ràng buộc |
 | GET | `/v1/recommendations?userId=&limit=&mode=` | gợi ý cho người dùng; `mode=graph` là chế độ thử nghiệm dùng mô hình đồ thị (`graph_model.py`), phản hồi ghi `mode` thực dùng; không có lịch sử thì trả bài mới nhất và ghi rõ lý do. Mỗi kết quả `{postId, score, reason, basis}`; `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` (gồm cả khi mô hình đồ thị thiếu dữ liệu), `graph` |
@@ -84,7 +84,7 @@ Danh mục là bộ lọc cứng. Khi truy vấn có ràng buộc danh mục, ch
 Hệ số `a = 0,2`, `b = 0,1`, `c = 0,8` là giá trị thí nghiệm C1 (`retrieval_study_v1`) chọn trên tập validation. Thí nghiệm
 chạy trên danh mục tiếng Anh, nên trọng số các kênh dưới đây được giữ riêng cho nền tảng và chưa được chọn bằng thực nghiệm.
 
-RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.5.0` đặt độ sâu
+RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.6.0` đặt độ sâu
 mặc định 100 bài mỗi kênh, với trọng số BM25 là 1, văn bản là 1 và ảnh là 0,5.
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.
 Kênh ảnh mã hóa truy vấn văn bản vào cùng không gian với ảnh bài đăng, sau đó lấy độ tương đồng cao nhất trong các ảnh của mỗi bài.

@@ -214,6 +214,58 @@ class AiIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void heartsReachTheAiServiceOnlyWhenTheyChange() throws Exception {
+        TestUser viewer = createUser("ai-heart");
+        long listed = createPost(createUser("ai-heart-author"));
+        String path = "/api/v1/posts/" + listed + "/reactions";
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(authed(putJson(path, Map.of("type", "heart")), viewer)).andExpect(status().isOk());
+        }
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(deleteAs(path, viewer)).andExpect(status().isOk());
+        }
+
+        await().atMost(Duration.ofSeconds(10)).untilAsserted(() -> assertThat(CALLS.stream()
+                .filter(call -> call.matches("POST", "/v1/events")
+                        && call.body().path("userId").asLong() == viewer.id())
+                .map(call -> call.body().path("type").asText()).toList()).containsExactly("LIKE", "UNLIKE"));
+    }
+
+    @Test
+    void adminDocumentsAreStoredIndexedAndRemoved() throws Exception {
+        String base = "/api/v1/admin/knowledge";
+        TestUser admin = loginAdmin();
+        TestUser viewer = createUser("ai-knowledge");
+        String title = "Hướng dẫn " + viewer.id();
+        Map<String, String> body = Map.of("fileName", "guide.md", "content", "# " + title + "\n\nNội dung.");
+
+        mvc.perform(authed(postJson(base, body), viewer)).andExpect(status().isForbidden());
+        String created = mvc.perform(authed(postJson(base, body), admin)).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.title").value(title))
+                .andExpect(jsonPath("$.data.indexedAt").isNotEmpty())
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        long id = STUB_JSON.readTree(created).path("data").path("id").asLong();
+        assertThat(CALLS.stream().filter(call -> call.matches("PUT", "/v1/documents/" + id))
+                .map(call -> call.body().path("title").asText()).toList()).containsExactly(title);
+        mvc.perform(authed(postJson(base, body), admin)).andExpect(status().isConflict());
+        mvc.perform(authed(postJson(base, Map.of("content", " ")), admin)).andExpect(status().isBadRequest());
+        mvc.perform(getAs(base + "/" + id, admin)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.content").value("# " + title + "\n\nNội dung."));
+
+        long before = countCalls("PUT", "/v1/documents/" + id);
+        mvc.perform(authed(post(REINDEX), admin)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.documents").isNumber());
+        assertThat(countCalls("PUT", "/v1/documents/" + id)).isEqualTo(before + 1);
+
+        mvc.perform(deleteAs(base + "/" + id, admin)).andExpect(status().isNoContent());
+        assertThat(countCalls("DELETE", "/v1/documents/" + id)).isEqualTo(1);
+        mvc.perform(getAs(base + "/" + id, admin)).andExpect(status().isNotFound());
+        assertThat(jdbc.queryForList("""
+                SELECT action FROM admin_audit_logs WHERE target_type = 'KNOWLEDGE' AND target_id = ? ORDER BY id
+                """, String.class, id)).containsExactly("KNOWLEDGE_ADDED", "KNOWLEDGE_DELETED");
+    }
+
+    @Test
     void chatReturnsUnavailableBeforeSendingSseWhenUpstreamRejectsTheRequest() throws Exception {
         chatResponse = null;
         TestUser viewer = createUser("ai-unavailable");
