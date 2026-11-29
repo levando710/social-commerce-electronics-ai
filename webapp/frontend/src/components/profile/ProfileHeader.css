@@ -1,0 +1,52 @@
+/* White block across the page, over the page padding (flow 03, screen 1). */
+.ui-profile-head {
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0;
+  border-bottom: var(--border-width) solid var(--color-border); background: var(--color-surface);
+}
+.ui-profile-head__cover {
+  position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  height: var(--profile-cover-height); background: var(--color-surface-2); color: var(--color-primary);
+}
+.ui-profile-head__cover img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.ui-profile-head__inner { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--space-8); }
+.ui-profile-head__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; }
+.ui-profile-head__avatar .ui-avatar--ring {
+  width: calc(var(--avatar-xl) + 2 * var(--avatar-ring-width)); height: calc(var(--avatar-xl) + 2 * var(--avatar-ring-width));
+}
+/* The online dot sits on the circle, not in the corner of its box. */
+.ui-profile-head__avatar .ui-avatar__presence { right: var(--space-3); bottom: var(--space-2); }
+.ui-profile-head__text { flex: 1; min-width: var(--profile-text-min); overflow-wrap: anywhere; }
+.ui-profile-head__name { margin: 0; font-size: var(--font-size-display-sm); font-weight: var(--font-weight-bold); }
+.ui-profile-head__stats, .ui-profile-head__line {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2);
+  color: var(--color-text-muted); font-size: var(--font-size-label);
+}
+.ui-profile-head__stats strong { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+.ui-profile-head__actions { display: flex; flex-wrap: wrap; align-items: center; align-self: flex-end; gap: var(--space-2); }
+.ui-profile-head__tabs { border-top: var(--border-width) solid var(--color-border); }
+.ui-profile-head__tabs .ui-tabs { padding: var(--space-3) var(--space-1-5) 0; }
+
+/* Body: introduction column + content. */
+.ui-profile-body {
+  display: grid; grid-template-columns: var(--profile-side-width) minmax(0, 1fr); align-items: start; gap: var(--space-6);
+  max-width: var(--layout-max-width); margin: 0 auto; padding: var(--space-6) var(--space-4);
+}
+.ui-profile-body__side, .ui-profile-body__main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.ui-profile-intro__bio { margin: 0 0 var(--space-3); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ui-profile-intro__line { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.ui-profile-intro__line .ui-icon { color: var(--color-text-muted); }
+
+.ui-profile-posts__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.ui-profile-posts__title { margin: 0; font-size: var(--font-size-title-modal); font-weight: var(--font-weight-bold); }
+.ui-profile-posts__chips { display: flex; gap: var(--space-2); }
+.ui-profile-posts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--control-padding-x); }
+.ui-profile-posts__timeline { width: 100%; max-width: var(--feed-width); margin: 0 auto; }
+.ui-profile-ratings__list { margin-top: var(--space-4); border-top: var(--border-width) solid var(--color-border); padding-top: var(--space-2); }
+
+.ui-profile-missing { max-width: var(--centered-width); margin: 0 auto; border-radius: var(--radius-lg); background: var(--color-surface); }
+
+@media (max-width: 900px) {
+  /* TODO(design): no narrow layout in the design (Q4). */
+  .ui-profile-body { grid-template-columns: minmax(0, 1fr); }
+  .ui-profile-posts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, tokens } from '../api/client.js';
 import { MISMATCH_ERROR, fieldErrors, isStrongPassword, passwordRules } from '../components/auth/password.js';
-import { Avatar, ErrorBox, Pager, useLoad } from '../components/common.jsx';
+import { ErrorBox, Pager, useLoad } from '../components/common.jsx';
 import { NavPageLayout } from '../components/layout/PageLayouts.jsx';
 import SettingsNav from '../components/layout/SettingsNav.jsx';
 import BlockedList from '../components/profile/BlockedList.jsx';
@@ -18,6 +18,9 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { POST_STATUS, REPORT_REASONS, dateOnly, dateTime } from '../utils.js';
 import './Settings.css';
+
+export { default as Friends } from './Friends.jsx';
+export { default as Saved } from './Saved.jsx';
 
 /** Link cũ /me?tab=... → trang riêng dùng thanh điều hướng chung. */
 const MOVED = { posts: '/my-posts', saved: '/saved', friends: '/friends', reports: '/my-reports' };
@@ -72,36 +75,6 @@ export function MyPosts() {
       <PostFeed items={res.data?.items} empty="Bạn chưa có bài đăng nào" />
       <Pager page={res.data} onChange={setPage} />
     </>
-  );
-}
-
-export function Saved() {
-  const [page, setPage] = useState(0);
-  const res = useLoad(() => api.get('/users/me/saved-posts', { page, size: 10 }), [page]);
-  return (
-    <>
-      <div className="card" style={{ marginBottom: 16 }}><strong>Bài đã lưu</strong></div>
-      <PostFeed items={res.data?.items} empty="Chưa lưu bài nào" onChanged={res.reload} />
-      <Pager page={res.data} onChange={setPage} />
-    </>
-  );
-}
-
-export function Friends() {
-  const [q, setQ] = useState('');
-  const [page, setPage] = useState(0);
-  const res = useLoad(() => api.get('/users/me/friends', { q, page, size: 20 }), [q, page]);
-  return (
-    <div className="card">
-      <h2>Bạn bè</h2>
-      <p className="muted">Bạn bè là những người bạn theo dõi và họ cũng theo dõi lại bạn.</p>
-      <input placeholder="Tìm theo tên…" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
-      <div style={{ marginTop: 8 }}>
-        {res.data?.items.length === 0 && <div className="muted">Chưa có bạn bè</div>}
-        {res.data?.items.map((u) => <Link key={u.id} to={`/users/${u.id}`} className="contact"><Avatar user={u} />{u.fullName}</Link>)}
-      </div>
-      <Pager page={res.data} onChange={setPage} />
-    </div>
   );
 }
 

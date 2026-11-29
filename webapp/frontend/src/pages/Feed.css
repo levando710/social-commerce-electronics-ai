@@ -1,7 +1,9 @@
 /* Home feed (flow 02, screen 1). */
 .ui-recommendations { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-4); padding: var(--space-4); }
 .ui-recommendations__title { margin: 0; font-size: var(--font-size-subtitle); font-weight: var(--font-weight-bold); }
-.ui-recommendations__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); width: 100%; }
+.ui-recommendations__grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--recommendation-min), 1fr)); gap: var(--space-3); width: 100%;
+}
 .ui-recommendations__item { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; overflow-wrap: anywhere; }
 
 .ui-rail__section { margin-top: var(--space-4); border-top: var(--border-width) solid var(--color-border); padding-top: var(--space-4); }

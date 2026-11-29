@@ -18,3 +18,10 @@
 .ui-listing__meta { color: var(--color-text-muted); font-size: var(--font-size-label); }
 .ui-listing__note { color: var(--color-text-muted); font-size: var(--font-size-meta); }
 .ui-listing__actions { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
+
+@media (max-width: 600px) {
+  /* TODO(design): no narrow layout; the buttons move under the text (Q4). */
+  .ui-listing { flex-wrap: wrap; }
+  .ui-listing__actions { order: 1; flex-direction: row; justify-content: flex-end; width: 100%; }
+  .ui-listing__text { flex-basis: var(--listing-thumb-width); }
+}
