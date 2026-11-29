@@ -1,0 +1,9 @@
+.ui-checkbox__box {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--checkbox-size); height: var(--checkbox-size); border-radius: var(--radius-xs);
+  border: var(--border-width-strong) solid var(--color-border);
+  background: var(--color-surface); color: transparent;
+}
+.ui-control__input:checked + .ui-checkbox__box {
+  border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-primary);
+}

@@ -4,6 +4,9 @@ import { api } from '../api/client.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { REPORT_REASONS, timeAgo } from '../utils.js';
 import { usePresence } from '../context/RealtimeContext.jsx';
+import UiAvatar from './ui/Avatar.jsx';
+
+export { default as Field } from './ui/Field.jsx';
 
 /** Tải dữ liệu bất đồng bộ; deps thay đổi thì tải lại. */
 export function useLoad(fn, deps) {
@@ -35,23 +38,25 @@ export function ErrorBox({ error }) {
   );
 }
 
+// The legacy class names stay so that unconverted pages keep their contextual sizes (e.g. `.cover-info .avatar`).
+const legacyAvatar = (size) => ({
+  size: size === 'lg' ? 128 : 32,
+  className: size === 'lg' ? 'avatar lg' : 'avatar',
+});
+
 export function Avatar({ user, size }) {
-  const cls = 'avatar' + (size === 'lg' ? ' lg' : '');
-  if (user?.avatarUrl) return <img className={cls} src={user.avatarUrl} alt="" />;
-  return <span className={cls}>{(user?.fullName || '?').trim().charAt(0).toUpperCase()}</span>;
+  return <UiAvatar user={user} {...legacyAvatar(size)} />;
 }
 
 /**
- * Avatar kèm chấm trạng thái hoạt động (chấm đen viền trắng = đang hoạt động, tông đơn sắc).
+ * Avatar kèm chấm trạng thái hoạt động (chấm xanh viền trắng = đang hoạt động).
  * Chỉ hiện khi đã đăng nhập; người dùng khác được theo dõi trạng thái qua RealtimeContext.
  */
 export function PresenceAvatar({ user, size }) {
   const p = usePresence(user?.id);
   return (
-    <span className={'presence-wrap' + (size === 'lg' ? ' lg' : '')}>
-      <Avatar user={user} size={size} />
-      {p?.online && <span className="presence-dot" title="Đang hoạt động" />}
-    </span>
+    <UiAvatar user={user} {...legacyAvatar(size)} presence={!!p?.online}
+      wrapperClassName={size === 'lg' ? 'presence-wrap lg' : 'presence-wrap'} />
   );
 }
 
@@ -293,14 +298,5 @@ export function ReportButton({ targetType, targetId, label = 'Báo cáo', classN
         </Modal>
       )}
     </>
-  );
-}
-
-export function Field({ label, children }) {
-  return (
-    <div className="field">
-      <label>{label}</label>
-      {children}
-    </div>
   );
 }

@@ -55,6 +55,7 @@
 
   /* Spacing, 4px grid — SVG measurements (inventory 2.3) */
   --space-1: 4px;
+  --space-1-5: 6px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
@@ -112,4 +113,38 @@
   --border-width: 1px;
   --border-width-strong: 1.5px;
   --border-width-heavy: 2px;
+
+  /* Component sizes — Components sheet and flow screens (UI_PLAN WP3 table) */
+  --control-padding-x: 14px;
+  --control-gap: 10px;
+  --textarea-height: 67px;
+  --textarea-height-lg: 83px;
+  --search-height: 40px;
+  --search-height-sm: 38px;
+  --chip-height: 32px;
+  --chip-padding-x: 14px;
+  --status-badge-height: 21px;
+  --spec-chip-height: 25px;
+  --count-badge-width: 20px;
+  --count-badge-height: 18px;
+  --count-badge-nav-width: 22px;
+  --count-badge-nav-height: 17px;
+  --count-badge-offset-top: -3px;
+  --count-badge-offset-left: 25px;
+  --presence-size: 9px;
+  --avatar-ring-width: 5px;
+  --toggle-width: 36px;
+  --toggle-height: 20px;
+  --toggle-knob: 16px;
+  --toggle-inset: 2px;
+  --checkbox-size: 18px;
+  --radio-size: 16px;
+  --radio-dot-size: 8px;
+  --radio-card-height: 58px;
+  --otp-box-width: 51px;
+  --otp-box-height: 59px;
+  --otp-gap: 11px;
+  --tab-indicator-height: 3px;
+  --state-icon-size: 64px;
+  --kv-label-width: 130px;
 }

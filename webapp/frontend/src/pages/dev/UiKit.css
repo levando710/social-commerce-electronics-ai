@@ -1,6 +1,11 @@
 .ui-kit { max-width: var(--layout-max-width); margin: 0 auto; padding: var(--space-6); }
-.ui-kit h2 { font-size: var(--font-size-title-section); margin: var(--space-6) 0 var(--space-3); }
+.ui-kit__section > h2 { font-size: var(--font-size-title-section); margin: var(--space-6) 0 var(--space-3); }
 .ui-kit__icons { display: grid; grid-template-columns: repeat(9, 1fr); gap: var(--space-4); }
 .ui-kit__icons figure { margin: 0; display: grid; gap: var(--space-1); justify-items: start; }
 .ui-kit__icons figcaption { font-size: var(--font-size-badge); color: var(--color-text-muted); }
 .ui-kit__danger .ui-icon { color: var(--color-danger); }
+.ui-kit__section { margin-bottom: var(--space-6); }
+.ui-kit__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
+.ui-kit__row--top { align-items: flex-start; }
+.ui-kit__col { display: grid; align-content: start; gap: var(--space-2); width: var(--rail-width); }
+.ui-kit__col--wide { width: var(--chatlist-width); }

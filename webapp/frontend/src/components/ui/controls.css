@@ -1,0 +1,12 @@
+/* Shared by Toggle, Checkbox, Radio and RadioCard: a real input, visually hidden but focusable. */
+.ui-control {
+  position: relative; display: inline-flex; align-items: center; gap: var(--space-2); margin: 0;
+  color: var(--color-text); font-size: var(--font-size-body); font-weight: var(--font-weight-regular); cursor: pointer;
+}
+.ui-control__input {
+  position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0;
+}
+.ui-control__input:focus-visible + * {
+  outline: var(--border-width-strong) solid var(--color-primary); outline-offset: var(--border-width-heavy);
+}
+.ui-control:has(.ui-control__input:disabled) { opacity: var(--opacity-disabled); cursor: not-allowed; }

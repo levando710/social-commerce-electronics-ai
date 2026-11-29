@@ -1,0 +1,8 @@
+.ui-count {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  min-width: var(--count-badge-width); height: var(--count-badge-height); padding: 0 var(--space-1);
+  border: var(--border-width-heavy) solid var(--color-surface); border-radius: var(--radius-pill);
+  background: var(--color-danger); color: var(--color-on-primary);
+  font-size: var(--font-size-badge); font-weight: var(--font-weight-bold); line-height: 1;
+}
+.ui-count--nav { min-width: var(--count-badge-nav-width); height: var(--count-badge-nav-height); border: 0; }

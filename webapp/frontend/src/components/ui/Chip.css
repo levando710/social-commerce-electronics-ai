@@ -1,0 +1,13 @@
+.ui-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1-5);
+  height: calc(var(--chip-height) + var(--border-width)); padding: 0 var(--chip-padding-x); margin: 0;
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-text);
+  font-family: inherit; font-size: var(--font-size-label); font-weight: var(--font-weight-regular);
+  white-space: nowrap; cursor: pointer;
+}
+.ui-chip--selected {
+  height: var(--chip-height); border-color: transparent;
+  background: var(--color-primary-soft); color: var(--color-primary); font-weight: var(--font-weight-semibold);
+}
+.ui-chip:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }

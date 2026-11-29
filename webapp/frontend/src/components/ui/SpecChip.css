@@ -1,0 +1,7 @@
+.ui-spec-chip {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  height: var(--spec-chip-height); padding: 0 var(--space-2); border-radius: var(--radius-sm);
+  background: var(--color-surface-2); color: var(--color-text);
+  font-size: var(--font-size-meta); white-space: nowrap;
+}
+.ui-spec-chip .ui-icon { color: var(--color-primary); }
