@@ -1,18 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { invalidateLists, listCache, patchItems, subscribePosts } from '../postStore.js';
-import { useToast } from '../context/ToastContext.jsx';
 import { timeAgo } from '../utils.js';
 import { usePresence } from '../context/RealtimeContext.jsx';
 import UiAvatar from './ui/Avatar.jsx';
-import UiModal from './ui/Modal.jsx';
 import Icon from './ui/Icon.jsx';
 import Alert from './ui/Alert.jsx';
 import Button from './ui/Button.jsx';
 import ReportDialog from './ReportDialog.jsx';
 
-export { default as Field } from './ui/Field.jsx';
 export { ReportDialog };
 
 /** Tải dữ liệu bất đồng bộ; deps thay đổi thì tải lại. */
@@ -41,26 +37,13 @@ export function ErrorBox({ error }) {
   return <Alert tone="danger" className="ui-list-error">{error.code} — {error.message}</Alert>;
 }
 
-// The legacy class names stay so that unconverted pages keep their contextual sizes (e.g. `.cover-info .avatar`).
-const legacyAvatar = (size) => ({
-  size: size === 'lg' ? 128 : 32,
-  className: size === 'lg' ? 'avatar lg' : 'avatar',
-});
-
-export function Avatar({ user, size }) {
-  return <UiAvatar user={user} {...legacyAvatar(size)} />;
-}
-
 /**
- * Avatar kèm chấm trạng thái hoạt động (chấm xanh viền trắng = đang hoạt động).
+ * Avatar kèm chấm trạng thái hoạt động.
  * Chỉ hiện khi đã đăng nhập; người dùng khác được theo dõi trạng thái qua RealtimeContext.
  */
 export function PresenceAvatar({ user, size }) {
   const p = usePresence(user?.id);
-  return (
-    <UiAvatar user={user} {...legacyAvatar(size)} presence={!!p?.online}
-      wrapperClassName={size === 'lg' ? 'presence-wrap lg' : 'presence-wrap'} />
-  );
+  return <UiAvatar user={user} size={size} presence={!!p?.online} />;
 }
 
 /** "Đang hoạt động" / "Hoạt động 5 phút trước" (trong 7 ngày) / "" */
@@ -71,20 +54,6 @@ export function presenceText(p) {
   const diff = Date.now() - new Date(p.lastSeenAt).getTime();
   if (diff > 7 * 86400_000) return '';
   return 'Hoạt động ' + timeAgo(p.lastSeenAt);
-}
-
-export function UserChip({ user, sub }) {
-  if (!user) return <span className="muted">Quản trị viên</span>;
-  return (
-    <Link to={`/users/${user.id}`} className="user-chip">
-      <Avatar user={user} />
-      <span>
-        <strong>{user.fullName}</strong>
-        {user.ratingAvg > 0 && <span className="muted"> ★ {Number(user.ratingAvg).toFixed(1)}</span>}
-        {sub && <div className="muted">{sub}</div>}
-      </span>
-    </Link>
-  );
 }
 
 /** Phân trang offset theo Page<T> của BE. TODO(design): no pager in the design (Q8). */
@@ -206,61 +175,5 @@ export function LoadMore({ list, endText = 'Bạn đã xem hết bài viết' })
         ? <Button variant="secondary" size="sm" icon="refresh" onClick={list.loadMore}>Tải lỗi — thử lại</Button>
         : <span className="ui-note">Đang tải thêm…</span>}
     </div>
-  );
-}
-
-/** Upload ảnh qua UPL-01; value = [{url, thumbnailUrl}]. */
-export function ImageUploader({ purpose, value, onChange, max }) {
-  const toast = useToast();
-  const [busy, setBusy] = useState(false);
-  const onFiles = async (e) => {
-    const files = [...e.target.files];
-    e.target.value = '';
-    if (!files.length) return;
-    setBusy(true);
-    try {
-      const res = await api.upload(purpose, files.slice(0, Math.max(0, max - value.length)));
-      onChange([...value, ...res]);
-    } catch (err) {
-      toast.error(err);
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <div className="stack">
-      <div className="upload-list">
-        {value.map((img, i) => (
-          <div className="item" key={img.url}>
-            <img src={img.thumbnailUrl || img.url} alt="" />
-            <button type="button" className="small" onClick={() => onChange(value.filter((_, j) => j !== i))}>×</button>
-          </div>
-        ))}
-      </div>
-      {value.length < max && (
-        <label className="btn secondary small" style={{ width: 'fit-content' }}>
-          {busy ? 'Đang tải ảnh…' : `+ Thêm ảnh (${value.length}/${max})`}
-          <input type="file" accept="image/jpeg,image/png,image/webp" multiple={max > 1} hidden onChange={onFiles} />
-        </label>
-      )}
-      <div className="muted">jpg / png / webp, tối đa 5 MB mỗi ảnh. Ảnh được bỏ EXIF/GPS khi lưu.</div>
-    </div>
-  );
-}
-
-export function Modal({ title, onClose, children }) {
-  return <UiModal title={title} onClose={onClose}>{children}</UiModal>;
-}
-
-/** Nút mở hộp báo cáo. */
-export function ReportButton({ targetType, targetId, label = 'Báo cáo', className = 'ghost small' }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>
-        <Icon name="flag" size="sm" /> {label}
-      </button>
-      {open && <ReportDialog targetType={targetType} targetId={targetId} onClose={() => setOpen(false)} />}
-    </>
   );
 }

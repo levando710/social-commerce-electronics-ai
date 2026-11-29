@@ -68,6 +68,7 @@
 
   /* Layout and control sizes (inventory 2.3) */
   --layout-max-width: 1280px;
+  --page-max-width: 1320px;
   --header-height: 56px;
   --sidebar-width: 300px;
   --sidebar-width-wide: 340px;

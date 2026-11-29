@@ -4,11 +4,9 @@ import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { RealtimeProvider } from './context/RealtimeContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
-// Stylesheet order matters: tokens, base, legacy CSS, then App (so component CSS comes after the legacy files).
+// Stylesheet order matters: tokens, base, shared, then App (so component CSS comes after them).
 import './styles/tokens.css';
 import './styles/base.css';
-import './styles.css';
-import './social.css';
 import './styles/shared.css';
 import App from './App.jsx';
 

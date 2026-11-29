@@ -21,8 +21,6 @@ import { usePresence } from '../context/RealtimeContext.jsx';
 import { CONDITIONS, money } from '../utils.js';
 import './Feed.css';
 
-export { Composer };
-
 const RECOMMENDATION_LIMIT = 3;
 
 /** TODO(design): recommendations are not in the design; a card with small product cards (inventory 6). */

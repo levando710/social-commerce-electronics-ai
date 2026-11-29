@@ -11,6 +11,7 @@ import { PRIVACY, ROLE, compactCount } from '../components/group/groupText.js';
 import { SidebarLayout } from '../components/layout/PageLayouts.jsx';
 import { NavItem } from '../components/layout/SideNav.jsx';
 import { useRequireLogin } from '../components/LoginRequiredDialog.jsx';
+import Composer from '../components/post/Composer.jsx';
 import GroupCard from '../components/social/GroupCard.jsx';
 import Alert from '../components/ui/Alert.jsx';
 import Avatar from '../components/ui/Avatar.jsx';
@@ -30,7 +31,6 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { invalidateLists } from '../postStore.js';
 import { timeAgo } from '../utils.js';
-import { Composer } from './Feed.jsx';
 import './Groups.css';
 
 const SHORTCUTS = 5;

@@ -6,7 +6,7 @@ nhắn tin realtime, thông báo và trang quản trị.
 | Thư mục | Nội dung |
 |---|---|
 | [backend/](backend/) | Java 21, Spring Boot 3.5, PostgreSQL 16, Flyway, JWT, STOMP WebSocket — xem [backend/README.md](backend/README.md) |
-| [frontend/](frontend/) | React 18 + Vite, giao diện đơn sắc kiểu mạng xã hội |
+| [frontend/](frontend/) | React 18 + Vite, giao diện "Mint Trust" (nền sáng) kiểu mạng xã hội — xem [frontend/README.md](frontend/README.md) |
 | [ai-service/](ai-service/) | FastAPI: tìm kiếm có kiểm ràng buộc, trợ lý hội thoại, gợi ý bài đăng, gợi ý giá |
 | [scripts/](scripts/) | Tạo bài đăng minh họa |
 

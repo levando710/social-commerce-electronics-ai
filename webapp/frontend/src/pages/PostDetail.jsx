@@ -62,7 +62,7 @@ const STATUS_TONE = { AVAILABLE: 'success', SOLD: 'neutral', HIDDEN: 'neutral', 
 
 /**
  * Bài viết mở dạng lớp phủ trên trang đang xem (feed, tìm kiếm, trang cá nhân…): trang nền giữ nguyên.
- * Đóng bằng ✕, phím Esc, bấm ra ngoài hoặc nút Back.
+ * Đóng bằng nút đóng, phím Esc, bấm ra ngoài hoặc nút Back.
  */
 export function PostModal() {
   const navigate = useNavigate();
