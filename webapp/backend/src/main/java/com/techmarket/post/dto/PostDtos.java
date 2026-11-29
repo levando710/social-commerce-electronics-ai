@@ -39,12 +39,13 @@ public final class PostDtos {
                               List<ImageRef> images, int imageCount,
                               String location, PostStatus status, PostVisibility visibility, UserSummary author,
                               GroupRef group, int commentCount,
+                              int reactionCount, @JsonProperty("isReacted") boolean isReacted,
                               @JsonProperty("isSaved") boolean isSaved, Instant createdAt, ShareInfo share) {
 
         /** Cùng bài nhưng hiển thị như một lượt chia sẻ (share != null). */
         public PostSummary withShare(ShareInfo s) {
             return new PostSummary(id, title, price, condition, thumbnailUrl, images, imageCount, location, status,
-                    visibility, author, group, commentCount, isSaved, createdAt, s);
+                    visibility, author, group, commentCount, reactionCount, isReacted, isSaved, createdAt, s);
         }
     }
 
@@ -71,6 +72,7 @@ public final class PostDtos {
                              PostVisibility visibility, PostStatus status, List<Image> images,
                              CatalogDtos.CategoryRef category, BrandRef brand, CatalogDtos.ModelItem model,
                              Author author, GroupRef group, int viewCount, int commentCount,
+                             int reactionCount, @JsonProperty("isReacted") boolean isReacted,
                              @JsonProperty("isSaved") boolean isSaved, @JsonProperty("isOwner") boolean isOwner,
                              Instant createdAt, Instant updatedAt) {
     }

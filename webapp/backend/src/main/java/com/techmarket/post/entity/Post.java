@@ -95,6 +95,10 @@ public class Post {
     @Column(name = "save_count", nullable = false, insertable = false, updatable = false)
     private int saveCount;
 
+    /** Do trigger của post_reactions duy trì. */
+    @Column(name = "reaction_count", nullable = false, insertable = false, updatable = false)
+    private int reactionCount;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;

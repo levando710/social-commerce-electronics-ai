@@ -66,6 +66,7 @@ public class SecurityConfig {
                                 API + "/users/*", API + "/users/*/posts", API + "/users/*/followers",
                                 API + "/users/*/following", API + "/users/*/ratings", API + "/users/*/timeline",
                                 API + "/feed", API + "/posts/search", API + "/posts/*", API + "/posts/*/comments",
+                                API + "/posts/*/reactions",
                                 API + "/categories", API + "/brands", API + "/models",
                                 API + "/groups", API + "/groups/*", API + "/groups/*/members",
                                 API + "/groups/*/posts").permitAll()

@@ -78,7 +78,9 @@ class AiIntegrationTest extends IntegrationTest {
         mvc.perform(authed(postJson("/api/v1/ai/search", Map.of("query", "laptop")), viewer))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.results.length()").value(1))
-                .andExpect(jsonPath("$.data.results[0].post.id").value(visible));
+                .andExpect(jsonPath("$.data.results[0].post.id").value(visible))
+                .andExpect(jsonPath("$.data.results[0].post.reactionCount").value(0))
+                .andExpect(jsonPath("$.data.results[0].post.isReacted").value(false));
         mvc.perform(getAs("/api/v1/ai/recommendations?graph=true", viewer))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.results[0].post.id").value(visible));

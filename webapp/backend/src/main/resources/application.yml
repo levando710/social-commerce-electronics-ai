@@ -27,6 +27,7 @@ app:
       post-create: 20/1h
       post-update: 60/1h
       comment-write: 30/1m
+      post-reaction: 60/1m
       message-send: 60/1m
       conversation-open: 30/1h
       report-create: 10/1h
