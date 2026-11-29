@@ -146,6 +146,8 @@ function Turn({ turn, onRetry }) {
   const warnings = new Set(turn.done?.warnings?.map((warning) =>
     WARNING_TEXTS.get(warning) ?? 'Dịch vụ AI đã báo cảnh báo khi xử lý lượt này.'));
   if (turn.done?.mode === 'template') warnings.add('Dịch vụ đã dùng chế độ trả lời theo mẫu.');
+  // Answered from a guide document: there are no constraints or listings to show.
+  const guide = turn.done?.mode?.startsWith('knowledge');
   if (turn.done && !turn.answer?.trim()) {
     warnings.add('Câu trả lời có thể bị giữ lại nếu có kết quả nằm ngoài quyền xem của bạn.');
   }
@@ -164,7 +166,7 @@ function Turn({ turn, onRetry }) {
           <span className="ui-ai__avatar" aria-hidden="true"><Icon name="sparkles" size="sm" /></span>
           <div className="ui-ai__answer">
             {!answered && <p className="ui-note">Trợ lý đang xử lý yêu cầu…</p>}
-            {turn.constraints && (
+            {turn.constraints && !guide && (
               <div className="ui-ai__constraints">
                 <h3>Ràng buộc đã hiểu</h3>
                 {turn.constraints.length ? (
@@ -182,7 +184,7 @@ function Turn({ turn, onRetry }) {
             {warnings.size > 0 && (
               <ul className="ui-ai__warnings">{[...warnings].map((warning) => <li key={warning}>{warning}</li>)}</ul>
             )}
-            {turn.results && (
+            {turn.results && !guide && (
               turn.results.length ? (
                 <div>
                   <h3 className="ui-ai__sources-title">Nguồn tham khảo</h3>
@@ -439,7 +441,7 @@ function AssistantSession({ storageKey }) {
           <span className="ui-ai__badge" aria-hidden="true"><Icon name="sparkles" size="md" /></span>
           <div className="ui-ai__heading">
             <h1>Trợ lý AI {BRAND.name}</h1>
-            <p>Tư vấn dựa trên bài đăng công khai đang bán</p>
+            <p>Tư vấn từ bài đăng đang bán và tài liệu hướng dẫn</p>
           </div>
           <Button variant="secondary" size="sm" icon="plus" disabled={busy || deleting} onClick={reset}>
             Cuộc trò chuyện mới
@@ -466,7 +468,7 @@ function AssistantSession({ storageKey }) {
 
         <form className="ui-ai__compose" onSubmit={submit}>
           <input id="ai-message" ref={input} value={message} onChange={(e) => setMessage(e.target.value)}
-            aria-label="Bạn muốn tìm sản phẩm gì?" placeholder="Hỏi về sản phẩm, cấu hình, mức giá…"
+            aria-label="Bạn muốn tìm sản phẩm gì?" placeholder="Hỏi về sản phẩm, mức giá, cách mua bán…"
             maxLength={MAX_MESSAGE_LENGTH} required autoComplete="off" />
           <IconButton type="submit" variant="ai" icon="send" label={busy ? 'Đang gửi…' : 'Gửi'}
             aria-disabled={busy || opening || deleting} />

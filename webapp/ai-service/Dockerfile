@@ -15,7 +15,7 @@ RUN python download_models.py
 RUN pip install --no-cache-dir catboost==1.2.10
 
 ENV HF_HUB_OFFLINE=1
-COPY main.py constraints.py engines.py graph_model.py interest.py store.py encoders.py embeddings.py image_files.py listing_warnings.py listing_features.py price.py ./
+COPY main.py constraints.py engines.py graph_model.py interest.py store.py encoders.py embeddings.py image_files.py listing_warnings.py listing_features.py price.py knowledge.py ./
 COPY config/ranking.json config/warnings.json config/graph_mapping.npz ./config/
 EXPOSE 8001
 CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]

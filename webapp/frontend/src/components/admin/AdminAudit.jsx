@@ -7,7 +7,7 @@ import Select from '../ui/Select.jsx';
 import TextField from '../ui/TextField.jsx';
 import AdminHeading from './AdminHeading.jsx';
 
-const TARGET_TYPES = ['USER', 'POST', 'COMMENT', 'GROUP', 'REPORT', 'MESSAGE', 'CATEGORY', 'BRAND', 'MODEL'];
+const TARGET_TYPES = ['USER', 'POST', 'COMMENT', 'GROUP', 'REPORT', 'MESSAGE', 'CATEGORY', 'BRAND', 'MODEL', 'KNOWLEDGE'];
 const json = (data) => (data ? <pre className="ui-admin-json">{JSON.stringify(data, null, 1)}</pre> : '—');
 
 const COLUMNS = [

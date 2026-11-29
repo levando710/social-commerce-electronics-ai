@@ -28,6 +28,7 @@ from engines import (
 )
 from graph_model import GraphMapping
 from image_files import ImageFetcher
+from knowledge import find_passages, is_question, quoted_answer, source_line, split_passages
 from price import PriceEstimator
 from store import Store
 
@@ -73,7 +74,7 @@ class PostPayload(BaseModel):
 class EventPayload(BaseModel):
     userId: Id
     postId: Id
-    type: Literal["VIEW", "SAVE", "UNSAVE", "COMMENT", "MESSAGE"]
+    type: Literal["VIEW", "SAVE", "UNSAVE", "COMMENT", "MESSAGE", "LIKE", "UNLIKE"]
 
 
 class SearchPayload(BaseModel):
@@ -86,6 +87,11 @@ class SearchRecordPayload(BaseModel):
     userId: Id
     query: str = Field(default="", max_length=200)
     categorySlug: str | None = Field(default=None, max_length=50)
+
+
+class DocumentPayload(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    content: str = Field(min_length=1, max_length=100_000)
 
 
 class ChatPayload(BaseModel):
@@ -107,6 +113,37 @@ class PricePayload(BaseModel):
 
 def _sse(event: str, data) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+def _stream(events) -> StreamingResponse:
+    return StreamingResponse(
+        events, media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+def _guide_answer(provider, message: str, passages: list[dict], deadline: float) -> StreamingResponse:
+    """The same events as a listing answer, with no constraints, listings or listing evidence."""
+
+    async def stream():
+        yield _sse("constraints", [])
+        yield _sse("results", [])
+        mode, warnings, answer = "knowledge", [], None
+        if provider is not None:
+            try:
+                answer = f"{await provider.explain(message, passages, deadline)}\n\n{source_line(passages)}"
+            except LLMFailure as failure:
+                warnings.append(failure.warning)
+            except Exception:
+                # Exceptions may contain provider data or credentials.
+                warnings.append("llm_provider_error")
+            else:
+                mode = "knowledge_llm"
+        yield _sse("token", {"text": answer or quoted_answer(passages)})
+        yield _sse("evidence", [])
+        yield _sse("done", {"mode": mode, "warnings": warnings})
+
+    return _stream(stream())
 
 
 def _search_data(app: FastAPI):
@@ -205,6 +242,16 @@ def create_app() -> FastAPI:
         app.state.store.delete_post(postId)
         return Response(status_code=204)
 
+    @app.put("/v1/documents/{documentId}", status_code=204)
+    def put_document(documentId: Id, document: DocumentPayload):
+        app.state.store.put_document(documentId, document.title, split_passages(document.content))
+        return Response(status_code=204)
+
+    @app.delete("/v1/documents/{documentId}", status_code=204)
+    def delete_document(documentId: Id):
+        app.state.store.delete_document(documentId)
+        return Response(status_code=204)
+
     @app.post("/v1/events", status_code=204)
     def record_event(event: EventPayload):
         app.state.store.record_event(event.userId, event.postId, event.type)
@@ -254,6 +301,11 @@ def create_app() -> FastAPI:
         deadline = monotonic() + CHAT_BUDGET_SECONDS
         posts, vectors = _search_data(app)
         new = parse_constraints(payload.message, (post["brand"] for post in posts.values()))
+        # A how-to question is answered before it can change what the shopper is looking for.
+        if is_question(payload.message, new) and (
+            passages := find_passages(app.state.store.passages(), payload.message)
+        ):
+            return _guide_answer(app.state.provider, payload.message, passages, deadline)
         constraints = app.state.store.merge_constraints(
             payload.userId, payload.sessionId, new, removed_constraints(payload.message),
         )
@@ -285,10 +337,7 @@ def create_app() -> FastAPI:
             yield _sse("evidence", [entry for item in items for entry in item.evidence])
             yield _sse("done", {"mode": mode, "warnings": warnings})
 
-        return StreamingResponse(
-            stream(), media_type="text/event-stream",
-            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
-        )
+        return _stream(stream())
 
     return app
 

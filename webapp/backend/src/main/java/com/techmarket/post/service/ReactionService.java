@@ -11,6 +11,7 @@ import com.techmarket.common.util.TimeProvider;
 import com.techmarket.post.dto.ReactionDtos;
 import com.techmarket.user.dto.UserSummary;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,7 @@ public class ReactionService {
     private final NamedParameterJdbcTemplate jdbc;
     private final PostService postService;
     private final TimeProvider time;
+    private final ApplicationEventPublisher events;
 
     /** Idempotent, an toàn khi gọi đồng thời nhờ khóa chính (post_id, user_id) + ON CONFLICT DO NOTHING. */
     @RateLimited(action = "post-reaction")
@@ -41,11 +43,15 @@ public class ReactionService {
             throw BusinessException.validation("type", "type phải là heart");
         }
         postService.requireViewable(postId, v);
-        jdbc.update("""
+        int added = jdbc.update("""
                 INSERT INTO post_reactions (post_id, user_id, type, created_at) VALUES (:p, :u, :type, :now)
                 ON CONFLICT (post_id, user_id) DO NOTHING""",
                 new MapSqlParameterSource("p", postId).addValue("u", userId).addValue("type", HEART)
                         .addValue("now", Jdbc.ts(time.now())));
+        // chỉ báo cho AI khi trạng thái thật sự đổi (gọi lại không tính thêm)
+        if (added > 0) {
+            events.publishEvent(new PostInteractionEvent(userId, postId, PostInteractionEvent.Type.LIKE));
+        }
         return state(postId, true);
     }
 
@@ -54,8 +60,11 @@ public class ReactionService {
     @Transactional
     public ReactionDtos.ReactionState unreact(long userId, ViewerContext v, long postId) {
         postService.requireViewable(postId, v);
-        jdbc.update("DELETE FROM post_reactions WHERE post_id = :p AND user_id = :u",
+        int removed = jdbc.update("DELETE FROM post_reactions WHERE post_id = :p AND user_id = :u",
                 new MapSqlParameterSource("p", postId).addValue("u", userId));
+        if (removed > 0) {
+            events.publishEvent(new PostInteractionEvent(userId, postId, PostInteractionEvent.Type.UNLIKE));
+        }
         return state(postId, false);
     }
 
