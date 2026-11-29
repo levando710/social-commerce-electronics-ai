@@ -262,7 +262,8 @@ public class PostService {
                 SELECT p.*, c.name AS c_name, c.slug AS c_slug, b.name AS b_name, b.logo_url AS b_logo,
                   m.name AS m_name, m.release_year AS m_year, u.full_name AS u_name, u.avatar_url AS u_avatar,
                   u.rating_avg AS u_avg, u.rating_count AS u_count, g.name AS g_name, g.cover_url AS g_cover,
-                  EXISTS (SELECT 1 FROM saved_posts s WHERE s.user_id = :vId AND s.post_id = p.id) AS saved
+                  EXISTS (SELECT 1 FROM saved_posts s WHERE s.user_id = :vId AND s.post_id = p.id) AS saved,
+                  EXISTS (SELECT 1 FROM post_reactions pr WHERE pr.post_id = p.id AND pr.user_id = :vId) AS reacted
                 FROM posts p
                 JOIN categories c ON c.id = p.category_id
                 JOIN brands b ON b.id = p.brand_id
@@ -289,7 +290,8 @@ public class PostService {
                     model,
                     new PostDtos.Author(authorId, rs.getString("u_name"), rs.getString("u_avatar"),
                             rs.getBigDecimal("u_avg"), rs.getInt("u_count")),
-                    group, rs.getInt("view_count"), rs.getInt("comment_count"), rs.getBoolean("saved"),
+                    group, rs.getInt("view_count"), rs.getInt("comment_count"), rs.getInt("reaction_count"),
+                    rs.getBoolean("reacted"), rs.getBoolean("saved"),
                     authorId == v.viewerId(), Jdbc.instant(rs, "created_at"), Jdbc.instant(rs, "updated_at"));
         });
         List<PostDtos.Image> images = imageRepository.findByPostIdOrderBySortOrder(postId).stream()
@@ -297,6 +299,6 @@ public class PostService {
         return new PostDtos.PostDetail(d.id(), d.title(), d.description(), d.price(), d.condition(),
                 d.conditionPercent(), d.specs(), d.accessories(), d.location(), d.visibility(), d.status(), images,
                 d.category(), d.brand(), d.model(), d.author(), d.group(), d.viewCount(), d.commentCount(),
-                d.isSaved(), d.isOwner(), d.createdAt(), d.updatedAt());
+                d.reactionCount(), d.isReacted(), d.isSaved(), d.isOwner(), d.createdAt(), d.updatedAt());
     }
 }

@@ -227,7 +227,7 @@ public class PostQueryService {
         p.addValue("ids", SqlArrays.bigint(ids), SqlArrays.arrayType());
         Map<Long, PostDtos.PostSummary> byId = new HashMap<>();
         jdbc.query("SELECT p.id, p.title, p.price, p.condition, p.location, p.status, p.visibility,"
-                + " p.comment_count, p.created_at, g.id AS g_id, g.name AS g_name, g.cover_url AS g_cover, "
+                + " p.comment_count, p.reaction_count, p.created_at, g.id AS g_id, g.name AS g_name, g.cover_url AS g_cover, "
                 + UserSummary.columns("u", "u_") + """
                 , ARRAY(SELECT pi.url FROM post_images pi WHERE pi.post_id = p.id
                         ORDER BY pi.sort_order LIMIT 5) AS img_urls
@@ -235,6 +235,7 @@ public class PostQueryService {
                         ORDER BY pi.sort_order LIMIT 5) AS img_thumbs
                 , (SELECT count(*) FROM post_images pi WHERE pi.post_id = p.id) AS img_count
                 , EXISTS (SELECT 1 FROM saved_posts s WHERE s.user_id = :vId AND s.post_id = p.id) AS saved
+                , EXISTS (SELECT 1 FROM post_reactions pr WHERE pr.post_id = p.id AND pr.user_id = :vId) AS reacted
                 """ + PostVisibilityService.FROM + "WHERE p.id = ANY(:ids)" + extraWhere, p, rs -> {
             long gid = rs.getLong("g_id");
             PostDtos.GroupRef group = rs.wasNull() ? null : new PostDtos.GroupRef(gid, rs.getString("g_name"),
@@ -250,7 +251,8 @@ public class PostQueryService {
                     thumbs.length > 0 ? thumbs[0] : null, images, rs.getInt("img_count"),
                     rs.getString("location"), PostStatus.valueOf(rs.getString("status")),
                     PostVisibility.valueOf(rs.getString("visibility")), UserSummary.map(rs, "u_"), group,
-                    rs.getInt("comment_count"), rs.getBoolean("saved"), Jdbc.instant(rs, "created_at"), null));
+                    rs.getInt("comment_count"), rs.getInt("reaction_count"), rs.getBoolean("reacted"),
+                    rs.getBoolean("saved"), Jdbc.instant(rs, "created_at"), null));
         });
         return ids.stream().map(byId::get).filter(Objects::nonNull).toList();
     }

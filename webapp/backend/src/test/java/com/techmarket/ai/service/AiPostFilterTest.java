@@ -63,6 +63,6 @@ class AiPostFilterTest {
 
     private static PostSummary summary(long id) {
         return new PostSummary(id, "Visible laptop", 12000, null, null, List.of(), 0, null,
-                null, null, null, null, 0, false, null, null);
+                null, null, null, null, 0, 0, false, false, null, null);
     }
 }
