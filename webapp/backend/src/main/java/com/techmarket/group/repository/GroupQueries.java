@@ -42,9 +42,10 @@ public class GroupQueries {
             p.addValue("q", q.trim());
         }
         List<GroupDtos.GroupItem> items = jdbc.query("SELECT g.id, g.name, g.cover_url, g.privacy, g.member_count,"
-                + " m.role" + from + " ORDER BY g.member_count DESC, g.id DESC LIMIT :limit OFFSET :offset", p,
+                + " m.role, g.status" + from + " ORDER BY g.member_count DESC, g.id DESC LIMIT :limit OFFSET :offset", p,
                 (rs, i) -> new GroupDtos.GroupItem(rs.getLong("id"), rs.getString("name"), rs.getString("cover_url"),
-                        rs.getString("privacy"), rs.getInt("member_count"), rs.getString("role")));
+                        rs.getString("privacy"), rs.getInt("member_count"), rs.getString("role"),
+                        rs.getString("status")));
         Long total = jdbc.queryForObject("SELECT count(*) " + from, p, Long.class);
         return PageResponse.of(items, page, total == null ? 0 : total);
     }
