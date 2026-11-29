@@ -5,6 +5,7 @@ import {
   KeyValueList, OtpInput, PasswordRules, Radio, RadioCard, SearchInput, Select, SpecChip, StatusBadge, Tabs,
   TextArea, TextField, Toggle,
 } from '../../components/ui/index.js';
+import Overlays from './UiKitOverlays.jsx';
 import './UiKit.css';
 
 const user = { fullName: 'T' };
@@ -148,6 +149,10 @@ export default function UiKit() {
             ]} />
           </Card>
         </div>
+      </Section>
+
+      <Section id="kit-overlays" title="Overlays">
+        <Overlays />
       </Section>
 
       <Section id="kit-icons-section" title={`Icons (${ICON_NAMES.length})`}>
