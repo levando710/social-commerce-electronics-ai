@@ -16,6 +16,7 @@ from encoders import EncoderConfig
 from engines import (
     BM25Retriever,
     ContentRecommender,
+    REASON_BASIS,
     LLMAnswerGenerator,
     LLMFailure,
     RankingConfig,
@@ -239,7 +240,7 @@ def create_app() -> FastAPI:
         return {
             "mode": "graph" if graph is not None else "content",
             "results": [
-                {"postId": post_id, "score": score, "reason": reason}
+                {"postId": post_id, "score": score, "reason": reason, "basis": REASON_BASIS[reason]}
                 for post_id, score, reason in recommender.recommend(userId, limit, graph)
             ]
         }
