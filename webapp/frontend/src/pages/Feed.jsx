@@ -10,6 +10,7 @@ import PostLink from '../components/post/PostLink.jsx';
 import ProductCard from '../components/post/ProductCard.jsx';
 import AiPromptCard from '../components/social/AiPromptCard.jsx';
 import ContactRow from '../components/social/ContactRow.jsx';
+import FollowSuggestions from '../components/social/FollowSuggestions.jsx';
 import UserRow from '../components/social/UserRow.jsx';
 import Button from '../components/ui/Button.jsx';
 import Card from '../components/ui/Card.jsx';
@@ -64,7 +65,7 @@ function RightRail() {
   return (
     <div className="ui-rail">
       <AiPromptCard />
-      {/* TODO(backend): "Gợi ý theo dõi" has no endpoint, so it is hidden. */}
+      <FollowSuggestions onFriend={friends.reload} />
       {user && (
         <section className="ui-rail__section">
           {/* TODO(design): the search and "..." buttons of this heading have no function, so they are left out. */}

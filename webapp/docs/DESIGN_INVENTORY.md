@@ -39,7 +39,7 @@ và **độ đậm suy ra** từ bề rộng nét đứng (Regular 0.098em, Medi
 4. **Kích thước khung thiết kế 1280px**, chỉ có giao diện desktop. Không có thiết kế mobile/tablet.
 5. **Icon: 52 icon nét 24×24, stroke 2, round cap/join** (họ Lucide) trên sheet Components + 2 biến thể tô đặc (`star-filled` lấy từ thiết kế, `heart-filled` tự vẽ cùng quy tắc). Đã tách vào `webapp/frontend/src/assets/icons/` (54 file).
 6. Giao diện hiện tại (đơn sắc đen-xám, icon emoji/ký tự) **khác hoàn toàn** thiết kế → gần như toàn bộ CSS và markup trình bày phải viết lại; logic/API giữ nguyên.
-7. Nhiều phần tử trong thiết kế **chưa có backend** (OCR, dữ liệu định giá, Knowledge Base tài liệu, danh sách phiên đăng nhập, gợi ý theo dõi, lượt xem/lượt lưu trên thẻ bài, chip thông số trên thẻ bài…) — xem mục 7.
+7. Nhiều phần tử trong thiết kế **chưa có backend** (OCR, dữ liệu định giá, Knowledge Base tài liệu, danh sách phiên đăng nhập, lượt xem/lượt lưu trên thẻ bài, chip thông số trên thẻ bài…) — xem mục 7.
 8. **Reaction (thả tim)**: backend đã có `ReactionController` (`PUT/DELETE/GET /api/v1/posts/{postId}/reactions`), `PostSummary` và `PostDetail` đã có `reactionCount`, `isReacted`. Icon `heart` có sẵn trong sheet; thiết kế chưa có vị trí/màu cho tim → theo brief: mục đầu tiên của hàng hành động thẻ bài.
 
 ---
@@ -339,7 +339,7 @@ Chuyển màn: "Bấm Tạo tài khoản" → "Xác thực thành công" → "B�
 ### Luồng 02 · Bảng tin & tương tác (F13, F14, F16, F17, F20, F22, F23)
 | # | Màn hình (tile) | Route / file | TT | Component |
 |---|---|---|---|---|
-| 1 | Bảng tin 3 cột: sidebar trái (user, Bạn bè, Nhóm [3], Chợ đồ cũ, Đã lưu, Bài đăng của tôi, Chat với AI, Báo cáo của tôi, "Lối tắt của bạn" = nhóm), ô soạn bài (Ảnh/video · Quét thông số · AI gợi ý giá), PostCard × n, cột phải (Hỏi AI tư vấn mua máy, Gợi ý theo dõi, Người liên hệ) — `flow02_s1.png` | `/` · `pages/Feed.jsx`, `components/FeedPost.jsx`, `MainNav.jsx` | ✅ / ⚠️ (gợi ý theo dõi, badge Nhóm, chip thông số, lượt xem/lưu) | AppHeader, SideNav, Composer, PostCard, AiPromptCard, UserRow, ContactRow |
+| 1 | Bảng tin 3 cột: sidebar trái (user, Bạn bè, Nhóm [3], Chợ đồ cũ, Đã lưu, Bài đăng của tôi, Chat với AI, Báo cáo của tôi, "Lối tắt của bạn" = nhóm), ô soạn bài (Ảnh/video · Quét thông số · AI gợi ý giá), PostCard × n, cột phải (Hỏi AI tư vấn mua máy, Gợi ý theo dõi, Người liên hệ) — `flow02_s1.png` | `/` · `pages/Feed.jsx`, `components/FeedPost.jsx`, `MainNav.jsx` | ✅ / ⚠️ (badge Nhóm, chip thông số, lượt xem/lưu) | AppHeader, SideNav, Composer, PostCard, AiPromptCard, UserRow, ContactRow |
 | 1a | Khách bấm Bình luận/Lưu/Nhắn tin → "Đăng nhập để tiếp tục" — `flow02_s1_state1.png` | | 🆕 (thay toast hiện tại) | EmptyState/ConfirmDialog (icon "?"), Button primary + secondary |
 | 1b | Bảng tin trống — `flow02_s1_state2.png` | | ✅ | EmptyState + "Khám phá nhóm" (soft) + "Tới Chợ" (primary) |
 | 2 | Chi tiết bài dạng modal 1160×909: trái nền tối (1/6, ảnh lớn, 5 thumbnail), phải (người bán + "Theo dõi", tiêu đề 20, giá 24 + badge, hộp thông số, mô tả, "Nhắn tin người bán" + "Lưu" + share + flag, Bình luận (12) + "Mới nhất", ô bình luận) — `flow02_s2.png` | `/posts/:id` (PostModal khi có `background`, trang khi không) · `pages/PostDetail.jsx`, `components/Comments.jsx` | ✅ | Modal, KeyValueList, Button, IconButton, CommentItem, CommentComposer (⚠️ đính ảnh bình luận) |
@@ -361,7 +361,7 @@ Lý do báo cáo trong thiết kế (5): "Lừa đảo, yêu cầu đặt cọc"
 | 2a | Chưa chọn sao — `flow03_s2_state1.png` | | ✅ | |
 | 2b | Đã đánh giá trước đó (Sửa/Xoá) — `flow03_s2_state2.png` | | ✅ (`GET /users/{id}/rating/me`) | Alert info (star), Button secondary |
 | 3 | Menu ••• (Chia sẻ trang cá nhân · Báo cáo người dùng · Chặn) + hộp "Chặn Nguyễn Minh Anh?" với 3 gạch đầu dòng — `flow03_s3.png` | `Profile.jsx` (đang dùng `confirm()`) | ✅ / ⚠️ "Chia sẻ trang cá nhân" (không có API, có thể chỉ copy link) | PopoverMenu, ConfirmDialog(bullets) |
-| 4 | Bạn bè: tiêu đề + ô tìm, tab Bạn bè (48) · Đang theo dõi (120) · Người theo dõi (312) · Đã chặn (2), lưới UserCard 3 cột — `flow03_s4.png` | `/friends` · `Me.jsx#Friends` (+ `Blocks` đang ở `/me?tab=blocks`) | ✅ / ⚠️ phụ đề "18 bài đang bán", "3 bạn chung" | SideNav, Tabs, UserCard |
+| 4 | Bạn bè: tiêu đề + ô tìm, tab Bạn bè (48) · Đang theo dõi (120) · Người theo dõi (312) · Đã chặn (2), lưới UserCard 3 cột — `flow03_s4.png` | `/friends` · `Me.jsx#Friends` (+ `Blocks` đang ở `/me?tab=blocks`) | ✅ / ⚠️ phụ đề "18 bài đang bán", "3 bạn chung" trên 3 tab danh sách (tab "Tìm bạn" thêm ngoài thiết kế có "n bạn chung · n nhóm chung") | SideNav, Tabs, UserCard |
 | 4a | Tab Đã chặn + "Bỏ chặn không tự theo dõi lại" — `flow03_s4_state1.png` | | ✅ | UserRow, Alert warning |
 | 5 | Modal "Chỉnh sửa hồ sơ" 640: ảnh bìa + "Đổi ảnh bìa", avatar 128 + "Tải ảnh lên", Họ tên, Giới thiệu, SĐT, Khu vực, Email (khoá) — `flow03_s5.png` | hiện là trang `/me?tab=profile` (`Me.jsx#ProfileTab`) → 🆕 thành modal | ✅ | Modal, TextField, TextArea, UploadTile |
 | 5a | Ảnh sai định dạng / > 5MB — `flow03_s5_state1.png` | | ✅ | Alert danger (image) |
@@ -484,7 +484,7 @@ Theo yêu cầu chủ dự án: **không bỏ tính năng nào**; dựng theo "k
 |---|---|---|
 | Chip thông số (CPU, RAM·ổ) + "Like new **99%**" + mô tả trên thẻ bài | Bảng tin, nhóm | `PostSummary` không có `specs`, `conditionPercent`, `description` (chỉ `PostDetail` có) |
 | "245 lượt xem", "8 lượt lưu" trên thẻ bài; "245 lượt xem" ở Bài của tôi | Bảng tin, Bài của tôi | `PostSummary` không có `viewCount`/`saveCount` (`PostDetail` có `viewCount`) |
-| "Gợi ý theo dõi" (người dùng) + "3 bạn chung", "Chuyên MacBook" | Cột phải bảng tin, Bạn bè | Không có endpoint gợi ý người dùng/bạn chung |
+| "Chuyên MacBook" ở gợi ý theo dõi; "3 bạn chung" trên các danh sách bạn bè/theo dõi | Cột phải bảng tin, Bạn bè | Gợi ý (`GET /users/suggestions`) không có chuyên môn của người bán; `UserSummary` không có số bạn chung |
 | Badge số trên nav "Nhóm (3)" | Sidebar | Không rõ đếm gì; không có endpoint |
 | Phụ đề "18 bài đang bán" trên thẻ bạn bè | Bạn bè | `UserSummary` chỉ có `ratingAvg` |
 | "Tham gia 09/2025", "Phản hồi trong vài phút", "Đã xác thực email" trên hồ sơ người khác | Hồ sơ | `PublicProfile` không có `createdAt`/thời gian phản hồi |
@@ -649,9 +649,10 @@ Sinh từ mã nguồn (đường dẫn tính từ `frontend/src`).
 | `pages/AiAssistant.jsx:457` | the design has no empty conversation. |
 | `pages/Auth.jsx:468` | resending is only drawn in the error state; it stays reachable here. |
 | `pages/Collections.css:10` | no narrow layout in the design (Q4). |
-| `pages/Feed.jsx:26` | recommendations are not in the design; a card with small product cards (inventory 6). |
-| `pages/Feed.jsx:70` | the search and "..." buttons of this heading have no function, so they are left out. |
-| `pages/Feed.jsx:77` | group suggestions are not in the design; kept at the bottom of the rail (Q5). |
+| `pages/Feed.jsx:27` | recommendations are not in the design; a card with small product cards (inventory 6). |
+| `pages/Feed.jsx:71` | the search and "..." buttons of this heading have no function, so they are left out. |
+| `pages/Feed.jsx:78` | group suggestions are not in the design; kept at the bottom of the rail (Q5). |
+| `pages/Friends.jsx:49` | the "Tìm bạn" tab is not in the design; it holds the people search and the suggestions. |
 | `pages/Groups.jsx:257` | the group header of the design has no report entry; it sits in a "…" menu. |
 | `pages/Groups.jsx:398` | the owner and the creation date are not in the design; kept from the previous page. |
 | `pages/Groups.jsx:529` | the design lists pending requests only; the history filter of the previous page stays as chips. |
@@ -709,8 +710,7 @@ Sinh từ mã nguồn (đường dẫn tính từ `frontend/src`).
 | `pages/Auth.jsx:155` | "Ghi nhớ đăng nhập" has no login parameter, so it is hidden. |
 | `pages/Auth.jsx:234` | there are no terms pages and nothing is stored; the box only gates the button. |
 | `pages/Auth.jsx:320` | the design adds "Bạn còn n lần thử"; the answer carries no count. |
-| `pages/Feed.jsx:67` | "Gợi ý theo dõi" has no endpoint, so it is hidden. |
-| `pages/Friends.jsx:113` | UserSummary has no "bài đang bán" or mutual friends, only the rating. |
+| `pages/Friends.jsx` | UserSummary (friends, following, followers) has no "bài đang bán" or mutual friends, only the rating. |
 | `pages/Groups.jsx:38` | no "last activity" of a group. |
 | `pages/Me.jsx:192` | no API lists the sessions of each device (FEATURES.sessions). |
 | `pages/Messages.jsx:118` | conversations cannot be searched or filtered; this looks only at the loaded ones. |
