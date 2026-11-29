@@ -1,11 +1,18 @@
 import Icon from '../ui/Icon.jsx';
 import PostLink from './PostLink.jsx';
+import ReactionButton from './ReactionButton.jsx';
 import './PostActions.css';
 
-/** Action row of a post card. "Nhắn tin" is left out when `onMessage` is not given. */
-export default function PostActions({ postId, isSaved, onToggleSave, onMessage }) {
+/** Action row of a post card, the heart first. "Nhắn tin" is left out when `onMessage` is not given. */
+export default function PostActions({
+  postId, isReacted, reactionCount, onToggleReaction, isSaved, onToggleSave, onMessage,
+}) {
   return (
     <div className="ui-post-actions">
+      <ReactionButton
+        isReacted={isReacted} reactionCount={reactionCount} onToggleReaction={onToggleReaction}
+        className="ui-post-actions__item"
+      />
       <PostLink id={postId} extraState={{ focusComment: true }} className="ui-post-actions__item">
         <Icon name="message-circle" size="md" />Bình luận
       </PostLink>

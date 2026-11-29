@@ -31,7 +31,8 @@ export function CardMenu({ items, label = 'Tuỳ chọn bài viết' }) {
  * `nested` draws the bordered version used inside a share.
  */
 export default function PostCard({
-  post, isSaved, commentCount, onToggleSave, onMessage, menuItems, nested = false,
+  post, isReacted, reactionCount, onToggleReaction, isSaved, commentCount, onToggleSave, onMessage, menuItems,
+  nested = false,
 }) {
   // TODO(backend): PostSummary has no description, viewCount or saveCount; those parts stay hidden.
   return (
@@ -59,7 +60,11 @@ export default function PostCard({
         {post.saveCount != null && <span>{post.saveCount} lượt lưu</span>}
       </div>
 
-      <PostActions postId={post.id} isSaved={isSaved} onToggleSave={onToggleSave} onMessage={onMessage} />
+      <PostActions
+        postId={post.id}
+        isReacted={isReacted} reactionCount={reactionCount} onToggleReaction={onToggleReaction}
+        isSaved={isSaved} onToggleSave={onToggleSave} onMessage={onMessage}
+      />
     </article>
   );
 }

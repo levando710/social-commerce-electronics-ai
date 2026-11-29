@@ -8,6 +8,8 @@ import { PostHead, ShareButton, useMessageSeller } from '../components/FeedPost.
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { usePostState } from '../hooks/usePostState.js';
+import { useToggleReaction } from '../hooks/useToggleReaction.js';
+import ReactionButton from '../components/post/ReactionButton.jsx';
 import { patchPost } from '../postStore.js';
 import Icon from '../components/ui/Icon.jsx';
 import { SPEC_FIELDS, SPEC_LABELS } from '../specs.js';
@@ -97,6 +99,7 @@ export default function PostDetail({ modal = false }) {
   const location = useLocation();
   const [img, setImg] = useState(location.state?.imageIndex || 0);
   const { isSaved, commentCount } = usePostState(post);
+  const reaction = useToggleReaction(post);
 
   if (loading) return modal ? <div className="card fb-center" style={{ maxWidth: 680 }}><Loading /></div> : <Loading />;
   if (error) return <div className="fb-center" style={{ maxWidth: 680 }}><ErrorBox error={error} /></div>;
@@ -169,6 +172,8 @@ export default function PostDetail({ modal = false }) {
         </div>
 
         <div className="fb-post-actions">
+          {/* TODO(design): the detail screen of the design has no heart; it leads the action row (Q9). */}
+          <ReactionButton compact {...reaction} />
           {!post.isOwner && post.status === 'AVAILABLE' && (
             <button onClick={() => messageSeller(post.author.id, post.id)}>✉ Nhắn người bán</button>
           )}

@@ -37,7 +37,8 @@ WebSocket STOMP hoạt động không cần cấu hình thêm. Đổi địa ch�
 |---|---|
 | Đăng ký / xác thực OTP / đăng nhập / quên & đặt lại mật khẩu | AUTH-01..08 |
 | Bảng tin (3 cột: menu, bảng tin, bạn bè & gợi ý nhóm) + ô "bạn đang muốn bán gì?" | FEED-01, SOC-04, GRP-05 |
-| Bài viết: lưu, bình luận / trả lời / sửa / xóa ngay dưới post, nhắn người bán, báo cáo | SOC-05/06, CMT-01..04, MSG-01, RPT-01 |
+| Thả tim bài đăng (thẻ bài, bài được chia sẻ, chi tiết bài) | `PUT`/`DELETE /posts/{id}/reactions` |
+| Bài viết: lưu, bình luận / trả lời / sửa / xóa trong lớp phủ chi tiết bài, nhắn người bán, báo cáo | SOC-05/06, CMT-01..04, MSG-01, RPT-01 |
 | Chi tiết bài: ảnh, thông số, đổi trạng thái / quyền xem, sửa, xóa (chủ bài / Admin) | POST-02..06 |
 | Tạo / sửa bài (đăng trên trang cá nhân hoặc vào nhóm) | POST-01/02, UPL-01, CAT-01..03 |
 | Tìm & lọc bài đăng (từ khóa không dấu, danh mục, thương hiệu, giá, tình trạng, khu vực, sắp xếp) | POST-08 |
