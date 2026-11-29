@@ -243,6 +243,12 @@
   --ai-source-thumb: 56px;
   --ai-input-height: 57px;
 
+  /* Messaging (UI_PLAN WP13; flow 06) */
+  --chat-bar-height: 60px;
+  --chat-compose-height: 60px;
+  --chat-image-width: 220px;
+  --chat-image-height: 160px;
+
   /* Reaction effect (UI_PLAN WP7; owner decision, not in the design) */
   --motion-pop-duration: 250ms;
   --motion-pop-scale: 1.3;

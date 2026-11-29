@@ -130,15 +130,6 @@
 .contact { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; color: var(--c-900); font-weight: 500; }
 .contact:hover { background: var(--c-200); text-decoration: none; }
 
-/* ----- Messenger ----- */
-.chat { height: calc(100vh - 88px); }
-.chat-list .conv .avatar { width: 48px; height: 48px; }
-.chat-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--c-200); }
-.bubble.me { border-radius: 18px 18px 4px 18px; }
-.bubble.them { border-radius: 18px 18px 18px 4px; background: var(--c-100); border: none; }
-.chat-msgs { background: var(--c-0); }
-.chat-input input { border-radius: 999px; background: var(--c-100); border: none; }
-
 /* ----- Bài viết mở dạng lớp phủ (trang nền giữ nguyên) ----- */
 .post-modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .72); overflow-y: auto;
   padding: 32px 16px; animation: fade-in .15s ease-out; }
@@ -169,20 +160,3 @@
   background: var(--c-900); border: 2px solid var(--c-0); box-shadow: 0 0 0 1px var(--c-300); }
 .presence-wrap.lg .presence-dot { width: 26px; height: 26px; right: 10px; bottom: 10px; border-width: 4px; }
 .cover-info .presence-wrap.lg .avatar { width: 168px; height: 168px; }
-.presence-text { font-size: 12px; color: var(--c-500); }
-.presence-text.on { color: var(--c-900); font-weight: 600; }
-
-/* ----- Đang soạn tin / tin tự hủy ----- */
-.typing-bubble { display: inline-flex; gap: 4px; align-items: center; padding: 12px 14px; width: fit-content; }
-.typing-bubble span { width: 7px; height: 7px; border-radius: 50%; background: var(--c-500); animation: typing-dot 1.2s infinite; }
-.typing-bubble span:nth-child(2) { animation-delay: .2s; }
-.typing-bubble span:nth-child(3) { animation-delay: .4s; }
-@keyframes typing-dot { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
-.bubble.ephemeral { outline: 1px dashed var(--c-400); outline-offset: 2px; }
-.countdown { font-variant-numeric: tabular-nums; font-weight: 700; }
-.ttl-menu { position: absolute; bottom: 44px; left: 0; background: var(--c-0); border: 1px solid var(--c-200);
-  border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0, 0, 0, .15); padding: 6px; z-index: 5; min-width: 170px; }
-.ttl-menu .item { display: block; width: 100%; text-align: left; background: transparent; color: var(--c-900);
-  border: none; padding: 6px 8px; border-radius: 6px; font-weight: 500; }
-.ttl-menu .item:hover { background: var(--c-100); }
-.ttl-menu .item.on { background: var(--c-900); color: var(--c-0); }

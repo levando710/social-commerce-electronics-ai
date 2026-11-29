@@ -84,3 +84,7 @@
   .ui-ai { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .ui-ai__history { max-height: 30vh; }
 }
+@media (max-width: 760px) {
+  /* The header has a second row of tabs here. */
+  .ui-ai { height: calc(100vh - var(--header-height) - var(--space-10)); }
+}
