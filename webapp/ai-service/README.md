@@ -32,7 +32,7 @@ Hợp đồng chính nằm trong [tài liệu tích hợp](../docs/AI_INTEGRATIO
 | `DELETE /v1/posts/{postId}` | Trả 204, kể cả khi bài đã vắng khỏi chỉ mục. |
 | `POST /v1/events` | Nhận `{"userId":3,"postId":5,"type":"VIEW"}` và trả 204. Chấp nhận tương tác đến trước bản cập nhật chỉ mục. |
 | `POST /v1/search` | Trả `{"constraints":[...],"results":[...]}`. `userId` có thể bỏ qua vì tìm kiếm dùng truy vấn và ràng buộc. |
-| `GET /v1/recommendations?userId=3&limit=10` | Trả `{"mode":"content","results":[{"postId":5,"score":0.5,"reason":"...","basis":"similar"}]}`. `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` (chưa có lịch sử hoặc không trùng gì) hoặc `graph` (chế độ đồ thị). |
+| `GET /v1/recommendations?userId=3&limit=10` | Trả `{"mode":"content","results":[{"postId":5,"score":0.5,"reason":"...","basis":"similar"}]}`. `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` (chưa có lịch sử, không trùng gì, hoặc mô hình đồ thị thiếu dữ liệu) hoặc `graph` (mô hình đồ thị thật sự xếp hạng). |
 | `POST /v1/chat` | Trả SSE theo thứ tự `constraints`, `results`, `token`, `evidence`, `done`. Hai sự kiện đầu chứa mảng tương ứng từ tìm kiếm. Dịch vụ lưu ràng buộc theo cặp `(userId, sessionId)`. `done.mode` phản ánh chế độ đã sinh câu trả lời. |
 
 - Tìm kiếm và gợi ý có `limit` mặc định 10, nhận giá trị từ 1 đến 100. Chat trả tối đa 10 bài. Dùng `updatedAt` mới nhất rồi `postId` lớn nhất để xử lý đồng điểm. Thời gian thiếu múi giờ được hiểu là UTC và bài thiếu `updatedAt` đứng sau bài có thời gian.

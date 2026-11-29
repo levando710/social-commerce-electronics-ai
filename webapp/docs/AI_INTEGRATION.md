@@ -28,7 +28,7 @@ Mọi đường dẫn `/v1/**` yêu cầu header `X-AI-Token` bằng biến môi
 | POST | `/v1/events` | ghi tương tác `VIEW`, `SAVE`, `UNSAVE`, `COMMENT`, `MESSAGE` (nhắn người bán về bài) |
 | POST | `/v1/searches` | `{userId, query, categorySlug?}`: ghi điều kiện hiểu được từ lần tìm ngoài trợ lý |
 | POST | `/v1/search` | tìm kiếm có kiểm ràng buộc |
-| GET | `/v1/recommendations?userId=&limit=&mode=` | gợi ý cho người dùng; `mode=graph` là chế độ thử nghiệm dùng mô hình đồ thị (`graph_model.py`), phản hồi ghi `mode` thực dùng; không có lịch sử thì trả bài mới nhất và ghi rõ lý do. Mỗi kết quả `{postId, score, reason, basis}`; `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest`, `graph` |
+| GET | `/v1/recommendations?userId=&limit=&mode=` | gợi ý cho người dùng; `mode=graph` là chế độ thử nghiệm dùng mô hình đồ thị (`graph_model.py`), phản hồi ghi `mode` thực dùng; không có lịch sử thì trả bài mới nhất và ghi rõ lý do. Mỗi kết quả `{postId, score, reason, basis}`; `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` (gồm cả khi mô hình đồ thị thiếu dữ liệu), `graph` |
 | POST | `/v1/chat` | hội thoại, trả về theo luồng SSE |
 
 ### Bài đăng
