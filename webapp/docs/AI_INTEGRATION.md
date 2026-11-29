@@ -99,6 +99,24 @@ Sự kiện, theo thứ tự: `constraints`, `results` (cùng trường với k�
 `evidence` (`[{"postId", "field", "value"}]`), `done` (`{"mode": "template"|"llm", "warnings": []}`).
 Câu trả lời dựa trên bằng chứng và nêu rõ các ràng buộc không đạt hoặc chưa xác định.
 
+## Gợi ý trộn trong bảng tin
+
+`GET /api/v1/feed` của người đã đăng nhập trộn bài gợi ý vào bảng tin (`feed/service`). Khách không có gợi ý.
+
+- Một trang 10 mục theo thứ tự `N C G N C G N C G N` (N bài thường theo thời gian, C gợi ý theo nội dung, G gợi ý của
+  mô hình đồ thị); trang cỡ khác lặp hoặc cắt mẫu này, tổng số mục không quá `size`. Nguồn gợi ý hết thì ô của nó lấy
+  nguồn kia; cả hai hết (hoặc AI tắt, lỗi, chưa có lịch sử) thì lấy bài thường.
+- Trang đầu gọi `/v1/recommendations` hai lần (`mode=content`, rồi `mode=graph`; `limit=60`). Chỉ dùng `basis`
+  `similar`, `category`, `search`, `specs`, `graph`; câu trả lời của lần gọi đồ thị có `mode` khác `graph` bị bỏ.
+  Bỏ bài của chính mình, đã lưu, đã thả tim, cũ hơn 30 ngày, không còn được xem; giữ tối đa 15 bài mỗi nguồn.
+- Hàng đợi và các bài đã chèn nằm trong `nextCursor`, nên trang sau không gọi AI. Mỗi bài xuất hiện đúng một lần: bài
+  đã chèn bị loại khỏi truy vấn bài thường, bài đã tới lượt ở vị trí thường thì bỏ khỏi hàng đợi. Lượt chia sẻ không
+  bị ảnh hưởng. Quyền xem được kiểm tra lại ở mọi trang.
+- Mục được gợi ý có `recommendation: {basis, reason}`, các mục khác là `null`.
+- Thời gian chờ riêng: `AI_FEED_CONNECT_TIMEOUT` (300ms), `AI_FEED_READ_TIMEOUT` (800ms). Kết quả được nhớ 60 giây
+  cho mỗi người. Lỗi ở chế độ nội dung: bỏ qua AI 30 giây; lỗi ở chế độ đồ thị: chỉ bỏ qua chế độ đồ thị 30 giây.
+  Không tính vào giới hạn `ai-recommendations`; `GET /api/v1/ai/recommendations` vẫn như cũ.
+
 ## Bật mô hình ngôn ngữ
 
 Dịch vụ dùng chế độ theo mẫu mặc định. Để bật LLM bằng Docker Compose, đặt `AI_LLM_MODEL` thành tên mô hình

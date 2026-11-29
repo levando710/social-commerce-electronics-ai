@@ -19,7 +19,7 @@ class ProductionConfigGuardTest {
                 new AppProperties.Cors(List.of("https://techmarket.vn")),
                 null,
                 new AppProperties.Admin("admin@x", adminPw, "Admin"),
-                null, new AppProperties.Ai(false, null, aiToken, null, null));
+                null, new AppProperties.Ai(false, null, aiToken, null, null, null, null));
     }
 
     @Test
