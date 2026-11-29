@@ -1,0 +1,15 @@
+.ui-icon-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--icon-button-size); height: var(--icon-button-size); padding: 0; margin: 0;
+  border: 0; border-radius: var(--radius-pill); cursor: pointer;
+}
+.ui-icon-btn:hover { text-decoration: none; }
+.ui-icon-btn--sm { width: var(--icon-button-size-sm); height: var(--icon-button-size-sm); }
+.ui-icon-btn--neutral { background: var(--color-surface-2); color: var(--color-text); }
+.ui-icon-btn--ai { background: var(--color-ai); color: var(--color-on-ai); }
+.ui-icon-btn--ghost { background: transparent; color: var(--color-text-muted); }
+.ui-icon-btn--active { color: var(--color-primary); }
+.ui-icon-btn:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.ui-icon-btn__badge {
+  position: absolute; top: var(--count-badge-offset-top); left: var(--count-badge-offset-left);
+}

@@ -1,0 +1,11 @@
+.ui-tabs { display: flex; flex-wrap: wrap; column-gap: var(--space-8); }
+.ui-tabs__tab {
+  position: relative; display: inline-block; margin: 0; padding: var(--space-2) 0 var(--space-3);
+  border: 0; border-radius: 0; background: transparent; color: var(--color-text-muted);
+  font-family: inherit; font-size: var(--font-size-body); font-weight: var(--font-weight-regular); cursor: pointer;
+}
+.ui-tabs__tab--active { color: var(--color-primary); font-weight: var(--font-weight-semibold); }
+.ui-tabs__tab--active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+  height: var(--tab-indicator-height); border-radius: var(--radius-pill); background: var(--color-primary);
+}

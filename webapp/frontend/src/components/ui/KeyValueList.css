@@ -1,0 +1,6 @@
+.ui-kv { display: grid; gap: var(--space-1-5); margin: 0; }
+.ui-kv__row { display: grid; grid-template-columns: var(--kv-label-width) minmax(0, 1fr); align-items: baseline; }
+.ui-kv dt { color: var(--color-text-muted); font-size: var(--font-size-label); }
+.ui-kv dd {
+  margin: 0; font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere;
+}

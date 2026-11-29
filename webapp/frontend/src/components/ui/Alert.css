@@ -1,0 +1,15 @@
+.ui-alert {
+  display: flex; align-items: flex-start; gap: var(--control-gap);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg);
+}
+.ui-alert__body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-alert__title { font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); }
+.ui-alert__text { color: var(--color-text); font-size: var(--font-size-label); }
+.ui-alert__action { margin-top: var(--space-2); }
+
+.ui-alert--danger { background: var(--color-danger-soft); color: var(--color-danger); }
+.ui-alert--warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.ui-alert--info { background: var(--color-surface-2); color: var(--color-text); }
+.ui-alert--info .ui-alert__icon { color: var(--color-primary); }
+.ui-alert--ai { background: var(--color-ai-soft); color: var(--color-ai); }
+.ui-alert--ai .ui-alert__text { color: var(--color-ai); }

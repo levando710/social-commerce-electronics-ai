@@ -1,0 +1,6 @@
+.ui-select { padding: 0; }
+.ui-select__input {
+  appearance: none; cursor: pointer; text-overflow: ellipsis;
+  padding: 0 calc(var(--control-padding-x) + var(--icon-size-md) + var(--control-gap)) 0 var(--control-padding-x);
+}
+.ui-select__chevron { position: absolute; right: var(--control-padding-x); pointer-events: none; }

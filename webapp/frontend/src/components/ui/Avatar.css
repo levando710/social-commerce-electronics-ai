@@ -1,0 +1,20 @@
+.ui-avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--avatar-md); height: var(--avatar-md); border-radius: var(--radius-pill);
+  background: var(--color-surface-2); color: var(--color-primary); object-fit: cover; filter: none;
+  font-size: var(--font-size-subtitle); font-weight: var(--font-weight-bold); line-height: 1;
+}
+/* Letter size is the type token closest to 0.42 x diameter. */
+.ui-avatar--24 { width: var(--avatar-xs); height: var(--avatar-xs); font-size: var(--font-size-badge); }
+.ui-avatar--32 { width: var(--avatar-sm); height: var(--avatar-sm); font-size: var(--font-size-label); }
+.ui-avatar--40 { width: var(--avatar-md); height: var(--avatar-md); font-size: var(--font-size-subtitle); }
+.ui-avatar--56 { width: var(--avatar-lg); height: var(--avatar-lg); font-size: var(--font-size-title-modal); }
+.ui-avatar--128 { width: var(--avatar-xl); height: var(--avatar-xl); font-size: var(--font-size-display-lg); }
+.ui-avatar--ring { border: var(--avatar-ring-width) solid var(--color-surface); }
+
+.ui-avatar-wrap { position: relative; display: inline-flex; flex-shrink: 0; line-height: 0; }
+.ui-avatar__presence {
+  position: absolute; right: 0; bottom: 0; box-sizing: content-box;
+  width: var(--presence-size); height: var(--presence-size); border-radius: var(--radius-pill);
+  background: var(--color-primary); border: var(--border-width-heavy) solid var(--color-surface); box-shadow: none;
+}
