@@ -227,6 +227,12 @@
   --group-cover-height: 110px;
   --contact-row-height: 46px;
 
+  /* Post form and preview (UI_PLAN WP11; flow 04 screen 2) */
+  --font-size-title-form: 22px;
+  --postform-width: 460px;
+  --postform-tile-size: 88px;
+  --preview-image-height: 430px;
+
   /* Reaction effect (UI_PLAN WP7; owner decision, not in the design) */
   --motion-pop-duration: 250ms;
   --motion-pop-scale: 1.3;

@@ -1,0 +1,33 @@
+/* Create / edit post (flow 04, screen 2): the form column scrolls by itself, the preview beside it. */
+.ui-postform {
+  display: grid; grid-template-columns: var(--postform-width) minmax(0, 1fr);
+  height: calc(100vh - var(--header-height));
+}
+.ui-postform__side {
+  min-width: 0; margin: 0; padding: var(--space-5); overflow-y: auto;
+  background: var(--color-surface); border-right: var(--border-width) solid var(--color-border);
+}
+.ui-postform__preview { min-width: 0; overflow-y: auto; padding: var(--space-6); }
+.ui-postform__preview > * { max-width: var(--nav-page-content-width); margin: 0 auto; }
+
+.ui-postform__head { display: flex; align-items: center; gap: var(--control-gap); margin-bottom: var(--space-4); }
+.ui-postform__head h1 { margin: 0; font-size: var(--font-size-title-form); font-weight: var(--font-weight-bold); }
+.ui-postform__author { display: flex; align-items: center; gap: var(--control-gap); margin-bottom: var(--space-4); }
+.ui-postform__author > div { display: flex; flex: 1; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ui-postform__author > div span { color: var(--color-text-muted); font-size: var(--font-size-meta); }
+.ui-postform__author .ui-postform__target { display: inline-flex; flex: none; flex-direction: row; }
+
+.ui-postform fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ui-postform__heading { margin: 0 0 var(--space-3); padding: 0; font-size: var(--font-size-body-lg); font-weight: var(--font-weight-bold); }
+.ui-postform__images { padding-bottom: var(--space-3); }
+.ui-postform__error { margin: var(--space-2) 0 0; color: var(--color-danger); font-size: var(--font-size-label); }
+.ui-postform__divider { margin: var(--space-1) 0 var(--space-4); border: 0; border-top: var(--border-width) solid var(--color-border); }
+.ui-postform__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); align-items: start; }
+.ui-postform__note { margin-bottom: var(--space-4); }
+.ui-postform .ui-postform__audience { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+
+/* TODO(design): no narrow layout; the preview goes under the form (Q4). */
+@media (max-width: 900px) {
+  .ui-postform { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .ui-postform__side, .ui-postform__preview { overflow: visible; }
+}

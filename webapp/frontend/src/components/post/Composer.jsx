@@ -21,7 +21,7 @@ export default function Composer({ groupId }) {
     { icon: 'image', tone: 'primary', label: 'Ảnh sản phẩm' },
     // TODO(backend): no OCR API, so "Quét thông số" is hidden.
     FEATURES.ocr && { icon: 'scan', tone: 'warning', label: 'Quét thông số' },
-    { icon: 'sparkles', tone: 'ai', label: 'AI gợi ý giá' },
+    { icon: 'sparkles', tone: 'ai', label: 'AI gợi ý giá', hash: '#price' },
   ].filter(Boolean);
   return (
     <div className="ui-composer">
@@ -31,7 +31,7 @@ export default function Composer({ groupId }) {
       </div>
       <div className="ui-composer__actions">
         {actions.map((a) => (
-          <Link key={a.icon} to={to} className={`ui-composer__action ui-composer__action--${a.tone}`}>
+          <Link key={a.icon} to={to + (a.hash || '')} className={`ui-composer__action ui-composer__action--${a.tone}`}>
             <Icon name={a.icon} size="md" />{a.label}
           </Link>
         ))}

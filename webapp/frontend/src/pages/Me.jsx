@@ -13,14 +13,14 @@ import KeyValueList from '../components/ui/KeyValueList.jsx';
 import PasswordRules from '../components/ui/PasswordRules.jsx';
 import StatusBadge from '../components/ui/StatusBadge.jsx';
 import TextField from '../components/ui/TextField.jsx';
-import { PostFeed } from '../components/FeedPost.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { POST_STATUS, REPORT_REASONS, dateOnly, dateTime } from '../utils.js';
+import { REPORT_REASONS, dateOnly, dateTime } from '../utils.js';
 import './Settings.css';
 
 export { default as Friends } from './Friends.jsx';
 export { default as Saved } from './Saved.jsx';
+export { default as MyPosts } from './MyPosts.jsx';
 
 /** Link cũ /me?tab=... → trang riêng dùng thanh điều hướng chung. */
 const MOVED = { posts: '/my-posts', saved: '/saved', friends: '/friends', reports: '/my-reports' };
@@ -53,28 +53,6 @@ function ProfileTab() {
       </p>
       <ProfileForm />
     </Card>
-  );
-}
-
-export function MyPosts() {
-  const [status, setStatus] = useState('');
-  const [page, setPage] = useState(0);
-  const res = useLoad(() => api.get('/users/me/posts', { status, page, size: 10 }), [status, page]);
-  return (
-    <>
-      <div className="card row" style={{ marginBottom: 16 }}>
-        <strong>Bài đăng của tôi</strong>
-        <span className="spacer" />
-        <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(0); }} style={{ width: 'auto' }}>
-          <option value="">Tất cả</option>
-          {Object.entries(POST_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-        <Link to="/posts/new" className="btn small">＋ Tạo bài</Link>
-      </div>
-      <ErrorBox error={res.error} />
-      <PostFeed items={res.data?.items} empty="Bạn chưa có bài đăng nào" />
-      <Pager page={res.data} onChange={setPage} />
-    </>
   );
 }
 

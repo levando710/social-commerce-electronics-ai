@@ -13,6 +13,7 @@ export { default as Icon } from './Icon.jsx';
 export { default as IconButton } from './IconButton.jsx';
 export { default as KeyValueList } from './KeyValueList.jsx';
 export { default as Modal } from './Modal.jsx';
+export { default as MoneyField } from './MoneyField.jsx';
 export { default as OtpInput } from './OtpInput.jsx';
 export { default as PasswordRules } from './PasswordRules.jsx';
 export { default as PopoverMenu } from './PopoverMenu.jsx';
