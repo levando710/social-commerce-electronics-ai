@@ -4,6 +4,7 @@ import { api } from '../api/client.js';
 import AiProductCard from '../components/AiProductCard.jsx';
 import { Avatar, ErrorBox, LoadMore, PresenceAvatar, useCursorList, useLoad } from '../components/common.jsx';
 import { PostFeed } from '../components/FeedPost.jsx';
+import { FeedLayout } from '../components/layout/PageLayouts.jsx';
 import { MainNav } from '../components/MainNav.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -40,7 +41,7 @@ function RightSidebar() {
   const friends = useLoad(() => (user ? api.get('/users/me/friends', { size: 15 }) : Promise.resolve(null)), [user?.id]);
   const groups = useLoad(() => api.get('/groups', { size: 5 }), []);
   return (
-    <aside className="fb-side right">
+    <div className="fb-rail">
       {user && (
         <>
           <h4>Bạn bè</h4>
@@ -58,7 +59,7 @@ function RightSidebar() {
           <span>{g.name}<div className="muted">{g.memberCount} thành viên · {g.privacy === 'PRIVATE' ? 'Riêng tư' : 'Công khai'}</div></span>
         </Link>
       ))}
-    </aside>
+    </div>
   );
 }
 
@@ -92,16 +93,12 @@ export default function Feed() {
   const { user } = useAuth();
   const list = useCursorList((cursor) => api.get('/feed', { cursor, size: 10 }), [user?.id], `feed:${user?.id ?? 'guest'}`);
   return (
-    <div className="fb-home">
-      <MainNav showGroups />
-      <section>
-        <Composer />
-        {user && <Recommendations key={user.id} />}
-        <ErrorBox error={list.error} />
-        <PostFeed items={list.items} empty={list.loading ? 'Đang tải bảng tin…' : 'Chưa có bài nào trên bảng tin'} />
-        <LoadMore list={list} />
-      </section>
-      <RightSidebar />
-    </div>
+    <FeedLayout left={<MainNav showGroups />} right={<RightSidebar />}>
+      <Composer />
+      {user && <Recommendations key={user.id} />}
+      <ErrorBox error={list.error} />
+      <PostFeed items={list.items} empty={list.loading ? 'Đang tải bảng tin…' : 'Chưa có bài nào trên bảng tin'} />
+      <LoadMore list={list} />
+    </FeedLayout>
   );
 }

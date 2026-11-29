@@ -26,7 +26,7 @@ export const REPORT_REASONS = {
 
 export function money(v) {
   if (v === null || v === undefined) return '';
-  return Number(v).toLocaleString('vi-VN') + ' ₫';
+  return Number(v).toLocaleString('vi-VN') + 'đ';
 }
 
 export function timeAgo(iso) {

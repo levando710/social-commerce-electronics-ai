@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { Link, NavLink, Route, Routes } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, Route, Routes, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { Avatar, ErrorBox, Field, ImageUploader, Modal, Pager, useLoad } from '../components/common.jsx';
 import { PostLink } from '../components/FeedPost.jsx';
+import AdminShell from '../components/layout/AdminShell.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { REPORT_REASONS, dateTime, money } from '../utils.js';
 
@@ -17,28 +18,16 @@ const ACTIONS = {
 /** Trang quản trị (ADM-01..07, 12, 13, khóa nhóm). */
 export default function Admin() {
   return (
-    <div className="fb-home" style={{ gridTemplateColumns: '240px minmax(0, 1fr)', maxWidth: 1240, margin: '0 auto' }}>
-      <aside className="fb-side" style={{ display: 'block' }}>
-        <h4>Quản trị</h4>
-        {[['', 'Thống kê', '📊'], ['reports', 'Báo cáo vi phạm', '⚑'], ['users', 'Người dùng', '👤'], ['groups', 'Khóa nhóm', '👥'],
-          ['catalog', 'Danh mục', '🗂'], ['audit', 'Nhật ký thao tác', '📜']].map(([p, label, ico]) => (
-          <NavLink key={p} to={`/admin/${p}`} end className="item"
-            style={({ isActive }) => ({ background: isActive ? 'var(--c-200)' : undefined })}>
-            <span className="icon">{ico}</span>{label}
-          </NavLink>
-        ))}
-      </aside>
-      <section>
-        <Routes>
-          <Route index element={<Stats />} />
-          <Route path="reports" element={<Reports />} />
-          <Route path="users" element={<Users />} />
-          <Route path="groups" element={<GroupLock />} />
-          <Route path="catalog" element={<Catalog />} />
-          <Route path="audit" element={<Audit />} />
-        </Routes>
-      </section>
-    </div>
+    <AdminShell>
+      <Routes>
+        <Route index element={<Stats />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="users" element={<Users />} />
+        <Route path="groups" element={<GroupLock />} />
+        <Route path="catalog" element={<Catalog />} />
+        <Route path="audit" element={<Audit />} />
+      </Routes>
+    </AdminShell>
   );
 }
 
@@ -216,9 +205,13 @@ function TargetSummary({ type, t }) {
 
 function Users() {
   const toast = useToast();
-  const [f, setF] = useState({ q: '', status: '', role: '' });
+  // The header search opens this page with ?q=.
+  const [sp] = useSearchParams();
+  const query = sp.get('q') || '';
+  const [f, setF] = useState({ q: query, status: '', role: '' });
   const [page, setPage] = useState(0);
   const [detail, setDetail] = useState(null);
+  useEffect(() => { setF((old) => ({ ...old, q: query })); setPage(0); }, [query]);
   const res = useLoad(() => api.get('/admin/users', { ...f, page, size: 20 }), [f.q, f.status, f.role, page]);
   const lock = async (u, locked) => {
     let body = { locked };

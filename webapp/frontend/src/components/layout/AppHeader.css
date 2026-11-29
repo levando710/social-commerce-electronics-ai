@@ -1,0 +1,47 @@
+.ui-header {
+  position: sticky; top: 0; z-index: var(--z-header);
+  background: var(--color-surface); border-bottom: var(--border-width) solid var(--color-border);
+}
+.ui-header__inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2);
+  max-width: var(--layout-max-width); height: calc(var(--header-height) - var(--border-width));
+  margin: 0 auto; padding: 0 var(--space-4);
+}
+.ui-header__start, .ui-header__end { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ui-header__end { justify-content: flex-end; }
+.ui-header__logo, .ui-header__logo:hover {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--icon-button-size); height: var(--icon-button-size); border-radius: var(--radius-pill);
+  background: var(--color-primary); color: var(--color-on-primary); text-decoration: none;
+  font-size: var(--font-size-body); font-weight: var(--font-weight-bold);
+}
+.ui-header__search { width: var(--header-search-width); min-width: 0; margin: 0; }
+.ui-header__tabs { display: flex; gap: var(--space-1); align-self: stretch; }
+.ui-header__tab {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: var(--header-tab-width); color: var(--color-text-muted);
+}
+.ui-header__tab:hover { text-decoration: none; }
+.ui-header__tab--active { color: var(--color-primary); }
+.ui-header__tab--active::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--border-width));
+  height: var(--tab-indicator-height); border-radius: var(--radius-pill); background: var(--color-primary);
+}
+.ui-header__avatar {
+  display: inline-flex; flex-shrink: 0; padding: 0; margin: 0; border: 0; border-radius: var(--radius-pill);
+  background: transparent; line-height: 0; cursor: pointer;
+}
+.ui-header__avatar:hover { background: transparent; }
+
+/* TODO(design): no narrow layout in the design; shrink the columns and wrap the tabs (Q4). */
+@media (max-width: 1100px) {
+  .ui-header__search { flex: 1; width: auto; max-width: var(--header-search-width); }
+  .ui-header__tab { width: var(--space-10); }
+}
+@media (max-width: 760px) {
+  .ui-header__inner { grid-template-columns: minmax(0, 1fr) auto; height: auto; padding: var(--space-2) var(--space-2) 0; }
+  .ui-header__tabs { grid-column: 1 / -1; grid-row: 2; height: var(--space-10); }
+  .ui-header__tab { flex: 1; width: auto; }
+  .ui-header__end { gap: var(--space-1); }
+  .ui-header__end .ui-icon-btn, .ui-header__end .ui-avatar { width: var(--avatar-sm); height: var(--avatar-sm); }
+}

@@ -166,4 +166,25 @@
   --z-popover: 40;
   --z-modal: 80;
   --z-toast: 100;
+
+  /* Page frame (UI_PLAN WP5; flow screens and Components sheet "App header") */
+  --header-search-width: 240px;
+  --header-tab-width: 104px;
+  --nav-item-height: 52px;
+  --nav-item-height-compact: 48px;
+  --nav-icon-size: 36px;
+  --nav-page-content-width: 880px;
+  --centered-width: 680px;
+  --admin-nav-item-height: 40px;
+  --admin-search-width: 280px;
+  --auth-width: 1116px;
+  --auth-topbar-height: 72px;
+  --auth-logo-size: 36px;
+  --auth-hero-width: 600px;
+  --auth-hero-height: 636px;
+  --auth-card-width: 460px;
+  --auth-card-padding: 36px;
+  --auth-gap: 56px;
+  --auth-feature-icon-size: 32px;
+  --z-header: 30;
 }
