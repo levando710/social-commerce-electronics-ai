@@ -14,7 +14,10 @@ export default function SessionExpiredDialog() {
   const [from, setFrom] = useState(null);
 
   // The path is read when the session ends, before a protected page redirects to the login screen.
-  useEffect(() => onSessionExpired(() => setFrom((old) => old ?? here.current)), []);
+  // On the login screen there is nothing to say: the visitor is already where the dialog would send them.
+  useEffect(() => onSessionExpired(() => {
+    if (!here.current.startsWith('/login')) setFrom((old) => old ?? here.current);
+  }), []);
   useEffect(() => { if (user) setFrom(null); }, [user]);
 
   if (from === null) return null;
