@@ -22,7 +22,7 @@ export function useToggleReaction(post) {
   const { isReacted, reactionCount } = usePostState(post);
 
   const onToggleReaction = async () => {
-    // TODO(design): the design asks guests with a dialog (flow 02, state 1); that dialog arrives with WP9.
+    // TODO(design): the login dialog of flow 02 is used by the other actions; the heart keeps going to the login page.
     if (!user) {
       if (ready) navigate('/login', { state: { from: location.pathname + location.search } });
       return;

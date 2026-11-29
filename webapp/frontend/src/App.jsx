@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-r
 import AppHeader from './components/layout/AppHeader.jsx';
 import AuthLayout from './components/layout/AuthLayout.jsx';
 import SessionExpiredDialog from './components/SessionExpiredDialog.jsx';
+import { LoginRequiredProvider } from './components/LoginRequiredDialog.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { ForgotPassword, Login, Register, ResetPassword, VerifyEmail } from './pages/Auth.jsx';
 import Feed from './pages/Feed.jsx';
@@ -46,7 +47,7 @@ export default function App() {
     if (navType === 'PUSH' && !background) window.scrollTo(0, 0);
   }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <>
+    <LoginRequiredProvider>
       {!ownFrame && <AppHeader />}
       <SessionExpiredDialog />
       <main className={ownFrame ? undefined : 'fb-page'}>
@@ -85,6 +86,6 @@ export default function App() {
           </Routes>
         )}
       </main>
-    </>
+    </LoginRequiredProvider>
   );
 }

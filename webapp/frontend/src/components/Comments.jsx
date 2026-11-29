@@ -1,20 +1,30 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { timeShort } from '../utils.js';
 import { ReportDialog } from './common.jsx';
+import { useRequireLogin } from './LoginRequiredDialog.jsx';
 import CommentComposer from './post/CommentComposer.jsx';
 import CommentItem from './post/CommentItem.jsx';
 import Button from './ui/Button.jsx';
+import ConfirmDialog from './ui/ConfirmDialog.jsx';
+import Icon from './ui/Icon.jsx';
 
 /** CMT-01..04 dạng bình luận mạng xã hội: bình luận gốc + 1 cấp trả lời. */
 export default function Comments({ postId, onCountChange, autoFocus = false }) {
   const { user } = useAuth();
   const toast = useToast();
+  const requireLogin = useRequireLogin();
   const [page, setPage] = useState(null);
   const [text, setText] = useState('');
+  // A block between the viewer and the author only shows when writing is refused.
+  const [blocked, setBlocked] = useState(false);
+
+  const refused = (e) => {
+    if (e.code === 'BLOCKED_RELATIONSHIP') setBlocked(true);
+    else toast.error(e);
+  };
 
   const load = async (p = 0, append = false) => {
     try {
@@ -36,30 +46,38 @@ export default function Comments({ postId, onCountChange, autoFocus = false }) {
       setPage((old) => ({ ...old, items: [...(old?.items || []), c], totalItems: (old?.totalItems || 0) + 1 }));
       onCountChange?.(1);
     } catch (err) {
-      toast.error(err);
+      refused(err);
     }
   };
 
-  if (!page) return <div className="muted">Đang tải bình luận…</div>;
+  if (!page) return <div className="ui-list-note">Đang tải bình luận…</div>;
   return (
-    <div>
+    <div className="ui-comments">
       {page.items.map((c) => (
-        <Comment key={c.id} postId={postId} comment={c} onCountChange={onCountChange}
-          onDeleted={() => setPage((old) => ({ ...old, items: old.items.filter((x) => x.id !== c.id) }))} />
+        <Comment
+          key={c.id} postId={postId} comment={c} onCountChange={onCountChange} onRefused={refused} blocked={blocked}
+          onDeleted={() => setPage((old) => ({ ...old, items: old.items.filter((x) => x.id !== c.id) }))}
+        />
       ))}
       {page.page + 1 < page.totalPages && (
-        <button className="ghost small" onClick={() => load(page.page + 1, true)}>Xem thêm bình luận</button>
+        <Button variant="ghost" size="sm" onClick={() => load(page.page + 1, true)}>Xem thêm bình luận</Button>
       )}
-      {user ? (
-        <CommentComposer user={user} value={text} onChange={setText} onSubmit={send} autoFocus={autoFocus} />
-      ) : (
-        <div className="muted" style={{ marginTop: 8 }}><Link to="/login">Đăng nhập</Link> để bình luận</div>
-      )}
+      <div className="ui-comments__main-composer">
+        {blocked ? (
+          <div className="ui-comment-locked" role="status"><Icon name="ban" size="sm" />Bạn không thể bình luận bài đăng này</div>
+        ) : user ? (
+          <CommentComposer user={user} value={text} onChange={setText} onSubmit={send} autoFocus={autoFocus} />
+        ) : (
+          <button type="button" className="ui-comment-locked ui-comment-locked--login" onClick={requireLogin}>
+            <Icon name="lock" size="sm" />Đăng nhập để bình luận
+          </button>
+        )}
+      </div>
     </div>
   );
 }
 
-function Comment({ postId, comment, onDeleted, onCountChange, isReply }) {
+function Comment({ postId, comment, onDeleted, onCountChange, onRefused, blocked, isReply }) {
   const { user } = useAuth();
   const toast = useToast();
   const [c, setC] = useState(comment);
@@ -69,6 +87,7 @@ function Comment({ postId, comment, onDeleted, onCountChange, isReply }) {
   const [replyText, setReplyText] = useState('');
   const [replying, setReplying] = useState(false);
   const [reporting, setReporting] = useState(false);
+  const [confirming, setConfirming] = useState(false);
 
   const loadReplies = async () => {
     try {
@@ -89,7 +108,7 @@ function Comment({ postId, comment, onDeleted, onCountChange, isReply }) {
   };
 
   const remove = async () => {
-    if (!confirm('Xóa bình luận này?')) return;
+    setConfirming(false);
     try {
       await api.del(`/comments/${c.id}`);
       onCountChange?.(-(1 + (isReply ? 0 : c.replyCount)));
@@ -109,15 +128,15 @@ function Comment({ postId, comment, onDeleted, onCountChange, isReply }) {
       setC((x) => ({ ...x, replyCount: x.replyCount + 1 }));
       onCountChange?.(1);
     } catch (err) {
-      toast.error(err);
+      onRefused(err);
     }
   };
 
   const actions = [
-    user && !isReply && { label: 'Trả lời', onClick: () => { setReplying(true); if (!replies) loadReplies(); } },
+    user && !isReply && !blocked && { label: 'Trả lời', onClick: () => { setReplying(true); if (!replies) loadReplies(); } },
     user && user.id !== c.user.id && { label: 'Báo cáo', onClick: () => setReporting(true) },
     user?.id === c.user.id && { label: 'Sửa', onClick: () => setEditing(true) },
-    c.canDelete && { label: 'Xóa', onClick: remove },
+    c.canDelete && { label: 'Xóa', onClick: () => setConfirming(true) },
   ];
 
   const editor = editing && (
@@ -148,10 +167,12 @@ function Comment({ postId, comment, onDeleted, onCountChange, isReply }) {
         {showReplies && (
           <>
             {(replies || []).map((r) => (
-              <Comment key={r.id} postId={postId} comment={r} isReply onCountChange={onCountChange}
-                onDeleted={() => setReplies((old) => old.filter((x) => x.id !== r.id))} />
+              <Comment
+                key={r.id} postId={postId} comment={r} isReply onCountChange={onCountChange} onRefused={onRefused}
+                onDeleted={() => setReplies((old) => old.filter((x) => x.id !== r.id))}
+              />
             ))}
-            {replying && (
+            {replying && !blocked && (
               <CommentComposer
                 user={user} autoFocus placeholder={`Trả lời ${c.user.fullName}…`}
                 value={replyText} onChange={setReplyText} onSubmit={reply}
@@ -160,7 +181,19 @@ function Comment({ postId, comment, onDeleted, onCountChange, isReply }) {
           </>
         )}
       </CommentItem>
-      {reporting && <ReportDialog targetType="COMMENT" targetId={c.id} onClose={() => setReporting(false)} />}
+      {reporting && (
+        <ReportDialog
+          targetType="COMMENT" targetId={c.id} onClose={() => setReporting(false)}
+          preview={{ image: c.user.avatarUrl, title: c.user.fullName, sub: c.content }}
+        />
+      )}
+      {confirming && (
+        <ConfirmDialog
+          icon="trash" title="Xóa bình luận này?"
+          text={!isReply && c.replyCount > 0 ? 'Các câu trả lời cũng sẽ bị xóa.' : undefined}
+          confirmLabel="Xóa" onConfirm={remove} onCancel={() => setConfirming(false)}
+        />
+      )}
     </>
   );
 }

@@ -8,10 +8,13 @@ import { usePostState } from '../hooks/usePostState.js';
 import { useToggleReaction } from '../hooks/useToggleReaction.js';
 import { invalidateLists, patchPost } from '../postStore.js';
 import { money } from '../utils.js';
+import { useRequireLogin } from './LoginRequiredDialog.jsx';
 import { PresenceAvatar, ReportDialog } from './common.jsx';
 import PostCard from './post/PostCard.jsx';
 import SharedPostCard from './post/SharedPostCard.jsx';
 import Button from './ui/Button.jsx';
+import Card from './ui/Card.jsx';
+import ConfirmDialog from './ui/ConfirmDialog.jsx';
 import UiGroupAvatar from './ui/GroupAvatar.jsx';
 import Modal from './ui/Modal.jsx';
 import Select from './ui/Select.jsx';
@@ -20,7 +23,6 @@ import './ShareDialog.css';
 
 export { default as PostLink } from './post/PostLink.jsx';
 export { default as PhotoGrid } from './post/PhotoGrid.jsx';
-export { default as PostHead } from './post/PostHeader.jsx';
 
 /** Ảnh đại diện của nhóm (ảnh bìa thu nhỏ, bo góc vuông); chưa có ảnh thì hiện biểu tượng. */
 export function GroupAvatar({ group, size = 40 }) {
@@ -32,8 +34,9 @@ export function useMessageSeller() {
   const toast = useToast();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const requireLogin = useRequireLogin();
   return async (sellerId, postId) => {
-    if (!user) return navigate('/login');
+    if (!user) return requireLogin();
     try {
       const conv = await api.post('/conversations', { userId: sellerId, postId });
       navigate(`/messages/${conv.id}`);
@@ -48,6 +51,7 @@ export default function FeedPost({ post, onChanged, nested = false }) {
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
+  const requireLogin = useRequireLogin();
   const messageSeller = useMessageSeller();
   const share = useShareDialog(post);
   const [reporting, setReporting] = useState(false);
@@ -57,7 +61,7 @@ export default function FeedPost({ post, onChanged, nested = false }) {
   const isOwner = !!user && user.id === author.id;
 
   const toggleSave = async () => {
-    if (!user) return toast.push('Đăng nhập để lưu bài');
+    if (!user) return requireLogin();
     try {
       if (isSaved) await api.del(`/posts/${post.id}/save`);
       else await api.post(`/posts/${post.id}/save`);
@@ -83,18 +87,27 @@ export default function FeedPost({ post, onChanged, nested = false }) {
         isSaved={isSaved}
         commentCount={commentCount}
         onToggleSave={toggleSave}
+        onGuestComment={user ? undefined : requireLogin}
         onMessage={!isOwner && post.status === 'AVAILABLE' ? () => messageSeller(author.id, post.id) : undefined}
         menuItems={menuItems}
       />
       {share.dialog}
-      {reporting && <ReportDialog targetType="POST" targetId={post.id} onClose={() => setReporting(false)} />}
+      {reporting && (
+        <ReportDialog
+          targetType="POST" targetId={post.id} onClose={() => setReporting(false)}
+          preview={{ image: post.thumbnailUrl, title: post.title, sub: `${author.fullName} · ${money(post.price)}` }}
+        />
+      )}
     </>
   );
 }
 
-/** Danh sách bài dạng bảng tin dọc (không dùng lưới). Lượt chia sẻ hiển thị dạng "X đã chia sẻ" bao bài gốc. */
+/**
+ * Danh sách bài dạng bảng tin dọc (không dùng lưới). Lượt chia sẻ hiển thị dạng "X đã chia sẻ" bao bài gốc.
+ * `empty`: a line of text, or an element shown instead of the list.
+ */
 export function PostFeed({ items, empty = 'Chưa có bài đăng nào', onChanged }) {
-  if (!items?.length) return <div className="card empty">{empty}</div>;
+  if (!items?.length) return <Card className="ui-feed-empty">{typeof empty === 'string' ? <p className="ui-list-note">{empty}</p> : empty}</Card>;
   return items.map((p) => (p.share
     ? <SharedPost key={'s' + p.share.id} item={p} onChanged={onChanged} />
     : <FeedPost key={'p' + p.id} post={p} onChanged={onChanged} />));
@@ -105,12 +118,13 @@ export function SharedPost({ item, onChanged }) {
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const [deleted, setDeleted] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const s = item.share;
   if (deleted) return null;
   const canDelete = user && (user.id === s.user.id || isAdmin);
 
   const remove = async () => {
-    if (!confirm('Xóa lượt chia sẻ này? Bài gốc không bị ảnh hưởng.')) return;
+    setConfirming(false);
     try {
       await api.del(`/shares/${s.id}`);
       invalidateLists();
@@ -125,19 +139,27 @@ export function SharedPost({ item, onChanged }) {
     <SharedPostCard
       share={s}
       avatar={<PresenceAvatar user={s.user} />}
-      menuItems={canDelete ? [{ id: 'delete', label: 'Xóa lượt chia sẻ', icon: 'trash', danger: true, onSelect: remove }] : null}
+      menuItems={canDelete
+        ? [{ id: 'delete', label: 'Xóa lượt chia sẻ', icon: 'trash', danger: true, onSelect: () => setConfirming(true) }]
+        : null}
     >
       <FeedPost post={{ ...item, share: null }} onChanged={onChanged} nested />
+      {confirming && (
+        <ConfirmDialog
+          icon="trash" title="Xóa lượt chia sẻ này?" text="Bài gốc không bị ảnh hưởng."
+          confirmLabel="Xóa" onConfirm={remove} onCancel={() => setConfirming(false)}
+        />
+      )}
     </SharedPostCard>
   );
 }
 
 /** State of the share dialog of one post: `open()` and the `dialog` element to render. */
-function useShareDialog(post) {
+export function useShareDialog(post) {
   const { user } = useAuth();
-  const toast = useToast();
+  const requireLogin = useRequireLogin();
   const [visible, setVisible] = useState(false);
-  const open = () => (user ? setVisible(true) : toast.push('Đăng nhập để chia sẻ bài'));
+  const open = () => (user ? setVisible(true) : requireLogin());
   return { open, dialog: visible && <ShareDialog post={post} onClose={() => setVisible(false)} /> };
 }
 
@@ -199,16 +221,5 @@ function ShareDialog({ post, onClose }) {
         <Button type="submit" block disabled={busy}>{busy ? 'Đang chia sẻ…' : 'Chia sẻ ngay'}</Button>
       </form>
     </Modal>
-  );
-}
-
-/** Nút "Chia sẻ" đứng riêng (trang chi tiết bài). */
-export function ShareButton({ post }) {
-  const share = useShareDialog(post);
-  return (
-    <>
-      <button type="button" onClick={share.open}>Chia sẻ</button>
-      {share.dialog}
-    </>
   );
 }

@@ -3,13 +3,17 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { invalidateLists, listCache, patchItems, subscribePosts } from '../postStore.js';
 import { useToast } from '../context/ToastContext.jsx';
-import { REPORT_REASONS, timeAgo } from '../utils.js';
+import { timeAgo } from '../utils.js';
 import { usePresence } from '../context/RealtimeContext.jsx';
 import UiAvatar from './ui/Avatar.jsx';
 import UiModal from './ui/Modal.jsx';
 import Icon from './ui/Icon.jsx';
+import Alert from './ui/Alert.jsx';
+import Button from './ui/Button.jsx';
+import ReportDialog from './ReportDialog.jsx';
 
 export { default as Field } from './ui/Field.jsx';
+export { ReportDialog };
 
 /** Tải dữ liệu bất đồng bộ; deps thay đổi thì tải lại. */
 export function useLoad(fn, deps) {
@@ -29,16 +33,12 @@ export function useLoad(fn, deps) {
 }
 
 export function Loading() {
-  return <div className="empty">Đang tải…</div>;
+  return <div className="ui-list-note" role="status">Đang tải…</div>;
 }
 
 export function ErrorBox({ error }) {
   if (!error) return null;
-  return (
-    <div className="alert error">
-      <span className="mono">{error.code}</span> — {error.message}
-    </div>
-  );
+  return <Alert tone="danger" className="ui-list-error">{error.code} — {error.message}</Alert>;
 }
 
 // The legacy class names stay so that unconverted pages keep their contextual sizes (e.g. `.cover-info .avatar`).
@@ -87,14 +87,18 @@ export function UserChip({ user, sub }) {
   );
 }
 
-/** Phân trang offset theo Page<T> của BE. */
+/** Phân trang offset theo Page<T> của BE. TODO(design): no pager in the design (Q8). */
 export function Pager({ page, onChange }) {
   if (!page || page.totalPages <= 1) return null;
   return (
-    <div className="row" style={{ justifyContent: 'center', marginTop: 16 }}>
-      <button className="secondary small" disabled={page.page <= 0} onClick={() => onChange(page.page - 1)}>‹ Trước</button>
-      <span className="muted">Trang {page.page + 1}/{page.totalPages} · {page.totalItems} kết quả</span>
-      <button className="secondary small" disabled={page.page + 1 >= page.totalPages} onClick={() => onChange(page.page + 1)}>Sau ›</button>
+    <div className="ui-pager">
+      <Button variant="secondary" size="sm" icon="chevron-left" disabled={page.page <= 0} onClick={() => onChange(page.page - 1)}>
+        Trước
+      </Button>
+      <span className="ui-note">Trang {page.page + 1}/{page.totalPages} · {page.totalItems} kết quả</span>
+      <Button variant="secondary" size="sm" disabled={page.page + 1 >= page.totalPages} onClick={() => onChange(page.page + 1)}>
+        Sau<Icon name="chevron-right" size="sm" />
+      </Button>
     </div>
   );
 }
@@ -195,12 +199,12 @@ export function LoadMore({ list }) {
     return () => io.disconnect();
   }, [canLoad, list.items.length]);
 
-  if (!list.hasMore) return list.items.length ? <div className="empty small">Bạn đã xem hết bài viết</div> : null;
+  if (!list.hasMore) return list.items.length ? <div className="ui-list-note">Bạn đã xem hết bài viết</div> : null;
   return (
-    <div ref={sentinel} className="row" style={{ justifyContent: 'center', margin: '16px 0', minHeight: 40 }}>
+    <div ref={sentinel} className="ui-pager ui-pager--more">
       {list.error
-        ? <button className="secondary" onClick={list.loadMore}>Tải lỗi — thử lại</button>
-        : <span className="muted">Đang tải thêm…</span>}
+        ? <Button variant="secondary" size="sm" icon="refresh" onClick={list.loadMore}>Tải lỗi — thử lại</Button>
+        : <span className="ui-note">Đang tải thêm…</span>}
     </div>
   );
 }
@@ -246,45 +250,6 @@ export function ImageUploader({ purpose, value, onChange, max }) {
 
 export function Modal({ title, onClose, children }) {
   return <UiModal title={title} onClose={onClose}>{children}</UiModal>;
-}
-
-/** RPT-01 — hộp báo cáo vi phạm cho mọi loại đối tượng. */
-export function ReportDialog({ targetType, targetId, onClose }) {
-  const toast = useToast();
-  const [reason, setReason] = useState('SCAM');
-  const [description, setDescription] = useState('');
-  const [images, setImages] = useState([]);
-  const submit = async (e) => {
-    e.preventDefault();
-    try {
-      await api.post('/reports', { targetType, targetId, reason, description, imageUrls: images.map((i) => i.url) });
-      toast.push('Đã gửi báo cáo, quản trị viên sẽ xem xét');
-      onClose();
-    } catch (err) {
-      toast.error(err);
-    }
-  };
-  return (
-    <Modal title={`Báo cáo ${targetType}`} onClose={onClose}>
-      <form onSubmit={submit}>
-        <div className="field">
-          <label>Lý do</label>
-          <select value={reason} onChange={(e) => setReason(e.target.value)}>
-            {Object.entries(REPORT_REASONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
-        <div className="field">
-          <label>Mô tả</label>
-          <textarea maxLength={1000} value={description} onChange={(e) => setDescription(e.target.value)} />
-        </div>
-        <div className="field">
-          <label>Ảnh bằng chứng (tối đa 2)</label>
-          <ImageUploader purpose="REPORT" value={images} onChange={setImages} max={2} />
-        </div>
-        <button className="full">Gửi báo cáo</button>
-      </form>
-    </Modal>
-  );
 }
 
 /** Nút mở hộp báo cáo. */

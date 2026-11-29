@@ -1,19 +1,31 @@
-import { Fragment, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/client.js';
-import { Avatar, ErrorBox, Loading, ReportButton, invalidateLists, useLoad } from '../components/common.jsx';
+import { ErrorBox, Loading, ReportDialog, invalidateLists, useLoad } from '../components/common.jsx';
 import Comments from '../components/Comments.jsx';
-import { useEscapeLayer, useScrollLock } from '../components/ui/overlay.js';
-import { PostHead, ShareButton, useMessageSeller } from '../components/FeedPost.jsx';
+import { useMessageSeller, useShareDialog } from '../components/FeedPost.jsx';
+import { useRequireLogin } from '../components/LoginRequiredDialog.jsx';
+import { useMarkSold } from '../components/post/MarkSoldDialog.jsx';
+import { CardMenu } from '../components/post/PostCard.jsx';
+import PostGallery from '../components/post/PostGallery.jsx';
+import ReactionButton from '../components/post/ReactionButton.jsx';
+import Alert from '../components/ui/Alert.jsx';
+import Avatar from '../components/ui/Avatar.jsx';
+import Button from '../components/ui/Button.jsx';
+import ConfirmDialog from '../components/ui/ConfirmDialog.jsx';
+import EmptyState from '../components/ui/EmptyState.jsx';
+import IconButton from '../components/ui/IconButton.jsx';
+import KeyValueList from '../components/ui/KeyValueList.jsx';
+import Modal from '../components/ui/Modal.jsx';
+import StatusBadge from '../components/ui/StatusBadge.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { usePostState } from '../hooks/usePostState.js';
 import { useToggleReaction } from '../hooks/useToggleReaction.js';
-import ReactionButton from '../components/post/ReactionButton.jsx';
 import { patchPost } from '../postStore.js';
-import Icon from '../components/ui/Icon.jsx';
 import { SPEC_FIELDS, SPEC_LABELS } from '../specs.js';
-import { CONDITIONS, CONNECTIVITY, POST_STATUS, money, timeAgo, dateTime } from '../utils.js';
+import { CONDITIONS, CONNECTIVITY, POST_STATUS, money, timeShort, dateTime } from '../utils.js';
+import './PostDetail.css';
 
 /** Các thông số có giá trị, theo thứ tự của form ngành hàng đó; khóa lạ đứng cuối. */
 function orderedSpecs(specs, categorySlug) {
@@ -26,46 +38,27 @@ function labelFor(key, categorySlug) {
   return (SPEC_FIELDS[categorySlug] || []).find((f) => f.key === key)?.label || SPEC_LABELS[key] || key;
 }
 
-/** Đánh dấu đã bán; nếu có người từng nhắn về bài thì cho chọn người mua (không bắt buộc). */
-function MarkSold({ postId, act }) {
-  const [candidates, setCandidates] = useState(null);
-  const [buyerId, setBuyerId] = useState('');
-  const sell = (id) => act(async () => {
-    await api.patch(`/posts/${postId}/status`, { status: 'SOLD', buyerId: id ? Number(id) : null });
-    setCandidates(null);
-  }, 'Đã đánh dấu đã bán');
-  const toast = useToast();
-  // Không đi qua `act` khi chỉ hỏi danh sách: `act` tải lại bài và sẽ xóa mất hộp chọn vừa mở.
-  const start = async () => {
-    try {
-      const found = await api.get(`/posts/${postId}/buyer-candidates`);
-      if (found.length) setCandidates(found);
-      else await sell('');
-    } catch (e) {
-      toast.error(e);
-    }
-  };
-  if (!candidates) return <button className="secondary small" onClick={start}>→ {POST_STATUS.SOLD}</button>;
-  return (
-    <span className="row" style={{ gap: 8 }}>
-      <label style={{ fontSize: 13 }}>
-        Bán cho ai?{' '}
-        <select value={buyerId} onChange={(e) => setBuyerId(e.target.value)} style={{ width: 'auto' }}>
-          <option value="">Không ghi nhận</option>
-          {candidates.map((c) => <option key={c.id} value={c.id}>{c.fullName}</option>)}
-        </select>
-      </label>
-      <button className="small" onClick={() => sell(buyerId)}>Xác nhận đã bán</button>
-      <button className="ghost small" onClick={() => setCandidates(null)}>Hủy</button>
-    </span>
-  );
-}
-
 function specValue(key, value) {
   if (key === 'connectivity') return CONNECTIVITY[value] ?? String(value);
   if (key === 'noiseCancelling' && typeof value === 'boolean') return value ? 'Có' : 'Không';
   return String(value);
 }
+
+const specItems = (post) => [
+  { label: 'Danh mục', value: post.category.name },
+  { label: 'Thương hiệu', value: post.brand.name },
+  post.model && { label: 'Model', value: post.model.name + (post.model.releaseYear ? ` (${post.model.releaseYear})` : '') },
+  ...orderedSpecs(post.specs, post.category.slug)
+    .map(([k, v]) => ({ label: labelFor(k, post.category.slug), value: specValue(k, v) })),
+  {
+    label: 'Tình trạng',
+    value: CONDITIONS[post.condition] + (post.conditionPercent != null ? ` · ${post.conditionPercent}%` : ''),
+  },
+  post.accessories && { label: 'Phụ kiện', value: post.accessories },
+  post.location && { label: 'Khu vực', value: post.location },
+].filter(Boolean);
+
+const STATUS_TONE = { AVAILABLE: 'success', SOLD: 'neutral', HIDDEN: 'neutral', REMOVED: 'danger' };
 
 /**
  * Bài viết mở dạng lớp phủ trên trang đang xem (feed, tìm kiếm, trang cá nhân…): trang nền giữ nguyên.
@@ -74,35 +67,80 @@ function specValue(key, value) {
 export function PostModal() {
   const navigate = useNavigate();
   const close = useCallback(() => navigate(-1), [navigate]);
-  // Shared with ui/Modal: Escape closes only the topmost dialog, and the scroll lock survives nesting.
-  useScrollLock();
-  useEscapeLayer(close);
   return (
-    <div className="post-modal-bg" onClick={close}>
-      {/* No handler of its own: the click reaches the backdrop, which closes once (two would go back twice). */}
-      <button type="button" className="post-modal-close" title="Đóng (Esc)" aria-label="Đóng"><Icon name="x" size="md" /></button>
-      <div className="post-modal" onClick={(e) => e.stopPropagation()}>
-        <PostDetail modal />
+    <Modal width={1160} flush hideClose aria-label="Chi tiết bài viết" onClose={close}>
+      <PostDetail onClose={close} />
+    </Modal>
+  );
+}
+
+/** Seller line with the follow button. */
+function Seller({ post, menuItems }) {
+  const { user } = useAuth();
+  const toast = useToast();
+  const requireLogin = useRequireLogin();
+  const { author, group } = post;
+  const relation = useLoad(
+    () => (user && !post.isOwner ? api.get(`/users/${author.id}`).catch(() => null) : Promise.resolve(null)),
+    [author.id, user?.id, post.isOwner],
+  );
+  const following = !!relation.data?.relationship?.isFollowing;
+
+  const toggleFollow = async () => {
+    if (!user) return requireLogin();
+    try {
+      if (following) await api.del(`/users/${author.id}/follow`);
+      else await api.post(`/users/${author.id}/follow`);
+      invalidateLists();
+      toast.push(following ? 'Đã bỏ theo dõi' : 'Đã theo dõi');
+      relation.reload();
+    } catch (e) {
+      toast.error(e);
+    }
+  };
+
+  return (
+    <header className="ui-detail__seller">
+      <Link to={`/users/${author.id}`} className="ui-post-header__avatar"><Avatar user={author} /></Link>
+      <div className="ui-post-header__text">
+        <Link to={`/users/${author.id}`} className="ui-post-header__name">{author.fullName}</Link>
+        <div className="ui-post-header__meta">
+          <span>
+            {author.ratingCount > 0 && <>★ {Number(author.ratingAvg).toFixed(1)} ({author.ratingCount} đánh giá) · </>}
+            <span title={dateTime(post.createdAt)}>{timeShort(post.createdAt)}</span>
+            {' '}· {post.viewCount} lượt xem
+            {group && <> · trong <Link to={`/groups/${group.id}`}>{group.name}</Link></>}
+          </span>
+        </div>
       </div>
-    </div>
+      {!post.isOwner && (
+        <Button
+          variant={following ? 'secondary' : 'soft'} size="sm" icon={following ? 'user-check' : 'user-plus'}
+          disabled={!!user && !relation.data} onClick={toggleFollow}
+        >
+          {following ? 'Đang theo dõi' : 'Theo dõi'}
+        </Button>
+      )}
+      <CardMenu items={menuItems} />
+    </header>
   );
 }
 
 /** POST-04 — một bài viết mở rộng: ảnh lớn, thông tin sản phẩm, người bán, bình luận mở sẵn. */
-export default function PostDetail({ modal = false }) {
+export default function PostDetail({ onClose }) {
   const { id } = useParams();
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
+  const requireLogin = useRequireLogin();
   const messageSeller = useMessageSeller();
   const { data: post, error, loading, reload } = useLoad(() => api.get(`/posts/${id}`), [id]);
-  const location = useLocation();
-  const [img, setImg] = useState(location.state?.imageIndex || 0);
   const { isSaved, commentCount } = usePostState(post);
   const reaction = useToggleReaction(post);
-
-  if (loading) return modal ? <div className="card fb-center" style={{ maxWidth: 680 }}><Loading /></div> : <Loading />;
-  if (error) return <div className="fb-center" style={{ maxWidth: 680 }}><ErrorBox error={error} /></div>;
+  const share = useShareDialog(post);
+  const [reporting, setReporting] = useState(false);
+  const [confirming, setConfirming] = useState(false);
 
   const act = async (fn, msg) => {
     try {
@@ -114,10 +152,31 @@ export default function PostDetail({ modal = false }) {
       toast.error(e);
     }
   };
+  const markSold = useMarkSold(post?.id, act);
+
+  const wrap = (children) => (
+    <div className={`ui-detail-state${onClose ? '' : ' ui-detail-state--page'}`}>
+      {onClose && <IconButton icon="x" label="Đóng" size="sm" className="ui-detail-state__close" onClick={onClose} />}
+      {children}
+    </div>
+  );
+  // Reloading the same post keeps it on screen.
+  if (loading && post?.id !== Number(id)) return wrap(<Loading />);
+  if (error) {
+    if (error.status !== 403 && error.status !== 404) return wrap(<ErrorBox error={error} />);
+    return wrap(
+      <EmptyState
+        icon="eye-off" tone="warning" title="Nội dung này hiện không khả dụng"
+        text="Bài viết đã bị xóa, đã ẩn hoặc bạn không có quyền xem."
+        actions={<Button as={Link} to="/" variant="secondary" icon="home">Về Bảng tin</Button>}
+      />,
+    );
+  }
+  if (!post) return wrap(<Loading />);
 
   // Not through `act`: saving must not reload the post; lists and cards follow through patchPost.
   const toggleSave = async () => {
-    if (!user) return toast.push('Đăng nhập để lưu bài');
+    if (!user) return requireLogin();
     try {
       if (isSaved) await api.del(`/posts/${post.id}/save`); else await api.post(`/posts/${post.id}/save`);
       patchPost(post.id, { isSaved: !isSaved });
@@ -126,107 +185,112 @@ export default function PostDetail({ modal = false }) {
     }
   };
 
+  const remove = async () => {
+    setConfirming(false);
+    await act(async () => {
+      await api.del(`/posts/${post.id}`);
+      navigate(post.isOwner ? '/my-posts' : '/');
+    }, 'Đã xóa bài');
+  };
+
+  const setStatus = (status) => act(() => api.patch(`/posts/${post.id}/status`, { status }), 'Đã đổi trạng thái');
+  const manageable = post.isOwner && post.status !== 'REMOVED';
+  const sold = post.status === 'SOLD';
+  const canReport = user && !post.isOwner && !isAdmin;
+  const toPublic = post.visibility !== 'PUBLIC';
+
+  // TODO(design): the owner and admin actions of the menu are not in the design.
+  const menuItems = [
+    { id: 'share', label: 'Chia sẻ', icon: 'share', onSelect: share.open },
+    canReport && { id: 'report', label: 'Báo cáo', icon: 'flag', onSelect: () => setReporting(true) },
+    manageable && post.status !== 'AVAILABLE'
+      && { id: 'show', label: 'Chuyển sang đang bán', icon: 'eye', onSelect: () => setStatus('AVAILABLE') },
+    manageable && post.status !== 'HIDDEN'
+      && { id: 'hide', label: 'Ẩn bài', icon: 'eye-off', onSelect: () => setStatus('HIDDEN') },
+    manageable && !post.group && {
+      id: 'visibility', icon: toPublic ? 'globe' : 'users',
+      label: toPublic ? 'Chuyển sang Công khai' : 'Chuyển sang Bạn bè',
+      onSelect: () => act(
+        () => api.patch(`/posts/${post.id}/visibility`, { visibility: toPublic ? 'PUBLIC' : 'FRIENDS' }),
+        'Đã đổi quyền xem',
+      ),
+    },
+    (post.isOwner || isAdmin) && {
+      id: 'delete', label: post.isOwner ? 'Xóa bài' : 'Xóa bài (quản trị)', icon: 'trash', danger: true,
+      onSelect: () => setConfirming(true),
+    },
+  ];
+
   return (
-    <div className="fb-center" style={{ maxWidth: 680 }}>
-      <article className="card fb-post">
-        <div className="fb-post-head">
-          <PostHead post={post}
-            time={<span title={dateTime(post.createdAt)}>{timeAgo(post.createdAt)}</span>}
-            extra={<> · {post.viewCount} lượt xem</>} />
-          <span className={'tag' + (post.status !== 'AVAILABLE' ? ' dark' : '')}>{POST_STATUS[post.status]}</span>
+    <article className={`ui-detail${onClose ? '' : ' ui-detail--page'}`}>
+      <PostGallery
+        key={post.id} images={post.images} initial={location.state?.imageIndex || 0} title={post.title}
+        onClose={onClose}
+      />
+      <div className="ui-detail__side">
+        <Seller post={post} menuItems={menuItems} />
+        <h1 className="ui-detail__title">{post.title}</h1>
+        <div className="ui-detail__price-row">
+          <span className={`ui-detail__price${sold ? ' ui-detail__price--sold' : ''}`}>{money(post.price)}</span>
+          <StatusBadge tone={STATUS_TONE[post.status]}>{POST_STATUS[post.status]}</StatusBadge>
+          <StatusBadge>{post.group ? 'Nhóm' : toPublic ? 'Bạn bè' : 'Công khai'}</StatusBadge>
         </div>
-
-        <div className="fb-post-text">
-          <h1 style={{ marginBottom: 4 }}>{post.title}</h1>
-          <div className="row">
-            <span className="price" style={{ fontSize: 22 }}>{money(post.price)}</span>
-            <span className="tag">{CONDITIONS[post.condition]}{post.conditionPercent != null && ` · ${post.conditionPercent}%`}</span>
-            {post.location && <span className="muted">📍 {post.location}</span>}
-          </div>
-          {post.description && <p style={{ whiteSpace: 'pre-wrap', marginTop: 10 }}>{post.description}</p>}
-        </div>
-
-        {post.images.length > 0 && (
-          <div style={{ padding: '0 16px' }}>
-            <img className="gallery-main" src={post.images[img]?.url} alt="" />
-            {post.images.length > 1 && (
-              <div className="gallery-thumbs">
-                {post.images.map((im, i) => (
-                  <img key={im.url} src={im.url} alt="" className={i === img ? 'active' : ''} onClick={() => setImg(i)} />
-                ))}
-              </div>
-            )}
-          </div>
+        {sold && (
+          <Alert tone="warning" icon="tag" title="Sản phẩm đã được bán" className="ui-detail__block">
+            Bạn vẫn có thể xem thông tin và bình luận.
+          </Alert>
         )}
+        <div className="ui-detail__specs"><KeyValueList items={specItems(post)} /></div>
+        {post.description && <p className="ui-detail__description">{post.description}</p>}
 
-        <div style={{ padding: '12px 16px' }}>
-          <dl className="kv">
-            <dt>Danh mục</dt><dd>{post.category.name}</dd>
-            <dt>Thương hiệu</dt><dd>{post.brand.name}</dd>
-            {post.model && <><dt>Model</dt><dd>{post.model.name}{post.model.releaseYear && ` (${post.model.releaseYear})`}</dd></>}
-            {orderedSpecs(post.specs, post.category.slug).map(([k, v]) => (
-              <Fragment key={k}><dt>{labelFor(k, post.category.slug)}</dt><dd>{specValue(k, v)}</dd></Fragment>
-            ))}
-            {post.accessories && <><dt>Phụ kiện</dt><dd>{post.accessories}</dd></>}
-          </dl>
-        </div>
-
-        <div className="fb-post-actions">
+        <div className="ui-detail__actions">
           {/* TODO(design): the detail screen of the design has no heart; it leads the action row (Q9). */}
           <ReactionButton compact {...reaction} />
           {!post.isOwner && post.status === 'AVAILABLE' && (
-            <button onClick={() => messageSeller(post.author.id, post.id)}>✉ Nhắn người bán</button>
+            <Button className="ui-detail__main-action" icon="message-square" onClick={() => messageSeller(post.author.id, post.id)}>
+              Nhắn tin người bán
+            </Button>
           )}
-          <button type="button" className={isSaved ? 'on' : ''} aria-pressed={isSaved} onClick={toggleSave}>
-            <Icon name="bookmark" size="sm" /> {isSaved ? 'Đã lưu' : 'Lưu'}
-          </button>
-          <ShareButton post={post} />
-          {user && !post.isOwner && !isAdmin && <ReportButton targetType="POST" targetId={post.id} className="ghost" />}
+          {manageable && (
+            <Button as={Link} to={`/posts/${post.id}/edit`} variant="secondary" icon="pencil">Sửa bài</Button>
+          )}
+          {manageable && !sold && (
+            <Button className="ui-detail__main-action" icon="check" onClick={markSold.start}>Đánh dấu đã bán</Button>
+          )}
+          <Button variant="secondary" icon="bookmark" aria-pressed={isSaved} onClick={toggleSave}>
+            {isSaved ? 'Đã lưu' : 'Lưu'}
+          </Button>
+          <IconButton icon="share" label="Chia sẻ" size="sm" onClick={share.open} />
+          {canReport && (
+            <IconButton icon="flag" label="Báo cáo" size="sm" className="ui-detail__flag" onClick={() => setReporting(true)} />
+          )}
         </div>
 
-        {post.isOwner && (
-          <div className="row" style={{ padding: '8px 16px', borderTop: '1px solid var(--c-200)' }}>
-            <span className="muted">Quản lý bài:</span>
-            {post.status !== 'REMOVED' && (
-              <>
-                <Link to={`/posts/${post.id}/edit`} className="btn secondary small">✎ Sửa</Link>
-                {post.status !== 'SOLD' && <MarkSold postId={post.id} act={act} />}
-                {['AVAILABLE', 'HIDDEN'].filter((s) => s !== post.status).map((s) => (
-                  <button key={s} className="secondary small" onClick={() => act(() => api.patch(`/posts/${post.id}/status`, { status: s }),
-                    'Đã đổi trạng thái')}>→ {POST_STATUS[s]}</button>
-                ))}
-                {!post.group && (
-                  <button className="secondary small" onClick={() => act(() => api.patch(`/posts/${post.id}/visibility`,
-                    { visibility: post.visibility === 'PUBLIC' ? 'FRIENDS' : 'PUBLIC' }), 'Đã đổi quyền xem')}>
-                    {post.visibility === 'PUBLIC' ? '👥 Chỉ bạn bè' : '🌐 Công khai'}
-                  </button>
-                )}
-              </>
-            )}
-            <button className="danger small" onClick={() => confirm('Xóa bài này?') && act(async () => {
-              await api.del(`/posts/${post.id}`);
-              navigate('/my-posts');
-            }, 'Đã xóa bài')}>🗑 Xóa</button>
-          </div>
-        )}
-        {isAdmin && !post.isOwner && (
-          <div className="row" style={{ padding: '8px 16px', borderTop: '1px solid var(--c-200)' }}>
-            <span className="muted">Quản trị:</span>
-            <button className="danger small" onClick={() => confirm('Xóa bài với quyền Admin? (được ghi nhật ký)') && act(async () => {
-              await api.del(`/posts/${post.id}`);
-              navigate('/');
-            }, 'Đã xóa bài')}>🗑 Xóa bài</button>
-          </div>
-        )}
-
-        <div className="fb-comments">
-          <div className="muted" style={{ marginTop: 8 }}>{commentCount} bình luận</div>
+        <div className="ui-detail__comments">
+          {/* TODO(backend): comments cannot be sorted, so "Mới nhất" is hidden. */}
+          <h2 className="ui-detail__comments-title">Bình luận ({commentCount})</h2>
           <Comments
-            postId={post.id} autoFocus={!!location.state?.focusComment}
+            key={post.id} postId={post.id} autoFocus={!!location.state?.focusComment}
             onCountChange={(d) => patchPost(post.id, (p) => ({ commentCount: p.commentCount + d }))}
           />
         </div>
-      </article>
-    </div>
+      </div>
+
+      {share.dialog}
+      {markSold.dialog}
+      {reporting && (
+        <ReportDialog
+          targetType="POST" targetId={post.id} onClose={() => setReporting(false)}
+          preview={{ image: post.images[0]?.url, title: post.title, sub: `${post.author.fullName} · ${money(post.price)}` }}
+        />
+      )}
+      {confirming && (
+        <ConfirmDialog
+          icon="trash" title="Xóa bài này?"
+          text={post.isOwner ? 'Bài viết sẽ không còn hiển thị với mọi người.' : 'Xóa bài với quyền Admin (được ghi nhật ký).'}
+          confirmLabel="Xóa bài" onConfirm={remove} onCancel={() => setConfirming(false)}
+        />
+      )}
+    </article>
   );
 }
