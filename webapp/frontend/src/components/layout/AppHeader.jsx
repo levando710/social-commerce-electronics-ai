@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { BRAND } from '../../brand.js';
+import Logo from './Logo.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useRealtime } from '../../context/RealtimeContext.jsx';
 import Button from '../ui/Button.jsx';
@@ -29,7 +30,7 @@ export default function AppHeader() {
     <header className="ui-header">
       <div className="ui-header__inner">
         <div className="ui-header__start">
-          <Link to="/" className="ui-header__logo" title={BRAND.name} aria-label={BRAND.name}>{BRAND.short}</Link>
+          <Link to="/" className="ui-header__logo" title={BRAND.name} aria-label={BRAND.name}><Logo /></Link>
           <form
             className="ui-header__search" role="search"
             onSubmit={(e) => { e.preventDefault(); navigate(`/search?q=${encodeURIComponent(q)}`); }}

@@ -4,13 +4,6 @@
   height: var(--auth-topbar-height); max-width: var(--layout-max-width); margin: 0 auto;
 }
 .ui-auth__brand, .ui-auth__brand:hover { display: inline-flex; align-items: center; gap: var(--control-gap); text-decoration: none; }
-.ui-auth__logo {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: var(--auth-logo-size); height: var(--auth-logo-size); border-radius: var(--radius-md);
-  background: var(--color-primary); color: var(--color-on-primary);
-  font-size: var(--font-size-label); font-weight: var(--font-weight-bold);
-}
-.ui-auth__name { color: var(--color-text); font-size: var(--font-size-title-section); font-weight: var(--font-weight-bold); }
 .ui-auth__prompt {
   display: flex; align-items: center; gap: var(--control-gap);
   color: var(--color-text-muted); font-size: var(--font-size-label);

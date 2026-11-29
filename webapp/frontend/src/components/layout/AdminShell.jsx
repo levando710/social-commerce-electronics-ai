@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../../api/client.js';
-import { BRAND } from '../../brand.js';
+import Logo from './Logo.jsx';
 import { FEATURES } from '../../features.js';
 import { useLoad } from '../common.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -40,8 +40,7 @@ export default function AdminShell({ children }) {
     <div className="ui-admin">
       <header className="ui-admin__header">
         <Link to="/" className="ui-admin__brand">
-          <span className="ui-header__logo">{BRAND.short}</span>
-          <span>{BRAND.name} Admin</span>
+          <Logo suffix="Admin" />
         </Link>
         {/* TODO(backend): the design also searches posts; only the user search exists. */}
         <form

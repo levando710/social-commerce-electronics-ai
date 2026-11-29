@@ -9,12 +9,7 @@
 }
 .ui-header__start, .ui-header__end { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .ui-header__end { justify-content: flex-end; }
-.ui-header__logo, .ui-header__logo:hover {
-  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  width: var(--icon-button-size); height: var(--icon-button-size); border-radius: var(--radius-pill);
-  background: var(--color-primary); color: var(--color-on-primary); text-decoration: none;
-  font-size: var(--font-size-body); font-weight: var(--font-weight-bold);
-}
+.ui-header__logo, .ui-header__logo:hover { display: inline-flex; flex-shrink: 0; text-decoration: none; }
 .ui-header__search { width: var(--header-search-width); min-width: 0; margin: 0; }
 .ui-header__tabs { display: flex; gap: var(--space-1); align-self: stretch; }
 .ui-header__tab {
