@@ -112,7 +112,7 @@ async function request(method, url, body, opts = {}) {
 }
 
 export const api = {
-  get: (url, params) => request('GET', url + query(params)),
+  get: (url, params, opts) => request('GET', url + query(params), undefined, opts),
   post: (url, body, opts) => request('POST', url, body ?? {}, opts),
   put: (url, body) => request('PUT', url, body ?? {}),
   patch: (url, body) => request('PATCH', url, body ?? {}),

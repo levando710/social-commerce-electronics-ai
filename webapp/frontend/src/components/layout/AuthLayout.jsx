@@ -34,7 +34,8 @@ const FEATURE_LINES = [
 
 /** The two newest public posts as example cards; the block is hidden when there are none (Q13). */
 function HeroProducts() {
-  const feed = useLoad(() => api.get('/feed', { size: 2 }).catch(() => null), []);
+  // Anonymous: a stored token that can no longer be refreshed must not end a "session" from the login screen.
+  const feed = useLoad(() => api.get('/feed', { size: 2 }, { anonymous: true }).catch(() => null), []);
   const items = feed.data?.items?.slice(0, 2);
   if (!items?.length) return null;
   return (
