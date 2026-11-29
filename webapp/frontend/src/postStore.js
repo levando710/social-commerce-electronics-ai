@@ -4,9 +4,15 @@
 /** Cursor lists (feed, group feed, timeline…): loaded items, cursor and scroll position, by cache key. */
 export const listCache = new Map();
 
-/** Drops the cached lists whose key starts with prefix (e.g. after a post was created, edited or deleted). */
+/**
+ * Throws away the cached items of the lists whose key starts with prefix (e.g. after a post was created, edited
+ * or deleted). What stays is where the reader was, so that Back can load fresh items and return to that place.
+ */
 export function invalidateLists(prefix = '') {
-  [...listCache.keys()].filter((k) => k.startsWith(prefix)).forEach((k) => listCache.delete(k));
+  [...listCache].filter(([k]) => k.startsWith(prefix)).forEach(([k, entry]) => {
+    const { items, count, locationKey, loadedAt, scrollY } = entry;
+    listCache.set(k, { stale: true, count: items?.length ?? count ?? 0, locationKey, loadedAt, scrollY });
+  });
 }
 
 const listeners = new Set();
