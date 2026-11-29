@@ -81,6 +81,10 @@
   --icon-button-size: 40px;
   --icon-button-size-sm: 36px;
   --icon-size: 20px;
+  --icon-size-xs: 12px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
   --avatar-xs: 24px;
   --avatar-sm: 32px;
   --avatar-md: 40px;

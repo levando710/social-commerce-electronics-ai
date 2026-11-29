@@ -1,0 +1,5 @@
+.ui-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.ui-icon--xs { width: var(--icon-size-xs); height: var(--icon-size-xs); }
+.ui-icon--sm { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.ui-icon--md { width: var(--icon-size-md); height: var(--icon-size-md); }
+.ui-icon--lg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
