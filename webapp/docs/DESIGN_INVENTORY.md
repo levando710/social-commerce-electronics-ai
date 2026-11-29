@@ -561,3 +561,166 @@ Theo yêu cầu chủ dự án: **không bỏ tính năng nào**; dựng theo "k
 6. **Trạng thái hover/active/focus** của nút, nav, thẻ (hiện không có).
 7. Nếu có: **thiết kế mobile**, **theme tối** (hiện xác nhận là không có).
 8. Logo đồ hoạ (nếu thương hiệu khác chữ "TS").
+
+---
+
+## 11. Sau khi triển khai (WP1–WP17): chỗ còn khác thiết kế
+
+Mục 6–7 ở trên được viết trước khi code (còn nhắc `styles.css`; các file CSS cũ đã bị xoá ở WP17). Mục này ghi lại hiện trạng.
+
+### 11.1 Khác thiết kế đáng chú ý
+
+| Màn | Khác ở đâu |
+|---|---|
+| Toàn app | Tên "TechMarket / TM" thay "TechSwap / TS" (Q1). Thả tim bài đăng và hiệu ứng bật tim (chủ dự án yêu cầu) — animation duy nhất. Toast, phân trang, "Đang tải…" tự dựng (Q8). Hover tự chọn (Q9). Màn hẹp chỉ co cột (Q4) |
+| Toàn app | Khách bấm tim vẫn được chuyển sang trang đăng nhập (các hành động khác mở hộp "Đăng nhập để tiếp tục") |
+| Nhóm | Thẻ bài trong nhóm giữ biến thể "tên nhóm + người đăng" (UI_PLAN WP6), tile luồng 07 màn 3 vẽ tên người đăng |
+| Nhóm | Báo cáo nhóm nằm trong menu "…" của đầu trang nhóm; "Giới thiệu" thêm dòng chủ nhóm và ngày tạo |
+| Nhóm | Hàng quản trị viên (chủ nhóm xem) có thêm menu "…" Xóa / Cấm; tab Yêu cầu có chip lọc trạng thái |
+| Nhóm | "Bỏ cấm" vẫn nhập ID người dùng trong hộp "Quản lý" (thiếu API liệt kê người bị cấm) |
+| Nhóm | Nút "Đã gửi yêu cầu · Hủy" trên thẻ khám phá chỉ biết được sau khi gửi / bị từ chối vì đã gửi (`GroupItem` không có trạng thái yêu cầu). Người bị cấm chỉ thấy cảnh báo sau khi bấm tham gia |
+| Thông báo | "Mới" = chưa đọc, "Trước đó" = đã đọc |
+| Admin | Bộ chọn khoảng thời gian mặc định "7 ngày qua" (trang cũ mặc định 30 ngày của server), có thêm 30 / 90 ngày và Tùy chọn; chỉ thẻ Người dùng và Bài đăng có dòng tăng thêm; nhãn "Bài đăng" (số liệu đếm mọi bài, không riêng bài đang bán) |
+| Admin | Biểu đồ "Sử dụng AI" chỉ hiện khi có số khác 0; biểu đồ người dùng & bài đăng mới được giữ; thẻ "Vector bài đăng" đặt ở Tổng quan |
+| Admin | Báo cáo: cột nội dung chỉ có mã đối tượng; có thêm lọc theo lý do; radio có thêm "Đã xử lý, không thao tác thêm" và đây là lựa chọn mặc định (không mặc định hành động phạt) |
+| Admin | Danh mục & model: không có cột "Số bài" nên mọi hàng có đủ Sửa / Ẩn-Hiện / Xoá (Xoá là nút icon). "Sửa" dùng lại khung bên phải |
+| Admin | Khoá nhóm, Nhật ký thao tác, hộp chi tiết người dùng: không có thiết kế, dựng theo khuôn chung. Khoá nhóm hiện cả hai nút vì danh sách không có trạng thái |
+| Admin | Dữ liệu định giá và Knowledge Base chỉ là khung trống sau cờ `FEATURES` (tắt); chưa dựng chi tiết bảng và các trạng thái lỗi của tile |
+
+### 11.2 Danh sách TODO(design)
+
+Sinh từ mã nguồn (đường dẫn tính từ `frontend/src`).
+
+| Vị trí | Ghi chú trong mã |
+|---|---|
+| `brand.js:2` | the design says "TechSwap"/"TS"; the product keeps its own name (Q1). |
+| `components/admin/AdminAudit.jsx:23` | the audit log is not in the design (Q5). |
+| `components/admin/AdminCatalog.jsx:90` | the design does not show how a hidden entry looks. |
+| `components/admin/AdminDashboard.jsx:83` | not in the design; the chart the previous page already had. |
+| `components/admin/AdminDashboard.jsx:129` | this card belongs to the Knowledge Base screen, which has no backend yet (Q2). |
+| `components/admin/AdminGroups.jsx:15` | locking groups is not in the design (Q5). Administrators also see the locked groups. |
+| `components/admin/AdminReports.jsx:91` | the design filters by type only; the reason filter of the previous page stays. |
+| `components/admin/AdminUsers.jsx:102` | the user details have no screen; kept as a dialog. |
+| `components/common.jsx:59` | no pager in the design (Q8). |
+| `components/group/CreateGroupModal.css:13` | the design shows no chosen cover; the label gets a light plate over the picture. |
+| `components/group/MemberRow.jsx:37` | the design has no remove / ban for an administrator; the owner may still do both. |
+| `components/layout/AccountMenu.jsx:11` | the design has no account menu; built from the popover menu of the profile screen (Q14). |
+| `components/layout/AccountMenu.jsx:32` | no gear icon in the design; reuse the icon of "Mật khẩu & bảo mật". |
+| `components/layout/AccountMenu.jsx:37` | the admin frame has no way back to the site; it sits in the account menu. |
+| `components/layout/AdminShell.jsx:34` | the two pages below exist in the app but not in the design (Q5). |
+| `components/layout/AppHeader.css:36` | no narrow layout in the design; shrink the columns and wrap the tabs (Q4). |
+| `components/layout/AuthLayout.css:52` | no narrow layout in the design; the hero is dropped (Q4). |
+| `components/layout/PageLayouts.css:32` | no narrow layout in the design; drop the side columns as the app did before (Q4). |
+| `components/layout/SideNav.css:7` | hover (Q9) |
+| `components/MainNav.jsx:36` | not in the design sidebar; kept from the previous navigation. |
+| `components/market/FilterPanel.jsx:83` | the design picks the area from a list; the search takes free text. |
+| `components/post/ListingRow.css:26` | no narrow layout; the buttons move under the text (Q4). |
+| `components/post/ListingRow.jsx:8` | the saved screen draws a broken thumbnail strip; 120x90 is used for both screens. |
+| `components/post/MarkSoldDialog.jsx:33` | the buyer choice is not in the design. |
+| `components/post/PhotoGrid.jsx:8` | the one- and two-image layouts are not in the design. |
+| `components/post/PhotoGrid.jsx:30` | the design draws "+n" on an empty tile; over a real photo it needs the dark layer. |
+| `components/post/PostActions.css:11` | no hover state in the design; reuse existing surface colours (Q9). |
+| `components/post/PostActions.jsx:28` | the design has no "saved" state; the icon takes the primary colour. |
+| `components/post/PostCard.css:1` | the component sheet draws a bordered 16px card, the flow screens a plain 12px one (inventory 8). |
+| `components/post/PostGallery.css:14` | hover (Q9) |
+| `components/post/PostOwnerMenu.jsx:22` | the menu of the design only hides; a hidden post needs the way back. |
+| `components/post/PostOwnerMenu.jsx:29` | sharing is not in this menu of the design; kept from the previous list (inventory 6). |
+| `components/post/PriceSuggestion.jsx:84` | the design shows only the answered box; the question is asked with this button. |
+| `components/post/ReactionButton.css:1` | liked colour is not in the design (Q9). Two classes so that it wins over the action rows. |
+| `components/post/ReactionButton.jsx:7` | the design has no reaction (Q9); the count is left out while it is 0. |
+| `components/post/SharedPostCard.jsx:9` | shares are not in the design; built from the post card (Q5). |
+| `components/profile/ProfileHeader.css:48` | no narrow layout in the design (Q4). |
+| `components/profile/RateModal.jsx:13` | the design only words 4 stars ("Tốt"); the other four are ours. |
+| `components/social/ChatMessage.css:17` | reporting a message is not in the design (inventory 6). |
+| `components/social/ContactRow.css:5` | hover (Q9) |
+| `components/social/ConversationItem.css:6` | hover (Q9) |
+| `components/social/ConversationItem.jsx:23` | the design has no "last active" line; it stays as the tooltip. |
+| `components/social/NotificationItem.css:6` | hover (Q9) |
+| `components/social/TypingBubble.jsx:6` | "đang gõ" is a still bubble with the three-dot icon (Q10). |
+| `components/ui/ConfirmDialog.jsx:21` | state cards use a 64px circle; dialogs use 56px. |
+| `components/ui/icons.js:3` | heart-filled is not in the design; it follows the rule of star-filled (Q9). |
+| `components/ui/Modal.jsx:14` | the design keeps the header visible above the backdrop; the backdrop covers the whole viewport here. |
+| `components/ui/PopoverMenu.css:15` | no hover state in the design; reuse existing surface colours (Q9). |
+| `components/ui/Toast.css:1` | toasts are not designed; an Alert floating at the bottom left (Q8). |
+| `components/ui/UploadTiles.css:22` | hover (Q9) |
+| `hooks/useToggleReaction.js:25` | the login dialog of flow 02 is used by the other actions; the heart keeps going to the login page. |
+| `pages/AiAssistant.css:82` | no narrow layout; the history goes above the conversation (Q4). |
+| `pages/AiAssistant.jsx:232` | the design has no way to delete a conversation. |
+| `pages/AiAssistant.jsx:457` | the design has no empty conversation. |
+| `pages/Auth.jsx:468` | resending is only drawn in the error state; it stays reachable here. |
+| `pages/Collections.css:10` | no narrow layout in the design (Q4). |
+| `pages/Feed.jsx:26` | recommendations are not in the design; a card with small product cards (inventory 6). |
+| `pages/Feed.jsx:70` | the search and "..." buttons of this heading have no function, so they are left out. |
+| `pages/Feed.jsx:77` | group suggestions are not in the design; kept at the bottom of the rail (Q5). |
+| `pages/Groups.jsx:257` | the group header of the design has no report entry; it sits in a "…" menu. |
+| `pages/Groups.jsx:398` | the owner and the creation date are not in the design; kept from the previous page. |
+| `pages/Groups.jsx:529` | the design lists pending requests only; the history filter of the previous page stays as chips. |
+| `pages/Me.jsx:66` | "Báo cáo của tôi" has no screen; the shared table of the admin flow is used. |
+| `pages/Messages.css:56` | no narrow layout; the information column goes, then the list sits on top (Q4). |
+| `pages/Messages.jsx:125` | the "..." button of this heading has no action, so it is left out. |
+| `pages/Messages.jsx:150` | the design has no screen without a chosen conversation. |
+| `pages/Notifications.jsx:54` | "Mới" is read as "not read yet"; the design does not say what splits the two groups. |
+| `pages/PostDetail.css:7` | opened directly (/posts/:id) the same layout sits on the page as a card. |
+| `pages/PostDetail.css:56` | no narrow layout; the photos go above the information (Q4). |
+| `pages/PostDetail.jsx:202` | the owner and admin actions of the menu are not in the design. |
+| `pages/PostDetail.jsx:247` | the detail screen of the design has no heart; it leads the action row (Q9). |
+| `pages/PostForm.css:29` | no narrow layout; the preview goes under the form (Q4). |
+| `pages/Profile.jsx:63` | the two follower lists are not in the design; kept as extra tabs (Q5). |
+| `pages/Profile.jsx:246` | "Tất cả" keeps the timeline (posts + shares) of the previous page, the two status filters show the product grid of the design. |
+| `pages/Search.css:4` | no narrow layout in the design (Q4). |
+| `pages/Search.jsx:43` | the design only shows the heading of a text search. |
+| `pages/Settings.css:14` | no narrow layout in the design; the settings menu stays above the content (Q4). |
+| `styles/base.css:30` | the design has no focus ring; reuse the input focus border (inventory 2.6). |
+
+### 11.3 Danh sách TODO(backend)
+
+Sinh từ mã nguồn (đường dẫn tính từ `frontend/src`).
+
+| Vị trí | Ghi chú trong mã |
+|---|---|
+| `components/admin/AdminCatalog.jsx:104` | the design also counts the posts of each model; there is no such number. |
+| `components/admin/AdminDashboard.jsx:39` | the server reports 0 AI requests for every period, so the AI chart shows only with data. |
+| `components/admin/AdminDashboard.jsx:130` | no API tells how many posts are indexed or when. |
+| `components/admin/AdminGroups.jsx:53` | the group list has no status, so both actions are always offered. |
+| `components/admin/AdminKnowledgeBase.jsx:9` | no API lists, adds or removes documents. |
+| `components/admin/AdminPricing.jsx:8` | no API for the model, its versions, the CSV import or retraining, so nothing is filled in. |
+| `components/admin/AdminReports.jsx:29` | the list has no title of the reported thing, only its number. |
+| `components/group/GroupSettingsPanels.jsx:123` | no API lists the banned members, so the count of the design is hidden. |
+| `components/group/GroupSettingsPanels.jsx:162` | without a list of banned members, unbanning still takes the user id. |
+| `components/layout/AdminShell.jsx:31` | no API for pricing data or the knowledge base; their screens do not exist yet. |
+| `components/layout/AdminShell.jsx:46` | the design also searches posts; only the user search exists. |
+| `components/layout/AuthLayout.jsx:23` | the design offers "Liên hệ" support here; there is no support channel, so it is hidden. |
+| `components/layout/SettingsNav.jsx:10` | "Thông báo" has no preferences API, so it is hidden. |
+| `components/MainNav.jsx:18` | the "Nhóm" counter of the design has no data source, so no badge is shown. |
+| `components/market/FilterPanel.jsx:75` | the search has no "people I follow" parameter, so that entry is hidden. |
+| `components/post/CommentComposer.jsx:9` | the design has an image button; comments cannot carry images, so it is hidden. |
+| `components/post/Composer.jsx:20` | the design says "Ảnh/video"; only images can be uploaded. |
+| `components/post/Composer.jsx:22` | no OCR API, so "Quét thông số" is hidden. |
+| `components/post/OcrScanModal.jsx:13` | there is no OCR API. `recognize(file)` must resolve to [{ key, label, value }]; `onFill(rows)` receives them. Nothing is recognised until such a function is passed in. |
+| `components/post/PostCard.jsx:37` | PostSummary has no description, viewCount or saveCount; those parts stay hidden. |
+| `components/post/SpecChips.jsx:6` | list responses (PostSummary) have no specs/conditionPercent, so CPU and RAM chips are hidden there. |
+| `components/profile/ProfileHeader.jsx:30` | PublicProfile has no join date, so "Tham gia …" is hidden. |
+| `components/ReportDialog.jsx:27` | nothing tells beforehand that this was already reported; the refusal does. |
+| `components/social/ChatInfoPanel.jsx:32` | no API lists the files of a conversation, so "File phương tiện" is hidden. |
+| `pages/AiAssistant.jsx:199` | the answer carries no follow-up suggestions, so the chips of the design are hidden. |
+| `pages/AiAssistant.jsx:202` | there is only the per-minute rate limit, no daily allowance for guests. |
+| `pages/Auth.jsx:123` | the design says "nhập sai 5 lần"; the answer carries no count. |
+| `pages/Auth.jsx:151` | the design adds "Còn n lần thử"; the answer carries no count. |
+| `pages/Auth.jsx:155` | "Ghi nhớ đăng nhập" has no login parameter, so it is hidden. |
+| `pages/Auth.jsx:234` | there are no terms pages and nothing is stored; the box only gates the button. |
+| `pages/Auth.jsx:320` | the design adds "Bạn còn n lần thử"; the answer carries no count. |
+| `pages/Feed.jsx:67` | "Gợi ý theo dõi" has no endpoint, so it is hidden. |
+| `pages/Friends.jsx:113` | UserSummary has no "bài đang bán" or mutual friends, only the rating. |
+| `pages/Groups.jsx:38` | no "last activity" of a group. |
+| `pages/Me.jsx:192` | no API lists the sessions of each device (FEATURES.sessions). |
+| `pages/Messages.jsx:118` | conversations cannot be searched or filtered; this looks only at the loaded ones. |
+| `pages/Messages.jsx:346` | messages cannot be searched, so the search button is hidden. |
+| `pages/MyPosts.jsx:134` | PostSummary has no viewCount, so "lượt xem" is hidden. |
+| `pages/MyPosts.jsx:168` | the summary carries no reason; it is only in the notification. |
+| `pages/PostDetail.jsx:270` | comments cannot be sorted, so "Mới nhất" is hidden. |
+| `pages/PostForm.jsx:178` | no OCR API. |
+| `pages/PostForm.jsx:276` | pass `recognize` once an OCR API exists. |
+| `pages/Profile.jsx:158` | there is no share-profile API; the link is copied. |
+| `pages/Profile.jsx:219` | response time and verified email are not part of PublicProfile, so they are hidden. |
+| `pages/Saved.jsx:35` | saved posts cannot be filtered by category, so the chips are hidden. |
+| `pages/Saved.jsx:81` | there is no "saved at" time, so "Đã lưu … trước" is hidden. |

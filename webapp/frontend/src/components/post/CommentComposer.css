@@ -23,3 +23,4 @@
 }
 .ui-comment-locked--login { cursor: pointer; }
 .ui-comment-locked--login:hover { background: var(--color-surface-2); text-decoration: underline; }
+.ui-comment-locked--login { justify-content: center; font-weight: var(--font-weight-semibold); }

@@ -15,7 +15,7 @@ export default function Avatar({
   return (
     <span className={`ui-avatar-wrap ${wrapperClassName}`.trim()}>
       {face}
-      {presence && <span className="ui-avatar__presence presence-dot" title="Đang hoạt động" />}
+      {presence && <span className="ui-avatar__presence" title="Đang hoạt động" />}
     </span>
   );
 }

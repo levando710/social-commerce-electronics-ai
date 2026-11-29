@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import AppHeader from './components/layout/AppHeader.jsx';
 import AuthLayout from './components/layout/AuthLayout.jsx';
@@ -19,9 +19,6 @@ import { GroupDetail, Groups } from './pages/Groups.jsx';
 import Notifications from './pages/Notifications.jsx';
 import Admin from './pages/Admin.jsx';
 import AiAssistant from './pages/AiAssistant.jsx';
-
-// Component gallery for development only (/__ui); not part of the production bundle. Remove in WP17.
-const UiKit = import.meta.env.DEV ? lazy(() => import('./pages/dev/UiKit.jsx')) : null;
 
 // Screens that bring their own frame instead of the app header.
 const AUTH_PATHS = ['/login', '/register', '/verify', '/forgot-password', '/reset-password'];
@@ -53,7 +50,7 @@ export default function App() {
     <LoginRequiredProvider>
       {!ownFrame && <AppHeader />}
       <SessionExpiredDialog />
-      <main className={ownFrame || FULL_BLEED.test(path) ? undefined : 'fb-page'}>
+      <main className={ownFrame || FULL_BLEED.test(path) ? undefined : 'ui-page'}>
         <Routes location={background || location}>
           <Route path="/" element={<Feed />} />
           <Route path="/search" element={<Search />} />
@@ -80,7 +77,6 @@ export default function App() {
           <Route path="/groups/:id" element={<GroupDetail />} />
           <Route path="/notifications" element={<RequireAuth><Notifications /></RequireAuth>} />
           <Route path="/admin/*" element={<RequireAuth admin><Admin /></RequireAuth>} />
-          {UiKit && <Route path="/__ui" element={<Suspense fallback={null}><UiKit /></Suspense>} />}
           <Route path="*" element={<NotFound />} />
         </Routes>
         {background && (
