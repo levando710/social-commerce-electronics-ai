@@ -132,7 +132,7 @@ function VisitorActions({ profile, onChanged }) {
   };
 
   const message = async () => {
-    if (!user) return requireLogin();
+    if (!user) return requireLogin('message');
     try {
       const c = await api.post('/conversations', { userId: profile.id });
       navigate(`/messages/${c.id}`);

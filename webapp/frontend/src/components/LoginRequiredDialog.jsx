@@ -1,29 +1,46 @@
 import { createContext, useCallback, useContext, useId, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import Alert from './ui/Alert.jsx';
 import Button from './ui/Button.jsx';
 import Modal from './ui/Modal.jsx';
 import './LoginRequiredDialog.css';
 
 const LoginRequiredContext = createContext(() => {});
 
-/** "Đăng nhập để tiếp tục" (flow 02, state 1). `useRequireLogin()` returns the function that opens it. */
+/**
+ * "Đăng nhập để tiếp tục" (flow 02, state 1). `useRequireLogin()` returns the function that opens it;
+ * called with 'message' it shows the messaging variant (flow 06, state 1b).
+ */
 export function LoginRequiredProvider({ children }) {
-  const [open, setOpen] = useState(false);
-  const show = useCallback(() => setOpen(true), []);
+  const [open, setOpen] = useState(null); // 'any' | 'message'
+  // Also used directly as a click handler, so anything but 'message' means the general dialog.
+  const show = useCallback((reason) => setOpen(reason === 'message' ? 'message' : 'any'), []);
   return (
     <LoginRequiredContext.Provider value={show}>
       {children}
-      {open && <LoginRequiredDialog onClose={() => setOpen(false)} />}
+      {open && <LoginRequiredDialog reason={open} onClose={() => setOpen(null)} />}
     </LoginRequiredContext.Provider>
   );
 }
 
 export const useRequireLogin = () => useContext(LoginRequiredContext);
 
-function LoginRequiredDialog({ onClose }) {
+function LoginRequiredDialog({ reason, onClose }) {
   const titleId = useId();
   const location = useLocation();
   const from = location.pathname + location.search;
+  if (reason === 'message') {
+    return (
+      <Modal title="Nhắn tin với người bán" onClose={onClose}>
+        <Alert tone="info" icon="lock" title="Đăng nhập để nhắn tin">
+          Bạn cần có tài khoản để trò chuyện với người bán.
+        </Alert>
+        <div className="ui-modal__footer">
+          <Button as={Link} to="/login" state={{ from }} block onClick={onClose}>Đăng nhập</Button>
+        </div>
+      </Modal>
+    );
+  }
   return (
     <Modal onClose={onClose} hideClose labelledBy={titleId} className="ui-login-required">
       <span className="ui-login-required__icon" aria-hidden="true">?</span>

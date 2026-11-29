@@ -36,7 +36,7 @@ export function useMessageSeller() {
   const { user } = useAuth();
   const requireLogin = useRequireLogin();
   return async (sellerId, postId) => {
-    if (!user) return requireLogin();
+    if (!user) return requireLogin('message');
     try {
       const conv = await api.post('/conversations', { userId: sellerId, postId });
       navigate(`/messages/${conv.id}`);

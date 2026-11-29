@@ -19,3 +19,7 @@
 .ui-popover__item:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .ui-popover__text { display: flex; flex-direction: column; min-width: 0; }
 .ui-popover__sub { color: var(--color-text-muted); font-size: var(--font-size-meta); }
+
+/* Triggers at the bottom of a screen (chat composer): open upwards; `--start` aligns the left edges. */
+.ui-popover--up .ui-popover__menu { top: auto; bottom: calc(100% + var(--space-1)); }
+.ui-popover--start .ui-popover__menu { left: 0; right: auto; }
