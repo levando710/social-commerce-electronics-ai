@@ -183,7 +183,7 @@ export function useCursorList(fetchPage, deps, cacheKey) {
  * Lướt vô hạn: một "điểm canh" ở cuối danh sách, khi cuộn tới gần (cách 800px) thì tự tải trang kế tiếp.
  * Nếu tải lỗi thì hiện nút thử lại.
  */
-export function LoadMore({ list }) {
+export function LoadMore({ list, endText = 'Bạn đã xem hết bài viết' }) {
   const sentinel = useRef(null);
   const loadRef = useRef(list.loadMore);
   loadRef.current = list.loadMore;
@@ -199,7 +199,7 @@ export function LoadMore({ list }) {
     return () => io.disconnect();
   }, [canLoad, list.items.length]);
 
-  if (!list.hasMore) return list.items.length ? <div className="ui-list-note">Bạn đã xem hết bài viết</div> : null;
+  if (!list.hasMore) return list.items.length && endText ? <div className="ui-list-note">{endText}</div> : null;
   return (
     <div ref={sentinel} className="ui-pager ui-pager--more">
       {list.error

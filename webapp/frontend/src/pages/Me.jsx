@@ -9,13 +9,15 @@ import BlockedList from '../components/profile/BlockedList.jsx';
 import ProfileForm from '../components/profile/ProfileForm.jsx';
 import Button from '../components/ui/Button.jsx';
 import Card from '../components/ui/Card.jsx';
+import DataTable from '../components/ui/DataTable.jsx';
+import EmptyState from '../components/ui/EmptyState.jsx';
 import KeyValueList from '../components/ui/KeyValueList.jsx';
 import PasswordRules from '../components/ui/PasswordRules.jsx';
 import StatusBadge from '../components/ui/StatusBadge.jsx';
 import TextField from '../components/ui/TextField.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { REPORT_REASONS, dateOnly, dateTime } from '../utils.js';
+import { REPORT_REASONS, REPORT_STATUS, REPORT_TARGETS, dateOnly, dateTime } from '../utils.js';
 import './Settings.css';
 
 export { default as Friends } from './Friends.jsx';
@@ -56,32 +58,42 @@ function ProfileTab() {
   );
 }
 
+const targetName = (type) => {
+  const name = REPORT_TARGETS[type] || type;
+  return name.charAt(0).toUpperCase() + name.slice(1);
+};
+
+// TODO(design): "Báo cáo của tôi" has no screen; the shared table of the admin flow is used.
+const REPORT_COLUMNS = [
+  { id: 'id', header: '#', cell: (r) => r.id, className: 'ui-table__muted' },
+  { id: 'target', header: 'Đối tượng', cell: (r) => `${targetName(r.targetType)} #${r.targetId}` },
+  { id: 'reason', header: 'Lý do', cell: (r) => REPORT_REASONS[r.reason] },
+  {
+    id: 'status', header: 'Trạng thái', className: 'ui-table__nowrap',
+    cell: (r) => <StatusBadge tone={REPORT_STATUS[r.status]?.tone}>{REPORT_STATUS[r.status]?.label || r.status}</StatusBadge>,
+  },
+  { id: 'created', header: 'Gửi lúc', cell: (r) => dateTime(r.createdAt), className: 'ui-table__muted' },
+  { id: 'handled', header: 'Xử lý lúc', cell: (r) => dateTime(r.handledAt) || '—', className: 'ui-table__muted' },
+];
+
 export function MyReports() {
   const [page, setPage] = useState(0);
   const res = useLoad(() => api.get('/reports/me', { page, size: 20 }), [page]);
   return (
-    <div className="card">
-      <h2>Báo cáo của tôi</h2>
-      <div className="table-wrap">
-        <table>
-          <thead><tr><th>#</th><th>Đối tượng</th><th>Lý do</th><th>Trạng thái</th><th>Gửi lúc</th><th>Xử lý lúc</th></tr></thead>
-          <tbody>
-            {res.data?.items.map((r) => (
-              <tr key={r.id}>
-                <td>{r.id}</td>
-                <td>{r.targetType} #{r.targetId}</td>
-                <td>{REPORT_REASONS[r.reason]}</td>
-                <td><span className={'tag' + (r.status !== 'PENDING' ? ' dark' : '')}>{r.status}</span></td>
-                <td>{dateTime(r.createdAt)}</td>
-                <td>{dateTime(r.handledAt)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {res.data?.items.length === 0 && <div className="empty">Chưa gửi báo cáo nào</div>}
+    <>
+      <header className="ui-layout__header">
+        <h1 className="ui-layout__title">Báo cáo của tôi</h1>
+      </header>
+      <ErrorBox error={res.error} />
+      {res.loading && !res.data && <p className="ui-list-note" role="status">Đang tải…</p>}
+      {res.data?.items.length === 0 && (
+        <Card variant="raised">
+          <EmptyState icon="flag" title="Chưa gửi báo cáo nào" text="Báo cáo bạn gửi và kết quả xử lý sẽ hiện tại đây." />
+        </Card>
+      )}
+      {res.data?.items.length > 0 && <DataTable label="Báo cáo của tôi" columns={REPORT_COLUMNS} rows={res.data.items} />}
       <Pager page={res.data} onChange={setPage} />
-    </div>
+    </>
   );
 }
 

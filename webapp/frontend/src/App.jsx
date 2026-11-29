@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import AppHeader from './components/layout/AppHeader.jsx';
 import AuthLayout from './components/layout/AuthLayout.jsx';
+import NotFound from './pages/NotFound.jsx';
 import SessionExpiredDialog from './components/SessionExpiredDialog.jsx';
 import { LoginRequiredProvider } from './components/LoginRequiredDialog.jsx';
 import { useAuth } from './context/AuthContext.jsx';
@@ -80,7 +81,7 @@ export default function App() {
           <Route path="/notifications" element={<RequireAuth><Notifications /></RequireAuth>} />
           <Route path="/admin/*" element={<RequireAuth admin><Admin /></RequireAuth>} />
           {UiKit && <Route path="/__ui" element={<Suspense fallback={null}><UiKit /></Suspense>} />}
-          <Route path="*" element={<div className="empty">Không tìm thấy trang</div>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         {background && (
           <Routes>
