@@ -130,11 +130,6 @@
 .contact { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; color: var(--c-900); font-weight: 500; }
 .contact:hover { background: var(--c-200); text-decoration: none; }
 
-/* ----- Marketplace ----- */
-.market { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
-.market .filters { position: sticky; top: 72px; }
-@media (max-width: 860px) { .market { grid-template-columns: 1fr; } .market .filters { position: static; } }
-
 /* ----- Messenger ----- */
 .chat { height: calc(100vh - 88px); }
 .chat-list .conv .avatar { width: 48px; height: 48px; }

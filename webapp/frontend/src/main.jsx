@@ -9,7 +9,6 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles.css';
 import './social.css';
-import './ai.css';
 import './styles/shared.css';
 import App from './App.jsx';
 
