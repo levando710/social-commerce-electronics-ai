@@ -262,6 +262,18 @@
   --notification-height: 76px;
   --table-row-height: 46px;
 
+  /* Admin (UI_PLAN WP16; flow 09) */
+  --admin-report-panel-width: 360px;
+  --admin-form-panel-width: 270px;
+  --admin-recent-width: 360px;
+  --stat-card-min: 200px;
+  --chart-height: 150px;
+  --chart-bar-width: 16px;
+  --chart-legend-dot: 10px;
+  --report-image-width: 100px;
+  --report-image-height: 76px;
+  --report-thumb-size: 48px;
+
   /* Reaction effect (UI_PLAN WP7; owner decision, not in the design) */
   --motion-pop-duration: 250ms;
   --motion-pop-scale: 1.3;
