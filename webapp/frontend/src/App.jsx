@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { Avatar } from './components/common.jsx';
 import { useAuth } from './context/AuthContext.jsx';
@@ -16,6 +16,9 @@ import { GroupDetail, Groups } from './pages/Groups.jsx';
 import Notifications from './pages/Notifications.jsx';
 import Admin from './pages/Admin.jsx';
 import AiAssistant from './pages/AiAssistant.jsx';
+
+// Component gallery for development only (/__ui); not part of the production bundle. Remove in WP17.
+const UiKit = import.meta.env.DEV ? lazy(() => import('./pages/dev/UiKit.jsx')) : null;
 
 function RequireAuth({ children, admin }) {
   const { user, ready } = useAuth();
@@ -144,6 +147,7 @@ export default function App() {
           <Route path="/groups/:id" element={<GroupDetail />} />
           <Route path="/notifications" element={<RequireAuth><Notifications /></RequireAuth>} />
           <Route path="/admin/*" element={<RequireAuth admin><Admin /></RequireAuth>} />
+          {UiKit && <Route path="/__ui" element={<Suspense fallback={null}><UiKit /></Suspense>} />}
           <Route path="*" element={<div className="empty">Không tìm thấy trang</div>} />
         </Routes>
         {background && (
