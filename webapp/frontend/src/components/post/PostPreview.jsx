@@ -26,7 +26,9 @@ export default function PostPreview({ form, image, status = 'AVAILABLE', audienc
         <h2 className={`ui-post-preview__title${form.title ? '' : ' ui-post-preview__title--empty'}`}>
           {form.title || 'Tiêu đề bài đăng'}
         </h2>
-        <p className="ui-post-preview__price">{money(Number(form.price) || 0)}</p>
+        <p className={`ui-post-preview__price${form.price === '' ? ' ui-post-preview__price--empty' : ''}`}>
+          {form.price === '' ? 'Giá bán' : money(form.price)}
+        </p>
         <div className="ui-post-preview__badges">
           <StatusBadge tone={status === 'AVAILABLE' ? 'success' : 'neutral'}>{POST_STATUS[status]}</StatusBadge>
           <StatusBadge>{audience}</StatusBadge>
