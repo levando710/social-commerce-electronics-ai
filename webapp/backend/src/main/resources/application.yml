@@ -33,6 +33,7 @@ app:
       report-create: 10/1h
       upload-file: 100/1h
       follow-block: 60/1h
+      user-search: 60/1m
       rating-write: 20/1h
       group-create: 5/1d
       group-join: 30/1h

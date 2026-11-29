@@ -43,6 +43,19 @@ class RateLimitIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void peopleSearch_limitedTo60PerMinutePerUser() throws Exception {
+        TestUser a = createUser("rlsearch");
+        rateLimitService.reset();
+        for (int i = 0; i < 60; i++) {
+            mvc.perform(getAs("/api/v1/users/search?q=khong-co-ai", a)).andExpect(status().isOk());
+        }
+        mvc.perform(getAs("/api/v1/users/search?q=khong-co-ai", a))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.error.code").value("TOO_MANY_REQUESTS"))
+                .andExpect(header().exists(HttpHeaders.RETRY_AFTER));
+    }
+
+    @Test
     void perUserLimit_rejectsAfterQuota_andIsIsolatedPerUser() {
         for (int i = 0; i < 20; i++) {
             rateLimitService.checkUser("post-create", 1L, 1);
