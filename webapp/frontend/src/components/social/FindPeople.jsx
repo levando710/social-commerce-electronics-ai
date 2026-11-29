@@ -15,7 +15,8 @@ const PAGE_SIZE = 18;
 
 /** "Tìm bạn": people found by name; suggestions while there is nothing to search for. */
 export default function FindPeople({ q, onChanged }) {
-  const term = useDebounced(q.trim().replace(/\s+/g, ' '));
+  // NFC, as the server counts: a decomposed "ế" is one character, not three.
+  const term = useDebounced(q.normalize('NFC').trim().replace(/\s+/g, ' '));
   const length = [...term].length;
   // A new term is a new component: it starts on page 1, and a late answer of an older term is dropped with it.
   if (length >= MIN_QUERY) return <Results key={term} term={term} onChanged={onChanged} />;

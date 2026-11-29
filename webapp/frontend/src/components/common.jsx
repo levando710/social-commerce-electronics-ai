@@ -12,16 +12,19 @@ import ReportDialog from './ReportDialog.jsx';
 
 export { ReportDialog };
 
-/** Tải dữ liệu bất đồng bộ; deps thay đổi thì tải lại. */
+/** Tải dữ liệu bất đồng bộ; deps thay đổi thì tải lại. Câu trả lời của lần tải cũ (đến muộn) bị bỏ qua. */
 export function useLoad(fn, deps) {
   const [state, setState] = useState({ data: null, error: null, loading: true });
+  const latest = useRef(0);
   const run = useCallback(async () => {
+    latest.current += 1;
+    const call = latest.current;
     setState((s) => ({ ...s, loading: true }));
     try {
       const data = await fn();
-      setState({ data, error: null, loading: false });
+      if (call === latest.current) setState({ data, error: null, loading: false });
     } catch (error) {
-      setState({ data: null, error, loading: false });
+      if (call === latest.current) setState({ data: null, error, loading: false });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);

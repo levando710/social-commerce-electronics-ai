@@ -10,7 +10,7 @@ import { peopleContext } from './peopleContext.js';
 const LIMIT = 3;
 
 /** "Gợi ý theo dõi" of the feed's right column. Nothing for guests, or when there is nobody to show. */
-export default function FollowSuggestions({ onFriend }) {
+export default function FollowSuggestions({ onFriendsChange }) {
   const { user } = useAuth();
   const res = useLoad(
     () => (user ? api.get('/users/suggestions', { size: LIMIT }) : Promise.resolve(null)),
@@ -29,7 +29,8 @@ export default function FollowSuggestions({ onFriend }) {
           action={(
             <FollowButton
               person={person} variant="soft"
-              onChange={(result) => { if (result?.isFriend) onFriend?.(); }}
+              // Only a follow that is answered with "not friends" surely leaves the friends as they were.
+              onChange={(result) => { if (result?.isFriend !== false) onFriendsChange?.(); }}
             />
           )}
         />
