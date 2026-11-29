@@ -249,6 +249,15 @@
   --chat-image-width: 220px;
   --chat-image-height: 160px;
 
+  /* Groups (UI_PLAN WP14; flow 07) */
+  --group-hero-height: 240px;
+  --group-hero-height-sm: 160px;
+  --group-card-width: 277px;
+  --groups-grid-max: 866px;
+  --group-panel-width: 820px;
+  --group-about-width: 380px;
+  --group-upload-height: 120px;
+
   /* Reaction effect (UI_PLAN WP7; owner decision, not in the design) */
   --motion-pop-duration: 250ms;
   --motion-pop-scale: 1.3;

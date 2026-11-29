@@ -47,7 +47,7 @@ export function useMessageSeller() {
 }
 
 /** Một bài đăng bán trong danh sách. Nhận PostSummary. */
-export default function FeedPost({ post, onChanged, nested = false }) {
+export default function FeedPost({ post, onChanged, nested = false, extraItems }) {
   const { user, isAdmin } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
@@ -76,6 +76,7 @@ export default function FeedPost({ post, onChanged, nested = false }) {
     { id: 'share', label: 'Chia sẻ', icon: 'share', onSelect: share.open },
     isOwner && { id: 'edit', label: 'Sửa bài', icon: 'pencil', onSelect: () => navigate(`/posts/${post.id}/edit`) },
     user && !isOwner && !isAdmin && { id: 'report', label: 'Báo cáo', icon: 'flag', onSelect: () => setReporting(true) },
+    ...(extraItems || []),
   ];
 
   return (
@@ -104,13 +105,13 @@ export default function FeedPost({ post, onChanged, nested = false }) {
 
 /**
  * Danh sách bài dạng bảng tin dọc (không dùng lưới). Lượt chia sẻ hiển thị dạng "X đã chia sẻ" bao bài gốc.
- * `empty`: a line of text, or an element shown instead of the list.
+ * `empty`: a line of text, or an element shown instead of the list. `extraMenu(post)` adds items to a post's menu.
  */
-export function PostFeed({ items, empty = 'Chưa có bài đăng nào', onChanged }) {
+export function PostFeed({ items, empty = 'Chưa có bài đăng nào', onChanged, extraMenu }) {
   if (!items?.length) return <Card className="ui-feed-empty">{typeof empty === 'string' ? <p className="ui-list-note">{empty}</p> : empty}</Card>;
   return items.map((p) => (p.share
     ? <SharedPost key={'s' + p.share.id} item={p} onChanged={onChanged} />
-    : <FeedPost key={'p' + p.id} post={p} onChanged={onChanged} />));
+    : <FeedPost key={'p' + p.id} post={p} onChanged={onChanged} extraItems={extraMenu?.(p)} />));
 }
 
 /** Một lượt chia sẻ: người chia sẻ, nơi chia sẻ, lời bình, rồi bài gốc lồng bên trong. */

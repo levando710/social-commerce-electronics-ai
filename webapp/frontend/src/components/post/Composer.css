@@ -3,6 +3,8 @@
   border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-card);
 }
 .ui-composer--guest { padding: var(--space-4); }
+.ui-composer--compact { padding: var(--space-3) var(--space-4); }
+.ui-composer--compact .ui-composer__top { padding-bottom: 0; border-bottom: 0; }
 .ui-composer--guest a { color: var(--color-primary); font-weight: var(--font-weight-semibold); }
 .ui-composer__top {
   display: flex; align-items: center; gap: var(--control-gap); padding-bottom: var(--space-3);
