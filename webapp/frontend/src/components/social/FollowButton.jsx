@@ -9,11 +9,18 @@ const ALREADY_THERE = { ALREADY_FOLLOWING: true, NOT_FOLLOWING: false };
 
 /**
  * "Theo dõi" / "Đang theo dõi" for a person of a list. `person` needs id and isFollowing; `variant` is the look
- * while not following. `onChange(result)` runs after a change; `result` is the follow answer, if there is one.
+ * while not following. `onChange(result)` runs after a change, also when the server already had the wanted state;
+ * `result` is the follow answer, if there is one.
  */
 export default function FollowButton({ person, variant = 'primary', onChange }) {
   const toast = useToast();
   const [following, setFollowing] = useState(person.isFollowing);
+  // The list was loaded again with another answer: it wins over what this button remembers.
+  const [loaded, setLoaded] = useState(person.isFollowing);
+  if (person.isFollowing !== loaded) {
+    setLoaded(person.isFollowing);
+    setFollowing(person.isFollowing);
+  }
   const [busy, setBusy] = useState(false);
 
   const settle = (next, result) => {

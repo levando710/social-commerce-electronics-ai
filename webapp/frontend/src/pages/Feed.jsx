@@ -65,7 +65,7 @@ function RightRail() {
   return (
     <div className="ui-rail">
       <AiPromptCard />
-      <FollowSuggestions onFriend={friends.reload} />
+      <FollowSuggestions onFriendsChange={friends.reload} />
       {user && (
         <section className="ui-rail__section">
           {/* TODO(design): the search and "..." buttons of this heading have no function, so they are left out. */}
