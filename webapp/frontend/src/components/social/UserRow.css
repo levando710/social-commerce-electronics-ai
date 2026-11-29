@@ -1,0 +1,8 @@
+.ui-user-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.ui-user-row__link, .ui-user-row__link:hover {
+  display: flex; flex: 1; align-items: center; gap: var(--space-3); min-width: 0; color: var(--color-text); text-decoration: none;
+}
+.ui-user-row__text { display: flex; flex-direction: column; min-width: 0; }
+.ui-user-row__name, .ui-user-row__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-user-row__name { font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); }
+.ui-user-row__sub { color: var(--color-text-muted); font-size: var(--font-size-meta); }

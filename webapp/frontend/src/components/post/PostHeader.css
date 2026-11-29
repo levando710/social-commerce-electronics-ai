@@ -1,0 +1,11 @@
+.ui-post-header__avatar, .ui-post-header__avatar:hover { display: inline-flex; flex-shrink: 0; text-decoration: none; }
+.ui-post-header__text { flex: 1; min-width: 0; }
+.ui-post-header__name {
+  display: block; width: fit-content; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--color-text); font-size: var(--font-size-body); font-weight: var(--font-weight-semibold);
+}
+.ui-post-header__meta {
+  display: flex; align-items: center; gap: var(--space-1); flex-wrap: wrap;
+  color: var(--color-text-muted); font-size: var(--font-size-meta);
+}
+.ui-post-header__meta a { color: inherit; }

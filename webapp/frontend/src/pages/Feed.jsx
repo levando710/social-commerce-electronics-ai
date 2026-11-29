@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import AiProductCard from '../components/AiProductCard.jsx';
-import { Avatar, ErrorBox, LoadMore, PresenceAvatar, useCursorList, useLoad } from '../components/common.jsx';
-import { PostFeed } from '../components/FeedPost.jsx';
+import { ErrorBox, LoadMore, PresenceAvatar, useCursorList, useLoad } from '../components/common.jsx';
+import { GroupAvatar, PostFeed } from '../components/FeedPost.jsx';
 import { FeedLayout } from '../components/layout/PageLayouts.jsx';
 import { MainNav } from '../components/MainNav.jsx';
+import Composer from '../components/post/Composer.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+
+export { Composer };
 
 const RECOMMENDATION_LIMIT = 3;
 
@@ -55,36 +58,10 @@ function RightSidebar() {
       <h4>Gợi ý nhóm</h4>
       {groups.data?.items?.map((g) => (
         <Link key={g.id} to={`/groups/${g.id}`} className="contact">
-          <span className="avatar" style={{ borderRadius: 8 }}>👥</span>
+          <GroupAvatar group={g} size={36} />
           <span>{g.name}<div className="muted">{g.memberCount} thành viên · {g.privacy === 'PRIVATE' ? 'Riêng tư' : 'Công khai'}</div></span>
         </Link>
       ))}
-    </div>
-  );
-}
-
-/** Ô "Bạn đang muốn bán gì?" như ô đăng trạng thái. */
-export function Composer({ groupId }) {
-  const { user } = useAuth();
-  if (!user) {
-    return (
-      <div className="card" style={{ marginBottom: 16 }}>
-        <Link to="/login">Đăng nhập</Link> để đăng bán, bình luận và nhắn tin với người bán.
-      </div>
-    );
-  }
-  const to = groupId ? `/posts/new?groupId=${groupId}` : '/posts/new';
-  return (
-    <div className="card" style={{ marginBottom: 16 }}>
-      <div className="composer">
-        <Avatar user={user} />
-        <Link to={to} className="fake-input">{user.fullName.split(' ').pop()} ơi, bạn đang muốn bán gì?</Link>
-      </div>
-      <div className="composer-actions">
-        <Link to={to}>🖼 Ảnh sản phẩm</Link>
-        <Link to={to}>🏷 Đặt giá</Link>
-        <Link to={to}>👥 Bán trong nhóm</Link>
-      </div>
     </div>
   );
 }

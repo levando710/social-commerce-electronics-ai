@@ -7,6 +7,9 @@ import { useEscapeLayer, useScrollLock } from '../components/ui/overlay.js';
 import { PostHead, ShareButton, useMessageSeller } from '../components/FeedPost.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import { usePostState } from '../hooks/usePostState.js';
+import { patchPost } from '../postStore.js';
+import Icon from '../components/ui/Icon.jsx';
 import { SPEC_FIELDS, SPEC_LABELS } from '../specs.js';
 import { CONDITIONS, CONNECTIVITY, POST_STATUS, money, timeAgo, dateTime } from '../utils.js';
 
@@ -74,7 +77,8 @@ export function PostModal() {
   useEscapeLayer(close);
   return (
     <div className="post-modal-bg" onClick={close}>
-      <button className="post-modal-close" onClick={close} title="Đóng (Esc)">✕</button>
+      {/* No handler of its own: the click reaches the backdrop, which closes once (two would go back twice). */}
+      <button type="button" className="post-modal-close" title="Đóng (Esc)" aria-label="Đóng"><Icon name="x" size="md" /></button>
       <div className="post-modal" onClick={(e) => e.stopPropagation()}>
         <PostDetail modal />
       </div>
@@ -92,11 +96,10 @@ export default function PostDetail({ modal = false }) {
   const { data: post, error, loading, reload } = useLoad(() => api.get(`/posts/${id}`), [id]);
   const location = useLocation();
   const [img, setImg] = useState(location.state?.imageIndex || 0);
-  const [saved, setSaved] = useState(null);
+  const { isSaved, commentCount } = usePostState(post);
 
   if (loading) return modal ? <div className="card fb-center" style={{ maxWidth: 680 }}><Loading /></div> : <Loading />;
   if (error) return <div className="fb-center" style={{ maxWidth: 680 }}><ErrorBox error={error} /></div>;
-  const isSaved = saved ?? post.isSaved;
 
   const act = async (fn, msg) => {
     try {
@@ -104,6 +107,17 @@ export default function PostDetail({ modal = false }) {
       invalidateLists();
       if (msg) toast.push(msg);
       reload();
+    } catch (e) {
+      toast.error(e);
+    }
+  };
+
+  // Not through `act`: saving must not reload the post; lists and cards follow through patchPost.
+  const toggleSave = async () => {
+    if (!user) return toast.push('Đăng nhập để lưu bài');
+    try {
+      if (isSaved) await api.del(`/posts/${post.id}/save`); else await api.post(`/posts/${post.id}/save`);
+      patchPost(post.id, { isSaved: !isSaved });
     } catch (e) {
       toast.error(e);
     }
@@ -158,11 +172,9 @@ export default function PostDetail({ modal = false }) {
           {!post.isOwner && post.status === 'AVAILABLE' && (
             <button onClick={() => messageSeller(post.author.id, post.id)}>✉ Nhắn người bán</button>
           )}
-          <button className={isSaved ? 'on' : ''} onClick={() => act(async () => {
-            if (!user) throw new Error('Đăng nhập để lưu bài');
-            if (isSaved) await api.del(`/posts/${post.id}/save`); else await api.post(`/posts/${post.id}/save`);
-            setSaved(!isSaved);
-          })}>🔖 {isSaved ? 'Đã lưu' : 'Lưu'}</button>
+          <button type="button" className={isSaved ? 'on' : ''} aria-pressed={isSaved} onClick={toggleSave}>
+            <Icon name="bookmark" size="sm" /> {isSaved ? 'Đã lưu' : 'Lưu'}
+          </button>
           <ShareButton post={post} />
           {user && !post.isOwner && !isAdmin && <ReportButton targetType="POST" targetId={post.id} className="ghost" />}
         </div>
@@ -203,8 +215,11 @@ export default function PostDetail({ modal = false }) {
         )}
 
         <div className="fb-comments">
-          <div className="muted" style={{ marginTop: 8 }}>{post.commentCount} bình luận</div>
-          <Comments postId={post.id} />
+          <div className="muted" style={{ marginTop: 8 }}>{commentCount} bình luận</div>
+          <Comments
+            postId={post.id} autoFocus={!!location.state?.focusComment}
+            onCountChange={(d) => patchPost(post.id, (p) => ({ commentCount: p.commentCount + d }))}
+          />
         </div>
       </article>
     </div>

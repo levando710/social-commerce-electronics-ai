@@ -6,6 +6,7 @@ import {
   TextArea, TextField, Toggle,
 } from '../../components/ui/index.js';
 import Overlays from './UiKitOverlays.jsx';
+import UiKitCards from './UiKitCards.jsx';
 import './UiKit.css';
 
 const user = { fullName: 'T' };
@@ -149,6 +150,10 @@ export default function UiKit() {
             ]} />
           </Card>
         </div>
+      </Section>
+
+      <Section id="kit-cards" title="Content cards">
+        <UiKitCards />
       </Section>
 
       <Section id="kit-overlays" title="Overlays">

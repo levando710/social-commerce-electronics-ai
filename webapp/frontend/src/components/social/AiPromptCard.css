@@ -1,0 +1,13 @@
+.ui-ai-prompt {
+  display: flex; flex-direction: column; gap: var(--control-gap); padding: var(--space-3);
+  border: var(--border-width) solid var(--color-ai); border-radius: var(--radius-lg);
+  background: var(--color-surface); box-shadow: var(--shadow-card);
+}
+.ui-ai-prompt__top { display: flex; align-items: center; gap: var(--control-gap); }
+.ui-ai-prompt__icon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--nav-icon-size); height: var(--nav-icon-size); border-radius: var(--radius-pill);
+  background: var(--color-ai); color: var(--color-on-ai);
+}
+.ui-ai-prompt__title { font-size: var(--font-size-body); font-weight: var(--font-weight-bold); }
+.ui-ai-prompt__text { color: var(--color-text-muted); font-size: var(--font-size-meta); }

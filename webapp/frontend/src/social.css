@@ -74,14 +74,6 @@
   .fb-home.nav-page { grid-template-columns: minmax(0, 680px); } .fb-home.nav-page .settings-nav { display: block; position: static; max-height: none; } }
 @media (max-width: 780px) { .fb-home { grid-template-columns: 1fr; } .fb-home .right { display: none; } }
 
-/* ----- Ô đăng bài ----- */
-.composer { display: flex; gap: 8px; align-items: center; }
-.composer .fake-input { flex: 1; background: var(--c-100); border-radius: 999px; padding: 10px 16px; color: var(--c-500); }
-.composer .fake-input:hover { background: var(--c-200); text-decoration: none; }
-.composer-actions { display: flex; border-top: 1px solid var(--c-200); margin-top: 12px; padding-top: 8px; }
-.composer-actions a { flex: 1; text-align: center; padding: 8px; border-radius: 6px; color: var(--c-600); font-weight: 600; font-size: 14px; }
-.composer-actions a:hover { background: var(--c-100); text-decoration: none; }
-
 /* ----- Bài viết dạng post ----- */
 .fb-post { padding: 0; margin-bottom: 16px; }
 .fb-post-head { display: flex; gap: 10px; padding: 12px 16px; align-items: center; }
@@ -176,29 +168,6 @@
 .groups-side { background: var(--c-0); border: 1px solid var(--c-200); border-radius: var(--radius); padding: 12px 8px; }
 .groups-side .item .muted { font-size: 12px; }
 
-/* ----- Khung ảnh nhiều ảnh kiểu mạng xã hội ----- */
-.photo-grid { display: grid; gap: 3px; background: var(--c-0); }
-.photo-grid .cell { position: relative; display: block; overflow: hidden; background: var(--c-100); }
-.photo-grid img { width: 100%; height: 100%; object-fit: cover; display: block;
-  filter: grayscale(100%); transition: filter .25s, transform .25s; }
-.fb-post:hover .photo-grid img { filter: none; }
-.photo-grid .cell:hover img { transform: scale(1.02); }
-.photo-grid .more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  background: rgba(0, 0, 0, .55); color: var(--c-0); font-size: 34px; font-weight: 700; }
-/* 1 ảnh */
-.photo-grid.n1 { aspect-ratio: 4 / 3; }
-/* 2 ảnh: chia đôi */
-.photo-grid.n2 { grid-template-columns: 1fr 1fr; aspect-ratio: 2 / 1; }
-/* 3 ảnh: 1 lớn trên, 2 nhỏ dưới */
-.photo-grid.n3 { grid-template-columns: 1fr 1fr; grid-template-rows: 2fr 1fr; aspect-ratio: 1 / 1; }
-.photo-grid.n3 .c0 { grid-column: 1 / 3; }
-/* 4 ảnh: 2×2 */
-.photo-grid.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 1 / 1; }
-/* 5+ ảnh: 2 trên, 3 dưới */
-.photo-grid.n5 { grid-template-columns: repeat(6, 1fr); grid-template-rows: 3fr 2fr; aspect-ratio: 1 / 1; }
-.photo-grid.n5 .c0, .photo-grid.n5 .c1 { grid-column: span 3; }
-.photo-grid.n5 .c2, .photo-grid.n5 .c3, .photo-grid.n5 .c4 { grid-column: span 2; }
-
 /* ----- Trạng thái hoạt động ----- */
 .presence-wrap { position: relative; display: inline-flex; flex-shrink: 0; line-height: 0; }
 .presence-dot { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%;
@@ -222,8 +191,3 @@
   border: none; padding: 6px 8px; border-radius: 6px; font-weight: 500; }
 .ttl-menu .item:hover { background: var(--c-100); }
 .ttl-menu .item.on { background: var(--c-900); color: var(--c-0); }
-
-/* ----- Lượt chia sẻ ----- */
-.fb-post.shared { padding-bottom: 12px; }
-.shared-inner { margin: 0 16px; border: 1px solid var(--c-200); border-radius: var(--radius); overflow: hidden; }
-.shared-inner .fb-post { margin: 0; border: none; box-shadow: none; border-radius: 0; }

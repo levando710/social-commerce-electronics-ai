@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api, onSessionExpired, tokens } from '../api/client.js';
+import { invalidateLists } from '../postStore.js';
 
 const AuthContext = createContext(null);
 
@@ -24,12 +25,13 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     loadMe().finally(() => setReady(true));
-    return onSessionExpired(() => setUser(null));
+    return onSessionExpired(() => { invalidateLists(); setUser(null); });
   }, [loadMe]);
 
   /** Lưu cặp token trả về từ AUTH-02 / AUTH-04. */
   const acceptTokens = useCallback(async (data) => {
     tokens.set(data.accessToken, data.refreshToken);
+    invalidateLists(); // cached lists hold the previous viewer's flags
     return loadMe();
   }, [loadMe]);
 
@@ -40,6 +42,7 @@ export function AuthProvider({ children }) {
       /* logout luôn idempotent */
     }
     tokens.clear();
+    invalidateLists();
     setUser(null);
   }, []);
 

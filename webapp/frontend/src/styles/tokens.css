@@ -187,4 +187,21 @@
   --auth-gap: 56px;
   --auth-feature-icon-size: 32px;
   --z-header: 30;
+
+  /* Post and content cards (UI_PLAN WP6; flow 02/03/07 screens, Components sheet) */
+  --post-menu-size: 28px;
+  --post-stats-height: 38px;
+  --post-actions-height: 44px;
+  --photo-gap: 3px;
+  --photo-grid-ratio: 600 / 320;
+  --composer-input-height: 41px;
+  --comment-input-height: 37px;
+  --share-thumb-size: 48px;
+  --product-card-height: 190px;
+  --product-image-height: 104px;
+  --product-card-width: 192px;
+  --listing-thumb-width: 120px;
+  --listing-thumb-height: 90px;
+  --group-cover-height: 110px;
+  --contact-row-height: 46px;
 }

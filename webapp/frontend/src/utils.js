@@ -40,6 +40,11 @@ export function timeAgo(iso) {
   return d.toLocaleDateString('vi-VN');
 }
 
+/** Card meta, as in the design: "2 giờ" rather than "2 giờ trước". */
+export function timeShort(iso) {
+  return timeAgo(iso).replace(/ trước$/, '');
+}
+
 export function dateTime(iso) {
   return iso ? new Date(iso).toLocaleString('vi-VN') : '';
 }
