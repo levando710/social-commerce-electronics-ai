@@ -186,6 +186,8 @@
   --auth-card-padding: 36px;
   --auth-gap: 56px;
   --auth-feature-icon-size: 32px;
+  /* Edit profile form (flow 03, screen 5) */
+  --profile-form-cover-height: 150px;
   --z-header: 30;
 
   /* Post and content cards (UI_PLAN WP6; flow 02/03/07 screens, Components sheet) */

@@ -1,0 +1,44 @@
+/* Content of the auth form card (flow 01); the card itself is in AuthLayout. */
+.ui-auth-form__icon {
+  display: inline-flex; align-items: center; justify-content: center; margin-bottom: var(--space-6);
+  width: var(--state-icon-size); height: var(--state-icon-size); border-radius: var(--radius-pill);
+  background: var(--color-primary-soft); color: var(--color-primary);
+}
+.ui-auth-form__title {
+  margin: 0 0 var(--space-5); font-size: var(--font-size-title-auth); font-weight: var(--font-weight-bold);
+}
+.ui-auth-form__lead { margin: 0 0 var(--space-5); color: var(--color-text-muted); font-size: var(--font-size-body); }
+.ui-auth-form__block { margin: 0 0 var(--space-4); }
+
+.ui-auth-form__row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+.ui-auth-form__link, .ui-auth-form__link:hover {
+  color: var(--color-primary); font-size: var(--font-size-label); font-weight: var(--font-weight-semibold);
+}
+/* A ghost button used as a text link: no pill padding. */
+.ui-auth-form__text-btn.ui-btn { height: auto; padding: 0; }
+.ui-auth-form__back { margin: var(--space-4) 0 0; }
+
+.ui-auth-form__divider {
+  display: flex; align-items: center; gap: var(--space-3); margin: var(--space-5) 0;
+  color: var(--color-text-muted); font-size: var(--font-size-meta);
+}
+.ui-auth-form__divider::before, .ui-auth-form__divider::after {
+  content: ''; flex: 1; border-top: var(--border-width) solid var(--color-border);
+}
+
+.ui-auth-form__error { margin-top: var(--space-4); }
+.ui-auth-form__timer {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2);
+  margin: var(--space-4) 0; color: var(--color-text-muted); font-size: var(--font-size-label);
+}
+.ui-auth-form__expiry { display: inline-flex; align-items: center; gap: var(--space-1-5); }
+.ui-auth-form__expiry strong { color: var(--color-primary); font-weight: var(--font-weight-semibold); }
+.ui-auth-form__cooldown { margin-left: auto; font-weight: var(--font-weight-semibold); }
+.ui-auth-form__note {
+  margin: var(--space-4) 0 0; text-align: center; color: var(--color-text-muted); font-size: var(--font-size-meta);
+}
+.ui-auth-form__dev { margin-top: var(--space-4); }
+.ui-auth-form__dev a { color: var(--color-primary); }

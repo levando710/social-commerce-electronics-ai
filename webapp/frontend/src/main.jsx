@@ -10,6 +10,7 @@ import './styles/base.css';
 import './styles.css';
 import './social.css';
 import './ai.css';
+import './styles/shared.css';
 import App from './App.jsx';
 
 // Ứng dụng tự khôi phục vị trí cuộn của bảng tin (xem useCursorList), không để trình duyệt tự cuộn khi Back.
