@@ -5,8 +5,8 @@ import Avatar from '../ui/Avatar.jsx';
 import Icon from '../ui/Icon.jsx';
 import './Composer.css';
 
-/** The "what are you selling?" box. Every entry opens the post form (Q11). */
-export default function Composer({ groupId }) {
+/** The "what are you selling?" box. Every entry opens the post form (Q11). `compact`: the one-row group variant. */
+export default function Composer({ groupId, compact = false }) {
   const { user } = useAuth();
   if (!user) {
     return (
@@ -24,18 +24,22 @@ export default function Composer({ groupId }) {
     { icon: 'sparkles', tone: 'ai', label: 'AI gợi ý giá', hash: '#price' },
   ].filter(Boolean);
   return (
-    <div className="ui-composer">
+    <div className={`ui-composer${compact ? ' ui-composer--compact' : ''}`}>
       <div className="ui-composer__top">
         <Avatar user={user} />
-        <Link to={to} className="ui-composer__input">Bạn muốn bán gì hôm nay, {user.fullName.split(' ').pop()}?</Link>
+        <Link to={to} className="ui-composer__input">
+          {compact ? 'Đăng bán trong nhóm…' : `Bạn muốn bán gì hôm nay, ${user.fullName.split(' ').pop()}?`}
+        </Link>
       </div>
-      <div className="ui-composer__actions">
-        {actions.map((a) => (
-          <Link key={a.icon} to={to + (a.hash || '')} className={`ui-composer__action ui-composer__action--${a.tone}`}>
-            <Icon name={a.icon} size="md" />{a.label}
-          </Link>
-        ))}
-      </div>
+      {!compact && (
+        <div className="ui-composer__actions">
+          {actions.map((a) => (
+            <Link key={a.icon} to={to + (a.hash || '')} className={`ui-composer__action ui-composer__action--${a.tone}`}>
+              <Icon name={a.icon} size="md" />{a.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
