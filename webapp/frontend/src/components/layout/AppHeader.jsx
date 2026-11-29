@@ -14,7 +14,7 @@ const TABS = [
   { to: '/', icon: 'home', label: 'Bảng tin', end: true },
   { to: '/search', icon: 'shopping-bag', label: 'Chợ' },
   { to: '/groups', icon: 'users', label: 'Nhóm' },
-  { to: '/friends', icon: 'user-check', label: 'Bạn bè' },
+  { to: '/friends', icon: 'user-check', label: 'Bạn bè', signedIn: true },
 ];
 
 export default function AppHeader() {
@@ -39,7 +39,7 @@ export default function AppHeader() {
         </div>
 
         <nav className="ui-header__tabs" aria-label="Điều hướng chính">
-          {TABS.map((t) => (
+          {TABS.filter((t) => user || !t.signedIn).map((t) => (
             <NavLink
               key={t.to} to={t.to} end={t.end} title={t.label} aria-label={t.label}
               className={({ isActive }) => `ui-header__tab${isActive ? ' ui-header__tab--active' : ''}`}
