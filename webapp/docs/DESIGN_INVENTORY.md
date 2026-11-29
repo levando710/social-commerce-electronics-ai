@@ -555,7 +555,7 @@ Theo yêu cầu chủ dự án: **không bỏ tính năng nào**; dựng theo "k
 
 1. **Bảng Người dùng admin không bị che** (Luồng 09, màn 3): modal khoá tài khoản che các cột giữa; cần frame không có modal để biết đủ cột và bộ lọc trạng thái.
 2. **Menu avatar/tài khoản** (dropdown) và **header khi đang ở trang admin cho người dùng thường** — nếu có trong Figma.
-3. **Màn hồ sơ của chính mình** (nút, tab) và **tab "Đánh giá", "Giới thiệu"** của trang cá nhân.
+3. **Tab "Đánh giá", "Giới thiệu"** của trang cá nhân. (Hồ sơ của chính mình: đã chốt — dựng theo đúng bố cục trang cá nhân người khác, chỉ đổi hàng nút.)
 4. **Trang "Báo cáo của tôi"**, **thanh tìm kiếm header khi có gợi ý** (dropdown) — nếu có.
 5. **Thông số chữ chính xác**: nếu có thể, export bản SVG **không** chuyển chữ thành path (Figma: bỏ "Outline text") hoặc gửi bảng text style (cỡ, độ đậm, line-height, letter-spacing). Hiện cỡ chữ là suy ra, sai số ±1px.
 6. **Trạng thái hover/active/focus** của nút, nav, thẻ (hiện không có).
