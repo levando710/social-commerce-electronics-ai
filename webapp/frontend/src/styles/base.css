@@ -1,0 +1,28 @@
+/* Reset and root elements. Every element selector is wrapped in :where() (specificity 0)
+   so both the ui-* component classes and the legacy stylesheets can override it. */
+* { box-sizing: border-box; }
+
+:where(html, body) {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+:where(body) { margin: 0; }
+
+:where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+:where(input, select, textarea) { font: inherit; }
+:where(a) { color: inherit; }
+:where(img) { display: block; max-width: 100%; }
+:where(h1, h2, h3, h4, h5, h6, p) { margin: 0; }
+:where(h1, h2, h3, h4, h5, h6) { line-height: var(--line-height-tight); }
+
+/* TODO(design): the design has no focus ring; reuse the input focus border (inventory 2.6). */
+:where(:focus-visible) { outline: var(--border-width-strong) solid var(--color-primary); }
