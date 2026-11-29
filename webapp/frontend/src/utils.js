@@ -33,6 +33,14 @@ export const REPORT_TARGETS = {
   MESSAGE: 'tin nhắn',
 };
 
+export const REPORT_STATUS = {
+  PENDING: { label: 'Chờ xử lý', tone: 'warning' },
+  RESOLVED: { label: 'Đã xử lý', tone: 'success' },
+  REJECTED: { label: 'Đã bỏ qua', tone: 'neutral' },
+};
+
+const GROUP_ROLES = { OWNER: 'Chủ nhóm', ADMIN: 'Quản trị viên', MEMBER: 'Thành viên' };
+
 export function money(v) {
   if (v === null || v === undefined) return '';
   return Number(v).toLocaleString('vi-VN') + 'đ';
@@ -81,13 +89,13 @@ export function notificationText(n) {
     case 'GROUP_JOIN_REQUESTED': return `${a} xin vào nhóm "${d.groupName}"`;
     case 'GROUP_JOIN_APPROVED': return `Yêu cầu vào nhóm "${d.groupName}" đã được duyệt`;
     case 'GROUP_JOIN_REJECTED': return `Yêu cầu vào nhóm "${d.groupName}" bị từ chối`;
-    case 'GROUP_ROLE_CHANGED': return `Vai trò của bạn trong "${d.groupName}" đổi thành ${d.role}`;
+    case 'GROUP_ROLE_CHANGED': return `Vai trò của bạn trong "${d.groupName}" đổi thành ${GROUP_ROLES[d.role] || d.role}`;
     case 'GROUP_OWNERSHIP_TRANSFERRED': return `Bạn đã trở thành chủ nhóm "${d.groupName}"`;
     case 'GROUP_MEMBER_REMOVED': return `Bạn đã bị ${d.banned ? 'cấm khỏi' : 'xóa khỏi'} nhóm "${d.groupName}"`;
     case 'GROUP_POST_REMOVED': return `Bài "${d.postTitle}" bị gỡ khỏi nhóm "${d.groupName}"`;
     case 'POST_REMOVED_BY_ADMIN': return `Bài "${d.postTitle}" bị quản trị viên gỡ (${d.reason})`;
     case 'COMMENT_REMOVED_BY_ADMIN': return `Bình luận "${d.commentExcerpt}" bị quản trị viên gỡ (${d.reason})`;
-    case 'REPORT_HANDLED': return `Báo cáo ${d.targetType} của bạn đã được xử lý: ${d.status}`;
+    case 'REPORT_HANDLED': return `Báo cáo ${REPORT_TARGETS[d.targetType] || d.targetType} của bạn: ${(REPORT_STATUS[d.status]?.label || d.status).toLowerCase()}`;
     case 'POST_SHARED': return `${a} đã chia sẻ bài "${d.postTitle}" của bạn${d.groupName ? ` vào nhóm "${d.groupName}"` : ''}`;
     case 'GROUP_LOCKED': return `Nhóm "${d.groupName}" đã bị khóa`;
     case 'GROUP_UNLOCKED': return `Nhóm "${d.groupName}" đã được mở khóa`;

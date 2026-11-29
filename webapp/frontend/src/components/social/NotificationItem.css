@@ -1,0 +1,13 @@
+.ui-notification {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--notification-height); margin: 0;
+  padding: var(--control-gap) var(--space-3); border: 0; border-radius: var(--radius-lg); background: transparent;
+  color: var(--color-text); font: inherit; text-align: left; cursor: pointer;
+}
+.ui-notification:hover { background: var(--color-surface-subtle); } /* TODO(design): hover (Q9) */
+.ui-notification--unread, .ui-notification--unread:hover { background: var(--color-primary-soft); }
+.ui-notification__text { display: flex; flex: 1; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ui-notification__time { color: var(--color-text-muted); font-size: var(--font-size-meta); }
+.ui-notification--unread .ui-notification__time { color: var(--color-primary); font-weight: var(--font-weight-semibold); }
+.ui-notification__dot {
+  flex-shrink: 0; width: var(--control-gap); height: var(--control-gap); border-radius: var(--radius-pill); background: var(--color-primary);
+}
