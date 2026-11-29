@@ -9,6 +9,7 @@ import ConfirmDialog from '../ui/ConfirmDialog.jsx';
 import DataTable from '../ui/DataTable.jsx';
 import GroupAvatar from '../ui/GroupAvatar.jsx';
 import SearchInput from '../ui/SearchInput.jsx';
+import StatusBadge from '../ui/StatusBadge.jsx';
 import TextArea from '../ui/TextArea.jsx';
 import AdminHeading from './AdminHeading.jsx';
 
@@ -50,14 +51,16 @@ export default function AdminGroups() {
     { id: 'privacy', header: 'Quyền riêng tư', cell: (g) => PRIVACY[g.privacy] },
     { id: 'members', header: 'Thành viên', cell: (g) => g.memberCount.toLocaleString('vi-VN') },
     {
-      // TODO(backend): the group list has no status, so both actions are always offered.
+      id: 'status', header: 'Trạng thái',
+      cell: (g) => (g.status === 'LOCKED'
+        ? <StatusBadge tone="danger">Đã khóa</StatusBadge>
+        : <StatusBadge tone="success">Đang hoạt động</StatusBadge>),
+    },
+    {
       id: 'actions', header: <span className="ui-sr-only">Thao tác</span>, className: 'ui-table__actions',
-      cell: (g) => (
-        <>
-          <Button variant="secondary" size="sm" icon="lock" onClick={() => setLocking(g)}>Khóa</Button>
-          <Button variant="soft" size="sm" disabled={busy} onClick={() => setLock(g, false)}>Mở khóa</Button>
-        </>
-      ),
+      cell: (g) => (g.status === 'LOCKED'
+        ? <Button variant="soft" size="sm" disabled={busy} onClick={() => setLock(g, false)}>Mở khóa</Button>
+        : <Button variant="secondary" size="sm" icon="lock" disabled={busy} onClick={() => setLocking(g)}>Khóa</Button>),
     },
   ];
 
