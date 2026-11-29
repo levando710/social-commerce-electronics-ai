@@ -147,4 +147,23 @@
   --tab-indicator-height: 3px;
   --state-icon-size: 64px;
   --kv-label-width: 130px;
+
+  /* Overlays (UI_PLAN WP4) */
+  --modal-width-480: 480px;
+  --modal-width-520: 520px;
+  --modal-width-540: 540px;
+  --modal-width-560: 560px;
+  --modal-width-640: 640px;
+  --modal-width-820: 820px;
+  --modal-width-1160: 1160px;
+  --modal-offset: 40px;
+  --modal-title-icon-size: 36px;
+  --confirm-icon-size: 56px;
+  --popover-width: 260px;
+  --popover-width-max: 280px;
+  --popover-item-height: 40px;
+  --toast-width: 360px;
+  --z-popover: 40;
+  --z-modal: 80;
+  --z-toast: 100;
 }

@@ -5,6 +5,7 @@ import { useToast } from '../context/ToastContext.jsx';
 import { REPORT_REASONS, timeAgo } from '../utils.js';
 import { usePresence } from '../context/RealtimeContext.jsx';
 import UiAvatar from './ui/Avatar.jsx';
+import UiModal from './ui/Modal.jsx';
 
 export { default as Field } from './ui/Field.jsx';
 
@@ -243,17 +244,7 @@ export function ImageUploader({ purpose, value, onChange, max }) {
 }
 
 export function Modal({ title, onClose, children }) {
-  return (
-    <div className="modal-bg" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <div className="row between" style={{ marginBottom: 12 }}>
-          <h2 style={{ margin: 0 }}>{title}</h2>
-          <button className="ghost" onClick={onClose}>✕</button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
+  return <UiModal title={title} onClose={onClose}>{children}</UiModal>;
 }
 
 /** RPT-01 — nút báo cáo vi phạm cho mọi loại đối tượng. */

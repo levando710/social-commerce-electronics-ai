@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useState } from 'react';
+import Alert from '../components/ui/Alert.jsx';
+import '../components/ui/Toast.css';
 
 const ToastContext = createContext(null);
 
@@ -21,12 +23,12 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ push, error }}>
       {children}
-      <div className="toasts">
+      <div className="ui-toasts">
         {items.map((t) => (
-          <div key={t.id} className={'toast' + (t.error ? ' error' : '')}>
-            {t.code && <span className="code">{t.code}</span>}
+          <Alert key={t.id} tone={t.error ? 'danger' : 'info'} icon={t.error ? 'alert-triangle' : 'check'}>
+            {t.code && <span className="ui-toasts__code">{t.code}</span>}
             {t.message}
-          </div>
+          </Alert>
         ))}
       </div>
     </ToastContext.Provider>

@@ -1,8 +1,9 @@
-import { Fragment, useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { Avatar, ErrorBox, Loading, ReportButton, invalidateLists, useLoad } from '../components/common.jsx';
 import Comments from '../components/Comments.jsx';
+import { useEscapeLayer, useScrollLock } from '../components/ui/overlay.js';
 import { PostHead, ShareButton, useMessageSeller } from '../components/FeedPost.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -68,16 +69,9 @@ function specValue(key, value) {
 export function PostModal() {
   const navigate = useNavigate();
   const close = useCallback(() => navigate(-1), [navigate]);
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    document.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [close]);
+  // Shared with ui/Modal: Escape closes only the topmost dialog, and the scroll lock survives nesting.
+  useScrollLock();
+  useEscapeLayer(close);
   return (
     <div className="post-modal-bg" onClick={close}>
       <button className="post-modal-close" onClick={close} title="Đóng (Esc)">✕</button>
