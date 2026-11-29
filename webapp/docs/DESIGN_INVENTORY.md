@@ -457,7 +457,7 @@ Theo yêu cầu chủ dự án: **không bỏ tính năng nào**; dựng theo "k
 | Sửa bài từ thẻ bài (chủ bài) | `FeedPost.jsx` | Đưa vào menu ••• (giống menu "Bài đăng của tôi") |
 | Bình luận mở rộng ngay trong bảng tin | `FeedPost.jsx` | Thiết kế: bấm "Bình luận" mở chi tiết bài (modal) → đề xuất mở modal chi tiết, cuộn tới ô bình luận (Q6) |
 | Sửa/xoá bình luận, xem trả lời | `Comments.jsx` | Thêm "Sửa · Xoá" vào hàng meta "15 phút · Trả lời · Báo cáo" |
-| Gợi ý cho bạn (AI recommendations, chế độ đồ thị thử nghiệm) | `Feed.jsx#Recommendations`, `AiProductCard.jsx` | Thẻ `Card` + lưới `ProductCard` thu nhỏ, đặt trong cột bảng tin hoặc cột phải dưới "Hỏi AI"; checkbox "thử nghiệm" dùng `Checkbox` |
+| Gợi ý cho bạn (AI recommendations) | `PostCard.jsx` | Trộn vào bảng tin (mỗi 10 mục: 4 bài thường, 3 gợi ý theo nội dung, 3 của mô hình đồ thị); mỗi bài gợi ý có một dòng `sparkles` "Gợi ý cho bạn · {lý do}" phía trên đầu thẻ. Không còn thẻ riêng và checkbox thử nghiệm |
 | Gợi ý nhóm ở cột phải | `Feed.jsx#RightSidebar` | Thiết kế cột phải không có → dùng `UserRow`-kiểu cho nhóm (GroupAvatar) dưới "Người liên hệ" hoặc bỏ khỏi bảng tin vì đã có ở "Khám phá nhóm" (Q5) |
 | Trạng thái hoạt động "Hoạt động 5 phút trước" trên hồ sơ | `Profile.jsx#ProfilePresence` | Dòng meta 13 muted dưới tên |
 | Tab "Người theo dõi" / "Đang theo dõi" và "Bài viết (timeline)" trên hồ sơ | `Profile.jsx` | Thiết kế có Bài đăng · Đánh giá · Giới thiệu. Danh sách người theo dõi đã có ở trang Bạn bè (tab). Đề xuất giữ 2 tab cũ theo `Tabs` hoặc link số "312 người theo dõi" sang danh sách (Q5) |
@@ -622,6 +622,7 @@ Sinh từ mã nguồn (đường dẫn tính từ `frontend/src`).
 | `components/post/PostActions.css:11` | no hover state in the design; reuse existing surface colours (Q9). |
 | `components/post/PostActions.jsx:28` | the design has no "saved" state; the icon takes the primary colour. |
 | `components/post/PostCard.css:1` | the component sheet draws a bordered 16px card, the flow screens a plain 12px one (inventory 8). |
+| `components/post/PostCard.jsx:40` | the recommendation line is not in the design (inventory 6). |
 | `components/post/PostGallery.css:14` | hover (Q9) |
 | `components/post/PostOwnerMenu.jsx:22` | the menu of the design only hides; a hidden post needs the way back. |
 | `components/post/PostOwnerMenu.jsx:29` | sharing is not in this menu of the design; kept from the previous list (inventory 6). |
@@ -649,9 +650,8 @@ Sinh từ mã nguồn (đường dẫn tính từ `frontend/src`).
 | `pages/AiAssistant.jsx:457` | the design has no empty conversation. |
 | `pages/Auth.jsx:468` | resending is only drawn in the error state; it stays reachable here. |
 | `pages/Collections.css:10` | no narrow layout in the design (Q4). |
-| `pages/Feed.jsx:27` | recommendations are not in the design; a card with small product cards (inventory 6). |
-| `pages/Feed.jsx:71` | the search and "..." buttons of this heading have no function, so they are left out. |
-| `pages/Feed.jsx:78` | group suggestions are not in the design; kept at the bottom of the rail (Q5). |
+| `pages/Feed.jsx:33` | the search and "..." buttons of this heading have no function, so they are left out. |
+| `pages/Feed.jsx:40` | group suggestions are not in the design; kept at the bottom of the rail (Q5). |
 | `pages/Friends.jsx:49` | the "Tìm bạn" tab is not in the design; it holds the people search and the suggestions. |
 | `pages/Groups.jsx:257` | the group header of the design has no report entry; it sits in a "…" menu. |
 | `pages/Groups.jsx:398` | the owner and the creation date are not in the design; kept from the previous page. |

@@ -4,6 +4,13 @@
 /* No overflow clipping on the card itself: its menu must be able to leave it. */
 .ui-post-card > .ui-photo-grid { overflow: hidden; }
 
+/* Why a post was blended into the home feed. */
+.ui-post-card__recommendation {
+  display: flex; align-items: center; gap: var(--space-1-5); margin: 0; padding: var(--control-padding-x) var(--space-4) 0;
+  color: var(--color-text-muted); font-size: var(--font-size-meta);
+}
+.ui-post-card__recommendation .ui-icon { color: var(--color-ai); }
+
 .ui-post-card__head { display: flex; align-items: center; gap: var(--control-gap); padding: var(--control-padding-x) var(--space-4) 0; }
 .ui-post-card__menu {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
