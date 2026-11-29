@@ -48,6 +48,15 @@ public class PostQueryService {
      * công khai ∪ của mình.
      */
     public CursorResponse<PostDtos.PostSummary> feed(ViewerContext v, String cursor, Integer size) {
+        return feed(v, cursor, size, List.of());
+    }
+
+    /**
+     * Như trên, bỏ các bài trong excludePostIds (đã hiện ở trang trước dưới dạng gợi ý). Chỉ bỏ bài đăng;
+     * lượt chia sẻ của chúng vẫn hiện.
+     */
+    public CursorResponse<PostDtos.PostSummary> feed(ViewerContext v, String cursor, Integer size,
+                                                     List<Long> excludePostIds) {
         return metrics.timeFeed(!v.isGuest(), () -> {
             String postScope = v.isGuest() ? "" : """
                      AND (p.author_id IN (SELECT following_id FROM follows WHERE follower_id = :vId)
@@ -59,8 +68,13 @@ public class PostQueryService {
                           OR s.group_id = ANY(:vGroupIds)
                           OR s.visibility = 'PUBLIC'
                           OR s.user_id = :vId) """;
-            return mixedPage(v, ViewMode.NORMAL, " AND p.status = 'AVAILABLE' " + postScope, shareScope,
-                    new MapSqlParameterSource(), cursor, size);
+            MapSqlParameterSource p = new MapSqlParameterSource();
+            String postWhere = " AND p.status = 'AVAILABLE' " + postScope;
+            if (!excludePostIds.isEmpty()) {
+                postWhere += " AND p.id <> ALL(:feedExclude)";
+                p.addValue("feedExclude", SqlArrays.bigint(excludePostIds), SqlArrays.arrayType());
+            }
+            return mixedPage(v, ViewMode.NORMAL, postWhere, shareScope, p, cursor, size);
         });
     }
 
@@ -252,7 +266,7 @@ public class PostQueryService {
                     rs.getString("location"), PostStatus.valueOf(rs.getString("status")),
                     PostVisibility.valueOf(rs.getString("visibility")), UserSummary.map(rs, "u_"), group,
                     rs.getInt("comment_count"), rs.getInt("reaction_count"), rs.getBoolean("reacted"),
-                    rs.getBoolean("saved"), Jdbc.instant(rs, "created_at"), null));
+                    rs.getBoolean("saved"), Jdbc.instant(rs, "created_at"), null, null));
         });
         return ids.stream().map(byId::get).filter(Objects::nonNull).toList();
     }

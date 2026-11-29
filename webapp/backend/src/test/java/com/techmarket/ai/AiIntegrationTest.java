@@ -4,24 +4,37 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import com.techmarket.feed.service.FeedRecommendations;
 import com.techmarket.support.IntegrationTest;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.sql.Timestamp;
 import java.time.Duration;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.asyncDispatch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
@@ -40,6 +53,22 @@ class AiIntegrationTest extends IntegrationTest {
 
     private static volatile String results = "[]";
     private static volatile String chatResponse;
+    /** Answer to mode=graph; null: no graph mapping, so the content answer in content mode. */
+    private static volatile String graphResults;
+    private static final Answering CONTENT = new Answering();
+    private static final Answering GRAPH = new Answering();
+
+    @Autowired
+    private FeedRecommendations feedRecommendations;
+
+    @BeforeEach
+    void resetRecommendations() {
+        results = "[]";
+        graphResults = null;
+        CONTENT.reset();
+        GRAPH.reset();
+        forgetRecommendations();
+    }
 
     @DynamicPropertySource
     static void aiProperties(DynamicPropertyRegistry registry) {
@@ -249,6 +278,308 @@ class AiIntegrationTest extends IntegrationTest {
                         .andExpect(jsonPath("$.data.turns[0].answer").value("Completed answer")));
     }
 
+    @Test
+    void feedFlagsOnlyPostsTheViewerMaySeeAndHasNotActedOn() throws Exception {
+        TestUser viewer = createUser("feed-rec-viewer");
+        TestUser author = createUser("feed-rec-author");
+        TestUser filler = createUser("feed-rec-filler");
+        long visible = oldPost(createUser("feed-rec-visible"), Map.of());
+        long privateGroup = insertPrivateGroup(author);
+        long secret = oldPost(author, Map.of("groupId", privateGroup, "title", PRIVATE_TITLE));
+        long friendsOnly = oldPost(author, Map.of("visibility", "FRIENDS"));
+        long hidden = oldPost(author, Map.of());
+        long sold = oldPost(author, Map.of());
+        long deleted = oldPost(author, Map.of());
+        TestUser blockedAuthor = createUser("feed-rec-blocked");
+        long blocked = oldPost(blockedAuthor, Map.of());
+        long own = oldPost(viewer, Map.of());
+        long saved = oldPost(author, Map.of());
+        long reacted = oldPost(author, Map.of());
+        long stale = createPost(author);
+        age(stale, 31);
+        jdbc.update("INSERT INTO user_blocks (blocker_id, blocked_id) VALUES (?, ?)", viewer.id(), blockedAuthor.id());
+        jdbc.update("UPDATE posts SET status = 'HIDDEN' WHERE id = ?", hidden);
+        jdbc.update("UPDATE posts SET status = 'SOLD' WHERE id = ?", sold);
+        jdbc.update("UPDATE posts SET deleted_at = now() WHERE id = ?", deleted);
+        jdbc.update("INSERT INTO saved_posts (user_id, post_id) VALUES (?, ?)", viewer.id(), saved);
+        jdbc.update("INSERT INTO post_reactions (post_id, user_id) VALUES (?, ?)", reacted, viewer.id());
+        for (int i = 0; i < 4; i++) {
+            createPost(filler);
+        }
+        results = hits("similar", secret, friendsOnly, hidden, sold, deleted, blocked, own, saved, reacted, stale,
+                visible);
+
+        JsonNode page = feedPage(viewer, null, 5);
+
+        // N C G N C: the only usable recommendation takes the first content slot, regular posts fill the rest
+        assertThat(page.path("items")).hasSize(5);
+        assertThat(flagged(page)).containsExactly(Map.entry(visible, "SIMILAR"));
+        assertThat(page.at("/items/1/id").asLong()).isEqualTo(visible);
+        assertThat(page.at("/items/1/recommendation/reason").asText())
+                .isEqualTo("Nội dung gần với bài bạn đã xem, lưu hoặc hỏi người bán");
+        assertThat(page.at("/items/0/recommendation").isNull()).isTrue();
+    }
+
+    @Test
+    void feedPageHasFourRegularThreeContentAndThreeGraphPosts() throws Exception {
+        TestUser viewer = createUser("feed-mix-viewer");
+        TestUser seller = createUser("feed-mix-seller");
+        List<Long> content = new ArrayList<>();
+        List<Long> graph = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            content.add(oldPost(seller, Map.of()));
+            graph.add(oldPost(seller, Map.of()));
+        }
+        for (int i = 0; i < 4; i++) {
+            createPost(seller);
+        }
+        results = hits("category", content.toArray(Long[]::new));
+        graphResults = hits("graph", graph.toArray(Long[]::new));
+
+        JsonNode page = feedPage(viewer, null, 10);
+
+        List<String> bases = new ArrayList<>();
+        page.path("items").forEach(item -> bases.add(item.path("recommendation").path("basis").asText("-")));
+        assertThat(bases).containsExactly("-", "CATEGORY", "GRAPH", "-", "CATEGORY", "GRAPH", "-", "CATEGORY",
+                "GRAPH", "-");
+        assertThat(List.of(1, 4, 7).stream().map(i -> page.at("/items/" + i + "/id").asLong()).toList())
+                .isEqualTo(content.subList(0, 3));
+        assertThat(List.of(2, 5, 8).stream().map(i -> page.at("/items/" + i + "/id").asLong()).toList())
+                .isEqualTo(graph.subList(0, 3));
+    }
+
+    @Test
+    void pagingTheBlendedFeedShowsEveryPostExactlyOnce() throws Exception {
+        TestUser viewer = createUser("feed-all-viewer");
+        TestUser seller = createUser("feed-all-seller");
+        TestUser sharer = createUser("feed-all-sharer");
+        List<Long> content = new ArrayList<>();
+        List<Long> graph = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            content.add(oldPost(seller, Map.of()));
+            graph.add(oldPost(seller, Map.of()));
+        }
+        // recommendations that are also about to appear at their normal place, and one that is shared
+        content.add(createPost(seller));
+        graph.add(createPost(seller));
+        mvc.perform(authed(postJson("/api/v1/posts/" + content.getFirst() + "/shares", Map.of()), sharer))
+                .andExpect(status().isCreated());
+        for (int i = 0; i < 8; i++) {
+            createPost(seller);
+        }
+
+        for (int size : new int[]{5, 10}) {
+            results = "[]";
+            graphResults = null;
+            forgetRecommendations();
+            Walk plain = walk(viewer, size);
+            assertThat(plain.flagged()).isEmpty();
+
+            results = hits("search", content.toArray(Long[]::new));
+            graphResults = hits("graph", graph.toArray(Long[]::new));
+            forgetRecommendations();
+            Walk blended = walk(viewer, size);
+
+            assertThat(blended.posts()).doesNotHaveDuplicates().containsExactlyInAnyOrderElementsOf(plain.posts());
+            assertThat(blended.shares()).containsExactlyInAnyOrderElementsOf(plain.shares()).isNotEmpty();
+            assertThat(blended.flagged().keySet()).contains(content.getFirst(), graph.getFirst());
+        }
+    }
+
+    @Test
+    void feedIsUnchangedWithoutPersonalRecommendations() throws Exception {
+        TestUser viewer = createUser("feed-plain-viewer");
+        TestUser seller = createUser("feed-plain-seller");
+        long old = oldPost(seller, Map.of());
+        for (int i = 0; i < 3; i++) {
+            createPost(seller);
+        }
+        JsonNode plain = feedPage(viewer, null, 3);
+
+        // "newest" is no recommendation, and a "graph" request answered in content mode is ignored
+        results = hits("newest", old);
+        forgetRecommendations();
+        assertThat(feedPage(viewer, null, 3)).isEqualTo(plain);
+        // the same when the graph model has no history to go on
+        graphResults = hits("newest", old);
+        forgetRecommendations();
+        assertThat(feedPage(viewer, null, 3)).isEqualTo(plain);
+        assertThat(new String(Base64.getUrlDecoder().decode(plain.path("nextCursor").asText()),
+                StandardCharsets.UTF_8)).matches("\\d+_-?\\d+");
+    }
+
+    @Test
+    void feedAsksOnlyOnPageOneAndNeverForGuests() throws Exception {
+        TestUser viewer = createUser("feed-calls-viewer");
+        TestUser seller = createUser("feed-calls-seller");
+        long first = oldPost(seller, Map.of());
+        long second = oldPost(seller, Map.of());
+        for (int i = 0; i < 6; i++) {
+            createPost(seller);
+        }
+        results = hits("specs", first, second);
+
+        mvc.perform(get("/api/v1/feed")).andExpect(status().isOk());
+        assertThat(CONTENT.calls.get()).isZero();
+        assertThat(GRAPH.calls.get()).isZero();
+
+        JsonNode page = feedPage(viewer, null, 2);
+        assertThat(flagged(page)).containsExactly(Map.entry(first, "SPECS"));
+        assertThat(CONTENT.calls.get()).isEqualTo(1);
+        assertThat(GRAPH.calls.get()).isEqualTo(1);
+        // even with nothing cached, later pages take the queue from the cursor
+        forgetRecommendations();
+        JsonNode next = feedPage(viewer, page.path("nextCursor").asText(), 2);
+        assertThat(flagged(next)).containsExactly(Map.entry(second, "SPECS"));
+        assertThat(CONTENT.calls.get()).isEqualTo(1);
+        assertThat(GRAPH.calls.get()).isEqualTo(1);
+        // a guest holding a member's cursor gets the plain feed
+        JsonNode guest = body(mvc.perform(get("/api/v1/feed").param("cursor", page.path("nextCursor").asText()))
+                .andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(flagged(guest)).isEmpty();
+    }
+
+    @Test
+    void feedDoesNotWaitForAFailingServiceAndLeavesItAloneForAWhile() throws Exception {
+        TestUser seller = createUser("feed-down-seller");
+        long old = oldPost(seller, Map.of());
+        for (int i = 0; i < 3; i++) {
+            createPost(seller);
+        }
+        results = hits("similar", old);
+        feedPage(createUser("feed-down-warmup"), null, 3);
+
+        for (boolean slow : new boolean[]{true, false}) {
+            forgetRecommendations();
+            CONTENT.reset();
+            GRAPH.reset();
+            CONTENT.delay = slow ? Duration.ofSeconds(2) : Duration.ZERO;
+            CONTENT.status = slow ? 200 : 503;
+            TestUser first = createUser("feed-down-first");
+            TestUser second = createUser("feed-down-second");
+
+            long started = System.nanoTime();
+            assertThat(flagged(feedPage(first, null, 3))).isEmpty();
+            assertThat(Duration.ofNanos(System.nanoTime() - started)).isLessThan(Duration.ofMillis(1800));
+            assertThat(flagged(feedPage(second, null, 3))).isEmpty();
+            assertThat(CONTENT.calls.get()).isEqualTo(1);
+            assertThat(GRAPH.calls.get()).isZero();
+
+            CONTENT.reset();
+            clock.advance(Duration.ofSeconds(31));
+            // the access token stays valid for 15 minutes, so the same users can ask again
+            assertThat(flagged(feedPage(second, null, 3))).containsKey(old);
+        }
+    }
+
+    @Test
+    void feedKeepsContentRecommendationsWhenTheGraphCallFails() throws Exception {
+        TestUser seller = createUser("feed-graph-seller");
+        long old = oldPost(seller, Map.of());
+        for (int i = 0; i < 3; i++) {
+            createPost(seller);
+        }
+        results = hits("similar", old);
+        graphResults = "[]";
+        feedPage(createUser("feed-graph-warmup"), null, 3);
+
+        for (boolean slow : new boolean[]{true, false}) {
+            forgetRecommendations();
+            CONTENT.reset();
+            GRAPH.reset();
+            GRAPH.delay = slow ? Duration.ofSeconds(2) : Duration.ZERO;
+            GRAPH.status = slow ? 200 : 503;
+
+            long started = System.nanoTime();
+            assertThat(flagged(feedPage(createUser("feed-graph-first"), null, 3))).containsKey(old);
+            assertThat(Duration.ofNanos(System.nanoTime() - started)).isLessThan(Duration.ofMillis(1800));
+            assertThat(flagged(feedPage(createUser("feed-graph-second"), null, 3))).containsKey(old);
+            assertThat(CONTENT.calls.get()).isEqualTo(2);
+            assertThat(GRAPH.calls.get()).isEqualTo(1);
+        }
+    }
+
+    /** A post from ten days ago: recent enough to recommend, old enough not to be on the first page. */
+    private long oldPost(TestUser author, Map<String, Object> overrides) throws Exception {
+        long id = createPost(author, overrides);
+        age(id, 10);
+        return id;
+    }
+
+    private void age(long postId, int days) {
+        jdbc.update("UPDATE posts SET created_at = ? WHERE id = ?",
+                Timestamp.from(clock.instant().truncatedTo(ChronoUnit.MILLIS).minus(Duration.ofDays(days))), postId);
+    }
+
+    private void forgetRecommendations() {
+        ReflectionTestUtils.invokeMethod(feedRecommendations, "reset");
+    }
+
+    private JsonNode feedPage(TestUser viewer, String cursor, int size) throws Exception {
+        var request = getAs("/api/v1/feed", viewer).param("size", String.valueOf(size));
+        if (cursor != null) {
+            request.param("cursor", cursor);
+        }
+        return body(mvc.perform(request).andExpect(status().isOk()).andReturn()).path("data");
+    }
+
+    private Walk walk(TestUser viewer, int size) throws Exception {
+        Walk walk = new Walk(new ArrayList<>(), new ArrayList<>(), new HashMap<>());
+        String cursor = null;
+        for (int page = 0; page < 1000; page++) {
+            JsonNode data = feedPage(viewer, cursor, size);
+            assertThat(data.path("items").size()).isLessThanOrEqualTo(size);
+            for (JsonNode item : data.path("items")) {
+                if (item.path("share").isNull()) {
+                    walk.posts().add(item.path("id").asLong());
+                } else {
+                    walk.shares().add(item.at("/share/id").asLong());
+                }
+            }
+            walk.flagged().putAll(flagged(data));
+            if (data.path("nextCursor").isNull()) {
+                return walk;
+            }
+            cursor = data.path("nextCursor").asText();
+        }
+        throw new AssertionError("The feed never ends");
+    }
+
+    private static Map<Long, String> flagged(JsonNode page) {
+        Map<Long, String> flagged = new HashMap<>();
+        page.path("items").forEach(item -> {
+            if (!item.path("recommendation").isNull()) {
+                flagged.put(item.path("id").asLong(), item.at("/recommendation/basis").asText());
+            }
+        });
+        return flagged;
+    }
+
+    private static String hits(String basis, Long... ids) throws IOException {
+        return STUB_JSON.writeValueAsString(Stream.of(ids)
+                .map(id -> Map.of("postId", id, "basis", basis)).toList());
+    }
+
+    private record Walk(List<Long> posts, List<Long> shares, Map<Long, String> flagged) {
+    }
+
+    /** How the stub answers one recommendation mode, and how often it was asked by the feed. */
+    private static final class Answering {
+        private final AtomicInteger calls = new AtomicInteger();
+        private volatile Duration delay;
+        private volatile int status;
+
+        private Answering() {
+            reset();
+        }
+
+        private void reset() {
+            calls.set(0);
+            delay = Duration.ZERO;
+            status = 200;
+        }
+    }
+
     private long insertPrivateGroup(TestUser owner) {
         Long group = jdbc.queryForObject("""
                 INSERT INTO groups (name, privacy, auto_approve, owner_id, status)
@@ -288,6 +619,8 @@ class AiIntegrationTest extends IntegrationTest {
         try {
             HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
             server.createContext("/v1/", AiIntegrationTest::handle);
+            // a delayed answer must not hold back the other requests
+            server.setExecutor(Executors.newCachedThreadPool());
             server.start();
             return server;
         } catch (IOException ex) {
@@ -304,8 +637,9 @@ class AiIntegrationTest extends IntegrationTest {
             String path = exchange.getRequestURI().getPath();
             CALLS.add(new Call(exchange.getRequestMethod(), path, STUB_JSON.readTree(exchange.getRequestBody())));
             switch (path) {
-                case "/v1/search", "/v1/recommendations" -> respond(exchange, MediaType.APPLICATION_JSON_VALUE,
+                case "/v1/search" -> respond(exchange, MediaType.APPLICATION_JSON_VALUE,
                         "{\"constraints\":[],\"results\":" + results + "}");
+                case "/v1/recommendations" -> recommend(exchange);
                 case "/v1/price-estimate" -> respond(exchange, MediaType.APPLICATION_JSON_VALUE,
                         "{\"available\":true,\"price\":12500000}");
                 case "/v1/chat" -> {
@@ -319,6 +653,27 @@ class AiIntegrationTest extends IntegrationTest {
                 default -> exchange.sendResponseHeaders(204, -1);
             }
         }
+    }
+
+    private static void recommend(HttpExchange exchange) throws IOException {
+        boolean graph = exchange.getRequestURI().getQuery().contains("mode=graph");
+        Answering answering = graph ? GRAPH : CONTENT;
+        answering.calls.incrementAndGet();
+        Duration delay = answering.delay;
+        int status = answering.status;
+        try {
+            Thread.sleep(delay);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        }
+        if (status != 200) {
+            exchange.sendResponseHeaders(status, -1);
+            return;
+        }
+        String ownResults = graph ? graphResults : null;
+        respond(exchange, MediaType.APPLICATION_JSON_VALUE, ownResults == null
+                ? "{\"mode\":\"content\",\"results\":" + results + "}"
+                : "{\"mode\":\"graph\",\"results\":" + ownResults + "}");
     }
 
     private static void respond(HttpExchange exchange, String contentType, String body) throws IOException {

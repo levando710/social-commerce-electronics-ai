@@ -40,13 +40,25 @@ public final class PostDtos {
                               String location, PostStatus status, PostVisibility visibility, UserSummary author,
                               GroupRef group, int commentCount,
                               int reactionCount, @JsonProperty("isReacted") boolean isReacted,
-                              @JsonProperty("isSaved") boolean isSaved, Instant createdAt, ShareInfo share) {
+                              @JsonProperty("isSaved") boolean isSaved, Instant createdAt, ShareInfo share,
+                              Recommendation recommendation) {
 
         /** Cùng bài nhưng hiển thị như một lượt chia sẻ (share != null). */
         public PostSummary withShare(ShareInfo s) {
             return new PostSummary(id, title, price, condition, thumbnailUrl, images, imageCount, location, status,
-                    visibility, author, group, commentCount, reactionCount, isReacted, isSaved, createdAt, s);
+                    visibility, author, group, commentCount, reactionCount, isReacted, isSaved, createdAt, s,
+                    recommendation);
         }
+
+        /** Cùng bài nhưng được chèn vào bảng tin như một gợi ý. */
+        public PostSummary withRecommendation(Recommendation r) {
+            return new PostSummary(id, title, price, condition, thumbnailUrl, images, imageCount, location, status,
+                    visibility, author, group, commentCount, reactionCount, isReacted, isSaved, createdAt, share, r);
+        }
+    }
+
+    /** Lý do một bài được gợi ý trong bảng tin; basis: SIMILAR, CATEGORY, SEARCH, SPECS hoặc GRAPH. */
+    public record Recommendation(String basis, String reason) {
     }
 
     /** Một lượt chia sẻ bài: người chia sẻ, lời bình, nơi chia sẻ (trang cá nhân hoặc nhóm). */

@@ -50,6 +50,8 @@ app:
     token: ${AI_SERVICE_TOKEN:}
     connect-timeout: ${AI_CONNECT_TIMEOUT:2s}
     read-timeout: ${AI_READ_TIMEOUT:20s}
+    feed-connect-timeout: ${AI_FEED_CONNECT_TIMEOUT:300ms}
+    feed-read-timeout: ${AI_FEED_READ_TIMEOUT:800ms}
   upload:
     max-file-size: 5MB
     allowed-types: [image/jpeg, image/png, image/webp]
