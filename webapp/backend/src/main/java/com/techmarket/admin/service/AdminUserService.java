@@ -1,5 +1,6 @@
 package com.techmarket.admin.service;
 
+import com.techmarket.common.db.LikeSql;
 import com.techmarket.admin.dto.AdminDtos;
 import com.techmarket.auth.entity.RevokeReason;
 import com.techmarket.auth.service.TokenService;
@@ -61,8 +62,9 @@ public class AdminUserService {
         StringBuilder where = new StringBuilder(" WHERE u.deleted_at IS NULL");
         MapSqlParameterSource p = new MapSqlParameterSource("limit", page.size()).addValue("offset", page.offset());
         if (q != null && !q.isBlank()) {
-            where.append(" AND (u.email ILIKE :q OR unaccent_immutable(u.full_name) ILIKE unaccent_immutable(:q))");
-            p.addValue("q", "%" + SlugUtil.likeEscape(q.trim()) + "%");
+            where.append(" AND (u.email ILIKE :email OR unaccent_immutable(u.full_name) ILIKE")
+                    .append(LikeSql.unaccentContains(":q")).append(')');
+            p.addValue("email", "%" + SlugUtil.likeEscape(q.trim()) + "%").addValue("q", q.trim());
         }
         if (status != null) {
             where.append(" AND u.status = :status");

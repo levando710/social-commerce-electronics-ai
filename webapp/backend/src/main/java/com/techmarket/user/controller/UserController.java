@@ -127,7 +127,7 @@ public class UserController {
     }
 
     @Operation(summary = "Gợi ý theo dõi", description = "Cần đăng nhập. size mặc định 10, tối đa 50. Xếp theo "
-            + "bạn chung, nhóm chung, cùng khu vực rồi số người theo dõi")
+            + "bạn chung, nhóm chung, cùng khu vực rồi số người theo dõi; 429 TOO_MANY_REQUESTS")
     @GetMapping("/suggestions")
     public ApiResponse<List<SocialDtos.Person>> suggestions(@CurrentUser AuthUser user,
                                                             @RequestParam(required = false) Integer size) {

@@ -34,6 +34,7 @@ app:
       upload-file: 100/1h
       follow-block: 60/1h
       user-search: 60/1m
+      user-suggestions: 120/1m
       rating-write: 20/1h
       group-create: 5/1d
       group-join: 30/1h

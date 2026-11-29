@@ -36,6 +36,9 @@ public class PeopleDiscoveryService {
     /** Số người cùng khu vực tối đa đưa vào xếp hạng (mới đăng ký trước). */
     private static final int NEARBY_POOL = 500;
 
+    /** Số người tối đa lấy từ nhóm "có bạn chung" và nhóm "có nhóm chung" đưa vào xếp hạng. */
+    private static final int NETWORK_POOL = 300;
+
     /** Tài khoản được phép hiển thị (alias u). */
     private static final String VISIBLE =
             " u.status = 'ACTIVE' AND u.deleted_at IS NULL AND u.id <> :me AND u.id <> ALL(:blocked) ";
@@ -56,11 +59,14 @@ public class PeopleDiscoveryService {
               SELECT nullif(lower(unaccent_immutable(btrim(location))), '') AS area FROM users WHERE id = :me)
             """;
 
+    private static final String SAME_AREA =
+            " coalesce(lower(unaccent_immutable(btrim(u.location))) = viewer.area, FALSE) ";
+
     private static final String CARD_COLUMNS =
             " u.id, u.full_name, u.avatar_url, u.rating_avg, u.location, "
                     + " EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = u.id AND f.following_id = :me)"
                     + " AS is_followed_by, "
-                    + " coalesce(lower(unaccent_immutable(btrim(u.location))) = viewer.area, FALSE) AS same_area ";
+                    + SAME_AREA + "AS same_area ";
 
     private static final RowMapper<SocialDtos.Person> PERSON = (rs, i) -> new SocialDtos.Person(
             rs.getLong("id"), rs.getString("full_name"), rs.getString("avatar_url"), rs.getBigDecimal("rating_avg"),
@@ -69,22 +75,27 @@ public class PeopleDiscoveryService {
 
     private final NamedParameterJdbcTemplate jdbc;
     private final BlockService blockService;
+    private final PopularUsers popularUsers;
 
-    /** Tên chứa chuỗi tìm (không phân biệt dấu, hoa thường); tên bắt đầu bằng chuỗi tìm đứng trước. */
+    /**
+     * Tên chứa chuỗi tìm (không phân biệt dấu, hoa thường). Tên có một từ bắt đầu bằng chuỗi tìm đứng trước,
+     * trong mỗi nhóm xếp theo tên đã bỏ dấu.
+     */
     @RateLimited(action = "user-search", user = "me")
     @Transactional(readOnly = true)
     public PageResponse<SocialDtos.Person> search(long me, String q, PageQuery page) {
-        String term = SlugUtil.likeEscape(normalize(q));
+        // term đã bỏ dấu rồi mới escape, nên trong SQL không bỏ dấu mẫu thêm lần nữa
+        String term = SlugUtil.likeEscape(foldedTerm(q));
         MapSqlParameterSource p = viewerParams(me)
-                .addValue("contains", "%" + term + "%").addValue("prefix", term + "%")
+                .addValue("contains", "%" + term + "%").addValue("wordStart", "% " + term + "%")
                 .addValue("limit", page.size()).addValue("offset", page.offset());
         String from = " FROM users u WHERE" + VISIBLE
-                + "AND unaccent_immutable(u.full_name) ILIKE unaccent_immutable(:contains) ";
+                + "AND unaccent_immutable(u.full_name) ILIKE :contains ";
         // Ngữ cảnh (bạn chung, nhóm chung…) chỉ tính cho các dòng của trang hiện tại, trong cùng một câu lệnh.
         String sql = VIEWER_CTES
-                + ", hits AS (SELECT u.id, CASE WHEN unaccent_immutable(u.full_name) ILIKE unaccent_immutable(:prefix)"
-                + " THEN 0 ELSE 1 END AS rank" + from
-                + " ORDER BY rank, u.full_name, u.id LIMIT :limit OFFSET :offset) "
+                + ", hits AS (SELECT u.id, CASE WHEN ' ' || unaccent_immutable(u.full_name) ILIKE :wordStart"
+                + " THEN 0 ELSE 1 END AS rank, lower(unaccent_immutable(u.full_name)) AS sort_name" + from
+                + " ORDER BY rank, sort_name, u.id LIMIT :limit OFFSET :offset) "
                 + "SELECT" + CARD_COLUMNS + """
                 ,
                   EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = :me AND f.following_id = u.id) AS is_following,
@@ -97,7 +108,7 @@ public class PeopleDiscoveryService {
                      JOIN group_members theirs ON theirs.group_id = mine.group_id AND theirs.user_id = u.id
                      WHERE mine.user_id = :me) AS shared_groups
                 FROM hits h JOIN users u ON u.id = h.id CROSS JOIN viewer
-                ORDER BY h.rank, u.full_name, u.id""";
+                ORDER BY h.rank, h.sort_name, u.id""";
         List<SocialDtos.Person> items = jdbc.query(sql, p, PERSON);
         Long total = jdbc.queryForObject("SELECT count(*)" + from, p, Long.class);
         return PageResponse.of(items, page, total == null ? 0 : total);
@@ -106,11 +117,19 @@ public class PeopleDiscoveryService {
     /**
      * Người chưa theo dõi, xếp theo: số bạn chung, số nhóm chung, cùng khu vực, số người theo dõi, mới đăng ký.
      * Ứng viên gồm người có một trong ba tín hiệu đầu, cộng thêm người được theo dõi nhiều và người mới đăng ký để
-     * tài khoản mới vẫn có gợi ý. Một câu lệnh duy nhất.
+     * tài khoản mới vẫn có gợi ý.
+     *
+     * <p>Mỗi nhóm ứng viên đều có trần, áp sau khi đã loại trừ; số bạn chung / nhóm chung vẫn đếm đủ. Người được
+     * theo dõi nhiều và số người theo dõi của họ lấy từ {@link PopularUsers} (chậm tối đa 1 phút).
      */
+    @RateLimited(action = "user-suggestions", user = "me")
     @Transactional(readOnly = true)
     public List<SocialDtos.Person> suggestions(long me, int limit) {
-        MapSqlParameterSource p = viewerParams(me).addValue("limit", limit).addValue("nearby", NEARBY_POOL);
+        PopularUsers.Snapshot popular = popularUsers.get();
+        MapSqlParameterSource p = viewerParams(me).addValue("limit", limit).addValue("nearby", NEARBY_POOL)
+                .addValue("network", NETWORK_POOL)
+                .addValue("popularIds", SqlArrays.bigint(popular.ids()), SqlArrays.arrayType())
+                .addValue("popularFollowers", SqlArrays.bigint(popular.followers()), SqlArrays.arrayType());
         String sql = VIEWER_CTES + """
                 , mutual AS (
                   SELECT a.following_id AS id, count(*) AS n FROM my_friends mf
@@ -123,15 +142,22 @@ public class PeopleDiscoveryService {
                   JOIN group_members theirs ON theirs.group_id = mine.group_id
                   WHERE mine.user_id = :me
                   GROUP BY theirs.user_id),
+                popular AS (
+                  SELECT t.id, t.n
+                  FROM unnest(CAST(:popularIds AS bigint[]), CAST(:popularFollowers AS bigint[])) AS t(id, n)),
                 """
                 + "candidates AS ("
-                + " SELECT id FROM mutual"
-                + " UNION SELECT id FROM shared"
+                + " (SELECT u.id FROM mutual m JOIN users u ON u.id = m.id CROSS JOIN viewer"
+                + "   LEFT JOIN shared s ON s.id = m.id WHERE" + SUGGESTIBLE
+                + "   ORDER BY m.n DESC, coalesce(s.n, 0) DESC," + SAME_AREA + "DESC, u.id DESC LIMIT :network)"
+                // người có bạn chung luôn xếp trên, nên nhóm này chỉ cần xếp theo số nhóm chung
+                + " UNION (SELECT u.id FROM shared s JOIN users u ON u.id = s.id CROSS JOIN viewer WHERE" + SUGGESTIBLE
+                + "   ORDER BY s.n DESC," + SAME_AREA + "DESC, u.id DESC LIMIT :network)"
                 + " UNION (SELECT u.id FROM users u CROSS JOIN viewer WHERE u.location IS NOT NULL"
                 + "   AND lower(unaccent_immutable(btrim(u.location))) = viewer.area AND" + SUGGESTIBLE
                 + "   ORDER BY u.id DESC LIMIT :nearby)"
-                + " UNION (SELECT u.id FROM follows f JOIN users u ON u.id = f.following_id WHERE" + SUGGESTIBLE
-                + "   GROUP BY u.id ORDER BY count(*) DESC, u.id DESC LIMIT :limit)"
+                + " UNION (SELECT u.id FROM popular pop JOIN users u ON u.id = pop.id WHERE" + SUGGESTIBLE
+                + "   ORDER BY pop.n DESC, u.id DESC LIMIT :limit)"
                 + " UNION (SELECT u.id FROM users u WHERE" + SUGGESTIBLE + "ORDER BY u.id DESC LIMIT :limit)) "
                 + "SELECT" + CARD_COLUMNS + """
                 ,
@@ -141,10 +167,13 @@ public class PeopleDiscoveryService {
                 FROM candidates c JOIN users u ON u.id = c.id CROSS JOIN viewer
                 LEFT JOIN mutual m ON m.id = u.id
                 LEFT JOIN shared s ON s.id = u.id
+                LEFT JOIN popular pop ON pop.id = u.id
                 """
                 + "WHERE" + SUGGESTIBLE
+                // chỉ người ngoài danh sách phổ biến (ít người theo dõi) mới phải đếm tại chỗ
                 + "ORDER BY mutual_friends DESC, shared_groups DESC, same_area DESC,"
-                + " (SELECT count(*) FROM follows f WHERE f.following_id = u.id) DESC, u.id DESC LIMIT :limit";
+                + " coalesce(pop.n, (SELECT count(*) FROM follows f WHERE f.following_id = u.id)) DESC,"
+                + " u.id DESC LIMIT :limit";
         return jdbc.query(sql, p, PERSON);
     }
 
@@ -153,15 +182,30 @@ public class PeopleDiscoveryService {
                 .addValue("blocked", SqlArrays.bigint(blockService.blockedIdsOf(me)), SqlArrays.arrayType());
     }
 
-    /** Chuẩn hóa NFC, gộp khoảng trắng / ký tự điều khiển; độ dài ngoài khoảng cho phép: 400. */
-    private static String normalize(String q) {
-        String s = q == null ? "" : Normalizer.normalize(q, Normalizer.Form.NFC)
-                .replaceAll("[\\s\\p{Cntrl}]+", " ").strip();
+    /**
+     * Chuẩn hóa NFC, gộp khoảng trắng / ký tự điều khiển rồi bỏ dấu bằng đúng hàm dùng cho cột tên. Độ dài tối thiểu
+     * tính cả trên chuỗi đã bỏ dấu (dấu rời bỏ đi là rỗng); độ dài ngoài khoảng cho phép: 400.
+     */
+    private String foldedTerm(String q) {
+        String s = collapseSpaces(q == null ? "" : Normalizer.normalize(q, Normalizer.Form.NFC));
         int length = s.codePointCount(0, s.length());
         if (length < MIN_QUERY_LENGTH || length > MAX_QUERY_LENGTH) {
-            throw BusinessException.validation("q",
-                    "Từ khóa tìm kiếm phải từ " + MIN_QUERY_LENGTH + " đến " + MAX_QUERY_LENGTH + " ký tự");
+            throw invalidLength();
         }
-        return s;
+        String folded = collapseSpaces(jdbc.queryForObject("SELECT unaccent_immutable(:q)",
+                new MapSqlParameterSource("q", s), String.class));
+        if (folded.codePointCount(0, folded.length()) < MIN_QUERY_LENGTH) {
+            throw invalidLength();
+        }
+        return folded;
+    }
+
+    private static String collapseSpaces(String s) {
+        return s.replaceAll("(?U)[\\s\\p{Cntrl}]+", " ").strip();
+    }
+
+    private static BusinessException invalidLength() {
+        return BusinessException.validation("q",
+                "Từ khóa tìm kiếm phải từ " + MIN_QUERY_LENGTH + " đến " + MAX_QUERY_LENGTH + " ký tự");
     }
 }
