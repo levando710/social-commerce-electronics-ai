@@ -1,5 +1,6 @@
 package com.techmarket.post.service;
 
+import com.techmarket.common.db.LikeSql;
 import com.techmarket.common.api.CursorResponse;
 import com.techmarket.common.api.PageQuery;
 import com.techmarket.common.api.PageResponse;
@@ -9,7 +10,6 @@ import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.metrics.AppMetrics;
 import com.techmarket.common.util.CursorCodec;
-import com.techmarket.common.util.SlugUtil;
 import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.entity.PostCondition;
 import com.techmarket.post.entity.PostStatus;
@@ -148,8 +148,8 @@ public class PostQueryService {
             p.addValue("conditions", s.conditions().stream().map(PostCondition::name).toList());
         }
         if (s.location() != null && !s.location().isBlank()) {
-            where.append(" AND unaccent_immutable(p.location) ILIKE unaccent_immutable(:loc)");
-            p.addValue("loc", "%" + SlugUtil.likeEscape(s.location().trim()) + "%");
+            where.append(" AND unaccent_immutable(p.location) ILIKE").append(LikeSql.unaccentContains(":loc"));
+            p.addValue("loc", s.location().trim());
         }
         String finalOrder = orderBy;
         return metrics.timeSearch(!q.isEmpty(),

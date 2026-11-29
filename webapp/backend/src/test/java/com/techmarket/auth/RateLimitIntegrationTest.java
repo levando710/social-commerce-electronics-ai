@@ -56,6 +56,19 @@ class RateLimitIntegrationTest extends IntegrationTest {
     }
 
     @Test
+    void suggestions_limitedTo120PerMinutePerUser() throws Exception {
+        TestUser a = createUser("rlsuggest");
+        rateLimitService.reset();
+        mvc.perform(getAs("/api/v1/users/suggestions?size=1", a)).andExpect(status().isOk());
+        // dùng nốt 119 lượt còn lại trực tiếp: gọi HTTP 119 lần thì bucket đã kịp hồi (1 lượt mỗi 0,5 giây)
+        rateLimitService.checkUser("user-suggestions", a.id(), 119);
+        mvc.perform(getAs("/api/v1/users/suggestions?size=1", a))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.error.code").value("TOO_MANY_REQUESTS"))
+                .andExpect(header().exists(HttpHeaders.RETRY_AFTER));
+    }
+
+    @Test
     void perUserLimit_rejectsAfterQuota_andIsIsolatedPerUser() {
         for (int i = 0; i < 20; i++) {
             rateLimitService.checkUser("post-create", 1L, 1);

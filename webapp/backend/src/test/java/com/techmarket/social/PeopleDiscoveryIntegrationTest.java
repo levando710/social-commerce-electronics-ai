@@ -1,12 +1,17 @@
 package com.techmarket.social;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.techmarket.social.service.PopularUsers;
 import com.techmarket.support.IntegrationTest;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -21,6 +26,9 @@ class PeopleDiscoveryIntegrationTest extends IntegrationTest {
 
     private static final String SEARCH = "/api/v1/users/search";
     private static final String SUGGESTIONS = "/api/v1/users/suggestions";
+
+    @Autowired
+    private PopularUsers popularUsers;
 
     private TestUser named(String fullName) throws Exception {
         TestUser u = createUser("ppl");
@@ -65,6 +73,11 @@ class PeopleDiscoveryIntegrationTest extends IntegrationTest {
                 .get("data");
     }
 
+    private JsonNode suggestions(TestUser viewer, int size) throws Exception {
+        return body(mvc.perform(getAs(SUGGESTIONS + "?size=" + size, viewer)).andExpect(status().isOk()).andReturn())
+                .get("data");
+    }
+
     private static List<Long> ids(JsonNode items) {
         List<Long> ids = new ArrayList<>();
         items.forEach(n -> ids.add(n.get("id").asLong()));
@@ -104,12 +117,93 @@ class PeopleDiscoveryIntegrationTest extends IntegrationTest {
         assertThat(searchIds(viewer, "  nguyen    van   duc " + mark)).containsExactly(prefix.id());
         assertThat(searchIds(viewer, mark)).containsExactlyInAnyOrder(prefix.id(), middle.id());
         assertThat(searchIds(viewer, "nguyen van")).contains(prefix.id(), middle.id());
+    }
 
-        // tên bắt đầu bằng chuỗi tìm đứng trước tên chỉ chứa chuỗi tìm
+    @Test
+    void search_boostsWordStartsThenOrdersByUnaccentedName() throws Exception {
+        TestUser viewer = createUser("seeker");
         String head = token();
-        TestUser contains = named("An " + head);
-        TestUser starts = named(head + " Bình");
-        assertThat(searchIds(viewer, head)).containsExactly(starts.id(), contains.id());
+        TestUser inside = named("Aa x" + head);
+        TestUser zung = named(head + " Zung");
+        TestUser dung = named("Đặng " + head);
+        TestUser an = named("an " + head);
+        TestUser em = named("Êm " + head);
+
+        // từ bất kỳ bắt đầu bằng chuỗi tìm đứng trước tên chỉ chứa nó; Đ, Ê, chữ thường xếp như không dấu
+        assertThat(searchIds(viewer, head))
+                .containsExactly(an.id(), dung.id(), em.id(), zung.id(), inside.id());
+    }
+
+    @Test
+    void search_fullWidthWildcardsAreLiteral() throws Exception {
+        TestUser viewer = createUser("seeker");
+        String mark = token();
+        TestUser plain = named(mark + " 1000 axb");
+        TestUser percent = named(mark + " 100%% pin");
+        TestUser underscore = named(mark + " a__b");
+        TestUser backslash = named(mark + " c\\\\d");
+
+        // ％ ＿ ＼ được unaccent đổi thành % _ \ : phải coi là ký tự thường, không phải ký tự đại diện
+        assertThat(searchIds(viewer, "％％")).contains(percent.id()).doesNotContain(plain.id(), underscore.id());
+        assertThat(searchIds(viewer, "＿＿")).contains(underscore.id()).doesNotContain(plain.id(), percent.id());
+        assertThat(searchIds(viewer, "＼＼")).contains(backslash.id()).doesNotContain(plain.id(), percent.id());
+        assertThat(searchIds(viewer, mark + " ％")).isEmpty();
+        assertThat(searchIds(viewer, mark + "＼")).isEmpty();
+        // bỏ dấu xong còn dưới 2 ký tự (dấu rời, khoảng trắng đặc biệt) thì không được tìm
+        String marks = Character.toString(0x301).repeat(2);
+        String[] empties = {marks, "a" + marks, Character.toString(0xA0).repeat(2), Character.toString(0x3000).repeat(2)};
+        for (String q : empties) {
+            mvc.perform(getAs(SEARCH, viewer).param("q", q)).andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.error.code").value("VALIDATION_ERROR"));
+        }
+    }
+
+    /** Mỗi mẫu chỉ khớp "head tail" nếu ký tự toàn chiều rộng bị coi là ký tự đại diện / ký tự escape. */
+    private static List<String> disguised(String head, String tail) {
+        return List.of(head + "％" + tail, head + "＿" + tail, head + " ＼" + tail);
+    }
+
+    private void expectMatches(MockHttpServletRequestBuilder request, String path, int count) throws Exception {
+        mvc.perform(request).andExpect(status().isOk()).andExpect(jsonPath(path).value(count));
+    }
+
+    @Test
+    void otherNameFilters_treatFullWidthWildcardsAsLiteral() throws Exception {
+        TestUser viewer = createUser("filterer");
+        String mark = token();
+        TestUser friend = named("Bạn " + mark);
+        befriend(viewer, friend);
+        long g = group(viewer, "PUBLIC", friend);
+        jdbc.update("UPDATE groups SET name = ? WHERE id = ?", "Nhóm " + mark, g);
+        createPost(friend, Map.of("title", "Máy " + mark));
+        TestUser admin = loginAdmin();
+        String total = "$.data.totalItems";
+
+        for (String q : disguised("ban", mark)) {
+            expectMatches(getAs("/api/v1/users/me/friends", viewer).param("q", q), total, 0);
+            expectMatches(getAs("/api/v1/groups/" + g + "/members", viewer).param("q", q), total, 0);
+            expectMatches(getAs("/api/v1/admin/users", admin).param("q", q), total, 0);
+        }
+        for (String q : disguised("nhom", mark)) {
+            expectMatches(getAs("/api/v1/groups", viewer).param("q", q), total, 0);
+        }
+        for (String q : disguised("ha", "noi")) {
+            expectMatches(get("/api/v1/posts/search").param("q", mark).param("location", q), total, 0);
+        }
+        for (String q : disguised("iphone", "13")) {
+            expectMatches(get("/api/v1/models").param("q", q), "$.data.length()", 0);
+            expectMatches(getAs("/api/v1/admin/models", admin).param("q", q), total, 0);
+        }
+        // lọc bình thường vẫn chạy, không phân biệt dấu
+        expectMatches(getAs("/api/v1/users/me/friends", viewer).param("q", "ban " + mark), total, 1);
+        expectMatches(getAs("/api/v1/groups/" + g + "/members", viewer).param("q", mark), total, 1);
+        expectMatches(getAs("/api/v1/admin/users", admin).param("q", "ban " + mark), total, 1);
+        expectMatches(getAs("/api/v1/admin/users", admin).param("q", friend.email()), total, 1);
+        expectMatches(getAs("/api/v1/groups", viewer).param("q", "nhom " + mark), total, 1);
+        expectMatches(get("/api/v1/posts/search").param("q", mark).param("location", "ha noi"), total, 1);
+        mvc.perform(get("/api/v1/models").param("q", "iphone 13")).andExpect(jsonPath("$.data[0]").exists());
+        mvc.perform(getAs("/api/v1/admin/models", admin).param("q", "iphone 13"))
+                .andExpect(jsonPath("$.data.items[0]").exists());
     }
 
     @Test
@@ -279,6 +373,33 @@ class PeopleDiscoveryIntegrationTest extends IntegrationTest {
         }
         // thành viên của cùng nhóm riêng tư thì thấy
         assertThat(item(suggestions(owner), member).get("sharedGroupCount").asInt()).isEqualTo(1);
+    }
+
+    @Test
+    void suggestions_popularListIsCachedButExclusionsAreLive() throws Exception {
+        TestUser star = createUser("star");
+        List<TestUser> fans = new ArrayList<>();
+        for (int i = 0; i < 40; i++) {
+            fans.add(createUser("starfan"));
+        }
+        // người xem đăng ký sau cùng: star không nằm trong nhóm "mới đăng ký", chỉ lọt vào nhờ được theo dõi nhiều
+        TestUser viewer = createUser("late");
+        popularUsers.evict();
+        suggestions(viewer, 1);
+        fans.forEach(f -> jdbc.update("INSERT INTO follows (follower_id, following_id) VALUES (?, ?)",
+                f.id(), star.id()));
+
+        // danh sách phổ biến còn trong cache, hết hạn thì tải lại
+        assertThat(ids(suggestions(viewer, 1))).doesNotContain(star.id());
+        clock.advance(Duration.ofSeconds(61));
+        assertThat(ids(suggestions(viewer, 1))).containsExactly(star.id());
+
+        // đã khóa / chặn thì biến mất ngay dù id còn trong cache
+        lockUser(star.id());
+        assertThat(ids(suggestions(viewer))).doesNotContain(star.id());
+        unlockUser(star.id());
+        block(star, viewer);
+        assertThat(ids(suggestions(viewer))).doesNotContain(star.id());
     }
 
     @Test

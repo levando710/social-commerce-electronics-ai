@@ -1,5 +1,6 @@
 package com.techmarket.catalog.service;
 
+import com.techmarket.common.db.LikeSql;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.techmarket.catalog.dto.CatalogDtos;
@@ -11,7 +12,6 @@ import com.techmarket.catalog.repository.CategoryRepository;
 import com.techmarket.catalog.repository.ProductModelRepository;
 import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
-import com.techmarket.common.util.SlugUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -103,8 +103,8 @@ public class CatalogService {
                 p.addValue("cat", categoryId);
             }
             if (!query.isEmpty()) {
-                sql.append(" AND unaccent_immutable(name) ILIKE unaccent_immutable(:q)");
-                p.addValue("q", "%" + SlugUtil.likeEscape(query) + "%");
+                sql.append(" AND unaccent_immutable(name) ILIKE").append(LikeSql.unaccentContains(":q"));
+                p.addValue("q", query);
             }
             sql.append(" ORDER BY lower(name) LIMIT 100");
             return List.copyOf(jdbc.query(sql.toString(), p, (rs, i) -> new CatalogDtos.ModelItem(rs.getLong("id"),
