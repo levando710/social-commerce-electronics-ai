@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/client.js';
-import { Avatar, ErrorBox, LoadMore, useCursorList } from '../components/common.jsx';
+import { ErrorBox, LoadMore, useCursorList } from '../components/common.jsx';
+import { CenteredLayout } from '../components/layout/PageLayouts.jsx';
+import NotificationItem from '../components/social/NotificationItem.jsx';
+import Button from '../components/ui/Button.jsx';
+import Card from '../components/ui/Card.jsx';
+import Chip from '../components/ui/Chip.jsx';
+import EmptyState from '../components/ui/EmptyState.jsx';
 import { useRealtime } from '../context/RealtimeContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { notificationLink, notificationText, timeAgo } from '../utils.js';
+import { notificationLink } from '../utils.js';
+import './Notifications.css';
 
 /** NTF-01..04 — thông báo nhận realtime qua /user/queue/notifications. */
 export default function Notifications() {
@@ -34,37 +41,52 @@ export default function Notifications() {
     if (link) navigate(link, link.startsWith('/posts/') ? { state: { background: location } } : undefined);
   };
 
+  const readAll = async () => {
+    try {
+      await api.patch('/notifications/read-all');
+      list.setItems((old) => old.map((x) => ({ ...x, isRead: true })));
+      refreshCounts();
+    } catch (e) {
+      toast.error(e);
+    }
+  };
+
+  // TODO(design): "Mới" is read as "not read yet"; the design does not say what splits the two groups.
+  const groups = [
+    ['Mới', list.items.filter((n) => !n.isRead)],
+    ['Trước đó', list.items.filter((n) => n.isRead)],
+  ].filter(([, items]) => items.length);
+
   return (
-    <div className="fb-center" style={{ maxWidth: 680 }}>
-      <div className="card">
-        <div className="row between">
-          <h1 style={{ margin: 0 }}>Thông báo</h1>
-          <button className="ghost small" onClick={async () => {
-            try {
-              await api.patch('/notifications/read-all');
-              list.setItems((old) => old.map((x) => ({ ...x, isRead: true })));
-              refreshCounts();
-            } catch (e) { toast.error(e); }
-          }}>✓ Đánh dấu tất cả là đã đọc</button>
+    <CenteredLayout className="ui-notifications">
+      <Card variant="raised" className="ui-notifications__card">
+        <div className="ui-notifications__head">
+          <h1>Thông báo</h1>
+          <Button variant="ghost" size="sm" onClick={readAll}>Đánh dấu tất cả đã đọc</Button>
         </div>
-        <div className="tabs" style={{ marginTop: 8 }}>
-          <button className={!unreadOnly ? 'active' : ''} onClick={() => setUnreadOnly(false)}>Tất cả</button>
-          <button className={unreadOnly ? 'active' : ''} onClick={() => setUnreadOnly(true)}>Chưa đọc</button>
+        <div className="ui-notifications__filters">
+          <Chip selected={!unreadOnly} onClick={() => setUnreadOnly(false)}>Tất cả</Chip>
+          <Chip selected={unreadOnly} onClick={() => setUnreadOnly(true)}>Chưa đọc</Chip>
         </div>
         <ErrorBox error={list.error} />
-        {list.items.length === 0 && !list.loading && <div className="empty">Không có thông báo</div>}
-        {list.items.map((n) => (
-          <div key={n.id} className={'notif' + (n.isRead ? '' : ' unread')} style={{ cursor: 'pointer' }} onClick={() => open(n)}>
-            {n.actor ? <Avatar user={n.actor} /> : <span className="avatar" style={{ background: 'var(--c-900)' }}>⚖</span>}
-            <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: n.isRead ? 400 : 600 }}>{notificationText(n)}</div>
-              <div className="muted">{timeAgo(n.createdAt)}</div>
-            </div>
-            {!n.isRead && <span style={{ fontSize: 10 }}>●</span>}
-          </div>
+        {list.items.length === 0 && list.waiting && <p className="ui-list-note" role="status">Đang tải…</p>}
+        {list.items.length === 0 && !list.waiting && !list.error && (
+          <EmptyState
+            icon="bell"
+            title={unreadOnly ? 'Không còn thông báo chưa đọc' : 'Bạn chưa có thông báo nào'}
+            text="Thông báo về bình luận, theo dõi, đánh giá và nhóm sẽ hiện tại đây."
+          />
+        )}
+        {groups.map(([title, items]) => (
+          <section key={title}>
+            <h2>{title}</h2>
+            <ul>
+              {items.map((n) => <NotificationItem key={n.id} notification={n} onOpen={open} />)}
+            </ul>
+          </section>
         ))}
-        <LoadMore list={list} />
-      </div>
-    </div>
+        <LoadMore list={list} endText={null} />
+      </Card>
+    </CenteredLayout>
   );
 }

@@ -7,7 +7,7 @@ import numpy as np
 from fastapi.testclient import TestClient
 
 from constraints import parse_constraints, removed_constraints
-from engines import ContentRecommender, RecommendationConfig
+from engines import REASON_BASIS, ContentRecommender, RecommendationConfig
 from main import create_app
 from store import Store
 from test_api import HEADERS, POST, sse_events
@@ -38,6 +38,13 @@ class ContentRecommenderTests(unittest.TestCase):
         recommender = ContentRecommender(self.store, MODELS, RecommendationConfig(**config))
         return [post_id for post_id, _, _ in recommender.recommend(USER, limit)]
 
+    def test_view_history_gives_a_similar_basis(self):
+        self.post(1, text=[1, 0])
+        self.post(2, text=[0.9, 0.1], brand="HP")
+        self.store.record_event(USER, 1, "VIEW")
+        results = ContentRecommender(self.store, MODELS).recommend(USER, 10)
+        self.assertEqual([(post_id, REASON_BASIS[reason]) for post_id, _, reason in results], [(2, "similar")])
+
     def test_closest_content_wins_over_a_shared_brand(self):
         self.post(1, text=[1, 0], brand="Dell")
         self.post(2, text=[0, 1], brand="Dell")
@@ -64,6 +71,20 @@ class ContentRecommenderTests(unittest.TestCase):
         self.store.record_event(USER, 1, "UNSAVE")
         self.store.record_event(USER, 2, "SAVE")
         # post 1 was only saved, so after the unsave it is no longer history and may be recommended again
+        self.assertEqual(self.ids(), [4, 3, 1])
+
+    def test_a_heart_counts_between_a_view_and_a_save(self):
+        self.post(1, text=[1, 0])
+        self.post(2, text=[0, 1])
+        self.post(3, text=[1, 0], title="a")
+        self.post(4, text=[0, 1], title="b")
+        self.store.record_event(USER, 2, "VIEW")
+        self.store.record_event(USER, 1, "LIKE")
+        self.assertEqual(self.ids(), [3, 4])
+        self.store.record_event(USER, 2, "SAVE")
+        self.assertEqual(self.ids(), [4, 3])
+        self.store.record_event(USER, 1, "UNLIKE")
+        # post 1 only had the heart, so without it the post is no longer history
         self.assertEqual(self.ids(), [4, 3, 1])
 
     def test_images_take_part_in_the_score(self):

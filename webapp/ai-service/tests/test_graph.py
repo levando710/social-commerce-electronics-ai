@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 from fastapi.testclient import TestClient
 
-from engines import ContentRecommender, RecommendationConfig
+from engines import REASON_BASIS, ContentRecommender, RecommendationConfig
 from graph_model import GraphMapping
 from main import create_app
 from store import Store
@@ -53,6 +53,16 @@ class GraphModeTests(unittest.TestCase):
         rows = self.recommend(SWAP)
         self.assertEqual([post_id for post_id, _, _ in rows], [2, 1])
         self.assertIn("chưa có lịch sử", rows[0][2])
+
+    def test_only_a_ranking_by_the_graph_model_has_the_graph_basis(self):
+        self.put(1, None)
+        self.put(2, [0, 1])
+        self.put(3, [1, 0])
+        self.store.record_event(USER, 1, "VIEW")
+        # the viewed listing has no vector, so the model has nothing to go on
+        self.assertEqual({REASON_BASIS[reason] for _, _, reason in self.recommend(SWAP)}, {"newest"})
+        self.store.record_event(USER, 2, "VIEW")
+        self.assertEqual({REASON_BASIS[reason] for _, _, reason in self.recommend(SWAP)}, {"graph"})
 
     def test_the_shipped_mapping_matches_the_encoders(self):
         mapping = GraphMapping.load()

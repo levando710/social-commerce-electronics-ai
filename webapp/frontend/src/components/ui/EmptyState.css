@@ -1,0 +1,15 @@
+.ui-empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: var(--space-8) var(--space-6);
+}
+.ui-empty__icon {
+  display: inline-flex; align-items: center; justify-content: center; margin-bottom: var(--space-6);
+  width: var(--state-icon-size); height: var(--state-icon-size); border-radius: var(--radius-pill);
+}
+.ui-empty__icon--primary { background: var(--color-primary-soft); color: var(--color-primary); }
+.ui-empty__icon--warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.ui-empty__title { margin: 0; font-size: var(--font-size-title-section); font-weight: var(--font-weight-bold); }
+.ui-empty__text { margin: var(--space-3) 0 0; color: var(--color-text-muted); font-size: var(--font-size-body); }
+.ui-empty__actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--control-gap); margin-top: var(--space-4);
+}

@@ -1,0 +1,10 @@
+.ui-market__title { min-width: 0; overflow-wrap: anywhere; }
+.ui-market__grid { display: grid; grid-template-columns: repeat(4, minmax(0, var(--market-card-width))); gap: var(--space-4); }
+
+/* TODO(design): no narrow layout in the design (Q4). */
+@media (max-width: 1150px) {
+  .ui-market__grid { grid-template-columns: repeat(auto-fill, minmax(var(--recommendation-min), 1fr)); }
+}
+@media (max-width: 780px) {
+  .ui-sidebar-layout__main { padding-left: var(--space-4); }
+}

@@ -1,0 +1,25 @@
+.ui-popover { position: relative; display: inline-flex; }
+.ui-popover__menu {
+  position: absolute; top: calc(100% + var(--space-1)); right: 0; z-index: var(--z-popover);
+  width: max-content; min-width: var(--popover-width); max-width: var(--popover-width-max);
+  padding: var(--space-1-5); text-align: left;
+  border-radius: var(--radius-xl); background: var(--color-surface); box-shadow: var(--shadow-popover);
+}
+.ui-popover__item {
+  display: flex; align-items: center; justify-content: flex-start; gap: var(--control-gap); width: 100%;
+  min-height: var(--popover-item-height); margin: 0; padding: var(--space-1) var(--space-3);
+  border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text);
+  font-family: inherit; font-size: var(--font-size-body); font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight); text-align: left; cursor: pointer;
+}
+/* TODO(design): no hover state in the design; reuse existing surface colours (Q9). */
+.ui-popover__item:hover, .ui-popover__item:focus-visible { background: var(--color-surface-2); text-decoration: none; }
+.ui-popover__item--danger { color: var(--color-danger); }
+.ui-popover__item--danger:hover, .ui-popover__item--danger:focus-visible { background: var(--color-danger-soft); }
+.ui-popover__item:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.ui-popover__text { display: flex; flex-direction: column; min-width: 0; }
+.ui-popover__sub { color: var(--color-text-muted); font-size: var(--font-size-meta); }
+
+/* Triggers at the bottom of a screen (chat composer): open upwards; `--start` aligns the left edges. */
+.ui-popover--up .ui-popover__menu { top: auto; bottom: calc(100% + var(--space-1)); }
+.ui-popover--start .ui-popover__menu { left: 0; right: auto; }

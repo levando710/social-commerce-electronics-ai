@@ -1,0 +1,91 @@
+/* Shopping assistant (flow 05, screen 2): history on the left, the conversation fills the rest. */
+.ui-ai { display: grid; grid-template-columns: var(--ai-history-width) minmax(0, 1fr); height: calc(100vh - var(--header-height)); }
+
+.ui-ai__history { min-width: 0; padding: var(--space-4); overflow-y: auto; background: var(--color-surface); }
+.ui-ai__history-title { margin: 0 0 var(--space-2); font-size: var(--font-size-title-section); font-weight: var(--font-weight-bold); }
+.ui-ai__history-error { margin: 0 0 var(--space-2); color: var(--color-danger); font-size: var(--font-size-label); }
+.ui-ai__history ul { display: flex; flex-direction: column; gap: var(--space-1-5); margin: 0; padding: 0; list-style: none; }
+.ui-ai__item { display: flex; align-items: center; border-radius: var(--radius-md); }
+.ui-ai__item--current { background: var(--color-ai-soft); }
+.ui-ai__open, .ui-ai__open:hover, .ui-ai__more, .ui-ai__more:hover {
+  display: inline-flex; align-items: center; margin: 0; border: 0; border-radius: var(--radius-md);
+  background: transparent; color: var(--color-text); font-family: inherit; font-weight: var(--font-weight-regular);
+}
+.ui-ai__open, .ui-ai__open:hover {
+  flex: 1; justify-content: flex-start; gap: var(--control-gap); min-width: 0; height: var(--ai-history-item-height);
+  padding: 0 var(--control-gap); font-size: var(--font-size-body); text-align: left;
+}
+.ui-ai__open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-ai__more, .ui-ai__more:hover { justify-content: center; width: var(--post-menu-size); height: var(--post-menu-size); padding: 0; color: var(--color-text-muted); }
+.ui-ai__item--current .ui-ai__open { font-weight: var(--font-weight-semibold); }
+.ui-ai__item--current .ui-ai__open .ui-icon { color: var(--color-ai); }
+
+.ui-ai__main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ui-ai__header {
+  display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; min-height: var(--ai-header-height);
+  padding: var(--space-2) var(--space-5); background: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.ui-ai__badge, .ui-ai__avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: var(--radius-pill);
+  background: var(--color-ai); color: var(--color-on-ai);
+}
+.ui-ai__badge { width: var(--avatar-md); height: var(--avatar-md); }
+.ui-ai__avatar { width: var(--avatar-sm); height: var(--avatar-sm); }
+.ui-ai__heading { flex: 1; min-width: 0; }
+.ui-ai__heading h1 { margin: 0; font-size: var(--font-size-subtitle); font-weight: var(--font-weight-bold); }
+.ui-ai__heading p { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-meta); }
+
+/* relative: the screen-reader text of the bubbles must scroll with them, not lengthen the page */
+.ui-ai__scroll { position: relative; flex: 1; min-height: 0; padding: var(--space-5) var(--space-6); overflow-y: auto; }
+.ui-ai__turn { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-4); }
+.ui-ai__question { align-self: flex-end; max-width: var(--ai-answer-width); white-space: pre-wrap; }
+.ui-ai__reply { display: flex; align-items: flex-start; gap: var(--control-gap); }
+.ui-ai__answer {
+  display: flex; flex-direction: column; gap: var(--space-3); width: var(--ai-answer-width); min-width: 0;
+  padding: var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-bubble);
+  background: var(--color-surface); overflow-wrap: anywhere;
+}
+.ui-ai__answer h3 {
+  margin: 0 0 var(--space-2); color: var(--color-text-muted);
+  font-size: var(--font-size-meta); font-weight: var(--font-weight-semibold);
+}
+.ui-ai__answer p { margin: 0; }
+.ui-ai__constraints ul { display: flex; flex-wrap: wrap; gap: var(--space-1-5); margin: 0; padding: 0; list-style: none; }
+.ui-ai__text { white-space: pre-wrap; }
+.ui-ai__warnings { margin: 0; padding-left: var(--space-5); color: var(--color-text-muted); font-size: var(--font-size-label); }
+.ui-ai__sources { display: flex; align-items: flex-start; gap: var(--control-gap); overflow-x: auto; }
+.ui-ai__suspect { color: var(--color-warning); font-size: var(--font-size-meta); }
+.ui-ai__suspect strong { display: flex; align-items: center; gap: var(--space-1-5); }
+.ui-ai__suspect ul { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+.ui-ai__evidence { align-self: stretch; font-size: var(--font-size-meta); }
+.ui-ai__evidence summary { cursor: pointer; font-weight: var(--font-weight-semibold); }
+.ui-ai__evidence ul { margin: var(--space-2) 0 0; padding-left: var(--space-4); }
+.ui-ai__evidence li + li { margin-top: var(--space-2); }
+.ui-ai__evidence p { margin: var(--space-2) 0 0; }
+.ui-ai__cited { margin: var(--space-2) 0 0; }
+.ui-ai__cited img { max-width: 100%; max-height: var(--upload-tile-width); }
+.ui-ai__failure { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--ai-answer-width); }
+
+.ui-ai__compose {
+  display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; height: var(--ai-input-height);
+  margin: var(--space-3) var(--space-5) var(--space-5); padding: 0 var(--space-2) 0 var(--space-4);
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface);
+}
+.ui-ai__compose:focus-within { border: var(--border-width-strong) solid var(--color-primary); }
+.ui-ai__compose input {
+  flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent;
+  color: var(--color-text); font-family: inherit; font-size: var(--font-size-body);
+}
+.ui-ai__compose input:focus, .ui-ai__compose input:focus-visible { outline: none; border: 0; }
+.ui-ai__compose [aria-disabled='true'] { opacity: var(--opacity-disabled); cursor: wait; }
+
+/* TODO(design): no narrow layout; the history goes above the conversation (Q4). */
+@media (max-width: 780px) {
+  .ui-ai { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .ui-ai__history { max-height: 30vh; }
+}
+@media (max-width: 760px) {
+  /* The header has a second row of tabs here. */
+  .ui-ai { height: calc(100vh - var(--header-height) - var(--space-10) - var(--border-width)); }
+}

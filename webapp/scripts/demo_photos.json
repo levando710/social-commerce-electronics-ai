@@ -1,0 +1,152 @@
+{
+ "_note": "Photos for the DemoDataSeeder posts: product marketing images (Amazon Reviews 2023 metadata, oppo.com). Local demo data only, do not redistribute.",
+ "iPhone 13 Pro": {
+  "Bạc": [
+   "https://m.media-amazon.com/images/I/617FFRO3vcL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61LqXPO+h1L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71J0vMxcwRL._AC_SL1500_.jpg"
+  ],
+  "Vàng": [
+   "https://m.media-amazon.com/images/I/51tFyA6q6eL._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/51dE+zOGAvL._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/5134rtWku7L._AC_SL1000_.jpg"
+  ],
+  "Xanh Alpine": [
+   "https://m.media-amazon.com/images/I/61AwGDDZd3L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61GtmYgx8QL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81LdBfPgpfL._AC_SL1500_.jpg"
+  ]
+ },
+ "iPhone 14": {
+  "Xanh": [
+   "https://m.media-amazon.com/images/I/61bK6PMOC3L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51AP0mpTnXL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71RFKttvm9L._AC_SL1500_.jpg"
+  ],
+  "Tím": [
+   "https://m.media-amazon.com/images/I/619f09kK7tL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51IJafqRppL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71BcQW-u8xL._AC_SL1500_.jpg"
+  ]
+ },
+ "Galaxy S23": {
+  "Đen": [
+   "https://m.media-amazon.com/images/I/71ZXHg7Oh6L._AC_SL1500_.jpg"
+  ]
+ },
+ "Galaxy A54": {
+  "Đen": [
+   "https://m.media-amazon.com/images/I/61MEp5HIdBL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/618MSLLHpGL._AC_SL1500_.jpg"
+  ],
+  "Trắng": [
+   "https://m.media-amazon.com/images/I/514VDFqf+8L._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/41DhqV+mV3L._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/51sZFVyiSdL._AC_SL1000_.jpg"
+  ]
+ },
+ "Redmi Note 12": {
+  "Xanh": [
+   "https://m.media-amazon.com/images/I/61KYeBQgyrL._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/41KoC9x+7WL._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/41+vFUWFrvL._AC_SL1000_.jpg"
+  ]
+ },
+ "MacBook Air M1": {
+  "Bạc": [
+   "https://m.media-amazon.com/images/I/61swWZ7KlVL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71xLWm+AT0L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51LOqC3ooXL._AC_SL1500_.jpg"
+  ],
+  "Vàng hồng": [
+   "https://m.media-amazon.com/images/I/616xvjqLhtL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/710UKE0b3PL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51LcwDntI1L._AC_SL1500_.jpg"
+  ],
+  "Xám": [
+   "https://m.media-amazon.com/images/I/51KhexN7YkL._AC_SL1200_.jpg",
+   "https://m.media-amazon.com/images/I/61Qw4GvCWLL._AC_SL1200_.jpg",
+   "https://m.media-amazon.com/images/I/516LKoqpZGL._AC_SL1200_.jpg"
+  ]
+ },
+ "XPS 13 9310": {
+  "Bạc": [
+   "https://m.media-amazon.com/images/I/81BHuVIOtaL._AC_SL1433_.jpg",
+   "https://m.media-amazon.com/images/I/71RTJEqwVAL._AC_SL1437_.jpg",
+   "https://m.media-amazon.com/images/I/617Wi7sEjYL._AC_SL1388_.jpg"
+  ],
+  "Trắng": [
+   "https://m.media-amazon.com/images/I/710+gleyyaL._AC_SL1500_.jpg"
+  ]
+ },
+ "EliteBook 840 G8": {
+  "Bạc": [
+   "https://m.media-amazon.com/images/I/41G-ubUng3S._AC_.jpg",
+   "https://m.media-amazon.com/images/I/41LMRupfMkS._AC_.jpg",
+   "https://m.media-amazon.com/images/I/21flVJVwmUS._AC_.jpg"
+  ]
+ },
+ "ThinkPad T14 Gen 2": {
+  "Đen": [
+   "https://m.media-amazon.com/images/I/71wVr8fr4SL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51SMlLq+UGL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61noc85zaOL._AC_SL1500_.jpg"
+  ]
+ },
+ "ZenBook 14 UX425": {
+  "Xám": [
+   "https://m.media-amazon.com/images/I/618cPVdyb8L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/612MoTHDhPL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51ygbPN8LpL._AC_SL1500_.jpg"
+  ]
+ },
+ "AirPods Pro 2": {
+  "Trắng": [
+   "https://m.media-amazon.com/images/I/61m5LbVQV5L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61JDx5kZX8L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51LYg6OH+UL._AC_SL1500_.jpg"
+  ]
+ },
+ "WH-1000XM5": {
+  "Đen": [
+   "https://m.media-amazon.com/images/I/21WClJWPYgL._AC_.jpg",
+   "https://m.media-amazon.com/images/I/31Wke-Ta6eL._AC_.jpg",
+   "https://m.media-amazon.com/images/I/21gzkXWpFmL._AC_.jpg"
+  ],
+  "Bạc": [
+   "https://m.media-amazon.com/images/I/51VG3LBxB7L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51FWYv7-XRL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71gIrm2TNHL._AC_SL1500_.jpg"
+  ]
+ },
+ "Tune 510BT": {
+  "Đen": [
+   "https://m.media-amazon.com/images/I/61yjoRgptdL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61-RGAukodL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51jJiFBXF8L._AC_SL1500_.jpg"
+  ],
+  "Xanh": [
+   "https://m.media-amazon.com/images/I/61f6S+WtUKL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61U11HyIY0L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61l2cndm4eL._AC_SL1500_.jpg"
+  ]
+ },
+ "Galaxy Buds2 Pro": {
+  "Đen": [
+   "https://m.media-amazon.com/images/I/61NlkkwiW1L._AC_SL1500_.jpg"
+  ],
+  "Tím": [
+   "https://m.media-amazon.com/images/I/71Ifk3YmN1L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/811TSq+cbvL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61GMWKmCpXL._AC_SL1500_.jpg"
+  ]
+ },
+ "Reno8 T": {
+  "Đen": [
+   "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/reno8-t-en/listpage/reno8-t_midnight-black_427_600.png"
+  ],
+  "Cam": [
+   "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/reno8-t-en/listpage/reno8-t_sunset-orange_427_600.png"
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+.ui-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.ui-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-label); }
+.ui-table th, .ui-table td { padding: var(--space-3) var(--space-4); text-align: left; vertical-align: middle; }
+.ui-table th {
+  background: var(--color-surface-2); color: var(--color-text-muted); white-space: nowrap; text-transform: none; letter-spacing: normal;
+  font-size: var(--font-size-meta); font-weight: var(--font-weight-semibold);
+}
+.ui-table td { height: var(--table-row-height); border-top: var(--border-width) solid var(--color-border); overflow-wrap: anywhere; }
+.ui-table tbody tr:first-child td { border-top: 0; }
+.ui-table__row--click { cursor: pointer; }
+.ui-table__row--click:hover, .ui-table__row--selected { background: var(--color-primary-soft); }
+.ui-table .ui-table__nowrap { white-space: nowrap; overflow-wrap: normal; }
+.ui-table .ui-table__muted { color: var(--color-text-muted); }
+.ui-table .ui-table__actions { text-align: right; white-space: nowrap; }
+.ui-table__actions > * + * { margin-left: var(--space-2); }

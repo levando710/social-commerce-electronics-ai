@@ -1,0 +1,9 @@
+.ui-user-card {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-width: 0;
+  padding: var(--space-5) var(--space-4) var(--space-4); text-align: center;
+  border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-card);
+}
+.ui-user-card__name { max-width: 100%; color: var(--color-text); font-size: var(--font-size-body-lg); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.ui-user-card__sub { color: var(--color-text-muted); font-size: var(--font-size-meta); }
+.ui-user-card__actions { display: flex; align-items: center; gap: var(--space-1-5); width: 100%; }
+.ui-user-card__actions > :first-child { flex: 1; }

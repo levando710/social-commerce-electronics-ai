@@ -1,0 +1,18 @@
+/* /me (flow 01, screen 6): the panel starts further from the edges than the other two-column pages. */
+.ui-settings { padding: var(--space-3) var(--space-6) var(--space-6); column-gap: var(--space-7); max-width: var(--layout-max-width); }
+
+.ui-settings__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.ui-settings__head .ui-panel-title { margin: 0; }
+.ui-settings__info { margin-top: var(--space-4); }
+.ui-settings__info.ui-kv { row-gap: var(--space-3); }
+.ui-settings__lead { margin: calc(-1 * var(--space-1)) 0 var(--space-4); }
+.ui-settings__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); align-items: start; }
+.ui-settings__actions { display: flex; flex-wrap: wrap; gap: var(--control-gap); }
+.ui-settings__link { color: var(--color-primary); font-size: var(--font-size-label); font-weight: var(--font-weight-semibold); }
+
+@media (max-width: 1150px) {
+  /* TODO(design): no narrow layout in the design; the settings menu stays above the content (Q4). */
+  .ui-settings { padding: 0; }
+  .ui-settings.ui-nav-layout { row-gap: var(--space-4); }
+  .ui-settings .ui-nav-layout__nav { display: block; position: static; max-height: none; }
+}

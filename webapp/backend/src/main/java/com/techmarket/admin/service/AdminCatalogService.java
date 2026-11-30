@@ -1,5 +1,6 @@
 package com.techmarket.admin.service;
 
+import com.techmarket.common.db.LikeSql;
 import com.techmarket.admin.dto.AdminDtos;
 import com.techmarket.catalog.entity.Brand;
 import com.techmarket.catalog.entity.Category;
@@ -301,7 +302,7 @@ public class AdminCatalogService {
     private static String where(String q, Boolean isActive) {
         StringBuilder w = new StringBuilder(" WHERE TRUE");
         if (q != null && !q.isBlank()) {
-            w.append(" AND unaccent_immutable(name) ILIKE unaccent_immutable(:q)");
+            w.append(" AND unaccent_immutable(name) ILIKE").append(LikeSql.unaccentContains(":q"));
         }
         if (isActive != null) {
             w.append(" AND is_active = :active");
@@ -310,7 +311,7 @@ public class AdminCatalogService {
     }
 
     private static MapSqlParameterSource filters(String q, Boolean isActive, PageQuery page) {
-        return new MapSqlParameterSource("q", q == null ? null : "%" + SlugUtil.likeEscape(q.trim()) + "%")
+        return new MapSqlParameterSource("q", q == null ? null : q.trim())
                 .addValue("active", isActive).addValue("limit", page.size()).addValue("offset", page.offset());
     }
 

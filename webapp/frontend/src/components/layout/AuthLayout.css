@@ -1,0 +1,50 @@
+.ui-auth { min-height: 100vh; padding: 0 var(--space-8) var(--space-8); }
+.ui-auth__top {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  height: var(--auth-topbar-height); max-width: var(--layout-max-width); margin: 0 auto;
+}
+.ui-auth__brand, .ui-auth__brand:hover { display: inline-flex; align-items: center; gap: var(--control-gap); text-decoration: none; }
+.ui-auth__prompt {
+  display: flex; align-items: center; gap: var(--control-gap);
+  color: var(--color-text-muted); font-size: var(--font-size-label);
+}
+.ui-auth__body {
+  display: grid; grid-template-columns: minmax(0, var(--auth-hero-width)) var(--auth-card-width);
+  justify-content: center; align-items: center; column-gap: var(--auth-gap);
+  max-width: var(--auth-width); margin: var(--space-4) auto 0;
+}
+.ui-auth__hero {
+  min-height: var(--auth-hero-height); padding: var(--space-9);
+  border-radius: var(--radius-hero); background: var(--color-primary-soft);
+}
+.ui-auth__eyebrow {
+  display: flex; align-items: center; gap: var(--space-1-5); margin: var(--space-1) 0 var(--space-6) var(--space-3);
+  color: var(--color-primary); font-size: var(--font-size-meta); font-weight: var(--font-weight-semibold);
+}
+.ui-auth__title {
+  margin: 0 0 var(--space-5); font-size: var(--font-size-display); font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+.ui-auth__lead { margin: 0; max-width: 32em; color: var(--color-text-muted); font-size: var(--font-size-body-lg); }
+.ui-auth__products {
+  display: grid; grid-template-columns: repeat(2, minmax(0, var(--product-card-width)));
+  gap: var(--space-4); margin-top: var(--space-5);
+}
+.ui-auth__features { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+.ui-auth__features li { display: flex; align-items: center; gap: var(--control-gap); font-size: var(--font-size-body); }
+.ui-auth__feature-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--auth-feature-icon-size); height: var(--auth-feature-icon-size); border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-primary);
+}
+.ui-auth__card {
+  padding: var(--auth-card-padding); min-width: 0; border-radius: var(--radius-hero);
+  background: var(--color-surface); border: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-auth);
+}
+
+/* TODO(design): no narrow layout in the design; the hero is dropped (Q4). */
+@media (max-width: 1050px) {
+  .ui-auth { padding: 0 var(--space-4) var(--space-6); }
+  .ui-auth__body { grid-template-columns: minmax(0, var(--auth-card-width)); }
+  .ui-auth__hero { display: none; }
+}

@@ -1,0 +1,14 @@
+.ui-context {
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--control-gap);
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface);
+}
+.ui-context__thumb {
+  position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+  width: var(--share-thumb-size); height: var(--share-thumb-size); border-radius: var(--radius-sm);
+  background: var(--color-surface-2); color: var(--color-primary);
+}
+.ui-context__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; background: var(--color-surface); }
+.ui-context__text { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: var(--line-height-tight); }
+.ui-context__label { color: var(--color-text-muted); font-size: var(--font-size-badge); }
+.ui-context__title { overflow: hidden; font-size: var(--font-size-body); font-weight: var(--font-weight-bold); text-overflow: ellipsis; white-space: nowrap; }
+.ui-context__price { color: var(--color-price); font-size: var(--font-size-label); font-weight: var(--font-weight-bold); }

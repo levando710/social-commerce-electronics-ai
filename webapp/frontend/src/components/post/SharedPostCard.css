@@ -1,0 +1,10 @@
+.ui-share {
+  margin-bottom: var(--space-4); padding-bottom: var(--space-4);
+  border-radius: var(--radius-lg); background: var(--color-surface);
+}
+.ui-share__head { display: flex; align-items: center; gap: var(--control-gap); padding: var(--control-padding-x) var(--space-4) var(--space-3); }
+.ui-share__line { font-size: var(--font-size-body); overflow-wrap: anywhere; }
+.ui-share__line a { color: var(--color-text); }
+.ui-share__line strong { font-weight: var(--font-weight-semibold); }
+.ui-share__caption { margin: 0; padding: 0 var(--space-4) var(--space-3); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ui-share > .ui-post-card { margin-bottom: 0; }

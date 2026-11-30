@@ -199,6 +199,10 @@ class AdminIntegrationTest extends IntegrationTest {
         mvc.perform(authed(postJson("/api/v1/admin/reports/" + repG + "/resolve", Map.of("action", "LOCK_GROUP")),
                 admin)).andExpect(status().isOk());
         assertThat(jdbc.queryForObject("SELECT status FROM groups WHERE id = ?", String.class, g)).isEqualTo("LOCKED");
+        // the lock screen reads the state from the list, where only administrators see locked groups
+        String name = jdbc.queryForObject("SELECT name FROM groups WHERE id = ?", String.class, g);
+        mvc.perform(get("/api/v1/groups").param("q", name).header("Authorization", "Bearer " + admin.accessToken()))
+                .andExpect(jsonPath("$.data.items[?(@.id == " + g + ")].status").value("LOCKED"));
         mvc.perform(authed(patchJson("/api/v1/admin/groups/" + g + "/lock", Map.of("locked", false)), admin))
                 .andExpect(jsonPath("$.data.status").value("ACTIVE"));
         assertThat(audits("GROUP_LOCKED", g)).isEqualTo(1);

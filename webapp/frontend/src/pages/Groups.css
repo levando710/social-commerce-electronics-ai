@@ -1,0 +1,61 @@
+/* Sidebar of /groups (flow 07, screen 1). */
+.ui-groups-side h1 { margin: 0 0 var(--space-3); font-size: var(--font-size-title-page); font-weight: var(--font-weight-bold); }
+.ui-groups-side form { margin: 0 0 var(--space-3); }
+.ui-groups-side .ui-search { width: 100%; }
+.ui-groups-side__joined { margin-top: var(--space-3); border-top: var(--border-width) solid var(--color-border); padding-top: var(--space-2); }
+.ui-groups-side__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.ui-groups-side__head h2 { margin: 0; font-size: var(--font-size-subtitle); font-weight: var(--font-weight-bold); }
+.ui-groups-side__item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-1-5); border-radius: var(--radius-md); }
+.ui-groups-side__item:hover { background: var(--color-primary-soft); text-decoration: none; }
+.ui-groups-side__item > span:last-child { min-width: 0; }
+.ui-groups-side__name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--font-weight-semibold); }
+.ui-groups-side__sub { display: block; color: var(--color-text-muted); font-size: var(--font-size-meta); }
+
+/* Discovery grid and the joined feed. */
+.ui-groups-title { margin: 0 0 var(--space-4); font-size: var(--font-size-title-page); font-weight: var(--font-weight-bold); }
+.ui-groups-sub { margin: 0 0 var(--space-3); color: var(--color-text-muted); font-size: var(--font-size-body-lg); font-weight: var(--font-weight-semibold); }
+.ui-groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--group-card-width), 1fr)); gap: var(--space-4); max-width: var(--groups-grid-max); }
+.ui-groups-feed { max-width: var(--feed-width); margin: 0 auto; }
+
+/* Group page (screens 3–6). */
+.ui-group-body { padding: var(--space-4) var(--space-4) var(--space-8); }
+.ui-group-discussion {
+  display: grid; grid-template-columns: minmax(0, var(--feed-width)) var(--group-about-width); justify-content: center;
+  align-items: start; gap: var(--space-4);
+}
+.ui-group-column { max-width: var(--group-panel-width); margin: 0 auto; }
+.ui-group-about { padding: var(--space-4); overflow-wrap: anywhere; }
+.ui-group-about h2 { margin: 0 0 var(--space-3); font-size: var(--font-size-title-section); font-weight: var(--font-weight-bold); }
+.ui-group-about__text { margin: 0 0 var(--space-3); white-space: pre-wrap; }
+.ui-group-about__fact { display: flex; gap: var(--control-gap); margin-bottom: var(--space-3); }
+.ui-group-about__fact strong { display: block; font-weight: var(--font-weight-semibold); }
+.ui-group-about__fact span { color: var(--color-text-muted); font-size: var(--font-size-meta); }
+.ui-group-about__owner { margin: 0 0 var(--space-3); color: var(--color-text-muted); font-size: var(--font-size-meta); }
+.ui-group-about__owner a { color: var(--color-text); font-weight: var(--font-weight-semibold); }
+
+/* Members and requests panels. */
+.ui-group-list { padding: var(--space-4); }
+.ui-group-list ul { margin: 0; padding: 0; list-style: none; }
+.ui-group-list__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.ui-group-list__head h2 { margin: 0; font-size: var(--font-size-title-section); font-weight: var(--font-weight-bold); }
+.ui-group-list__filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+.ui-group-request { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; border-top: var(--border-width) solid var(--color-border); }
+.ui-group-request__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-group-request__name { font-size: var(--font-size-body-lg); font-weight: var(--font-weight-bold); }
+.ui-group-request__meta { color: var(--color-text-muted); font-size: var(--font-size-label); }
+.ui-group-request__message { margin: var(--space-1) 0 0; font-size: var(--font-size-label); }
+.ui-group-request__actions { display: flex; align-items: center; gap: var(--space-3); }
+
+/* Outsider card of a private group (screen 1, states). */
+.ui-group-closed { max-width: var(--modal-width-560); margin: var(--space-6) auto; padding: var(--space-6); }
+.ui-group-closed__head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); overflow-wrap: anywhere; }
+.ui-group-closed__head > div { flex: 1; min-width: 0; }
+.ui-group-closed__head h1 { margin: 0; font-size: var(--font-size-title-modal); font-weight: var(--font-weight-bold); }
+.ui-group-closed__head p { display: flex; align-items: center; gap: var(--space-1); margin: 0; color: var(--color-text-muted); }
+.ui-group-closed__text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ui-group-closed .ui-alert { margin-bottom: var(--space-4); }
+.ui-group-alert { max-width: var(--group-panel-width); margin: 0 auto var(--space-4); }
+
+@media (max-width: 1050px) {
+  .ui-group-discussion { grid-template-columns: minmax(0, var(--feed-width)); }
+}

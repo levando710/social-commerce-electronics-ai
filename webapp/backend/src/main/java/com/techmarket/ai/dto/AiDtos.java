@@ -73,6 +73,7 @@ public final class AiDtos {
     public record Done(String mode, JsonNode warnings) {
     }
 
-    public record ReindexResult(long indexed) {
+    /** indexed: số bài đăng; documents: số tài liệu tri thức. */
+    public record ReindexResult(long indexed, long documents) {
     }
 }

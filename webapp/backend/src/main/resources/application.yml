@@ -27,11 +27,14 @@ app:
       post-create: 20/1h
       post-update: 60/1h
       comment-write: 30/1m
+      post-reaction: 60/1m
       message-send: 60/1m
       conversation-open: 30/1h
       report-create: 10/1h
       upload-file: 100/1h
       follow-block: 60/1h
+      user-search: 60/1m
+      user-suggestions: 120/1m
       rating-write: 20/1h
       group-create: 5/1d
       group-join: 30/1h
@@ -47,6 +50,8 @@ app:
     token: ${AI_SERVICE_TOKEN:}
     connect-timeout: ${AI_CONNECT_TIMEOUT:2s}
     read-timeout: ${AI_READ_TIMEOUT:20s}
+    feed-connect-timeout: ${AI_FEED_CONNECT_TIMEOUT:300ms}
+    feed-read-timeout: ${AI_FEED_READ_TIMEOUT:800ms}
   upload:
     max-file-size: 5MB
     allowed-types: [image/jpeg, image/png, image/webp]

@@ -1,0 +1,6 @@
+.ui-card { background: var(--color-surface); border-radius: var(--radius-lg); }
+.ui-card--raised { box-shadow: var(--shadow-card); }
+.ui-card--panel {
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-2xl);
+  padding: var(--space-5);
+}

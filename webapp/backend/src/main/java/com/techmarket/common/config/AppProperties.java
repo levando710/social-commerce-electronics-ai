@@ -77,6 +77,9 @@ public record AppProperties(
                      @DefaultValue("http://localhost:8001") String baseUrl,
                      String token,
                      @DefaultValue("2s") Duration connectTimeout,
-                     @DefaultValue("20s") Duration readTimeout) {
+                     @DefaultValue("20s") Duration readTimeout,
+                     // The home feed waits for recommendations, so it gives up much sooner than the other calls.
+                     @DefaultValue("800ms") Duration feedReadTimeout,
+                     @DefaultValue("300ms") Duration feedConnectTimeout) {
     }
 }

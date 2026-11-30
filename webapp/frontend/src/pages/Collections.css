@@ -1,0 +1,14 @@
+/* Friends and saved posts (flow 03, screens 4 and 6). */
+.ui-collection__search { width: var(--friends-search-width); }
+/* Unlike the header search, this one is a bordered white pill. */
+.ui-collection__search.ui-search { border: var(--border-width) solid var(--color-border); background: var(--color-surface); }
+.ui-collection__tabs { margin-bottom: var(--space-4); }
+.ui-collection__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.ui-collection__subtitle { margin: 0 0 var(--space-3); font-size: var(--font-size-subtitle); font-weight: var(--font-weight-bold); }
+.ui-collection__hint { margin-bottom: var(--space-3); }
+.ui-collection__rows { display: flex; flex-direction: column; gap: var(--control-padding-x); }
+
+@media (max-width: 780px) {
+  /* TODO(design): no narrow layout in the design (Q4). */
+  .ui-collection__grid { grid-template-columns: repeat(auto-fill, minmax(var(--profile-text-min), 1fr)); }
+}

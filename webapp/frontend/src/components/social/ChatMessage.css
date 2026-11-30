@@ -1,0 +1,22 @@
+.ui-msg { display: flex; align-items: flex-end; gap: var(--space-2); }
+.ui-msg--mine { justify-content: flex-end; }
+.ui-msg__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-width: 0; max-width: 75%; }
+.ui-msg--mine .ui-msg__body { align-items: flex-end; }
+.ui-msg__text { white-space: pre-wrap; }
+.ui-msg__image img {
+  width: var(--chat-image-width); height: var(--chat-image-height); object-fit: contain; background: var(--color-surface);
+  border-radius: var(--radius-2xl); background: var(--color-surface-2);
+}
+.ui-msg__post, .ui-msg__post:hover { display: flex; align-items: center; gap: var(--space-2); color: inherit; }
+.ui-msg__post img { width: var(--share-thumb-size); height: var(--share-thumb-size); border-radius: var(--radius-sm); object-fit: contain; background: var(--color-surface); }
+.ui-msg__countdown {
+  display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-text-muted);
+  font-size: var(--font-size-meta); font-variant-numeric: tabular-nums;
+}
+.ui-msg__typing { display: inline-flex; padding-top: var(--space-2); padding-bottom: var(--space-2); color: var(--color-text-muted); }
+/* TODO(design): reporting a message is not in the design (inventory 6). */
+.ui-msg__more, .ui-msg__more:hover {
+  display: inline-flex; align-items: center; justify-content: center; align-self: center;
+  width: var(--post-menu-size); height: var(--post-menu-size); margin: 0; padding: 0; border: 0;
+  border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted);
+}

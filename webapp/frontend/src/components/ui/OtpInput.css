@@ -1,0 +1,10 @@
+.ui-otp { display: flex; justify-content: center; gap: var(--otp-gap); }
+.ui-otp__box {
+  width: var(--otp-box-width); height: var(--otp-box-height); margin: 0; padding: 0; text-align: center;
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-lg); outline: none;
+  background: var(--color-surface); color: var(--color-text);
+  font-family: inherit; font-size: var(--font-size-title-page); font-weight: var(--font-weight-bold);
+}
+.ui-otp__box:focus { outline: none; border: var(--border-width-strong) solid var(--color-primary); }
+.ui-otp--error .ui-otp__box { border: var(--border-width-strong) solid var(--color-danger); color: var(--color-danger); }
+.ui-otp__box:disabled { opacity: var(--opacity-disabled); }

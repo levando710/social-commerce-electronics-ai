@@ -1,0 +1,11 @@
+.ui-radio-card {
+  display: flex; gap: var(--control-gap); width: 100%; min-height: var(--radio-card-height);
+  padding: var(--space-3) var(--space-3); border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--color-border); background: var(--color-surface);
+}
+.ui-radio-card:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.ui-radio-card:has(input:checked) .ui-radio-card__icon { color: var(--color-primary); }
+.ui-radio-card__icon { color: var(--color-text-muted); }
+.ui-radio-card__text { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: var(--line-height-tight); }
+.ui-radio-card__title { font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); }
+.ui-radio-card__description { font-size: var(--font-size-meta); color: var(--color-text-muted); }

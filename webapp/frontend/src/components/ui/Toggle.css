@@ -1,0 +1,11 @@
+.ui-toggle__track {
+  position: relative; flex-shrink: 0; width: var(--toggle-width); height: var(--toggle-height);
+  border-radius: var(--radius-pill); background: var(--color-border);
+}
+.ui-toggle__track::after {
+  content: ''; position: absolute; top: var(--toggle-inset); left: var(--toggle-inset);
+  width: var(--toggle-knob); height: var(--toggle-knob); border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+.ui-control__input:checked + .ui-toggle__track { background: var(--color-primary); }
+.ui-control__input:checked + .ui-toggle__track::after { left: calc(100% - var(--toggle-knob) - var(--toggle-inset)); }

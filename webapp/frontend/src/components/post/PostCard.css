@@ -1,0 +1,46 @@
+/* TODO(design): the component sheet draws a bordered 16px card, the flow screens a plain 12px one (inventory 8). */
+.ui-post-card { margin-bottom: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); }
+.ui-post-card--nested { margin: 0 var(--space-4); border: var(--border-width) solid var(--color-border); }
+/* No overflow clipping on the card itself: its menu must be able to leave it. */
+.ui-post-card > .ui-photo-grid { overflow: hidden; }
+
+/* Why a post was blended into the home feed. */
+.ui-post-card__recommendation {
+  display: flex; align-items: center; gap: var(--space-1-5); margin: 0; padding: var(--control-padding-x) var(--space-4) 0;
+  color: var(--color-text-muted); font-size: var(--font-size-meta);
+}
+.ui-post-card__recommendation .ui-icon { color: var(--color-ai); }
+
+.ui-post-card__head { display: flex; align-items: center; gap: var(--control-gap); padding: var(--control-padding-x) var(--space-4) 0; }
+.ui-post-card__menu {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--post-menu-size); height: var(--post-menu-size); margin: 0; padding: 0; border: 0;
+  border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); cursor: pointer;
+}
+.ui-post-card__menu:hover { background: var(--color-surface-2); }
+
+.ui-post-card__body {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--control-gap);
+  padding: var(--space-3) var(--space-4); overflow-wrap: anywhere;
+}
+.ui-post-card__title {
+  color: var(--color-text); font-size: var(--font-size-title-card); font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+.ui-post-card__price {
+  color: var(--color-price); font-size: var(--font-size-title-modal); font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+.ui-post-card__chips { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
+.ui-post-card__description { margin: 0; white-space: pre-wrap; }
+
+.ui-post-card__stats {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  height: var(--post-stats-height); padding: 0 var(--space-4);
+  color: var(--color-text-muted); font-size: var(--font-size-meta);
+}
+.ui-post-card__stats a { color: inherit; }
+
+/* Last row of the card: keep the rounded corners without clipping. */
+.ui-post-card .ui-post-actions__item:first-child { border-bottom-left-radius: var(--radius-lg); }
+.ui-post-card .ui-post-actions__item:last-child { border-bottom-right-radius: var(--radius-lg); }

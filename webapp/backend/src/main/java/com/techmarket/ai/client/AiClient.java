@@ -18,6 +18,7 @@ import org.springframework.web.client.RestClientException;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -28,18 +29,33 @@ import java.util.function.Supplier;
 public class AiClient {
 
     private static final String POSTS = "/v1/posts/{postId}";
+    private static final String DOCUMENTS = "/v1/documents/{documentId}";
 
     private final AppProperties.Ai settings;
     private final RestClient http;
+    private final RestClient feedHttp;
 
     @Autowired
     public AiClient(AppProperties properties, RestClient.Builder builder) {
-        this(properties.ai(), builder.requestFactory(requestFactory(properties.ai())));
+        this(properties.ai(),
+                builder.clone().requestFactory(requestFactory(
+                        properties.ai().feedConnectTimeout(), properties.ai().feedReadTimeout())),
+                builder.requestFactory(requestFactory(
+                        properties.ai().connectTimeout(), properties.ai().readTimeout())));
     }
 
     AiClient(AppProperties.Ai settings, RestClient.Builder builder) {
+        this(settings, builder.clone(), builder);
+    }
+
+    private AiClient(AppProperties.Ai settings, RestClient.Builder feedBuilder, RestClient.Builder builder) {
         this.settings = settings;
-        http = builder.baseUrl(settings.baseUrl())
+        http = configure(settings, builder);
+        feedHttp = configure(settings, feedBuilder);
+    }
+
+    private static RestClient configure(AppProperties.Ai settings, RestClient.Builder builder) {
+        return builder.baseUrl(settings.baseUrl())
                 .defaultHeader("X-AI-Token", Objects.requireNonNullElse(settings.token(), ""))
                 .defaultStatusHandler(status -> !status.is2xxSuccessful(), (request, response) -> {
                     log.warn("AI service returned HTTP {}", response.getStatusCode().value());
@@ -47,7 +63,7 @@ public class AiClient {
                 }).build();
     }
 
-    private static SimpleClientHttpRequestFactory requestFactory(AppProperties.Ai settings) {
+    private static SimpleClientHttpRequestFactory requestFactory(Duration connectTimeout, Duration readTimeout) {
         var factory = new SimpleClientHttpRequestFactory() {
             @Override
             protected void prepareConnection(HttpURLConnection connection, String method) throws IOException {
@@ -55,13 +71,17 @@ public class AiClient {
                 connection.setInstanceFollowRedirects(false);
             }
         };
-        factory.setConnectTimeout(settings.connectTimeout());
-        factory.setReadTimeout(settings.readTimeout());
+        factory.setConnectTimeout(connectTimeout);
+        factory.setReadTimeout(readTimeout);
         return factory;
     }
 
+    public boolean isAvailable() {
+        return settings.enabled() && StringUtils.hasText(settings.token());
+    }
+
     public void requireAvailable() {
-        if (!settings.enabled() || !StringUtils.hasText(settings.token())) {
+        if (!isAvailable()) {
             throw new BusinessException(ErrorCode.AI_UNAVAILABLE);
         }
     }
@@ -83,6 +103,12 @@ public class AiClient {
     public JsonNode recommendations(long userId, int limit) {
         return call(() -> http.get().uri("/v1/recommendations?userId={userId}&limit={limit}", userId, limit)
                 .retrieve().body(JsonNode.class));
+    }
+
+    /** With the short timeouts of the home feed; graph asks for the experimental graph model. */
+    public JsonNode feedRecommendations(long userId, int limit, boolean graph) {
+        String uri = "/v1/recommendations?userId={userId}&limit={limit}" + (graph ? "&mode=graph" : "");
+        return call(() -> feedHttp.get().uri(uri, userId, limit).retrieve().body(JsonNode.class));
     }
 
     public JsonNode graphRecommendations(long userId, int limit) {
@@ -109,6 +135,19 @@ public class AiClient {
 
     public void deletePost(long postId) {
         call(() -> http.delete().uri(POSTS, postId).retrieve().toBodilessEntity());
+    }
+
+    public void putDocument(long documentId, Object payload) {
+        call(() -> http.put().uri(DOCUMENTS, documentId).contentType(MediaType.APPLICATION_JSON).body(payload)
+                .retrieve().toBodilessEntity());
+    }
+
+    public void retainDocuments(Object ids) {
+        call(() -> post("/v1/documents/retain", ids).retrieve().toBodilessEntity());
+    }
+
+    public void deleteDocument(long documentId) {
+        call(() -> http.delete().uri(DOCUMENTS, documentId).retrieve().toBodilessEntity());
     }
 
     public void interaction(PostInteractionEvent event) {

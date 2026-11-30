@@ -16,6 +16,7 @@ import com.techmarket.post.service.ViewerContext;
 import com.techmarket.social.dto.SocialDtos;
 import com.techmarket.social.service.BlockService;
 import com.techmarket.social.service.FollowService;
+import com.techmarket.social.service.PeopleDiscoveryService;
 import com.techmarket.user.dto.UserDtos;
 import com.techmarket.user.dto.UserProfileResponse;
 import com.techmarket.user.dto.UserSummary;
@@ -48,9 +49,12 @@ public class UserController {
     private final BlockService blockService;
     private final PostQueryService postQueryService;
     private final PresenceService presenceService;
+    private final PeopleDiscoveryService peopleDiscovery;
 
     public UserController(UserService userService, FollowService followService, BlockService blockService,
-                          PostQueryService postQueryService, PresenceService presenceService) {
+                          PostQueryService postQueryService, PresenceService presenceService,
+                          PeopleDiscoveryService peopleDiscovery) {
+        this.peopleDiscovery = peopleDiscovery;
         this.presenceService = presenceService;
         this.userService = userService;
         this.followService = followService;
@@ -111,6 +115,24 @@ public class UserController {
             throw new BusinessException(ErrorCode.UNAUTHORIZED);
         }
         return ApiResponse.ok(presenceService.presence(user.id(), ids));
+    }
+
+    @Operation(summary = "Tìm người theo tên", description = "Cần đăng nhập. Không phân biệt dấu, hoa thường; "
+            + "q từ 2 đến 100 ký tự (400 VALIDATION_ERROR); 429 TOO_MANY_REQUESTS")
+    @GetMapping("/search")
+    public ApiResponse<PageResponse<SocialDtos.Person>> search(@CurrentUser AuthUser user,
+                                                               @RequestParam(required = false) String q,
+                                                               @ParameterObject PageQuery pq) {
+        return ApiResponse.ok(peopleDiscovery.search(user.id(), q, pq));
+    }
+
+    @Operation(summary = "Gợi ý theo dõi", description = "Cần đăng nhập. size mặc định 10, tối đa 50. Xếp theo "
+            + "bạn chung, nhóm chung, cùng khu vực rồi số người theo dõi; 429 TOO_MANY_REQUESTS")
+    @GetMapping("/suggestions")
+    public ApiResponse<List<SocialDtos.Person>> suggestions(@CurrentUser AuthUser user,
+                                                            @RequestParam(required = false) Integer size) {
+        int limit = PageQuery.clampSize(size, PeopleDiscoveryService.DEFAULT_SUGGESTIONS);
+        return ApiResponse.ok(peopleDiscovery.suggestions(user.id(), limit));
     }
 
     @Operation(summary = "USER-03 Trang cá nhân", description = "404 USER_NOT_FOUND (kể cả khi có quan hệ chặn)")

@@ -35,7 +35,8 @@ public final class GroupDtos {
                               String myRequestStatus, Instant createdAt) {
     }
 
-    public record GroupItem(long id, String name, String coverUrl, String privacy, int memberCount, String myRole) {
+    public record GroupItem(long id, String name, String coverUrl, String privacy, int memberCount, String myRole,
+                            String status) {
     }
 
     public record JoinRequest(@Size(max = 300) String message) {

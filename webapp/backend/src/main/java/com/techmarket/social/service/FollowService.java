@@ -1,5 +1,6 @@
 package com.techmarket.social.service;
 
+import com.techmarket.common.db.LikeSql;
 import com.techmarket.common.api.PageQuery;
 import com.techmarket.common.api.PageResponse;
 import com.techmarket.common.db.Jdbc;
@@ -7,7 +8,6 @@ import com.techmarket.common.db.SqlArrays;
 import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.ratelimit.RateLimited;
-import com.techmarket.common.util.SlugUtil;
 import com.techmarket.common.util.TimeProvider;
 import com.techmarket.notification.event.NotificationEvent;
 import com.techmarket.notification.event.NotificationType;
@@ -114,8 +114,8 @@ public class FollowService {
         MapSqlParameterSource p = new MapSqlParameterSource("me", me).addValue("limit", page.size())
                 .addValue("offset", page.offset());
         if (q != null && !q.isBlank()) {
-            from.append(" AND unaccent_immutable(u.full_name) ILIKE unaccent_immutable(:q)");
-            p.addValue("q", "%" + SlugUtil.likeEscape(q.trim()) + "%");
+            from.append(" AND unaccent_immutable(u.full_name) ILIKE").append(LikeSql.unaccentContains(":q"));
+            p.addValue("q", q.trim());
         }
         List<UserSummary> items = jdbc.query("SELECT " + UserSummary.columns("u", "u_") + from
                 + " ORDER BY f1.created_at DESC, u.id DESC LIMIT :limit OFFSET :offset", p,

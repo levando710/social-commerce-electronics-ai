@@ -1,0 +1,25 @@
+.ui-create-group__cover {
+  position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  width: 100%; height: var(--group-upload-height); margin-bottom: var(--space-3); padding: 0; cursor: pointer;
+  border: var(--border-width) dashed var(--color-border); border-radius: var(--radius-md);
+  background: var(--color-surface-subtle); color: var(--color-primary);
+  font-size: var(--font-size-label); font-weight: var(--font-weight-semibold);
+}
+.ui-create-group__cover img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.ui-create-group__cover span {
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+}
+/* TODO(design): the design shows no chosen cover; the label gets a light plate over the picture. */
+.ui-create-group__cover img + span { background: var(--color-surface); }
+.ui-create-group__privacy {
+  display: flex; flex-direction: column; gap: var(--control-padding-x); min-width: 0; margin: 0; padding: 0; border: 0;
+}
+.ui-create-group__privacy legend {
+  margin-bottom: var(--space-2); padding: 0; font-size: var(--font-size-body); font-weight: var(--font-weight-bold);
+}
+.ui-create-group__approve {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-5);
+}
+.ui-create-group__approve strong { display: block; font-weight: var(--font-weight-semibold); }
+.ui-create-group__approve span { color: var(--color-text-muted); font-size: var(--font-size-meta); }

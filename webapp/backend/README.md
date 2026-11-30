@@ -135,6 +135,20 @@ com.techmarket
 Tài liệu bổ sung: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) (điểm phát sinh ngoài tài liệu thiết kế),
 [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
+## Thả tim bài đăng
+
+Chỉ áp dụng cho bài đăng (không cho bình luận), một loại `heart`, không tạo thông báo.
+
+| API | Quyền | Trả về `data` |
+|---|---|---|
+| `PUT /api/v1/posts/{postId}/reactions` (body tùy chọn `{"type":"heart"}`) | đăng nhập | `{postId, isReacted, reactionCount}` |
+| `DELETE /api/v1/posts/{postId}/reactions` | đăng nhập | `{postId, isReacted, reactionCount}` |
+| `GET /api/v1/posts/{postId}/reactions?cursor=&limit=` | công khai | `{items: [{user, reactedAt}], nextCursor}` |
+
+PUT/DELETE idempotent, giới hạn chung `post-reaction`. Bài không tồn tại hoặc không xem được (quy tắc 5.4) → `404 POST_NOT_FOUND`.
+`posts.reaction_count` do trigger trên `post_reactions` duy trì (migration `V12__post_reactions.sql`). Bộ đếm gồm cả người đã bị khóa
+hoặc có quan hệ chặn với viewer, còn danh sách thì bỏ họ. Mọi response bài đăng có `reactionCount`, `isReacted`.
+
 ## Thông báo: transactional outbox
 
 Service nghiệp vụ chỉ phát `NotificationEvent`. `NotificationOutbox` ghi sự kiện vào bảng `notification_outbox`

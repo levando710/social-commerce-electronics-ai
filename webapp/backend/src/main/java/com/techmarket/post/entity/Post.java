@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
+import org.hibernate.annotations.DynamicUpdate;
 import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
@@ -23,6 +24,8 @@ import java.util.Map;
 
 /** search_vector (GENERATED) và các bộ đếm được DB quản lý, không ghi từ Java. */
 @Entity
+// chỉ ghi cột đã đổi: sửa bài đồng thời không được xóa mất deleted_at/status mà quản trị viên vừa ghi
+@DynamicUpdate
 @EntityListeners(AuditingEntityListener.class)
 @Table(name = "posts")
 @Getter
@@ -94,6 +97,10 @@ public class Post {
 
     @Column(name = "save_count", nullable = false, insertable = false, updatable = false)
     private int saveCount;
+
+    /** Do trigger của post_reactions duy trì. */
+    @Column(name = "reaction_count", nullable = false, insertable = false, updatable = false)
+    private int reactionCount;
 
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)

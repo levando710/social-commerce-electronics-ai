@@ -1,0 +1,280 @@
+/* TechMarket design tokens — theme "01 · Mint Trust" (light only).
+   This is the only file that may contain raw colors, font sizes, radii or shadows.
+   Names and values follow webapp/docs/DESIGN_INVENTORY.md sections 2.1–2.5. */
+:root {
+  /* Colors — Style tile and SVG measurements (inventory 2.1) */
+  --color-primary: #0E9F6E;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: #E6F4EE;
+  --color-price: #0E9F6E;
+  --color-ai: #6D5EF6;
+  --color-on-ai: #FFFFFF;
+  --color-ai-soft: #ECEAFE;
+  --color-text: #0E1F1A;
+  --color-text-muted: #5B6F68;
+  --color-text-inverse: #FFFFFF;
+  --color-bg: #F6FAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E3F1EC;
+  --color-surface-subtle: #F6FAF8;
+  --color-border: #DCE7E2;
+  --color-danger: #E5484D;
+  --color-danger-soft: #FCE9EA;
+  --color-danger-border: #F3C9CB;
+  --color-warning: #D97706;
+  --color-warning-soft: #FDF1DF;
+  --color-rating: #D97706;
+  --color-neutral-soft: #EAF0ED;
+  --color-media-bg: #13241F;
+  --color-overlay: rgba(14, 31, 26, 0.55);
+  --color-overlay-strong: rgba(14, 31, 26, 0.6);
+  --opacity-disabled: 0.45;
+
+  /* Typography — Style tile; sizes inferred from glyph heights (inventory 2.2) */
+  --font-family-base: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-badge: 11px;
+  --font-size-meta: 12px;
+  --font-size-label: 13px;
+  --font-size-body: 14px;
+  --font-size-body-lg: 15px;
+  --font-size-subtitle: 16px;
+  --font-size-title-card: 17px;
+  --font-size-title-section: 18px;
+  --font-size-title-modal: 20px;
+  --font-size-title-page: 24px;
+  --font-size-title-auth: 26px;
+  --font-size-display-sm: 28px;
+  --font-size-display: 36px;
+  --font-size-display-lg: 40px;
+  --line-height-tight: 1.25;
+  --line-height-base: 1.45;
+
+  /* Spacing, 4px grid — SVG measurements (inventory 2.3) */
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+
+  /* Layout and control sizes (inventory 2.3) */
+  --layout-max-width: 1280px;
+  --page-max-width: 1320px;
+  --header-height: 56px;
+  --sidebar-width: 300px;
+  --sidebar-width-wide: 340px;
+  --sidebar-width-admin: 260px;
+  --chatlist-width: 360px;
+  --rail-width: 300px;
+  --feed-width: 600px;
+  --gutter: 24px;
+  --control-height: 43px;
+  --button-height: 36px;
+  --button-height-sm: 29px;
+  --icon-button-size: 40px;
+  --icon-button-size-sm: 36px;
+  --icon-size: 20px;
+  --icon-size-xs: 12px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --avatar-xs: 24px;
+  --avatar-sm: 32px;
+  --avatar-md: 40px;
+  --avatar-lg: 56px;
+  --avatar-xl: 128px;
+
+  /* Radii — SVG rx values (inventory 2.4) */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-bubble: 18px;
+  --radius-bubble-tail: 4px;
+  --radius-modal: 20px;
+  --radius-hero: 24px;
+  --radius-pill: 9999px;
+
+  /* Shadows and borders — SVG <filter> values (inventory 2.5) */
+  --shadow-card: 0 2px 8px rgba(13, 31, 26, 0.06);
+  --shadow-auth: 0 12px 32px rgba(13, 31, 26, 0.06);
+  --shadow-popover: 0 12px 32px rgba(13, 31, 26, 0.20);
+  --shadow-modal: 0 12px 32px rgba(13, 31, 26, 0.25);
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+  --border-width-heavy: 2px;
+
+  /* Component sizes — Components sheet and flow screens (UI_PLAN WP3 table) */
+  --control-padding-x: 14px;
+  --control-gap: 10px;
+  --textarea-height: 67px;
+  --textarea-height-lg: 83px;
+  --search-height: 40px;
+  --search-height-sm: 38px;
+  --chip-height: 32px;
+  --chip-padding-x: 14px;
+  --status-badge-height: 21px;
+  --spec-chip-height: 25px;
+  --count-badge-width: 20px;
+  --count-badge-height: 18px;
+  --count-badge-nav-width: 22px;
+  --count-badge-nav-height: 17px;
+  --count-badge-offset-top: -3px;
+  --count-badge-offset-left: 25px;
+  --presence-size: 9px;
+  --avatar-ring-width: 5px;
+  --toggle-width: 36px;
+  --toggle-height: 20px;
+  --toggle-knob: 16px;
+  --toggle-inset: 2px;
+  --checkbox-size: 18px;
+  --radio-size: 16px;
+  --radio-dot-size: 8px;
+  --radio-card-height: 58px;
+  --otp-box-width: 51px;
+  --otp-box-height: 59px;
+  --otp-gap: 11px;
+  --tab-indicator-height: 3px;
+  --state-icon-size: 64px;
+  --kv-label-width: 130px;
+
+  /* Overlays (UI_PLAN WP4) */
+  --modal-width-480: 480px;
+  --modal-width-520: 520px;
+  --modal-width-540: 540px;
+  --modal-width-560: 560px;
+  --modal-width-640: 640px;
+  --modal-width-820: 820px;
+  --modal-width-1160: 1160px;
+  --modal-offset: 40px;
+  --modal-title-icon-size: 36px;
+  --confirm-icon-size: 56px;
+  --popover-width: 260px;
+  --popover-width-max: 280px;
+  --popover-item-height: 40px;
+  --toast-width: 360px;
+  --z-popover: 40;
+  --z-modal: 80;
+  --z-toast: 100;
+
+  /* Page frame (UI_PLAN WP5; flow screens and Components sheet "App header") */
+  --header-search-width: 240px;
+  --header-tab-width: 104px;
+  --nav-item-height: 52px;
+  --nav-item-height-compact: 48px;
+  --nav-icon-size: 36px;
+  --nav-page-content-width: 880px;
+  --centered-width: 680px;
+  --admin-nav-item-height: 40px;
+  --admin-search-width: 280px;
+  --auth-width: 1116px;
+  --auth-topbar-height: 72px;
+  --auth-hero-width: 600px;
+  --auth-hero-height: 636px;
+  --auth-card-width: 460px;
+  --auth-card-padding: 36px;
+  --auth-gap: 56px;
+  --auth-feature-icon-size: 32px;
+  /* Post detail (flow 02, screen 2) */
+  --detail-media-width: 620px;
+  --detail-height: 909px;
+  --detail-image-height: 440px;
+  --detail-thumb-width: 82px;
+  --detail-thumb-height: 62px;
+  --detail-state-height: 320px;
+  /* Report dialog tiles (flow 02, screen 3) */
+  --upload-tile-width: 120px;
+  --upload-tile-height: 96px;
+  --upload-remove-size: 22px;
+  --recommendation-min: 150px;
+  /* Profile, rating and friends (flow 03) */
+  --profile-cover-height: 220px;
+  --profile-side-width: 340px;
+  --profile-text-min: 240px;
+  --rating-star-input: 40px;
+  --rating-bar-height: 8px;
+  --rating-comment-height: 110px;
+  --friends-search-width: 259px;
+  /* Edit profile form (flow 03, screen 5) */
+  --profile-form-cover-height: 150px;
+  --z-header: 30;
+
+  /* Post and content cards (UI_PLAN WP6; flow 02/03/07 screens, Components sheet) */
+  --post-menu-size: 28px;
+  --post-stats-height: 38px;
+  --post-actions-height: 44px;
+  --photo-gap: 3px;
+  --photo-grid-ratio: 600 / 320;
+  --composer-input-height: 41px;
+  --comment-input-height: 37px;
+  --share-thumb-size: 48px;
+  --product-card-height: 190px;
+  --product-image-height: 104px;
+  --product-card-width: 192px;
+  --listing-thumb-width: 120px;
+  --listing-thumb-height: 90px;
+  --group-cover-height: 110px;
+  --contact-row-height: 46px;
+
+  /* Post form and preview (UI_PLAN WP11; flow 04 screen 2) */
+  --font-size-title-form: 22px;
+  --postform-width: 460px;
+  --postform-tile-size: 88px;
+  --preview-image-height: 430px;
+
+  /* Marketplace and assistant (UI_PLAN WP12; flow 05) */
+  --market-card-width: 204px;
+  --ai-history-width: 300px;
+  --ai-header-height: 69px;
+  --ai-history-item-height: 38px;
+  --ai-answer-width: 620px;
+  --ai-source-width: 299px;
+  --ai-source-thumb: 56px;
+  --ai-input-height: 57px;
+
+  /* Messaging (UI_PLAN WP13; flow 06) */
+  --chat-bar-height: 60px;
+  --chat-compose-height: 60px;
+  --chat-image-width: 220px;
+  --chat-image-height: 160px;
+
+  /* Groups (UI_PLAN WP14; flow 07) */
+  --group-hero-height: 240px;
+  --group-hero-height-sm: 160px;
+  --group-card-width: 277px;
+  --groups-grid-max: 866px;
+  --group-panel-width: 820px;
+  --group-about-width: 380px;
+  --group-upload-height: 120px;
+
+  /* Notifications and tables (UI_PLAN WP15; flows 08 and 09) */
+  --notification-height: 76px;
+  --table-row-height: 46px;
+
+  /* Admin (UI_PLAN WP16; flow 09) */
+  --admin-report-panel-width: 360px;
+  --admin-form-panel-width: 270px;
+  --admin-recent-width: 360px;
+  --stat-card-min: 200px;
+  --chart-height: 150px;
+  --chart-bar-width: 16px;
+  --chart-legend-dot: 10px;
+  --report-image-width: 100px;
+  --report-image-height: 76px;
+  --report-thumb-size: 48px;
+
+  /* Reaction effect (UI_PLAN WP7; owner decision, not in the design) */
+  --motion-pop-duration: 250ms;
+  --motion-pop-scale: 1.3;
+}

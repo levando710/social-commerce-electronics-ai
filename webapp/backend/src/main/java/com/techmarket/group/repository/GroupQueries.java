@@ -1,9 +1,9 @@
 package com.techmarket.group.repository;
 
+import com.techmarket.common.db.LikeSql;
 import com.techmarket.common.api.PageQuery;
 import com.techmarket.common.api.PageResponse;
 import com.techmarket.common.db.Jdbc;
-import com.techmarket.common.util.SlugUtil;
 import com.techmarket.group.dto.GroupDtos;
 import com.techmarket.group.entity.GroupRole;
 import com.techmarket.user.dto.UserSummary;
@@ -38,13 +38,14 @@ public class GroupQueries {
             from.append(" AND g.status = 'ACTIVE'");
         }
         if (q != null && !q.isBlank()) {
-            from.append(" AND unaccent_immutable(g.name) ILIKE unaccent_immutable(:q)");
-            p.addValue("q", "%" + SlugUtil.likeEscape(q.trim()) + "%");
+            from.append(" AND unaccent_immutable(g.name) ILIKE").append(LikeSql.unaccentContains(":q"));
+            p.addValue("q", q.trim());
         }
         List<GroupDtos.GroupItem> items = jdbc.query("SELECT g.id, g.name, g.cover_url, g.privacy, g.member_count,"
-                + " m.role" + from + " ORDER BY g.member_count DESC, g.id DESC LIMIT :limit OFFSET :offset", p,
+                + " m.role, g.status" + from + " ORDER BY g.member_count DESC, g.id DESC LIMIT :limit OFFSET :offset", p,
                 (rs, i) -> new GroupDtos.GroupItem(rs.getLong("id"), rs.getString("name"), rs.getString("cover_url"),
-                        rs.getString("privacy"), rs.getInt("member_count"), rs.getString("role")));
+                        rs.getString("privacy"), rs.getInt("member_count"), rs.getString("role"),
+                        rs.getString("status")));
         Long total = jdbc.queryForObject("SELECT count(*) " + from, p, Long.class);
         return PageResponse.of(items, page, total == null ? 0 : total);
     }
@@ -60,8 +61,8 @@ public class GroupQueries {
             p.addValue("role", role.name());
         }
         if (q != null && !q.isBlank()) {
-            from.append(" AND unaccent_immutable(u.full_name) ILIKE unaccent_immutable(:q)");
-            p.addValue("q", "%" + SlugUtil.likeEscape(q.trim()) + "%");
+            from.append(" AND unaccent_immutable(u.full_name) ILIKE").append(LikeSql.unaccentContains(":q"));
+            p.addValue("q", q.trim());
         }
         List<GroupDtos.Member> items = jdbc.query("SELECT m.role, m.joined_at, " + UserSummary.columns("u", "u_")
                 + from + " " + """

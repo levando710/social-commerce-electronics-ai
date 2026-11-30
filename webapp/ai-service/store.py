@@ -53,6 +53,17 @@ class Store:
                     constraints_json TEXT NOT NULL,
                     PRIMARY KEY (user_id, session_id)
                 );
+                CREATE TABLE IF NOT EXISTS documents (
+                    document_id INTEGER PRIMARY KEY,
+                    title TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS document_passages (
+                    document_id INTEGER NOT NULL REFERENCES documents(document_id) ON DELETE CASCADE,
+                    position INTEGER NOT NULL,
+                    heading TEXT NOT NULL,
+                    text TEXT NOT NULL,
+                    PRIMARY KEY (document_id, position)
+                );
                 CREATE TABLE IF NOT EXISTS llm_daily_requests (
                     utc_day TEXT PRIMARY KEY,
                     request_count INTEGER NOT NULL
@@ -76,6 +87,30 @@ class Store:
                 WHERE request_count < ?
             """, (today, daily_limit))
             return result.rowcount > 0
+
+    def put_document(self, document_id: int, title: str, passages: list[tuple[str, str]]) -> None:
+        with self.connection() as db:
+            db.execute("DELETE FROM documents WHERE document_id = ?", (document_id,))
+            db.execute("INSERT INTO documents VALUES (?, ?)", (document_id, title))
+            db.executemany("INSERT INTO document_passages VALUES (?, ?, ?, ?)",
+                           ((document_id, position, *passage) for position, passage in enumerate(passages)))
+
+    def delete_document(self, document_id: int) -> None:
+        with self.connection() as db:
+            db.execute("DELETE FROM documents WHERE document_id = ?", (document_id,))
+
+    def retain_documents(self, document_ids: list[int]) -> None:
+        with self.connection() as db:
+            db.execute("DELETE FROM documents WHERE document_id NOT IN (SELECT value FROM json_each(?))",
+                       (json.dumps(document_ids),))
+
+    def passages(self) -> list[dict]:
+        with self.connection() as db:
+            rows = db.execute("""
+                SELECT title, heading, text FROM document_passages JOIN documents USING (document_id)
+                ORDER BY document_id, position
+            """).fetchall()
+        return [{"title": title, "heading": heading, "text": text} for title, heading, text in rows]
 
     def put_post(
         self, post_id: int, payload: dict, keys: tuple[tuple[str, str, str], ...] = (),
@@ -178,12 +213,13 @@ class Store:
             posts = self._posts(db)
             events = db.execute("""
                 SELECT post_id, kind FROM events
-                WHERE user_id = ? AND kind IN ('VIEW', 'SAVE', 'UNSAVE', 'MESSAGE')
+                WHERE user_id = ? AND kind IN ('VIEW', 'SAVE', 'UNSAVE', 'MESSAGE', 'LIKE', 'UNLIKE')
                 ORDER BY event_id
             """, (user_id,))
             viewed = set()
             saved = set()
             messaged = set()
+            liked = set()
             latest = {}
             for order, (post_id, kind) in enumerate(events):
                 if kind == "VIEW":
@@ -192,12 +228,15 @@ class Store:
                     saved.add(post_id)
                 elif kind == "MESSAGE":
                     messaged.add(post_id)
+                elif kind == "LIKE":
+                    liked.add(post_id)
                 else:
-                    saved.discard(post_id)
+                    (saved if kind == "UNSAVE" else liked).discard(post_id)
                     continue
                 latest[post_id] = order
-            history = [(post_id, "MESSAGE" if post_id in messaged else "SAVE" if post_id in saved else "VIEW")
-                       for post_id in sorted((viewed | saved | messaged) & posts.keys(), key=latest.__getitem__)]
+            history = [(post_id, "MESSAGE" if post_id in messaged else "SAVE" if post_id in saved
+                        else "LIKE" if post_id in liked else "VIEW")
+                       for post_id in sorted((viewed | saved | messaged | liked) & posts.keys(), key=latest.__getitem__)]
             return posts, history, self._vectors(db, models)
 
     def merge_constraints(

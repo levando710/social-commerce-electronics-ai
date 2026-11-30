@@ -1,0 +1,19 @@
+/* TODO(design): liked colour is not in the design (Q9). Two classes so that it wins over the action rows. */
+.ui-reaction.ui-reaction--active, .ui-reaction.ui-reaction--active:hover { color: var(--color-danger); }
+
+.ui-reaction.ui-reaction--compact {
+  display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: var(--space-1-5);
+  min-width: var(--icon-button-size); height: var(--icon-button-size); margin: 0; padding: 0 var(--space-3);
+  border: 0; border-radius: var(--radius-pill); background: var(--color-surface-2); color: var(--color-text-muted);
+  font-family: inherit; font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); cursor: pointer;
+}
+.ui-reaction.ui-reaction--compact:hover { background: var(--color-surface-2); color: var(--color-text-muted); }
+.ui-reaction.ui-reaction--compact.ui-reaction--active { color: var(--color-danger); }
+
+.ui-reaction__icon { display: inline-flex; }
+/* The only motion in the app, asked for by the product owner; off for people who prefer less motion. */
+.ui-reaction__icon--pop { animation: ui-reaction-pop var(--motion-pop-duration) ease-out; }
+@keyframes ui-reaction-pop { 50% { transform: scale(var(--motion-pop-scale)); } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-reaction__icon--pop { animation: none; }
+}

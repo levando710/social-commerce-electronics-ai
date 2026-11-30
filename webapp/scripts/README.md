@@ -30,3 +30,26 @@ khi tiêu đề ghi rõ đúng một giá trị. Không ghi đè thông số đ�
 python scripts/enrich_demo_specs.py --dry-run --email an.nguyen@demo.local --email binh.tran@demo.local
 ```
 
+## Ảnh cho bài demo cũ (`refresh_demo_photos.py`)
+
+`DemoDataSeeder` tự vẽ ảnh xám cho bài và nhóm demo. Script này thay bằng ảnh sản phẩm liệt kê trong
+`demo_photos.json` (ảnh quảng cáo từ metadata Amazon Reviews 2023 và oppo.com — chỉ dùng cho dữ liệu demo trên máy
+mình, không phát tán). Cần Pillow và backend đang chạy ở `localhost:8080`.
+
+```bash
+python refresh_demo_photos.py --dry-run   # xem trước, không ghi gì
+python refresh_demo_photos.py --hearts    # đổi ảnh bài và ảnh nhóm, thả thêm tim demo
+```
+
+Chạy lại không đổi bài đã có ảnh mới (nhưng `--hearts` chỉ thả tim cho bài vừa đổi ảnh).
+
+## Tài liệu tri thức của trợ lý (`load_knowledge.py`)
+
+Tải các file `.md` trong `docs/knowledge/` lên trợ lý bằng tài khoản admin của hệ thống chạy trên máy:
+
+```powershell
+python scripts/load_knowledge.py            # bỏ qua tài liệu đã có
+python scripts/load_knowledge.py --replace  # nạp lại sau khi sửa file
+```
+
+Cũng có thể thêm, xem, xóa tài liệu ở trang quản trị, mục Knowledge Base.

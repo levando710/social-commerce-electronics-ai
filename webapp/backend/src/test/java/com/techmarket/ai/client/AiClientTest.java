@@ -99,7 +99,8 @@ class AiClientTest {
     }
 
     private AiClient client(boolean enabled, String token) {
-        return new AiClient(new AppProperties.Ai(enabled, BASE_URL, token, Duration.ofSeconds(1), Duration.ofSeconds(1)),
+        return new AiClient(new AppProperties.Ai(enabled, BASE_URL, token, Duration.ofSeconds(1), Duration.ofSeconds(1),
+                        Duration.ofSeconds(1), Duration.ofSeconds(1)),
                 builder.clone());
     }
 

@@ -19,6 +19,7 @@ public class AiIndexService {
 
     private final AiIndexRepository posts;
     private final AiClient client;
+    private final KnowledgeService knowledge;
 
     // Serialize the read and write so a rebuild cannot overwrite a newer event with an older snapshot.
     public synchronized void syncPost(long postId) {
@@ -28,7 +29,8 @@ public class AiIndexService {
     @RateLimited(action = "ai-reindex", user = "user")
     public AiDtos.ReindexResult reindex(AuthUser user) {
         client.requireAvailable();
-        return new AiDtos.ReindexResult(syncPages(afterId -> posts.eligibleIdsAfter(afterId, REINDEX_PAGE_SIZE)));
+        long indexed = syncPages(afterId -> posts.eligibleIdsAfter(afterId, REINDEX_PAGE_SIZE));
+        return new AiDtos.ReindexResult(indexed, knowledge.indexAll());
     }
 
     public void refreshGroup(long groupId) {

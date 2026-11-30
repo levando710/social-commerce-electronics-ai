@@ -1,0 +1,14 @@
+.ui-group-panels { display: flex; flex-direction: column; gap: var(--space-4); }
+.ui-group-panel { padding: var(--space-4); }
+.ui-group-panel h2 { margin: 0 0 var(--space-3); font-size: var(--font-size-title-section); font-weight: var(--font-weight-bold); }
+.ui-group-panel--danger { border: var(--border-width) solid var(--color-danger-border); }
+.ui-group-panel__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--control-gap); }
+.ui-group-panel__cover {
+  width: var(--listing-thumb-width); height: var(--space-8); margin-right: auto; object-fit: cover; border-radius: var(--radius-sm);
+}
+.ui-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; }
+.ui-setting + .ui-setting { border-top: var(--border-width) solid var(--color-border); }
+.ui-setting__text { min-width: 0; }
+.ui-setting__text strong { display: block; font-size: var(--font-size-body-lg); font-weight: var(--font-weight-bold); }
+.ui-setting__text span { color: var(--color-text-muted); font-size: var(--font-size-label); }
+.ui-group-transfer { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-4) 0; }

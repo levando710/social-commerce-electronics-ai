@@ -1,5 +1,6 @@
 package com.techmarket.post.service;
 
+import com.techmarket.common.db.LikeSql;
 import com.techmarket.common.api.CursorResponse;
 import com.techmarket.common.api.PageQuery;
 import com.techmarket.common.api.PageResponse;
@@ -9,7 +10,6 @@ import com.techmarket.common.exception.BusinessException;
 import com.techmarket.common.exception.ErrorCode;
 import com.techmarket.common.metrics.AppMetrics;
 import com.techmarket.common.util.CursorCodec;
-import com.techmarket.common.util.SlugUtil;
 import com.techmarket.post.dto.PostDtos;
 import com.techmarket.post.entity.PostCondition;
 import com.techmarket.post.entity.PostStatus;
@@ -48,6 +48,15 @@ public class PostQueryService {
      * công khai ∪ của mình.
      */
     public CursorResponse<PostDtos.PostSummary> feed(ViewerContext v, String cursor, Integer size) {
+        return feed(v, cursor, size, List.of());
+    }
+
+    /**
+     * Như trên, bỏ các bài trong excludePostIds (đã hiện ở trang trước dưới dạng gợi ý). Chỉ bỏ bài đăng;
+     * lượt chia sẻ của chúng vẫn hiện.
+     */
+    public CursorResponse<PostDtos.PostSummary> feed(ViewerContext v, String cursor, Integer size,
+                                                     List<Long> excludePostIds) {
         return metrics.timeFeed(!v.isGuest(), () -> {
             String postScope = v.isGuest() ? "" : """
                      AND (p.author_id IN (SELECT following_id FROM follows WHERE follower_id = :vId)
@@ -59,8 +68,13 @@ public class PostQueryService {
                           OR s.group_id = ANY(:vGroupIds)
                           OR s.visibility = 'PUBLIC'
                           OR s.user_id = :vId) """;
-            return mixedPage(v, ViewMode.NORMAL, " AND p.status = 'AVAILABLE' " + postScope, shareScope,
-                    new MapSqlParameterSource(), cursor, size);
+            MapSqlParameterSource p = new MapSqlParameterSource();
+            String postWhere = " AND p.status = 'AVAILABLE' " + postScope;
+            if (!excludePostIds.isEmpty()) {
+                postWhere += " AND p.id <> ALL(:feedExclude)";
+                p.addValue("feedExclude", SqlArrays.bigint(excludePostIds), SqlArrays.arrayType());
+            }
+            return mixedPage(v, ViewMode.NORMAL, postWhere, shareScope, p, cursor, size);
         });
     }
 
@@ -148,8 +162,8 @@ public class PostQueryService {
             p.addValue("conditions", s.conditions().stream().map(PostCondition::name).toList());
         }
         if (s.location() != null && !s.location().isBlank()) {
-            where.append(" AND unaccent_immutable(p.location) ILIKE unaccent_immutable(:loc)");
-            p.addValue("loc", "%" + SlugUtil.likeEscape(s.location().trim()) + "%");
+            where.append(" AND unaccent_immutable(p.location) ILIKE").append(LikeSql.unaccentContains(":loc"));
+            p.addValue("loc", s.location().trim());
         }
         String finalOrder = orderBy;
         return metrics.timeSearch(!q.isEmpty(),
@@ -227,7 +241,7 @@ public class PostQueryService {
         p.addValue("ids", SqlArrays.bigint(ids), SqlArrays.arrayType());
         Map<Long, PostDtos.PostSummary> byId = new HashMap<>();
         jdbc.query("SELECT p.id, p.title, p.price, p.condition, p.location, p.status, p.visibility,"
-                + " p.comment_count, p.created_at, g.id AS g_id, g.name AS g_name, g.cover_url AS g_cover, "
+                + " p.comment_count, p.reaction_count, p.created_at, g.id AS g_id, g.name AS g_name, g.cover_url AS g_cover, "
                 + UserSummary.columns("u", "u_") + """
                 , ARRAY(SELECT pi.url FROM post_images pi WHERE pi.post_id = p.id
                         ORDER BY pi.sort_order LIMIT 5) AS img_urls
@@ -235,6 +249,7 @@ public class PostQueryService {
                         ORDER BY pi.sort_order LIMIT 5) AS img_thumbs
                 , (SELECT count(*) FROM post_images pi WHERE pi.post_id = p.id) AS img_count
                 , EXISTS (SELECT 1 FROM saved_posts s WHERE s.user_id = :vId AND s.post_id = p.id) AS saved
+                , EXISTS (SELECT 1 FROM post_reactions pr WHERE pr.post_id = p.id AND pr.user_id = :vId) AS reacted
                 """ + PostVisibilityService.FROM + "WHERE p.id = ANY(:ids)" + extraWhere, p, rs -> {
             long gid = rs.getLong("g_id");
             PostDtos.GroupRef group = rs.wasNull() ? null : new PostDtos.GroupRef(gid, rs.getString("g_name"),
@@ -250,7 +265,8 @@ public class PostQueryService {
                     thumbs.length > 0 ? thumbs[0] : null, images, rs.getInt("img_count"),
                     rs.getString("location"), PostStatus.valueOf(rs.getString("status")),
                     PostVisibility.valueOf(rs.getString("visibility")), UserSummary.map(rs, "u_"), group,
-                    rs.getInt("comment_count"), rs.getBoolean("saved"), Jdbc.instant(rs, "created_at"), null));
+                    rs.getInt("comment_count"), rs.getInt("reaction_count"), rs.getBoolean("reacted"),
+                    rs.getBoolean("saved"), Jdbc.instant(rs, "created_at"), null, null));
         });
         return ids.stream().map(byId::get).filter(Objects::nonNull).toList();
     }

@@ -25,10 +25,10 @@ Mọi đường dẫn `/v1/**` yêu cầu header `X-AI-Token` bằng biến môi
 | GET | `/health` | trạng thái, số bài trong chỉ mục, chế độ trả lời, tên mô hình LLM và thông tin các kênh truy hồi |
 | PUT | `/v1/posts/{postId}` | thêm hoặc cập nhật một bài (idempotent) |
 | DELETE | `/v1/posts/{postId}` | gỡ bài |
-| POST | `/v1/events` | ghi tương tác `VIEW`, `SAVE`, `UNSAVE`, `COMMENT`, `MESSAGE` (nhắn người bán về bài) |
+| POST | `/v1/events` | ghi tương tác `VIEW`, `SAVE`, `UNSAVE`, `LIKE`, `UNLIKE` (thả/bỏ tim), `COMMENT`, `MESSAGE` (nhắn người bán về bài) |
 | POST | `/v1/searches` | `{userId, query, categorySlug?}`: ghi điều kiện hiểu được từ lần tìm ngoài trợ lý |
 | POST | `/v1/search` | tìm kiếm có kiểm ràng buộc |
-| GET | `/v1/recommendations?userId=&limit=&mode=` | gợi ý cho người dùng; `mode=graph` là chế độ thử nghiệm dùng mô hình đồ thị (`graph_model.py`), phản hồi ghi `mode` thực dùng; không có lịch sử thì trả bài mới nhất và ghi rõ lý do |
+| GET | `/v1/recommendations?userId=&limit=&mode=` | gợi ý cho người dùng; `mode=graph` là chế độ thử nghiệm dùng mô hình đồ thị (`graph_model.py`), phản hồi ghi `mode` thực dùng; không có lịch sử thì trả bài mới nhất và ghi rõ lý do. Mỗi kết quả `{postId, score, reason, basis}`; `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` (gồm cả khi mô hình đồ thị thiếu dữ liệu), `graph` |
 | POST | `/v1/chat` | hội thoại, trả về theo luồng SSE |
 
 ### Bài đăng
@@ -84,7 +84,7 @@ Danh mục là bộ lọc cứng. Khi truy vấn có ràng buộc danh mục, ch
 Hệ số `a = 0,2`, `b = 0,1`, `c = 0,8` là giá trị thí nghiệm C1 (`retrieval_study_v1`) chọn trên tập validation. Thí nghiệm
 chạy trên danh mục tiếng Anh, nên trọng số các kênh dưới đây được giữ riêng cho nền tảng và chưa được chọn bằng thực nghiệm.
 
-RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.5.0` đặt độ sâu
+RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.6.0` đặt độ sâu
 mặc định 100 bài mỗi kênh, với trọng số BM25 là 1, văn bản là 1 và ảnh là 0,5.
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.
 Kênh ảnh mã hóa truy vấn văn bản vào cùng không gian với ảnh bài đăng, sau đó lấy độ tương đồng cao nhất trong các ảnh của mỗi bài.
@@ -98,6 +98,24 @@ lượt mới ghi đè ràng buộc cùng tên. Khi đổi sang ngành hàng kh�
 Sự kiện, theo thứ tự: `constraints`, `results` (cùng trường với kết quả tìm kiếm), nhiều `token` (`{"text": "..."}`),
 `evidence` (`[{"postId", "field", "value"}]`), `done` (`{"mode": "template"|"llm", "warnings": []}`).
 Câu trả lời dựa trên bằng chứng và nêu rõ các ràng buộc không đạt hoặc chưa xác định.
+
+## Gợi ý trộn trong bảng tin
+
+`GET /api/v1/feed` của người đã đăng nhập trộn bài gợi ý vào bảng tin (`feed/service`). Khách không có gợi ý.
+
+- Một trang 10 mục theo thứ tự `N C G N C G N C G N` (N bài thường theo thời gian, C gợi ý theo nội dung, G gợi ý của
+  mô hình đồ thị); trang cỡ khác lặp hoặc cắt mẫu này, tổng số mục không quá `size`. Nguồn gợi ý hết thì ô của nó lấy
+  nguồn kia; cả hai hết (hoặc AI tắt, lỗi, chưa có lịch sử) thì lấy bài thường.
+- Trang đầu gọi `/v1/recommendations` hai lần (`mode=content`, rồi `mode=graph`; `limit=60`). Chỉ dùng `basis`
+  `similar`, `category`, `search`, `specs`, `graph`; câu trả lời của lần gọi đồ thị có `mode` khác `graph` bị bỏ.
+  Bỏ bài của chính mình, đã lưu, đã thả tim, cũ hơn 30 ngày, không còn được xem; giữ tối đa 15 bài mỗi nguồn.
+- Hàng đợi và các bài đã chèn nằm trong `nextCursor`, nên trang sau không gọi AI. Mỗi bài xuất hiện đúng một lần: bài
+  đã chèn bị loại khỏi truy vấn bài thường, bài đã tới lượt ở vị trí thường thì bỏ khỏi hàng đợi. Lượt chia sẻ không
+  bị ảnh hưởng. Quyền xem được kiểm tra lại ở mọi trang.
+- Mục được gợi ý có `recommendation: {basis, reason}`, các mục khác là `null`.
+- Thời gian chờ riêng: `AI_FEED_CONNECT_TIMEOUT` (300ms), `AI_FEED_READ_TIMEOUT` (800ms). Kết quả được nhớ 60 giây
+  cho mỗi người. Lỗi ở chế độ nội dung: bỏ qua AI 30 giây; lỗi ở chế độ đồ thị: chỉ bỏ qua chế độ đồ thị 30 giây.
+  Không tính vào giới hạn `ai-recommendations`; `GET /api/v1/ai/recommendations` vẫn như cũ.
 
 ## Bật mô hình ngôn ngữ
 

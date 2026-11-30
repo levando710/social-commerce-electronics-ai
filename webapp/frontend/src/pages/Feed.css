@@ -1,0 +1,14 @@
+/* Home feed (flow 02, screen 1). */
+.ui-rail__section { margin-top: var(--space-4); border-top: var(--border-width) solid var(--color-border); padding-top: var(--space-4); }
+.ui-rail__title {
+  margin: 0 0 var(--space-2); color: var(--color-text-muted);
+  font-size: var(--font-size-subtitle); font-weight: var(--font-weight-semibold);
+}
+
+.ui-rail__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+.ui-rail__head .ui-rail__title { margin: 0; }
+
+/* The context line wraps instead of being cut off beside the follow button. */
+.ui-rail__people .ui-user-row__sub { white-space: normal; }
+
+.ui-feed-empty { margin-bottom: var(--space-4); }

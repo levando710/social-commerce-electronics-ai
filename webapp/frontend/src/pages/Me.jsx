@@ -1,236 +1,197 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, tokens } from '../api/client.js';
-import { Avatar, ErrorBox, Field, ImageUploader, Pager, useLoad } from '../components/common.jsx';
-import { PostFeed } from '../components/FeedPost.jsx';
+import { MISMATCH_ERROR, fieldErrors, isStrongPassword, passwordRules } from '../components/auth/password.js';
+import { ErrorBox, Pager, useLoad } from '../components/common.jsx';
+import { NavPageLayout } from '../components/layout/PageLayouts.jsx';
+import SettingsNav from '../components/layout/SettingsNav.jsx';
+import BlockedList from '../components/profile/BlockedList.jsx';
+import ProfileForm from '../components/profile/ProfileForm.jsx';
+import Button from '../components/ui/Button.jsx';
+import Card from '../components/ui/Card.jsx';
+import DataTable from '../components/ui/DataTable.jsx';
+import EmptyState from '../components/ui/EmptyState.jsx';
+import KeyValueList from '../components/ui/KeyValueList.jsx';
+import PasswordRules from '../components/ui/PasswordRules.jsx';
+import StatusBadge from '../components/ui/StatusBadge.jsx';
+import TextField from '../components/ui/TextField.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { POST_STATUS, REPORT_REASONS, dateTime } from '../utils.js';
+import { REPORT_REASONS, REPORT_STATUS, REPORT_TARGETS, dateOnly, dateTime } from '../utils.js';
+import './Settings.css';
 
-const TABS = [
-  ['profile', 'Hồ sơ cá nhân'],
-  ['blocks', 'Người đã chặn'],
-  ['security', 'Bảo mật & đăng nhập'],
-];
+export { default as Friends } from './Friends.jsx';
+export { default as Saved } from './Saved.jsx';
+export { default as MyPosts } from './MyPosts.jsx';
 
 /** Link cũ /me?tab=... → trang riêng dùng thanh điều hướng chung. */
 const MOVED = { posts: '/my-posts', saved: '/saved', friends: '/friends', reports: '/my-reports' };
+const TABS = ['profile', 'security', 'blocks'];
 
 export default function Me() {
-  const [sp, setSp] = useSearchParams();
-  const tab = sp.get('tab') || 'profile';
-  if (MOVED[tab]) return <Navigate to={MOVED[tab]} replace />;
+  const [sp] = useSearchParams();
+  const requested = sp.get('tab');
+  if (MOVED[requested]) return <Navigate to={MOVED[requested]} replace />;
+  const tab = TABS.includes(requested) ? requested : 'profile';
   return (
-    <div className="fb-home nav-page">
-      <aside className="fb-side left settings-nav">
-        <Link to="/" className="item"><span className="icon">‹</span>Quay lại trang chủ</Link>
-        <h4>Cài đặt tài khoản</h4>
-        {TABS.map(([k, v]) => (
-          <button key={k} className={'item' + (tab === k ? ' active' : '')} onClick={() => setSp({ tab: k })}>
-            {v}
-          </button>
-        ))}
-      </aside>
-      <section>
-        {tab === 'profile' && <ProfileTab />}
-        {tab === 'blocks' && <Blocks />}
-        {tab === 'security' && <Security />}
-      </section>
-    </div>
+    <NavPageLayout className="ui-settings" nav={<SettingsNav tab={tab} />}>
+      {tab === 'profile' && <ProfileTab />}
+      {tab === 'security' && <Security />}
+      {tab === 'blocks' && <BlockedList title />}
+    </NavPageLayout>
   );
 }
 
 function ProfileTab() {
-  const { user, reload } = useAuth();
-  const toast = useToast();
-  const [form, setForm] = useState({ fullName: user.fullName, bio: user.bio || '', phone: user.phone || '', location: user.location || '' });
-  const [avatar, setAvatar] = useState([]);
-  const [cover, setCover] = useState([]);
-
-  const save = async (e) => {
-    e.preventDefault();
-    try {
-      await api.put('/users/me', { ...form, bio: form.bio || null, phone: form.phone || null, location: form.location || null });
-      toast.push('Đã lưu hồ sơ');
-      reload();
-    } catch (err) {
-      toast.error(err);
-    }
-  };
-  const saveImages = async () => {
-    try {
-      await api.patch('/users/me/images', { avatarUrl: avatar[0]?.url, coverUrl: cover[0]?.url });
-      setAvatar([]);
-      setCover([]);
-      toast.push('Đã cập nhật ảnh');
-      reload();
-    } catch (err) {
-      toast.error(err);
-    }
-  };
-
+  const { user } = useAuth();
   return (
-    <div className="stack">
-      <div className="card">
-        <div className="row" style={{ marginBottom: 12 }}>
-          <Avatar user={user} size="lg" />
-          <div>
-            <h2 style={{ margin: 0 }}>{user.fullName}</h2>
-            <div className="muted">{user.email} · {user.role} · ★ {Number(user.ratingAvg).toFixed(1)} ({user.ratingCount})</div>
-            <Link to={`/users/${user.id}`}>Xem trang cá nhân →</Link>
-          </div>
-        </div>
-        <form onSubmit={save}>
-          <Field label="Họ tên"><input required maxLength={100} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} /></Field>
-          <Field label="Giới thiệu"><textarea maxLength={500} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} /></Field>
-          <div className="field-row">
-            <Field label="Số điện thoại"><input maxLength={20} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></Field>
-            <Field label="Khu vực"><input maxLength={100} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} /></Field>
-          </div>
-          <button>Lưu hồ sơ</button>
-        </form>
+    <Card variant="panel">
+      <div className="ui-settings__head ui-settings__lead">
+        <h2 className="ui-panel-title">Chỉnh sửa hồ sơ</h2>
+        <Link to={`/users/${user.id}`} className="ui-settings__link">Xem trang cá nhân</Link>
       </div>
-      <div className="card">
-        <h2>Ảnh đại diện & ảnh bìa</h2>
-        <div className="field-row">
-          <Field label="Ảnh đại diện"><ImageUploader purpose="AVATAR" value={avatar} onChange={setAvatar} max={1} /></Field>
-          <Field label="Ảnh bìa"><ImageUploader purpose="COVER" value={cover} onChange={setCover} max={1} /></Field>
-        </div>
-        <button disabled={!avatar.length && !cover.length} onClick={saveImages}>Cập nhật ảnh</button>
-      </div>
-    </div>
+      <p className="ui-note ui-settings__lead">
+        ★ {Number(user.ratingAvg).toFixed(1)} · {user.ratingCount} đánh giá
+      </p>
+      <ProfileForm />
+    </Card>
   );
 }
 
-export function MyPosts() {
-  const [status, setStatus] = useState('');
-  const [page, setPage] = useState(0);
-  const res = useLoad(() => api.get('/users/me/posts', { status, page, size: 10 }), [status, page]);
-  return (
-    <>
-      <div className="card row" style={{ marginBottom: 16 }}>
-        <strong>Bài đăng của tôi</strong>
-        <span className="spacer" />
-        <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(0); }} style={{ width: 'auto' }}>
-          <option value="">Tất cả</option>
-          {Object.entries(POST_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-        <Link to="/posts/new" className="btn small">＋ Tạo bài</Link>
-      </div>
-      <ErrorBox error={res.error} />
-      <PostFeed items={res.data?.items} empty="Bạn chưa có bài đăng nào" />
-      <Pager page={res.data} onChange={setPage} />
-    </>
-  );
-}
+const targetName = (type) => {
+  const name = REPORT_TARGETS[type] || type;
+  return name.charAt(0).toUpperCase() + name.slice(1);
+};
 
-export function Saved() {
-  const [page, setPage] = useState(0);
-  const res = useLoad(() => api.get('/users/me/saved-posts', { page, size: 10 }), [page]);
-  return (
-    <>
-      <div className="card" style={{ marginBottom: 16 }}><strong>Bài đã lưu</strong></div>
-      <PostFeed items={res.data?.items} empty="Chưa lưu bài nào" onChanged={res.reload} />
-      <Pager page={res.data} onChange={setPage} />
-    </>
-  );
-}
-
-export function Friends() {
-  const [q, setQ] = useState('');
-  const [page, setPage] = useState(0);
-  const res = useLoad(() => api.get('/users/me/friends', { q, page, size: 20 }), [q, page]);
-  return (
-    <div className="card">
-      <h2>Bạn bè</h2>
-      <p className="muted">Bạn bè là những người bạn theo dõi và họ cũng theo dõi lại bạn.</p>
-      <input placeholder="Tìm theo tên…" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
-      <div style={{ marginTop: 8 }}>
-        {res.data?.items.length === 0 && <div className="muted">Chưa có bạn bè</div>}
-        {res.data?.items.map((u) => <Link key={u.id} to={`/users/${u.id}`} className="contact"><Avatar user={u} />{u.fullName}</Link>)}
-      </div>
-      <Pager page={res.data} onChange={setPage} />
-    </div>
-  );
-}
-
-function Blocks() {
-  const toast = useToast();
-  const [page, setPage] = useState(0);
-  const res = useLoad(() => api.get('/users/me/blocks', { page, size: 20 }), [page]);
-  return (
-    <div className="card">
-      <h2>Đã chặn</h2>
-      {res.data?.items.length === 0 && <div className="muted">Bạn chưa chặn ai</div>}
-      {res.data?.items.map((b) => (
-        <div key={b.user.id} className="row between" style={{ padding: '6px 0' }}>
-          <span className="user-chip"><Avatar user={b.user} />{b.user.fullName}<span className="muted"> · {dateTime(b.blockedAt)}</span></span>
-          <button className="secondary small" onClick={async () => {
-            try { await api.del(`/users/${b.user.id}/block`); toast.push('Đã bỏ chặn'); res.reload(); } catch (e) { toast.error(e); }
-          }}>Bỏ chặn</button>
-        </div>
-      ))}
-      <Pager page={res.data} onChange={setPage} />
-    </div>
-  );
-}
+// TODO(design): "Báo cáo của tôi" has no screen; the shared table of the admin flow is used.
+const REPORT_COLUMNS = [
+  { id: 'id', header: '#', cell: (r) => r.id, className: 'ui-table__muted' },
+  { id: 'target', header: 'Đối tượng', cell: (r) => `${targetName(r.targetType)} #${r.targetId}` },
+  { id: 'reason', header: 'Lý do', cell: (r) => REPORT_REASONS[r.reason] },
+  {
+    id: 'status', header: 'Trạng thái', className: 'ui-table__nowrap',
+    cell: (r) => <StatusBadge tone={REPORT_STATUS[r.status]?.tone}>{REPORT_STATUS[r.status]?.label || r.status}</StatusBadge>,
+  },
+  { id: 'created', header: 'Gửi lúc', cell: (r) => dateTime(r.createdAt), className: 'ui-table__muted' },
+  { id: 'handled', header: 'Xử lý lúc', cell: (r) => dateTime(r.handledAt) || '—', className: 'ui-table__muted' },
+];
 
 export function MyReports() {
   const [page, setPage] = useState(0);
   const res = useLoad(() => api.get('/reports/me', { page, size: 20 }), [page]);
   return (
-    <div className="card">
-      <h2>Báo cáo của tôi</h2>
-      <div className="table-wrap">
-        <table>
-          <thead><tr><th>#</th><th>Đối tượng</th><th>Lý do</th><th>Trạng thái</th><th>Gửi lúc</th><th>Xử lý lúc</th></tr></thead>
-          <tbody>
-            {res.data?.items.map((r) => (
-              <tr key={r.id}>
-                <td>{r.id}</td>
-                <td>{r.targetType} #{r.targetId}</td>
-                <td>{REPORT_REASONS[r.reason]}</td>
-                <td><span className={'tag' + (r.status !== 'PENDING' ? ' dark' : '')}>{r.status}</span></td>
-                <td>{dateTime(r.createdAt)}</td>
-                <td>{dateTime(r.handledAt)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {res.data?.items.length === 0 && <div className="empty">Chưa gửi báo cáo nào</div>}
+    <>
+      <header className="ui-layout__header">
+        <h1 className="ui-layout__title">Báo cáo của tôi</h1>
+      </header>
+      <ErrorBox error={res.error} />
+      {res.loading && !res.data && <p className="ui-list-note" role="status">Đang tải…</p>}
+      {res.data?.items.length === 0 && (
+        <Card variant="raised">
+          <EmptyState icon="flag" title="Chưa gửi báo cáo nào" text="Báo cáo bạn gửi và kết quả xử lý sẽ hiện tại đây." />
+        </Card>
+      )}
+      {res.data?.items.length > 0 && <DataTable label="Báo cáo của tôi" columns={REPORT_COLUMNS} rows={res.data.items} />}
       <Pager page={res.data} onChange={setPage} />
-    </div>
+    </>
   );
 }
+
+const EMPTY_PASSWORDS = { currentPassword: '', newPassword: '', confirm: '' };
 
 function Security() {
   const toast = useToast();
   const navigate = useNavigate();
-  const { logout } = useAuth();
-  const [form, setForm] = useState({ currentPassword: '', newPassword: '' });
+  const { user, logout } = useAuth();
+  const [form, setForm] = useState(EMPTY_PASSWORDS);
+  const [errors, setErrors] = useState({});
+  const [busy, setBusy] = useState(false);
+  const set = (key) => (e) => {
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+    setErrors((old) => ({ ...old, [key]: undefined }));
+  };
+  const weak = !isStrongPassword(form.newPassword);
+  const mismatch = form.confirm !== form.newPassword;
+  const valid = form.currentPassword && !weak && !mismatch;
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const { currentPassword, newPassword } = form;
+      const r = await api.put('/auth/change-password', { currentPassword, newPassword, refreshToken: tokens.refresh });
+      toast.push(r.message + ' — các phiên khác đã bị đăng xuất');
+      setForm(EMPTY_PASSWORDS);
+      setErrors({});
+    } catch (err) {
+      if (err.code === 'WRONG_CURRENT_PASSWORD') setErrors({ currentPassword: 'Mật khẩu hiện tại không đúng.' });
+      else if (err.code === 'SAME_AS_OLD_PASSWORD') setErrors({ newPassword: 'Mật khẩu mới phải khác mật khẩu hiện tại.' });
+      else if (err.code === 'VALIDATION_ERROR' && err.details.length) setErrors(fieldErrors(err));
+      else toast.error(err);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
-    <div className="stack">
-      <form className="card" onSubmit={async (e) => {
-        e.preventDefault();
-        try {
-          const r = await api.put('/auth/change-password', { ...form, refreshToken: tokens.refresh });
-          toast.push(r.message + ' — các phiên khác đã bị đăng xuất');
-          setForm({ currentPassword: '', newPassword: '' });
-        } catch (err) {
-          toast.error(err);
-        }
-      }}>
-        <h2>Đổi mật khẩu</h2>
-        <Field label="Mật khẩu hiện tại"><input type="password" required value={form.currentPassword} onChange={(e) => setForm({ ...form, currentPassword: e.target.value })} /></Field>
-        <Field label="Mật khẩu mới"><input type="password" required value={form.newPassword} onChange={(e) => setForm({ ...form, newPassword: e.target.value })} /></Field>
-        <button>Đổi mật khẩu</button>
-      </form>
-      <div className="card">
-        <h2>Phiên đăng nhập</h2>
-        <p className="muted">Thu hồi mọi refresh token — mọi thiết bị phải đăng nhập lại.</p>
-        <button className="danger" onClick={async () => { await logout(true); navigate('/login'); }}>Đăng xuất khỏi mọi thiết bị</button>
-      </div>
+    <div className="ui-stack">
+      <Card variant="panel">
+        <div className="ui-settings__head">
+          <h2 className="ui-panel-title">Thông tin tài khoản</h2>
+          <StatusBadge tone={user.status === 'ACTIVE' ? 'success' : 'warning'}>{user.status}</StatusBadge>
+        </div>
+        <KeyValueList
+          className="ui-settings__info"
+          items={[
+            { label: 'Email', value: user.email },
+            { label: 'Vai trò', value: <StatusBadge>{user.role}</StatusBadge> },
+            { label: 'Ngày tham gia', value: dateOnly(user.createdAt) },
+          ]}
+        />
+      </Card>
+
+      <Card variant="panel" as="form" onSubmit={submit}>
+        <h2 className="ui-panel-title">Đổi mật khẩu</h2>
+        <p className="ui-note ui-settings__lead">
+          Mật khẩu mới phải khác mật khẩu cũ. Sau khi đổi, các phiên đăng nhập khác sẽ bị đăng xuất.
+        </p>
+        <TextField
+          label="Mật khẩu hiện tại" icon="lock" type="password" required autoComplete="current-password"
+          value={form.currentPassword} onChange={set('currentPassword')} error={errors.currentPassword}
+        />
+        <div className="ui-settings__pair">
+          <TextField
+            label="Mật khẩu mới" icon="lock" type="password" required maxLength={72} autoComplete="new-password"
+            value={form.newPassword} onChange={set('newPassword')} error={errors.newPassword}
+          />
+          <TextField
+            label="Nhập lại mật khẩu mới" icon="lock" type="password" required maxLength={72} autoComplete="new-password"
+            value={form.confirm} onChange={set('confirm')}
+            error={form.confirm && mismatch && form.confirm.length >= form.newPassword.length ? MISMATCH_ERROR : undefined}
+          />
+        </div>
+        {form.newPassword && weak && (
+          <PasswordRules rules={passwordRules(form.newPassword)} className="ui-settings__info ui-settings__lead" />
+        )}
+        <div className="ui-settings__actions">
+          <Button type="submit" disabled={busy || !valid}>Cập nhật mật khẩu</Button>
+          <Button variant="secondary" onClick={() => { setForm(EMPTY_PASSWORDS); setErrors({}); }}>Hủy</Button>
+        </div>
+      </Card>
+
+      <Card variant="panel">
+        <div className="ui-settings__head">
+          <h2 className="ui-panel-title">Phiên đăng nhập</h2>
+          <Button
+            variant="danger" size="sm" icon="log-out"
+            onClick={async () => { await logout(true); navigate('/login'); }}
+          >
+            Đăng xuất mọi thiết bị
+          </Button>
+        </div>
+        {/* TODO(backend): no API lists the sessions of each device (FEATURES.sessions). */}
+        <p className="ui-note ui-settings__info">Thu hồi mọi phiên — mọi thiết bị phải đăng nhập lại.</p>
+      </Card>
     </div>
   );
 }

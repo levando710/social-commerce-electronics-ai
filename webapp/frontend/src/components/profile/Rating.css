@@ -1,0 +1,31 @@
+.ui-stars { display: inline-flex; align-items: center; gap: var(--border-width); }
+.ui-star { display: inline-flex; color: var(--color-border); }
+.ui-star--on { color: var(--color-rating); }
+
+.ui-stars--input { display: flex; justify-content: center; gap: var(--control-gap); }
+.ui-stars__choice { position: relative; display: inline-flex; margin: 0; cursor: pointer; }
+.ui-stars__choice .ui-icon { width: var(--rating-star-input); height: var(--rating-star-input); }
+
+.ui-rating-summary__top { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.ui-rating-summary__score {
+  font-size: var(--font-size-display-lg); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight);
+}
+.ui-rating-summary__row {
+  display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr) var(--space-6); align-items: center; gap: var(--space-2);
+  margin-top: var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-meta);
+}
+.ui-rating-summary__track {
+  height: var(--rating-bar-height); overflow: hidden; border-radius: var(--radius-pill); background: var(--color-surface-2);
+}
+.ui-rating-summary__track > span {
+  display: block; height: 100%; border-radius: var(--radius-pill); background: var(--color-warning);
+}
+
+/* Rating dialog (flow 03, screen 2). */
+.ui-rate__person { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.ui-rate__label {
+  margin: var(--space-3) 0; text-align: center; color: var(--color-rating); font-weight: var(--font-weight-semibold);
+}
+.ui-rate__label--missing { color: var(--color-danger); font-weight: var(--font-weight-regular); font-size: var(--font-size-label); }
+.ui-rate__comment textarea { min-height: var(--rating-comment-height); }
+.ui-modal__footer.ui-rate__footer-left { justify-content: flex-start; }

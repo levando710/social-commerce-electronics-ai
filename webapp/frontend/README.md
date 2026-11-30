@@ -1,8 +1,11 @@
 # TechMarket Frontend
 
-Giao diện web (React 18 + Vite) cho backend `D:\techmarket-backend`. Bố cục kiểu mạng xã hội (Facebook-like),
-tông màu đơn sắc đen / trắng / xám. Mỗi bài viết chính là một sản phẩm đang bán và luôn hiển thị dạng post
-trong bảng tin (không có khu chợ hay dạng lưới riêng).
+Giao diện web (React 18 + Vite, JavaScript/JSX, CSS thuần) cho backend `D:\techmarket-backend`. Theo bộ thiết kế
+"Mint Trust" (chỉ nền sáng, font Be Vietnam Pro, bộ icon SVG riêng). Mỗi bài viết là một sản phẩm đang bán:
+hiển thị dạng post trong bảng tin và nhóm, dạng thẻ lưới ở trang Chợ (`/search`).
+
+Tài liệu thiết kế: [DESIGN_INVENTORY](../docs/DESIGN_INVENTORY.md) (token, component, chỗ khác thiết kế) và
+[UI_PLAN](../docs/UI_PLAN.md).
 
 ## Chạy
 
@@ -36,17 +39,18 @@ WebSocket STOMP hoạt động không cần cấu hình thêm. Đổi địa ch�
 | Màn hình | API backend |
 |---|---|
 | Đăng ký / xác thực OTP / đăng nhập / quên & đặt lại mật khẩu | AUTH-01..08 |
-| Bảng tin (3 cột: menu, bảng tin, bạn bè & gợi ý nhóm) + ô "bạn đang muốn bán gì?" | FEED-01, SOC-04, GRP-05 |
-| Bài viết: lưu, bình luận / trả lời / sửa / xóa ngay dưới post, nhắn người bán, báo cáo | SOC-05/06, CMT-01..04, MSG-01, RPT-01 |
+| Bảng tin (3 cột: menu, bảng tin, bạn bè & gợi ý nhóm) + ô "bạn muốn bán gì?" | FEED-01, SOC-04, GRP-05 |
+| Thả tim bài đăng (thẻ bài, bài được chia sẻ, chi tiết bài) | `PUT`/`DELETE /posts/{id}/reactions` |
+| Bài viết: lưu, bình luận / trả lời / sửa / xóa trong lớp phủ chi tiết bài, nhắn người bán, báo cáo | SOC-05/06, CMT-01..04, MSG-01, RPT-01 |
 | Chi tiết bài: ảnh, thông số, đổi trạng thái / quyền xem, sửa, xóa (chủ bài / Admin) | POST-02..06 |
 | Tạo / sửa bài (đăng trên trang cá nhân hoặc vào nhóm) | POST-01/02, UPL-01, CAT-01..03 |
-| Tìm & lọc bài đăng (từ khóa không dấu, danh mục, thương hiệu, giá, tình trạng, khu vực, sắp xếp) | POST-08 |
+| Chợ: tìm & lọc bài đăng (từ khóa không dấu, danh mục, thương hiệu, giá, tình trạng, khu vực, sắp xếp) | POST-08 |
 | Trang cá nhân: ảnh bìa, theo dõi, nhắn tin, đánh giá sao, chặn, báo cáo; tab bài viết / đánh giá / người theo dõi | USER-03/04, SOC-01..03, RATE-01..04, BLK-01 |
 | Cài đặt & quản lý: hồ sơ, ảnh, bài của tôi, đã lưu, bạn bè, đã chặn, báo cáo của tôi, đổi mật khẩu, đăng xuất mọi thiết bị | USER-01/02, POST-07, SOC-07, BLK-02/03, RPT-02, AUTH-06/09 |
 | Tin nhắn kiểu Messenger: realtime, gửi ảnh, đã xem, tin bị gỡ, báo cáo tin | MSG-01..06, WS-01 |
-| Nhóm: khám phá, tạo, tham gia, thảo luận, thành viên, duyệt yêu cầu, phân quyền, cấm, cài đặt, chuyển chủ, giải tán | GRP-01..18 |
-| Thông báo realtime, đánh dấu đã đọc | NTF-01..04 |
-| Quản trị: thống kê, báo cáo vi phạm (±5 tin ngữ cảnh), người dùng (khóa/mở), khóa nhóm, danh mục/thương hiệu/model, nhật ký | ADM-01..07, 12, 13 |
+| Nhóm: khám phá, tạo, tham gia, thảo luận (gỡ bài), thành viên, duyệt yêu cầu, phân quyền, cấm, cài đặt, chuyển chủ, giải tán | GRP-01..18 |
+| Thông báo realtime, lọc chưa đọc, đánh dấu đã đọc | NTF-01..04 |
+| Quản trị: thống kê, đồng bộ vector bài đăng, báo cáo vi phạm (±5 tin ngữ cảnh), người dùng (khóa/mở), khóa nhóm, danh mục/thương hiệu/model (thêm, sửa, ẩn, xóa), nhật ký | ADM-01..07, 12, 13, `POST /admin/ai/reindex` |
 
 ## Cấu trúc
 
@@ -54,9 +58,14 @@ WebSocket STOMP hoạt động không cần cấu hình thêm. Đổi địa ch�
 src/
 ├── api/client.js            fetch wrapper: Bearer token, tự refresh khi 401 TOKEN_EXPIRED, ApiError {code, message}
 ├── context/                 AuthContext, RealtimeContext (STOMP /ws, badge tin nhắn & thông báo), ToastContext
-├── components/              FeedPost (bài viết dạng post), Comments, common (avatar, phân trang, upload ảnh, báo cáo…)
-├── pages/                   Feed, Search, PostDetail, PostForm, Profile, Me, Messages, Groups, Notifications, Admin, Auth
-├── styles.css, social.css   tông đơn sắc + bố cục kiểu mạng xã hội
+├── components/ui/           component cơ sở (nút, ô nhập, modal, bảng, icon…), mỗi cái kèm file .css
+├── components/layout/       AppHeader, SideNav, bố cục trang, khung đăng nhập và khung quản trị
+├── components/…             post, social, profile, group, admin, market, ai — component theo luồng
+├── components/*.jsx         FeedPost, Comments, ReportDialog, common (tải dữ liệu, phân trang, cuộn vô hạn…)
+├── pages/                   Feed, Search, AiAssistant, PostDetail, PostForm, Profile, Me, Messages, Groups, Notifications, Admin, Auth, NotFound
+├── styles/                  tokens.css (nơi duy nhất có mã màu, cỡ chữ, bán kính, bóng), base.css, shared.css
+├── assets/icons/            icon SVG của thiết kế, dùng qua <Icon name="…" />
+├── brand.js, features.js    tên thương hiệu; cờ ẩn các màn hình chưa có backend
 └── utils.js                 định dạng tiền / thời gian, nhãn enum, câu chữ thông báo (ghép từ type + data)
 ```
 

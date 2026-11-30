@@ -1,0 +1,8 @@
+/* TODO(design): toasts are not designed; an Alert floating at the bottom left (Q8). */
+.ui-toasts {
+  position: fixed; left: var(--space-4); bottom: var(--space-4); z-index: var(--z-toast);
+  display: flex; flex-direction: column; gap: var(--space-2);
+  width: var(--toast-width); max-width: calc(100vw - var(--space-8));
+}
+.ui-toasts .ui-alert { box-shadow: var(--shadow-popover); }
+.ui-toasts__code { display: block; color: var(--color-text-muted); font-size: var(--font-size-badge); }

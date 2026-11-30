@@ -16,6 +16,7 @@ from encoders import EncoderConfig
 from engines import (
     BM25Retriever,
     ContentRecommender,
+    REASON_BASIS,
     LLMAnswerGenerator,
     LLMFailure,
     RankingConfig,
@@ -27,7 +28,9 @@ from engines import (
 )
 from graph_model import GraphMapping
 from image_files import ImageFetcher
+from knowledge import find_passages, is_question, quoted_answer, source_line, split_passages
 from price import PriceEstimator
+from smalltalk import small_talk
 from store import Store
 
 
@@ -36,6 +39,7 @@ DEFAULT_LIMIT = 10
 MAX_LIMIT = 100
 MAX_SQLITE_INTEGER = 2**63 - 1
 CHAT_BUDGET_SECONDS = 15
+NO_GUIDE_ANSWER = "Tài liệu hướng dẫn chưa có thông tin cho câu hỏi này."
 RANKING_HEADER = "X-Ranking-Version"
 Id = Annotated[int, Field(gt=0, le=MAX_SQLITE_INTEGER)]
 Limit = Annotated[int, Field(ge=1, le=MAX_LIMIT)]
@@ -72,7 +76,7 @@ class PostPayload(BaseModel):
 class EventPayload(BaseModel):
     userId: Id
     postId: Id
-    type: Literal["VIEW", "SAVE", "UNSAVE", "COMMENT", "MESSAGE"]
+    type: Literal["VIEW", "SAVE", "UNSAVE", "COMMENT", "MESSAGE", "LIKE", "UNLIKE"]
 
 
 class SearchPayload(BaseModel):
@@ -85,6 +89,15 @@ class SearchRecordPayload(BaseModel):
     userId: Id
     query: str = Field(default="", max_length=200)
     categorySlug: str | None = Field(default=None, max_length=50)
+
+
+class DocumentPayload(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    content: str = Field(min_length=1, max_length=100_000)
+
+
+class DocumentIds(BaseModel):
+    ids: list[Id] = Field(max_length=10_000)
 
 
 class ChatPayload(BaseModel):
@@ -106,6 +119,46 @@ class PricePayload(BaseModel):
 
 def _sse(event: str, data) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+def _stream(events) -> StreamingResponse:
+    return StreamingResponse(
+        events, media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+def _guide_answer(provider, message: str, passages: list[dict], deadline: float) -> StreamingResponse:
+    """The same events as a listing answer, with no constraints, listings or listing evidence."""
+
+    async def stream():
+        yield _sse("constraints", [])
+        yield _sse("results", [])
+        mode, warnings, answer = "knowledge", [], None
+        if provider is not None:
+            try:
+                explained = await provider.explain(message, passages, deadline)
+            except LLMFailure as failure:
+                warnings.append(failure.warning)
+            except Exception:
+                # Exceptions may contain provider data or credentials.
+                warnings.append("llm_provider_error")
+            else:
+                mode = "knowledge_llm"
+                # quoting a passage the model judged off the point would only mislead
+                answer = NO_GUIDE_ANSWER if explained is None else f"{explained}\n\n{source_line(passages)}"
+        yield _sse("token", {"text": answer or quoted_answer(passages)})
+        yield _sse("evidence", [])
+        yield _sse("done", {"mode": mode, "warnings": warnings})
+
+    return _stream(stream())
+
+
+def _fixed_answer(text: str, mode: str) -> StreamingResponse:
+    """A reply that needs no search: the same events with nothing but the text."""
+    events = (("constraints", []), ("results", []), ("token", {"text": text}), ("evidence", []),
+              ("done", {"mode": mode, "warnings": []}))
+    return _stream(_sse(event, data) for event, data in events)
 
 
 def _search_data(app: FastAPI):
@@ -204,6 +257,22 @@ def create_app() -> FastAPI:
         app.state.store.delete_post(postId)
         return Response(status_code=204)
 
+    @app.post("/v1/documents/retain", status_code=204)
+    def retain_documents(payload: DocumentIds):
+        """A rebuild: documents no longer known to the caller are dropped."""
+        app.state.store.retain_documents(payload.ids)
+        return Response(status_code=204)
+
+    @app.put("/v1/documents/{documentId}", status_code=204)
+    def put_document(documentId: Id, document: DocumentPayload):
+        app.state.store.put_document(documentId, document.title, split_passages(document.content))
+        return Response(status_code=204)
+
+    @app.delete("/v1/documents/{documentId}", status_code=204)
+    def delete_document(documentId: Id):
+        app.state.store.delete_document(documentId)
+        return Response(status_code=204)
+
     @app.post("/v1/events", status_code=204)
     def record_event(event: EventPayload):
         app.state.store.record_event(event.userId, event.postId, event.type)
@@ -239,7 +308,7 @@ def create_app() -> FastAPI:
         return {
             "mode": "graph" if graph is not None else "content",
             "results": [
-                {"postId": post_id, "score": score, "reason": reason}
+                {"postId": post_id, "score": score, "reason": reason, "basis": REASON_BASIS[reason]}
                 for post_id, score, reason in recommender.recommend(userId, limit, graph)
             ]
         }
@@ -251,8 +320,16 @@ def create_app() -> FastAPI:
     @app.post("/v1/chat")
     def chat(payload: ChatPayload):
         deadline = monotonic() + CHAT_BUDGET_SECONDS
+        # A greeting is not a search and leaves the shopper's constraints as they are.
+        if reply := small_talk(payload.message):
+            return _fixed_answer(reply, "greeting")
         posts, vectors = _search_data(app)
         new = parse_constraints(payload.message, (post["brand"] for post in posts.values()))
+        # A how-to question is answered before it can change what the shopper is looking for.
+        if is_question(payload.message, new) and (
+            passages := find_passages(app.state.store.passages(), payload.message)
+        ):
+            return _guide_answer(app.state.provider, payload.message, passages, deadline)
         constraints = app.state.store.merge_constraints(
             payload.userId, payload.sessionId, new, removed_constraints(payload.message),
         )
@@ -284,10 +361,7 @@ def create_app() -> FastAPI:
             yield _sse("evidence", [entry for item in items for entry in item.evidence])
             yield _sse("done", {"mode": mode, "warnings": warnings})
 
-        return StreamingResponse(
-            stream(), media_type="text/event-stream",
-            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
-        )
+        return _stream(stream())
 
     return app
 
