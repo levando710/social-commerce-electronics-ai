@@ -30,6 +30,7 @@ from graph_model import GraphMapping
 from image_files import ImageFetcher
 from knowledge import find_passages, is_question, quoted_answer, source_line, split_passages
 from price import PriceEstimator
+from smalltalk import small_talk
 from store import Store
 
 
@@ -151,6 +152,13 @@ def _guide_answer(provider, message: str, passages: list[dict], deadline: float)
         yield _sse("done", {"mode": mode, "warnings": warnings})
 
     return _stream(stream())
+
+
+def _fixed_answer(text: str, mode: str) -> StreamingResponse:
+    """A reply that needs no search: the same events with nothing but the text."""
+    events = (("constraints", []), ("results", []), ("token", {"text": text}), ("evidence", []),
+              ("done", {"mode": mode, "warnings": []}))
+    return _stream(_sse(event, data) for event, data in events)
 
 
 def _search_data(app: FastAPI):
@@ -312,6 +320,9 @@ def create_app() -> FastAPI:
     @app.post("/v1/chat")
     def chat(payload: ChatPayload):
         deadline = monotonic() + CHAT_BUDGET_SECONDS
+        # A greeting is not a search and leaves the shopper's constraints as they are.
+        if reply := small_talk(payload.message):
+            return _fixed_answer(reply, "greeting")
         posts, vectors = _search_data(app)
         new = parse_constraints(payload.message, (post["brand"] for post in posts.values()))
         # A how-to question is answered before it can change what the shopper is looking for.
