@@ -38,6 +38,7 @@ DEFAULT_LIMIT = 10
 MAX_LIMIT = 100
 MAX_SQLITE_INTEGER = 2**63 - 1
 CHAT_BUDGET_SECONDS = 15
+NO_GUIDE_ANSWER = "Tài liệu hướng dẫn chưa có thông tin cho câu hỏi này."
 RANKING_HEADER = "X-Ranking-Version"
 Id = Annotated[int, Field(gt=0, le=MAX_SQLITE_INTEGER)]
 Limit = Annotated[int, Field(ge=1, le=MAX_LIMIT)]
@@ -94,6 +95,10 @@ class DocumentPayload(BaseModel):
     content: str = Field(min_length=1, max_length=100_000)
 
 
+class DocumentIds(BaseModel):
+    ids: list[Id] = Field(max_length=10_000)
+
+
 class ChatPayload(BaseModel):
     userId: Id
     sessionId: str = Field(min_length=1)
@@ -131,7 +136,7 @@ def _guide_answer(provider, message: str, passages: list[dict], deadline: float)
         mode, warnings, answer = "knowledge", [], None
         if provider is not None:
             try:
-                answer = f"{await provider.explain(message, passages, deadline)}\n\n{source_line(passages)}"
+                explained = await provider.explain(message, passages, deadline)
             except LLMFailure as failure:
                 warnings.append(failure.warning)
             except Exception:
@@ -139,6 +144,8 @@ def _guide_answer(provider, message: str, passages: list[dict], deadline: float)
                 warnings.append("llm_provider_error")
             else:
                 mode = "knowledge_llm"
+                # quoting a passage the model judged off the point would only mislead
+                answer = NO_GUIDE_ANSWER if explained is None else f"{explained}\n\n{source_line(passages)}"
         yield _sse("token", {"text": answer or quoted_answer(passages)})
         yield _sse("evidence", [])
         yield _sse("done", {"mode": mode, "warnings": warnings})
@@ -240,6 +247,12 @@ def create_app() -> FastAPI:
     @app.delete("/v1/posts/{postId}", status_code=204)
     def delete_post(postId: Id):
         app.state.store.delete_post(postId)
+        return Response(status_code=204)
+
+    @app.post("/v1/documents/retain", status_code=204)
+    def retain_documents(payload: DocumentIds):
+        """A rebuild: documents no longer known to the caller are dropped."""
+        app.state.store.retain_documents(payload.ids)
         return Response(status_code=204)
 
     @app.put("/v1/documents/{documentId}", status_code=204)

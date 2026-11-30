@@ -142,6 +142,10 @@ public class AiClient {
                 .retrieve().toBodilessEntity());
     }
 
+    public void retainDocuments(Object ids) {
+        call(() -> post("/v1/documents/retain", ids).retrieve().toBodilessEntity());
+    }
+
     public void deleteDocument(long documentId) {
         call(() -> http.delete().uri(DOCUMENTS, documentId).retrieve().toBodilessEntity());
     }

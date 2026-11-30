@@ -516,7 +516,7 @@ def _llm_messages(question: str, results: list[AnswerResult]) -> list[dict]:
 
 def _knowledge_messages(question: str, passages: list[dict]) -> list[dict]:
     data = {"question": question[:MAX_QUESTION_CHARS], "passages": passages}
-    serialized = json.dumps(data, ensure_ascii=False).replace("<", r"<")
+    serialized = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
     return [
         {"role": "system", "content": KNOWLEDGE_PROMPT},
         {"role": "user", "content": f"<guide_data>\n{serialized}\n</guide_data>"},
@@ -578,10 +578,12 @@ class LLMAnswerGenerator:
             raise LLMFailure("llm_invalid_answer")
         return answer
 
-    async def explain(self, message: str, passages: list[dict], deadline: float) -> str:
-        """An answer drawn from guide passages; the caller names the sources."""
+    async def explain(self, message: str, passages: list[dict], deadline: float) -> str | None:
+        """An answer drawn from guide passages, or None when they do not answer; the caller names the sources."""
         answer = await self._ask(_knowledge_messages(message, passages), deadline)
-        if "NO_ANSWER" in answer or URL_PATTERN.search(_visible(answer)):
+        if "NO_ANSWER" in answer:
+            return None
+        if URL_PATTERN.search(_visible(answer)):
             raise LLMFailure("llm_invalid_answer")
         return answer
 
