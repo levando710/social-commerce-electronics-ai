@@ -36,7 +36,8 @@
 .ui-ai__heading h1 { margin: 0; font-size: var(--font-size-subtitle); font-weight: var(--font-weight-bold); }
 .ui-ai__heading p { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-meta); }
 
-.ui-ai__scroll { flex: 1; min-height: 0; padding: var(--space-5) var(--space-6); overflow-y: auto; }
+/* relative: the screen-reader text of the bubbles must scroll with them, not lengthen the page */
+.ui-ai__scroll { position: relative; flex: 1; min-height: 0; padding: var(--space-5) var(--space-6); overflow-y: auto; }
 .ui-ai__turn { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-4); }
 .ui-ai__question { align-self: flex-end; max-width: var(--ai-answer-width); white-space: pre-wrap; }
 .ui-ai__reply { display: flex; align-items: flex-start; gap: var(--control-gap); }
@@ -86,5 +87,5 @@
 }
 @media (max-width: 760px) {
   /* The header has a second row of tabs here. */
-  .ui-ai { height: calc(100vh - var(--header-height) - var(--space-10)); }
+  .ui-ai { height: calc(100vh - var(--header-height) - var(--space-10) - var(--border-width)); }
 }

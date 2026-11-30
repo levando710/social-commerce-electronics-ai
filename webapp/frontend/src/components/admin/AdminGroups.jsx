@@ -12,6 +12,7 @@ import SearchInput from '../ui/SearchInput.jsx';
 import StatusBadge from '../ui/StatusBadge.jsx';
 import TextArea from '../ui/TextArea.jsx';
 import AdminHeading from './AdminHeading.jsx';
+import { useDebounced } from '../../hooks/useDebounced.js';
 
 /** TODO(design): locking groups is not in the design (Q5). Administrators also see the locked groups. */
 export default function AdminGroups() {
@@ -21,7 +22,8 @@ export default function AdminGroups() {
   const [locking, setLocking] = useState(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
-  const res = useLoad(() => api.get('/groups', { q, page, size: 30 }), [q, page]);
+  const term = useDebounced(q);
+  const res = useLoad(() => api.get('/groups', { q: term, page, size: 30 }), [term, page]);
   const close = () => { setLocking(null); setNote(''); };
 
   const setLock = async (g, locked) => {

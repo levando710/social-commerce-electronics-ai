@@ -113,16 +113,22 @@ export function useCursorList(fetchPage, deps, cacheKey) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // Only the latest load may change the list: a slow answer for an earlier filter is dropped.
+  const latest = useRef(0);
+
   const load = useCallback(async (reset) => {
+    latest.current += 1;
+    const call = latest.current;
     setLoading(true);
     try {
       const back = reset ? restore.current : null;
       let res = await fetchPage(reset ? null : cursor);
       let page = res.items;
-      while (back && res.nextCursor && page.length < back.count) {
+      while (call === latest.current && back && res.nextCursor && page.length < back.count) {
         res = await fetchPage(res.nextCursor);
         page = [...page, ...res.items];
       }
+      if (call !== latest.current) return;
       if (back) {
         restore.current = null;
         scrollTarget.current = back.scrollY;
@@ -133,9 +139,9 @@ export function useCursorList(fetchPage, deps, cacheKey) {
       setError(null);
       if (reset && cacheKey) listCache.set(cacheKey, { loadedAt: Date.now(), scrollY: back?.scrollY ?? 0, locationKey });
     } catch (e) {
-      setError(e);
+      if (call === latest.current) setError(e);
     } finally {
-      setLoading(false);
+      if (call === latest.current) setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cursor, ...deps]);

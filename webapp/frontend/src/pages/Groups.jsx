@@ -169,6 +169,7 @@ function JoinButton({ group }) {
     <Button variant="soft" size="sm" block disabled={busy}
       onClick={() => (!user ? requireLogin() : run(async () => {
         const r = await api.post(`/groups/${group.id}/join`, {});
+        if (r.status === 'JOINED') invalidateLists();
         setState(r.status === 'JOINED' ? 'joined' : 'pending');
         toast.push(r.status === 'JOINED' ? 'Đã tham gia nhóm' : 'Đã gửi yêu cầu, chờ duyệt');
       }))}>
@@ -224,7 +225,11 @@ function GroupPage({ id }) {
   const join = () => {
     if (!user) return requireLogin();
     setDialog(null);
-    return act(() => api.post(`/groups/${id}/join`, {}),
+    return act(async () => {
+      const result = await api.post(`/groups/${id}/join`, {});
+      if (result.status === 'JOINED') invalidateLists();
+      return result;
+    },
       (r) => (r.status === 'JOINED' ? 'Đã tham gia nhóm' : 'Đã gửi yêu cầu, chờ duyệt'));
   };
 

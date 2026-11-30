@@ -16,6 +16,7 @@ import { usePostState } from '../hooks/usePostState.js';
 import { patchPost } from '../postStore.js';
 import { POST_STATUS, money } from '../utils.js';
 import './Collections.css';
+import { useSingleFlight } from '../hooks/useSingleFlight.js';
 
 /** "Đã lưu" (flow 03, screen 6). */
 export default function Saved() {
@@ -60,7 +61,8 @@ function SavedRow({ post, onRemoved }) {
   const { isSaved } = usePostState(post);
   const isOwner = post.author.id === user.id;
 
-  const toggleSave = async () => {
+  const once = useSingleFlight();
+  const toggleSave = () => once(async () => {
     try {
       if (isSaved) await api.del(`/posts/${post.id}/save`);
       else await api.post(`/posts/${post.id}/save`);
@@ -69,7 +71,7 @@ function SavedRow({ post, onRemoved }) {
     } catch (e) {
       toast.error(e);
     }
-  };
+  });
 
   return (
     <>

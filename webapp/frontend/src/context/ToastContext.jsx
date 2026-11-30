@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import Alert from '../components/ui/Alert.jsx';
 import '../components/ui/Toast.css';
 
@@ -20,8 +20,11 @@ export function ToastProvider({ children }) {
     push((err?.message || String(err)) + details + retry, { error: true, code: err?.code });
   }, [push]);
 
+  // Stable: effects list the toast as a dependency, and a new object each render would run them again.
+  const value = useMemo(() => ({ push, error }), [push, error]);
+
   return (
-    <ToastContext.Provider value={{ push, error }}>
+    <ToastContext.Provider value={value}>
       {children}
       <div className="ui-toasts">
         {items.map((t) => (

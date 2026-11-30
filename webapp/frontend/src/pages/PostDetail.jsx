@@ -26,6 +26,7 @@ import { patchPost } from '../postStore.js';
 import { SPEC_FIELDS, SPEC_LABELS } from '../specs.js';
 import { CONDITIONS, CONNECTIVITY, POST_STATUS, money, timeShort, dateTime } from '../utils.js';
 import './PostDetail.css';
+import { useSingleFlight } from '../hooks/useSingleFlight.js';
 
 /** Các thông số có giá trị, theo thứ tự của form ngành hàng đó; khóa lạ đứng cuối. */
 function orderedSpecs(specs, categorySlug) {
@@ -141,6 +142,7 @@ export default function PostDetail({ onClose }) {
   const share = useShareDialog(post);
   const [reporting, setReporting] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const once = useSingleFlight();
 
   const act = async (fn, msg) => {
     try {
@@ -175,7 +177,7 @@ export default function PostDetail({ onClose }) {
   if (!post) return wrap(<Loading />);
 
   // Not through `act`: saving must not reload the post; lists and cards follow through patchPost.
-  const toggleSave = async () => {
+  const toggleSave = () => once(async () => {
     if (!user) return requireLogin();
     try {
       if (isSaved) await api.del(`/posts/${post.id}/save`); else await api.post(`/posts/${post.id}/save`);
@@ -183,7 +185,7 @@ export default function PostDetail({ onClose }) {
     } catch (e) {
       toast.error(e);
     }
-  };
+  });
 
   const remove = async () => {
     setConfirming(false);

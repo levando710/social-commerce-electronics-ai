@@ -64,5 +64,5 @@
 }
 @media (max-width: 760px) {
   /* The header has a second row of tabs here. */
-  .ui-chat { height: calc(100vh - var(--header-height) - var(--space-10)); }
+  .ui-chat { height: calc(100vh - var(--header-height) - var(--space-10) - var(--border-width)); }
 }
