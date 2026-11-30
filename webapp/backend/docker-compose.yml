@@ -79,6 +79,15 @@ services:
     volumes:
       - uploads:/app/uploads
 
+  # Giao diện: http://localhost:3000 (nginx phục vụ bản build và chuyển /api, /files, /ws sang app).
+  # Cổng khác: WEB_PORT=3300 docker compose up -d
+  web:
+    build: ../frontend
+    depends_on:
+      - app
+    ports:
+      - "${WEB_PORT:-3000}:80"
+
   prometheus:
     image: prom/prometheus:v2.55.1
     profiles: ["monitoring"]

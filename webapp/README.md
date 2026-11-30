@@ -13,12 +13,24 @@ nhắn tin realtime, thông báo và trang quản trị.
 ## Chạy nhanh
 
 ```bash
-# backend + dịch vụ AI + PostgreSQL + Mailpit (Docker)
+# cả hệ thống bằng Docker: giao diện, backend, dịch vụ AI, PostgreSQL, Mailpit
 cd backend && docker compose up -d --build
-
-# frontend (http://localhost:3000, proxy /api, /files, /ws → 8080)
-cd frontend && npm install && npm run dev
 ```
 
-Dữ liệu demo: chạy backend với profile `demo` (30 tài khoản `*@demo.local`, mật khẩu `Password1`) — chi tiết trong
-[backend/README.md](backend/README.md).
+Mở http://localhost:3000 (backend cần thêm vài chục giây để khởi động). Quản trị: `admin@techmarket.local` /
+`Admin@12345`.
+
+Dữ liệu demo (30 tài khoản `*@demo.local`, mật khẩu `Password1`) — chi tiết trong
+[backend/README.md](backend/README.md):
+
+```bash
+SPRING_PROFILES_ACTIVE=dev,demo docker compose up -d --build
+```
+
+Khi sửa giao diện, chạy Vite để thấy thay đổi ngay (proxy `/api`, `/files`, `/ws` → 8080). Vite cũng dùng cổng 3000
+nên tắt container giao diện trước:
+
+```bash
+cd backend && docker compose stop web
+cd ../frontend && npm install && npm run dev
+```
