@@ -146,8 +146,8 @@ function Turn({ turn, onRetry }) {
   const warnings = new Set(turn.done?.warnings?.map((warning) =>
     WARNING_TEXTS.get(warning) ?? 'Dịch vụ AI đã báo cảnh báo khi xử lý lượt này.'));
   if (turn.done?.mode === 'template') warnings.add('Dịch vụ đã dùng chế độ trả lời theo mẫu.');
-  // Answered from a guide document: there are no constraints or listings to show.
-  const guide = turn.done?.mode?.startsWith('knowledge');
+  // Answered from a guide document or a greeting: there are no constraints or listings to show.
+  const guide = turn.done?.mode?.startsWith('knowledge') || turn.done?.mode === 'greeting';
   if (turn.done && !turn.answer?.trim()) {
     warnings.add('Câu trả lời có thể bị giữ lại nếu có kết quả nằm ngoài quyền xem của bạn.');
   }
