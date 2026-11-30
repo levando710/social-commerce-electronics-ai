@@ -16,6 +16,7 @@ import StatusBadge from '../ui/StatusBadge.jsx';
 import AdminHeading from './AdminHeading.jsx';
 import LockUserModal from './LockUserModal.jsx';
 import { USER_STATUS_TONE } from './adminText.js';
+import { useDebounced } from '../../hooks/useDebounced.js';
 
 const STATUSES = [['', 'Tất cả'], ['ACTIVE', 'ACTIVE'], ['LOCKED', 'LOCKED'], ['PENDING_VERIFY', 'PENDING_VERIFY']];
 
@@ -30,7 +31,8 @@ export default function AdminUsers() {
   const [detail, setDetail] = useState(null);
   const [locking, setLocking] = useState(null);
   useEffect(() => { setF((old) => ({ ...old, q: query })); setPage(0); }, [query]);
-  const res = useLoad(() => api.get('/admin/users', { ...f, page, size: 20 }), [f.q, f.status, f.role, page]);
+  const term = useDebounced(f.q);
+  const res = useLoad(() => api.get('/admin/users', { ...f, q: term, page, size: 20 }), [term, f.status, f.role, page]);
   const change = (patch) => { setF({ ...f, ...patch }); setPage(0); };
 
   const unlock = async (u) => {

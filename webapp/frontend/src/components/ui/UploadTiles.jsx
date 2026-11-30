@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { api } from '../../api/client.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import FilePicker, { isAcceptedImage } from './FilePicker.jsx';
@@ -17,6 +17,10 @@ export default function UploadTiles({ purpose, value, onChange, max, onBusyChang
   const [busy, setBusy] = useState(false);
   const [rejected, setRejected] = useState(null); // the message about the refused files
 
+  // A tile can be removed while an upload is running.
+  const current = useRef(value);
+  current.current = value;
+
   const pick = async (files) => {
     const room = max - value.length;
     const good = files.filter(isAcceptedImage);
@@ -30,7 +34,7 @@ export default function UploadTiles({ purpose, value, onChange, max, onBusyChang
     onBusyChange?.(true);
     try {
       const uploaded = await api.upload(purpose, good.slice(0, room));
-      onChange([...value, ...uploaded]);
+      onChange([...current.current, ...uploaded].slice(0, max));
     } catch (e) {
       if (REJECTED.includes(e.code)) setRejected(`${e.message}. ${limits}`);
       else toast.error(e);

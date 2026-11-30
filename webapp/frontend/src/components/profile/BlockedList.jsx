@@ -7,6 +7,7 @@ import UserRow from '../social/UserRow.jsx';
 import Alert from '../ui/Alert.jsx';
 import Button from '../ui/Button.jsx';
 import Card from '../ui/Card.jsx';
+import { invalidateLists } from '../../postStore.js';
 
 /**
  * People I blocked (BLK-02, BLK-03). Shown in the settings and as a tab of the friends screen.
@@ -20,6 +21,7 @@ export default function BlockedList({ title = false, onChanged }) {
   const unblock = async (id) => {
     try {
       await api.del(`/users/${id}/block`);
+      invalidateLists();
       toast.push('Đã bỏ chặn');
       res.reload();
       onChanged?.();

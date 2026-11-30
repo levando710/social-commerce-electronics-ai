@@ -52,6 +52,7 @@ let refreshing = null;
 export function refreshTokens() {
   if (!refreshing) {
     refreshing = (async () => {
+      let status = 0; // stays 0 when the server could not be reached
       try {
         const res = await fetch(BASE + '/auth/refresh', {
           method: 'POST',
@@ -59,13 +60,17 @@ export function refreshTokens() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ refreshToken: tokens.refresh }),
         });
+        status = res.status;
         const json = await res.json().catch(() => null);
         if (!res.ok || !json?.success) throw new ApiError(res.status, json?.error);
         tokens.set(json.data.accessToken, json.data.refreshToken);
         return true;
       } catch {
-        tokens.clear();
-        listeners.forEach((fn) => fn());
+        // only a refusal ends the session; a restart or lost network is tried again later
+        if (status >= 400 && status < 500 && status !== 429) {
+          tokens.clear();
+          listeners.forEach((fn) => fn());
+        }
         return false;
       } finally {
         setTimeout(() => { refreshing = null; }, 0);

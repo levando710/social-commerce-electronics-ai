@@ -10,6 +10,7 @@ import CommentItem from './post/CommentItem.jsx';
 import Button from './ui/Button.jsx';
 import ConfirmDialog from './ui/ConfirmDialog.jsx';
 import Icon from './ui/Icon.jsx';
+import { useSingleFlight } from '../hooks/useSingleFlight.js';
 
 /** CMT-01..04 dạng bình luận mạng xã hội: bình luận gốc + 1 cấp trả lời. */
 export default function Comments({ postId, onCountChange, autoFocus = false }) {
@@ -18,6 +19,7 @@ export default function Comments({ postId, onCountChange, autoFocus = false }) {
   const requireLogin = useRequireLogin();
   const [page, setPage] = useState(null);
   const [text, setText] = useState('');
+  const once = useSingleFlight();
   // A block between the viewer and the author only shows when writing is refused.
   const [blocked, setBlocked] = useState(false);
 
@@ -29,7 +31,10 @@ export default function Comments({ postId, onCountChange, autoFocus = false }) {
   const load = async (p = 0, append = false) => {
     try {
       const res = await api.get(`/posts/${postId}/comments`, { page: p, size: 10 });
-      setPage((old) => (append && old ? { ...res, items: [...old.items, ...res.items] } : res));
+      // comments written or deleted meanwhile shift the pages, so a comment can come back
+      setPage((old) => (append && old ? {
+        ...res, items: [...old.items, ...res.items.filter((c) => !old.items.some((x) => x.id === c.id))],
+      } : res));
     } catch (e) {
       toast.error(e);
     }
@@ -40,14 +45,16 @@ export default function Comments({ postId, onCountChange, autoFocus = false }) {
   const send = async (e) => {
     e.preventDefault();
     if (!text.trim()) return;
-    try {
-      const c = await api.post(`/posts/${postId}/comments`, { content: text });
-      setText('');
-      setPage((old) => ({ ...old, items: [...(old?.items || []), c], totalItems: (old?.totalItems || 0) + 1 }));
-      onCountChange?.(1);
-    } catch (err) {
-      refused(err);
-    }
+    await once(async () => {
+      try {
+        const c = await api.post(`/posts/${postId}/comments`, { content: text });
+        setText('');
+        setPage((old) => ({ ...old, items: [...(old?.items || []), c], totalItems: (old?.totalItems || 0) + 1 }));
+        onCountChange?.(1);
+      } catch (err) {
+        refused(err);
+      }
+    });
   };
 
   if (!page) return <div className="ui-list-note">Đang tải bình luận…</div>;
@@ -85,6 +92,7 @@ function Comment({ postId, comment, onDeleted, onCountChange, onRefused, blocked
   const [editText, setEditText] = useState(comment.content);
   const [replies, setReplies] = useState(null);
   const [replyText, setReplyText] = useState('');
+  const once = useSingleFlight();
   const [replying, setReplying] = useState(false);
   const [reporting, setReporting] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -121,15 +129,17 @@ function Comment({ postId, comment, onDeleted, onCountChange, onRefused, blocked
   const reply = async (e) => {
     e.preventDefault();
     if (!replyText.trim()) return;
-    try {
-      const r = await api.post(`/posts/${postId}/comments`, { content: replyText, parentId: c.id });
-      setReplies((old) => [...(old || []), r]);
-      setReplyText('');
-      setC((x) => ({ ...x, replyCount: x.replyCount + 1 }));
-      onCountChange?.(1);
-    } catch (err) {
-      onRefused(err);
-    }
+    await once(async () => {
+      try {
+        const r = await api.post(`/posts/${postId}/comments`, { content: replyText, parentId: c.id });
+        setReplies((old) => [...(old || []), r]);
+        setReplyText('');
+        setC((x) => ({ ...x, replyCount: x.replyCount + 1 }));
+        onCountChange?.(1);
+      } catch (err) {
+        onRefused(err);
+      }
+    });
   };
 
   const actions = [

@@ -20,6 +20,7 @@ import Modal from './ui/Modal.jsx';
 import Select from './ui/Select.jsx';
 import TextArea from './ui/TextArea.jsx';
 import './ShareDialog.css';
+import { useSingleFlight } from '../hooks/useSingleFlight.js';
 
 export { default as PostLink } from './post/PostLink.jsx';
 export { default as PhotoGrid } from './post/PhotoGrid.jsx';
@@ -60,7 +61,8 @@ export default function FeedPost({ post, onChanged, nested = false, extraItems }
   const author = post.author;
   const isOwner = !!user && user.id === author.id;
 
-  const toggleSave = async () => {
+  const once = useSingleFlight();
+  const toggleSave = () => once(async () => {
     if (!user) return requireLogin();
     try {
       if (isSaved) await api.del(`/posts/${post.id}/save`);
@@ -70,7 +72,7 @@ export default function FeedPost({ post, onChanged, nested = false, extraItems }
     } catch (e) {
       toast.error(e);
     }
-  };
+  });
 
   const menuItems = [
     { id: 'share', label: 'Chia sẻ', icon: 'share', onSelect: share.open },

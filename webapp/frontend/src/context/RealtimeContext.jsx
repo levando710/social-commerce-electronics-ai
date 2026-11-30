@@ -1,9 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Client } from '@stomp/stompjs';
 import { accessExpiresAt, api, refreshTokens, tokens } from '../api/client.js';
 import { useAuth } from './AuthContext.jsx';
 
 const RealtimeContext = createContext(null);
+const PresenceContext = createContext(null);
 
 const QUEUES = [
   '/user/queue/messages',
@@ -147,11 +148,16 @@ export function RealtimeProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, refreshCounts]);
 
+  const value = useMemo(
+    () => ({ connected, on, publish, unreadMessages, unreadNotifications, refreshCounts, watchPresence }),
+    [connected, on, publish, unreadMessages, unreadNotifications, refreshCounts, watchPresence],
+  );
+  // tick: re-renders "Hoạt động X phút trước" once a minute
+  const live = useMemo(() => ({ presence, tick }), [presence, tick]);
+
   return (
-    <RealtimeContext.Provider value={{
-      connected, on, publish, unreadMessages, unreadNotifications, refreshCounts, presence, watchPresence, tick,
-    }}>
-      {children}
+    <RealtimeContext.Provider value={value}>
+      <PresenceContext.Provider value={live}>{children}</PresenceContext.Provider>
     </RealtimeContext.Provider>
   );
 }
@@ -161,7 +167,8 @@ export const useRealtime = () => useContext(RealtimeContext);
 /** Trạng thái hoạt động của một người: { online, lastSeenAt } hoặc undefined (chưa biết / khách). */
 export function usePresence(userId) {
   const { user } = useAuth();
-  const { presence, watchPresence, connected } = useRealtime();
+  const { watchPresence, connected } = useRealtime();
+  const { presence } = useContext(PresenceContext);
   useEffect(() => { if (user && userId && userId !== user.id) watchPresence(userId); }, [user, userId, watchPresence]);
   if (user && userId === user.id) return { online: connected, lastSeenAt: null };
   return presence[userId];

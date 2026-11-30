@@ -29,16 +29,15 @@ export default function AdminCatalog() {
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null); // { row, refused?: message }
   const [busy, setBusy] = useState(false);
-  const res = useLoad(
-    () => (kind === 'categories' ? api.get('/admin/categories') : api.get(`/admin/${kind}`, { page, size: 50 })),
-    [kind, page],
-  );
+  // Tagged with its tab: while another tab loads, the previous rows are still there and do not fit its columns.
+  const res = useLoad(async () => ({
+    kind,
+    data: await (kind === 'categories' ? api.get('/admin/categories') : api.get(`/admin/${kind}`, { page, size: 50 })),
+  }), [kind, page]);
   const cats = useLoad(() => api.get('/admin/categories'), []);
   const brands = useLoad(() => api.get('/admin/brands', { size: 50 }), []);
-  // While another tab loads, the rows of the previous one are still there; they do not fit its columns.
-  const [loadedKind, setLoadedKind] = useState(kind);
-  if (!res.loading && loadedKind !== kind) setLoadedKind(kind);
-  const rows = loadedKind !== kind ? null : kind === 'categories' ? res.data : res.data?.items;
+  const loaded = res.data?.kind === kind ? res.data.data : null;
+  const rows = kind === 'categories' ? loaded : loaded?.items;
 
   const reload = () => { res.reload(); cats.reload(); brands.reload(); };
   const act = async (fn, msg) => {
@@ -131,7 +130,7 @@ export default function AdminCatalog() {
         <div>
           <DataTable label={KINDS[kind].tab} columns={columns} rows={rows} selected={editing?.id} />
           {rows?.length === 0 && <p className="ui-list-note">Chưa có dữ liệu</p>}
-          {kind !== 'categories' && <Pager page={loadedKind === kind ? res.data : null} onChange={setPage} />}
+          {kind !== 'categories' && <Pager page={loaded} onChange={setPage} />}
         </div>
         <EntryForm
           key={`${kind}:${editing?.id ?? 'new'}`} kind={kind} entry={editing} busy={busy}

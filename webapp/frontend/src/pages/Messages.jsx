@@ -110,9 +110,17 @@ export default function Messages() {
     }
   }, []);
 
+  const reloadTimer = useRef(null);
+  // One message brings several events (the message, the unread count, the read mark): reload once for all.
+  const reloadSoon = useCallback(() => {
+    clearTimeout(reloadTimer.current);
+    reloadTimer.current = setTimeout(loadConvs, 300);
+  }, [loadConvs]);
+  useEffect(() => () => clearTimeout(reloadTimer.current), []);
+
   useEffect(() => { loadConvs(); }, [loadConvs]);
-  useEffect(() => on('/user/queue/messages', () => loadConvs()), [on, loadConvs]);
-  useEffect(() => on('/user/queue/unread-count', () => loadConvs()), [on, loadConvs]);
+  useEffect(() => on('/user/queue/messages', reloadSoon), [on, reloadSoon]);
+  useEffect(() => on('/user/queue/unread-count', reloadSoon), [on, reloadSoon]);
 
   const current = convs?.find((c) => c.id === convId);
   // TODO(backend): conversations cannot be searched or filtered; this looks only at the loaded ones.
@@ -144,7 +152,7 @@ export default function Messages() {
       {convId ? (
         <Conversation
           key={convId} convId={convId} other={current?.otherUser}
-          otherTyping={typing[convId] > Date.now()} onActivity={loadConvs}
+          otherTyping={typing[convId] > Date.now()} onActivity={reloadSoon}
         />
       ) : (
         // TODO(design): the design has no screen without a chosen conversation.
@@ -177,6 +185,8 @@ function Conversation({ convId, other, otherTyping, onActivity }) {
   const [blocking, setBlocking] = useState(false);
   const [busy, setBusy] = useState(false);
   const bottom = useRef(null);
+  // Sent over the socket but not echoed back yet: a refusal arrives later and the words must not be lost.
+  const unconfirmed = useRef(null);
   const typingState = useRef({ sentAt: 0, active: false, timer: null });
 
   const markRead = useCallback(async (lastId) => {
@@ -209,6 +219,7 @@ function Conversation({ convId, other, otherTyping, onActivity }) {
 
   useEffect(() => on('/user/queue/messages', (m) => {
     if (m.conversationId !== convId) return;
+    if (m.senderId === user.id && m.content === unconfirmed.current) unconfirmed.current = null;
     setItems((old) => (old.some((x) => x.id === m.id) ? old : [...old, m]));
     scrollDown();
     if (m.senderId !== user.id) markRead(m.id);
@@ -230,7 +241,12 @@ function Conversation({ convId, other, otherTyping, onActivity }) {
   }, [toast]);
 
   useEffect(
-    () => on('/user/queue/errors', (err) => failed({ code: err.code, message: err.message, extra: err })),
+    () => on('/user/queue/errors', (err) => {
+      const lost = unconfirmed.current;
+      unconfirmed.current = null;
+      if (lost) setText((draft) => draft || lost);
+      failed({ code: err.code, message: err.message, extra: err });
+    }),
     [on, failed],
   );
 
@@ -263,7 +279,10 @@ function Conversation({ convId, other, otherTyping, onActivity }) {
   /** Returns false when the message could not be handed over (the draft is then kept). */
   const send = async (body) => {
     const payload = { conversationId: convId, clientMsgId: crypto.randomUUID(), ttlSeconds: ttl, ...body };
-    if (publish('/app/chat.send', payload)) return true; // kết quả về qua /user/queue/messages
+    if (publish('/app/chat.send', payload)) { // kết quả về qua /user/queue/messages
+      if (body.type === 'TEXT') unconfirmed.current = body.content;
+      return true;
+    }
     try {
       const m = await api.post(`/conversations/${convId}/messages`, payload);
       setItems((old) => (old.some((x) => x.id === m.id) ? old : [...old, m]));
