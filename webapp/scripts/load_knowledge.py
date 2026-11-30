@@ -22,16 +22,17 @@ def main():
     parser.add_argument("--replace", action="store_true")
     args = parser.parse_args()
     admin = DemoApi(args.base_url, args.email, args.password)
-    existing = {item["title"]: item["id"] for item in admin.request("/admin/knowledge")}
+    # titles are unique regardless of case
+    existing = {item["title"].casefold(): item["id"] for item in admin.request("/admin/knowledge")}
     for path in sorted(DOCUMENTS.glob("*.md")):
         content = path.read_text(encoding="utf-8")
         title = content.splitlines()[0].removeprefix("# ").strip()
-        if title in existing:
+        if title.casefold() in existing:
             if not args.replace:
                 print(f"Đã có: {title}")
                 continue
             try:
-                admin.request(f"/admin/knowledge/{existing[title]}", method="DELETE")
+                admin.request(f"/admin/knowledge/{existing[title.casefold()]}", method="DELETE")
             except json.JSONDecodeError:
                 pass  # 204 has no body
         saved = admin.request("/admin/knowledge", {"title": title, "fileName": path.name, "content": content})

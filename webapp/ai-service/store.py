@@ -99,6 +99,11 @@ class Store:
         with self.connection() as db:
             db.execute("DELETE FROM documents WHERE document_id = ?", (document_id,))
 
+    def retain_documents(self, document_ids: list[int]) -> None:
+        with self.connection() as db:
+            db.execute("DELETE FROM documents WHERE document_id NOT IN (SELECT value FROM json_each(?))",
+                       (json.dumps(document_ids),))
+
     def passages(self) -> list[dict]:
         with self.connection() as db:
             rows = db.execute("""

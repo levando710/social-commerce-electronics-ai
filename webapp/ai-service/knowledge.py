@@ -13,9 +13,15 @@ from engines import BM25Retriever
 MAX_PASSAGE_CHARS = 900
 PASSAGE_LIMIT = 3
 # Accents are removed on both sides, so "ban" (bán) stays a content word and "the" (thế) does not.
-QUESTION = re.compile(
-    r"\b(?:lam sao|lam the nao|the nao|nhu nao|ra sao|bang cach nao|cach|huong dan|kiem tra|luu y|chu y|can than|"
-    r"tranh|la gi|co nen|tai sao|vi sao|duoc khong|o dau|lam gi|lua dao|an toan|how|what|why|should)\b"
+# Phrases that ask how or what something is, even about a named product.
+HOW_TO = re.compile(
+    r"\b(?:lam sao|lam the nao|bang cach nao|cach(?! am)|huong dan|kiem tra|luu y|lua dao|tranh (?:bi|lua)|la gi|"
+    r"khac nhau|chon|xu ly|can lam gi|phai lam gi|how to)\b"
+)
+# These also end searches such as "iphone 13 giá thế nào", so they count only when no product is named.
+VAGUE_QUESTION = re.compile(
+    r"\b(?:the nao|nhu nao|ra sao|chu y|can than|de tranh|co nen|tai sao|vi sao|duoc khong|o dau|lam gi|an toan|"
+    r"how|what|why|should)\b"
 )
 SHOPPING = re.compile(r"^(?:(?:ban|minh|toi|em|anh|shop)\s+)?(?:tim|can tim|goi y|find|show)\b")
 STOPWORDS = frozenset("""
@@ -81,8 +87,9 @@ def split_passages(content: str) -> list[tuple[str, str]]:
 def is_question(message: str, constraints: list[dict]) -> bool:
     """A how-to question rather than a search. A budget means the shopper wants listings."""
     text = normalize(message)
-    return (bool(QUESTION.search(text)) and not SHOPPING.search(text)
-            and not any(item["name"] == "price" for item in constraints))
+    if SHOPPING.search(text) or any(item["name"] == "price" for item in constraints):
+        return False
+    return bool(HOW_TO.search(text) or not constraints and VAGUE_QUESTION.search(text))
 
 
 def find_passages(passages: list[dict], message: str, limit: int = PASSAGE_LIMIT) -> list[dict]:

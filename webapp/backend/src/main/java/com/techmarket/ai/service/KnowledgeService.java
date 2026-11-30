@@ -97,6 +97,8 @@ public class KnowledgeService {
 
     public synchronized long indexAll() {
         List<Long> ids = jdbc.queryForList("SELECT id FROM knowledge_documents ORDER BY id", Long.class);
+        // tài liệu đã xóa khi AI đang tắt vẫn còn trong chỉ mục: bỏ trước khi nạp lại
+        client.retainDocuments(Map.of("ids", ids));
         ids.forEach(this::index);
         return ids.size();
     }
