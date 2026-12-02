@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "a": 0.2,
   "b": 0.1,
   "c": 0.8,
@@ -8,7 +8,8 @@
   "weights": {
     "bm25": 1.0,
     "text": 1.0,
-    "image": 0.5
+    "image": 0.5,
+    "photo": 1.0
   },
   "recommendation": {
     "text_weight": 0.5,

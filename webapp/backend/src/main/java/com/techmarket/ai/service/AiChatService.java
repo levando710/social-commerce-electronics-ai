@@ -6,8 +6,10 @@ import com.techmarket.ai.client.AiClient;
 import com.techmarket.ai.dto.AiDtos;
 import com.techmarket.common.ratelimit.RateLimited;
 import com.techmarket.common.security.AuthUser;
+import com.techmarket.upload.service.ImageProcessor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
@@ -23,24 +25,42 @@ import java.nio.charset.StandardCharsets;
 public class AiChatService {
 
     private static final int MAX_BUFFERED_TOKEN_CHARS = 256 * 1024;
+    private static final String PHOTO_ONLY_MESSAGE = "(Tìm bằng ảnh)";
 
     private final AiClient client;
     private final AiPostFilter filter;
     private final ObjectMapper mapper;
     private final AiConversationService conversations;
+    private final ImageProcessor images;
 
     @RateLimited(action = "ai-chat", user = "user")
     public StreamingResponseBody chat(AuthUser user, AiDtos.ChatRequest request) {
-        var upstream = client.chat(user.id(), request);
+        return stream(user, request.sessionId(), request.message(), client.chat(user.id(), request));
+    }
+
+    /**
+     * A turn that searches by a picture as well. The picture is checked and shrunk like an upload (a file that is
+     * not an image is refused here, before anything is streamed); only the small copy goes on, and none is kept.
+     */
+    @RateLimited(action = "ai-chat", user = "user")
+    public StreamingResponseBody chatWithImage(AuthUser user, AiDtos.ChatRequest request, byte[] photo) {
+        byte[] small = images.process(photo).thumbnail().data();
+        // The history lists turns by their text, so a turn made of a picture alone needs one.
+        String saved = request.message().isBlank() ? PHOTO_ONLY_MESSAGE : request.message();
+        return stream(user, request.sessionId(), saved, client.chat(user.id(), request, small));
+    }
+
+    private StreamingResponseBody stream(AuthUser user, String sessionId, String message,
+                                         ClientHttpResponse upstream) {
         return out -> {
             AiDtos.Turn turn;
             try (upstream; var reader = new BufferedReader(new InputStreamReader(upstream.getBody(), StandardCharsets.UTF_8))) {
-                turn = proxyTurn(reader, out, user, request.message());
+                turn = proxyTurn(reader, out, user, message);
             } catch (IOException | RuntimeException ex) {
                 log.warn("AI chat stream ended early ({})", ex.getClass().getSimpleName());
                 return;
             }
-            saveCompletedTurn(user.id(), request.sessionId(), turn);
+            saveCompletedTurn(user.id(), sessionId, turn);
         };
     }
 

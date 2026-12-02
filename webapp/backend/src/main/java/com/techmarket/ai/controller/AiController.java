@@ -14,11 +14,14 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+
+import java.io.IOException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -68,6 +71,16 @@ public class AiController {
                                                         @Valid @RequestBody AiDtos.ChatRequest request) {
         return ResponseEntity.ok().contentType(MediaType.TEXT_EVENT_STREAM).cacheControl(CacheControl.noCache())
                 .header("X-Accel-Buffering", "no").body(chat.chat(user, request));
+    }
+
+    /** The same chat with a picture attached: multipart with sessionId, message (may be empty) and image. */
+    @PostMapping(value = "/chat", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<StreamingResponseBody> chatWithImage(@CurrentUser AuthUser user,
+                                                                 @Valid @ModelAttribute AiDtos.ChatForm form)
+            throws IOException {
+        return ResponseEntity.ok().contentType(MediaType.TEXT_EVENT_STREAM).cacheControl(CacheControl.noCache())
+                .header("X-Accel-Buffering", "no")
+                .body(chat.chatWithImage(user, form.request(), form.image().getBytes()));
     }
 
     @GetMapping("/conversations")

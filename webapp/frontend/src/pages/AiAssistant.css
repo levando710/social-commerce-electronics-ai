@@ -89,3 +89,15 @@
   /* The header has a second row of tabs here. */
   .ui-ai { height: calc(100vh - var(--header-height) - var(--space-10) - var(--border-width)); }
 }
+
+/* A picture to search by: the preview above the box, and the same picture in the shopper's message. */
+.ui-ai__attached {
+  display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) var(--space-5) 0;
+  padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg); background: var(--color-surface);
+  color: var(--color-text-muted); font-size: var(--font-size-label);
+}
+.ui-ai__attached img { width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--radius-md); object-fit: cover; }
+.ui-ai__attached span { flex: 1; min-width: 0; }
+.ui-ai__attach-error { margin: var(--space-3) var(--space-5) 0; color: var(--color-danger); font-size: var(--font-size-label); }
+.ui-ai__photo { display: block; max-width: 220px; max-height: 180px; margin-bottom: var(--space-2); border-radius: var(--radius-md); object-fit: cover; }

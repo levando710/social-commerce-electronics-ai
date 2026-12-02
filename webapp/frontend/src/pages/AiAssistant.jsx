@@ -8,6 +8,7 @@ import Alert from '../components/ui/Alert.jsx';
 import Button from '../components/ui/Button.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import Icon from '../components/ui/Icon.jsx';
+import FilePicker, { isAcceptedImage } from '../components/ui/FilePicker.jsx';
 import IconButton from '../components/ui/IconButton.jsx';
 import PopoverMenu from '../components/ui/PopoverMenu.jsx';
 import StatusBadge from '../components/ui/StatusBadge.jsx';
@@ -27,7 +28,7 @@ const OPERATORS = { eq: '=', gte: '≥', lte: '≤' };
 const UNITS = { ramGb: ' GB', storageGb: ' GB', batteryHealth: '%', screenInch: ' inch' };
 const STATES = { SATISFIED: 'Đã xác minh', UNKNOWN: 'Chưa xác định', VIOLATED: 'Vi phạm' };
 const STATE_TONES = { SATISFIED: 'success', UNKNOWN: 'warning', VIOLATED: 'danger' };
-const CHANNELS = { bm25: 'Từ khoá', text: 'Ngữ nghĩa', image: 'Hình ảnh' };
+const CHANNELS = { bm25: 'Từ khoá', text: 'Ngữ nghĩa', image: 'Hình ảnh', photo: 'Ảnh bạn gửi' };
 const SOURCE_LABELS = {
   ...LABELS, title: 'Tiêu đề', description: 'Mô tả', categorySlug: 'Danh mục',
   model: 'Mẫu sản phẩm', condition: 'Tình trạng', conditionPercent: 'Mức độ còn mới', location: 'Địa điểm',
@@ -140,6 +141,7 @@ const WARNING_TEXTS = new Map([
   ['llm_provider_error', 'Mô hình tạo câu trả lời gặp lỗi.'],
   ['llm_invalid_answer', 'Câu trả lời từ mô hình không vượt qua bước kiểm tra.'],
   ['llm_daily_limit', 'Dịch vụ AI đã đạt giới hạn lượt gọi mô hình trong ngày.'],
+  ['image_unavailable', 'Không dùng được ảnh bạn gửi nên kết quả chỉ dựa trên chữ.'],
 ]);
 
 function Turn({ turn, onRetry }) {
@@ -158,7 +160,9 @@ function Turn({ turn, onRetry }) {
   return (
     <article className="ui-ai__turn">
       <MessageBubble mine className="ui-ai__question">
-        <span className="ui-sr-only">Bạn: </span>{turn.message}
+        <span className="ui-sr-only">Bạn: </span>
+        {turn.photoUrl && <img className="ui-ai__photo" src={turn.photoUrl} alt="Ảnh bạn gửi để tìm" />}
+        {turn.message}
       </MessageBubble>
 
       {(answered || !turn.error) && (
@@ -261,6 +265,9 @@ function AssistantSession({ storageKey }) {
   const [message, setMessage] = useState(asked);
   const [turns, setTurns] = useState([]);
   const [busy, setBusy] = useState(false);
+  // The picture chosen to search by: { file, url } with a preview url, until the question is sent.
+  const [photo, setPhoto] = useState(null);
+  const [photoError, setPhotoError] = useState('');
   const [opening, setOpening] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [history, setHistory] = useState(null);
@@ -271,12 +278,25 @@ function AssistantSession({ storageKey }) {
   const detailRequest = useRef(null);
   const input = useRef(null);
   const scroller = useRef(null);
+  // Preview urls of pictures sent in this conversation, released when it is left.
+  const photoUrls = useRef(new Set());
   // Follow the answer while it streams, unless the reader scrolled up.
   const follow = useRef(true);
 
   useEffect(() => {
     if (follow.current && scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
   }, [turns]);
+
+  const previewUrl = (file) => {
+    const url = URL.createObjectURL(file);
+    photoUrls.current.add(url);
+    return url;
+  };
+  const forgetPhotos = () => {
+    photoUrls.current.forEach((url) => URL.revokeObjectURL(url));
+    photoUrls.current.clear();
+  };
+  useEffect(() => forgetPhotos, []);
 
   const open = useCallback(async (id, restoring = false) => {
     detailRequest.current?.abort();
@@ -289,6 +309,8 @@ function AssistantSession({ storageKey }) {
         try {
           const detail = await api.get(conversationUrl(id));
           if (controller.signal.aborted) return;
+          forgetPhotos();
+          setPhoto(null);
           setSessionId(id);
           setTurns(detail.turns);
           setMessage('');
@@ -339,6 +361,9 @@ function AssistantSession({ storageKey }) {
     detailRequest.current?.abort();
     detailRequest.current = null;
     setOpening(false);
+    forgetPhotos();
+    setPhoto(null);
+    setPhotoError('');
     setSessionId(newSessionId());
     setMessage('');
     setTurns([]);
@@ -363,17 +388,31 @@ function AssistantSession({ storageKey }) {
 
   const submit = (e) => {
     e.preventDefault();
-    void send(message.trim());
+    void send(message.trim(), false, photo);
   };
 
-  // `retry` replaces the failed last turn and leaves the draft alone.
-  const send = async (text, retry = false) => {
-    if (!text || request.current || opening || deleting) return;
+  const choosePhoto = ([file]) => {
+    if (!isAcceptedImage(file)) {
+      setPhotoError('Chỉ nhận ảnh JPG, PNG hoặc WebP, tối đa 5 MB.');
+      return;
+    }
+    setPhotoError('');
+    setPhoto({ file, url: previewUrl(file) });
+  };
+
+  // `retry` replaces the failed last turn and leaves the draft alone. `picture` is { file, url } to search by.
+  const send = async (text, retry = false, picture = null) => {
+    if ((!text && !picture) || request.current || opening || deleting) return;
     const controller = new AbortController();
     request.current = controller;
     follow.current = true;
-    if (!retry) setMessage('');
-    setTurns((old) => [...(retry ? old.slice(0, -1) : old), { message: text, answer: '' }]);
+    if (!retry) {
+      setMessage('');
+      setPhoto(null);
+    }
+    setPhotoError('');
+    setTurns((old) => [...(retry ? old.slice(0, -1) : old),
+      { message: text, answer: '', photo: picture, photoUrl: picture?.url }]);
     setBusy(true);
 
     const updateTurn = (patch) => {
@@ -382,7 +421,7 @@ function AssistantSession({ storageKey }) {
       }
     };
     try {
-      await streamChat({ sessionId, message: text }, controller.signal, (event, data) => {
+      await streamChat({ sessionId, message: text, image: picture?.file }, controller.signal, (event, data) => {
         switch (event) {
           case 'constraints': updateTurn(() => ({ constraints: data })); break;
           case 'results': updateTurn(() => ({ results: data })); break;
@@ -462,14 +501,29 @@ function AssistantSession({ storageKey }) {
           )}
           {turns.map((turn, index) => (
             <Turn key={index} turn={turn}
-              onRetry={turn.error && index === turns.length - 1 && !busy ? () => send(turn.message, true) : undefined} />
+              onRetry={turn.error && index === turns.length - 1 && !busy ? () => send(turn.message, true, turn.photo) : undefined} />
           ))}
         </div>
 
+        {photoError && <p className="ui-ai__attach-error" role="alert">{photoError}</p>}
+        {photo && (
+          <div className="ui-ai__attached">
+            <img src={photo.url} alt="Ảnh sẽ dùng để tìm" />
+            <span>Tìm sản phẩm giống ảnh này. Bạn có thể thêm chữ, ví dụ "dưới 8 triệu".</span>
+            <IconButton icon="x" size="sm" label="Bỏ ảnh" onClick={() => setPhoto(null)} />
+          </div>
+        )}
         <form className="ui-ai__compose" onSubmit={submit}>
+          <FilePicker onFiles={choosePhoto}>
+            {(pick) => (
+              <IconButton icon="image" variant="ghost" label="Đính kèm ảnh để tìm sản phẩm giống" onClick={pick}
+                disabled={busy || opening || deleting} />
+            )}
+          </FilePicker>
           <input id="ai-message" ref={input} value={message} onChange={(e) => setMessage(e.target.value)}
-            aria-label="Bạn muốn tìm sản phẩm gì?" placeholder="Hỏi về sản phẩm, mức giá, cách mua bán…"
-            maxLength={MAX_MESSAGE_LENGTH} required autoComplete="off" />
+            aria-label="Bạn muốn tìm sản phẩm gì?"
+            placeholder={photo ? 'Thêm mô tả nếu muốn (không bắt buộc)…' : 'Hỏi về sản phẩm, mức giá, cách mua bán…'}
+            maxLength={MAX_MESSAGE_LENGTH} required={!photo} autoComplete="off" />
           <IconButton type="submit" variant="ai" icon="send" label={busy ? 'Đang gửi…' : 'Gửi'}
             aria-disabled={busy || opening || deleting} />
         </form>

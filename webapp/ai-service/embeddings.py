@@ -132,6 +132,16 @@ class Embeddings:
         if not self._run(index, deadline):
             LOGGER.warning("Vector indexing unavailable or out of time for post %s", post_id)
 
+    def embed_photo(self, data: bytes, deadline: float):
+        """The vector of a picture the shopper sent, in the same space as the vectors of listing photos."""
+        if self.encoder is None:
+            return None
+        try:
+            return self._run(lambda: self.encoder.embed_image(data), deadline)
+        except Exception:
+            LOGGER.warning("Could not embed the shopper's photo", exc_info=True)
+            return None
+
     def embed_query(self, channel: str, query: str, deadline: float):
         if not query.strip() or self.encoder is None:
             return None

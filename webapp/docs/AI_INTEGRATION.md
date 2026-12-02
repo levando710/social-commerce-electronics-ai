@@ -84,8 +84,9 @@ Danh mục là bộ lọc cứng. Khi truy vấn có ràng buộc danh mục, ch
 Hệ số `a = 0,2`, `b = 0,1`, `c = 0,8` là giá trị thí nghiệm C1 (`retrieval_study_v1`) chọn trên tập validation. Thí nghiệm
 chạy trên danh mục tiếng Anh, nên trọng số các kênh dưới đây được giữ riêng cho nền tảng và chưa được chọn bằng thực nghiệm.
 
-RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.6.0` đặt độ sâu
-mặc định 100 bài mỗi kênh, với trọng số BM25 là 1, văn bản là 1 và ảnh là 0,5.
+RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.7.0` đặt độ sâu
+mặc định 100 bài mỗi kênh, với trọng số BM25 là 1, văn bản là 1 và ảnh là 0,5. Kênh thứ tư, `photo` (trọng số 1, đặt
+tay và chưa được đánh giá), chỉ chạy khi người mua gửi ảnh; xem "Hội thoại".
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.
 Kênh ảnh mã hóa truy vấn văn bản vào cùng không gian với ảnh bài đăng, sau đó lấy độ tương đồng cao nhất trong các ảnh của mỗi bài.
 
@@ -98,6 +99,20 @@ lượt mới ghi đè ràng buộc cùng tên. Khi đổi sang ngành hàng kh�
 Sự kiện, theo thứ tự: `constraints`, `results` (cùng trường với kết quả tìm kiếm), nhiều `token` (`{"text": "..."}`),
 `evidence` (`[{"postId", "field", "value"}]`), `done` (`{"mode": "template"|"llm", "warnings": []}`).
 Câu trả lời dựa trên bằng chứng và nêu rõ các ràng buộc không đạt hoặc chưa xác định.
+
+**Tìm bằng ảnh.** Yêu cầu có thể thêm `"image"`: ảnh dạng base64, không rỗng và không quá 5 MB (sai thì trả 422).
+`message` có thể rỗng. Khi có ảnh, lượt đó luôn là tìm hàng (không rẽ sang lời chào hay câu hỏi hướng dẫn). Ảnh được
+mã hóa bằng cùng mô hình với ảnh bài đăng và so với mọi vector ảnh (bài nào cũng lấy ảnh giống nhất) trong một kênh
+riêng tên `photo`, hợp nhất bằng RRF cùng các kênh khác; trong `results[].channels` có thêm khóa `photo` (hạng hoặc
+`null`) và `citedImage` ưu tiên ảnh khớp với ảnh người mua gửi. Ảnh chỉ nằm trong bộ nhớ lúc tìm, không được lưu. Nếu
+không dùng được ảnh (mô hình tắt, quá thời gian, ảnh hỏng) thì kết quả chỉ dựa trên chữ và `done.warnings` có
+`"image_unavailable"`.
+
+Backend nhận ảnh qua `POST /api/v1/ai/chat` dạng `multipart/form-data` (`sessionId`, `message` có thể rỗng, `image`);
+yêu cầu JSON không ảnh vẫn như cũ. Ảnh được kiểm tra loại file bằng magic bytes, giới hạn điểm ảnh, xoay theo EXIF,
+bỏ siêu dữ liệu rồi thu nhỏ (cạnh dài tối đa 400 px) như ảnh tải lên; chỉ bản nhỏ được gửi sang dịch vụ AI và
+không bản nào được lưu. File không phải ảnh bị từ chối (415) trước khi bắt đầu luồng. Lịch sử lưu chữ của lượt; lượt
+chỉ có ảnh lưu thành `(Tìm bằng ảnh)`, ảnh không được lưu. Giới hạn tần suất dùng chung `ai-chat`.
 
 ## Gợi ý trộn trong bảng tin
 

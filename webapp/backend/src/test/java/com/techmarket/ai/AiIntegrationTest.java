@@ -6,11 +6,13 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import com.techmarket.feed.service.FeedRecommendations;
 import com.techmarket.support.IntegrationTest;
+import com.techmarket.support.TestImages;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -35,6 +37,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.asyncDispatch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
@@ -273,6 +276,43 @@ class AiIntegrationTest extends IntegrationTest {
                         .accept(MediaType.TEXT_EVENT_STREAM), viewer))
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.error.code").value("AI_UNAVAILABLE"));
+    }
+
+    @Test
+    void chatWithAPictureSendsOnlyAShrunkCopyAndRefusesFilesThatAreNotImages() throws Exception {
+        TestUser viewer = createUser("ai-photo");
+        chatResponse = chatFrames("[]", "[]", "Answer");
+        CALLS.clear();
+
+        var started = mvc.perform(authed(multipart("/api/v1/ai/chat")
+                        .file(new MockMultipartFile("image", "photo.jpg", "image/jpeg", TestImages.jpeg(800, 600)))
+                        .param("sessionId", "photo-session").accept(MediaType.TEXT_EVENT_STREAM), viewer))
+                .andExpect(request().asyncStarted()).andReturn();
+        String stream = mvc.perform(asyncDispatch(started)).andExpect(status().isOk()).andReturn()
+                .getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertThat(stream).contains("Answer");
+
+        JsonNode sent = CALLS.stream().filter(call -> call.matches("POST", "/v1/chat")).findFirst().orElseThrow().body();
+        assertThat(sent.path("message").asText()).isEmpty();
+        byte[] copy = Base64.getDecoder().decode(sent.path("image").asText());
+        // a JPEG, re-encoded at the thumbnail size
+        assertThat(copy).startsWith((byte) 0xFF, (byte) 0xD8);
+        var decoded = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(copy));
+        assertThat(Math.max(decoded.getWidth(), decoded.getHeight())).isLessThanOrEqualTo(400);
+        await().atMost(Duration.ofSeconds(10)).untilAsserted(() ->
+                mvc.perform(getAs(HISTORY, viewer)).andExpect(status().isOk())
+                        .andExpect(jsonPath("$.data.items[0].title").value("(Tìm bằng ảnh)")));
+
+        CALLS.clear();
+        mvc.perform(authed(multipart("/api/v1/ai/chat")
+                        .file(new MockMultipartFile("image", "a.jpg", "image/jpeg", "not an image".getBytes(StandardCharsets.UTF_8)))
+                        .param("sessionId", "photo-session")
+                        .accept(MediaType.TEXT_EVENT_STREAM, MediaType.APPLICATION_JSON), viewer))
+                .andExpect(status().isUnsupportedMediaType());
+        mvc.perform(authed(multipart("/api/v1/ai/chat").param("sessionId", "photo-session")
+                        .accept(MediaType.TEXT_EVENT_STREAM, MediaType.APPLICATION_JSON), viewer))
+                .andExpect(status().isBadRequest());
+        assertThat(CALLS.stream().filter(call -> call.matches("POST", "/v1/chat"))).isEmpty();
     }
 
     @Test

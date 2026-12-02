@@ -207,7 +207,8 @@ def rank_posts(
     vector_channels: dict[str, VectorRetriever] | None = None,
 ) -> list[dict]:
     channels = {"bm25": retriever, **(vector_channels or {})}
-    ranks = {name: {} for name in ("bm25", "text", "image")}
+    # "photo" is the picture the shopper sent: it is its own channel, next to the words-to-image one ("image").
+    ranks = {name: {} for name in ("bm25", "text", "image", *(("photo",) if "photo" in channels else ()))}
     rrf = Counter()
     for name, channel in channels.items():
         for rank, (post_id, _) in enumerate(channel.search(query, config.channel_depth), start=1):
@@ -216,7 +217,8 @@ def rank_posts(
     # As in retrieval_study_v1: RRF is divided by the score of a post ranked first by every channel, so a, b and c
     # chosen there mean the same here.
     top = sum(config.weights[name] for name in channels) / (config.k0 + 1)
-    image_channel = channels.get("image")
+    # The photo that matched the shopper's picture is the one worth showing; otherwise the one that matched the words.
+    image_channels = [channels[name] for name in ("photo", "image") if name in channels]
     results = []
     for post_id in newest_first(posts):
         checks = [check_constraint(posts[post_id], constraint) for constraint in constraints]
@@ -232,7 +234,8 @@ def rank_posts(
     results = results[:limit]
     for result in results:
         post_id = result["postId"]
-        source = image_channel.best_sources.get(post_id) if image_channel else None
+        source = next((channel.best_sources[post_id] for channel in image_channels
+                       if post_id in channel.best_sources), None)
         result["channels"] = {name: channel_ranks.get(post_id) for name, channel_ranks in ranks.items()}
         result["citedImage"] = {"url": source} if source else None
         result["warnings"] = listing_warnings(posts[post_id])

@@ -85,6 +85,17 @@ class AiClientTest {
     }
 
     @Test
+    void chatSendsAPictureInBase64WhenThereIsOne() throws Exception {
+        server.expect(requestTo(BASE_URL + "/v1/chat"))
+                .andExpect(content().json("{\"userId\":8,\"message\":\"hi\",\"image\":\"AQID\"}"))
+                .andRespond(withSuccess("event: done\ndata: {}\n\n", MediaType.TEXT_EVENT_STREAM));
+        try (var response = client.chat(8, new AiDtos.ChatRequest("session", "hi"), new byte[] {1, 2, 3})) {
+            assertThat(response.getBody().readAllBytes()).isNotEmpty();
+        }
+        server.verify();
+    }
+
+    @Test
     void mapsDisabledMissingTokenAndTransportFailuresToUnavailable() {
         assertUnavailable(() -> client(false, TOKEN).recommendations(8, 4));
         assertUnavailable(() -> client(true, "").recommendations(8, 4));

@@ -7,6 +7,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +46,19 @@ public final class AiDtos {
 
     public record ChatRequest(@NotNull @Size(min = MIN_SESSION_ID_LENGTH, max = MAX_SESSION_ID_LENGTH) String sessionId,
                               @NotNull @Size(max = MAX_MESSAGE_LENGTH) String message) {
+    }
+
+    /** The same chat turn with a picture to search by; the picture is checked and shrunk, never stored. */
+    public record ChatForm(@NotNull @Size(min = MIN_SESSION_ID_LENGTH, max = MAX_SESSION_ID_LENGTH) String sessionId,
+                           @Size(max = MAX_MESSAGE_LENGTH) String message,
+                           @NotNull MultipartFile image) {
+        public ChatForm {
+            message = message == null ? "" : message;
+        }
+
+        public ChatRequest request() {
+            return new ChatRequest(sessionId, message);
+        }
     }
 
     /** The fields of a post being written, as far as the author has filled them in. */

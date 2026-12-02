@@ -1,3 +1,5 @@
+import base64
+import binascii
 import json
 import os
 from contextlib import asynccontextmanager
@@ -8,7 +10,7 @@ from typing import Annotated, Literal
 
 from fastapi import FastAPI, Query, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
-from pydantic import BaseModel, Field, FiniteFloat
+from pydantic import BaseModel, Field, FiniteFloat, field_validator
 
 from constraints import parse_constraints, removed_constraints
 from embeddings import Embeddings
@@ -27,7 +29,7 @@ from engines import (
     rank_posts,
 )
 from graph_model import GraphMapping
-from image_files import ImageFetcher
+from image_files import MAX_IMAGE_BYTES, ImageFetcher
 from knowledge import find_passages, is_question, quoted_answer, source_line, split_passages
 from price import PriceEstimator
 from smalltalk import small_talk
@@ -39,6 +41,8 @@ DEFAULT_LIMIT = 10
 MAX_LIMIT = 100
 MAX_SQLITE_INTEGER = 2**63 - 1
 CHAT_BUDGET_SECONDS = 15
+MAX_IMAGE_BASE64 = (MAX_IMAGE_BYTES + 2) // 3 * 4
+IMAGE_UNAVAILABLE = "image_unavailable"
 NO_GUIDE_ANSWER = "Tài liệu hướng dẫn chưa có thông tin cho câu hỏi này."
 RANKING_HEADER = "X-Ranking-Version"
 Id = Annotated[int, Field(gt=0, le=MAX_SQLITE_INTEGER)]
@@ -104,6 +108,21 @@ class ChatPayload(BaseModel):
     userId: Id
     sessionId: str = Field(min_length=1)
     message: str
+    # A picture to search by, in base64. The caller has already checked and shrunk it; it is never stored here.
+    image: str | None = Field(default=None, max_length=MAX_IMAGE_BASE64)
+
+    @field_validator("image")
+    @classmethod
+    def image_is_base64(cls, value):
+        if value is None:
+            return None
+        try:
+            data = base64.b64decode(value, validate=True)
+        except (binascii.Error, ValueError):
+            raise ValueError("image must be base64") from None
+        if not 0 < len(data) <= MAX_IMAGE_BYTES:
+            raise ValueError("image is empty or larger than the byte limit")
+        return value
 
 
 class PricePayload(BaseModel):
@@ -167,7 +186,7 @@ def _search_data(app: FastAPI):
     return app.state.store.search_data(models)
 
 
-def _rank(app: FastAPI, posts, vectors, query, constraints, limit):
+def _rank(app: FastAPI, posts, vectors, query, constraints, limit, photo=None):
     eligible = {post_id: post for post_id, post in posts.items() if category_matches(post, constraints)}
     embeddings = app.state.embeddings
     deadline = monotonic() + embeddings.config.query_budget
@@ -178,10 +197,11 @@ def _rank(app: FastAPI, posts, vectors, query, constraints, limit):
             lambda text: embeddings.embed_query(name, text, deadline),
         )
 
-    return rank_posts(
-        eligible, BM25Retriever(eligible), query, constraints, limit, app.state.ranking,
-        {name: vector_channel(name, rows) for name, rows in vectors.items()},
-    )
+    channels = {name: vector_channel(name, rows) for name, rows in vectors.items()}
+    if photo is not None and "image" in vectors:
+        # The shopper's picture against the listing photos: a second channel over the same vectors as "image".
+        channels["photo"] = VectorRetriever([row for row in vectors["image"] if row[0] in eligible], lambda _: photo)
+    return rank_posts(eligible, BM25Retriever(eligible), query, constraints, limit, app.state.ranking, channels)
 
 
 def create_app() -> FastAPI:
@@ -320,20 +340,23 @@ def create_app() -> FastAPI:
     @app.post("/v1/chat")
     def chat(payload: ChatPayload):
         deadline = monotonic() + CHAT_BUDGET_SECONDS
+        # A picture means the shopper is searching, so neither a greeting nor a how-to answer replaces the search.
+        with_photo = payload.image is not None
         # A greeting is not a search and leaves the shopper's constraints as they are.
-        if reply := small_talk(payload.message):
+        if not with_photo and (reply := small_talk(payload.message)):
             return _fixed_answer(reply, "greeting")
         posts, vectors = _search_data(app)
         new = parse_constraints(payload.message, (post["brand"] for post in posts.values()))
         # A how-to question is answered before it can change what the shopper is looking for.
-        if is_question(payload.message, new) and (
+        if not with_photo and is_question(payload.message, new) and (
             passages := find_passages(app.state.store.passages(), payload.message)
         ):
             return _guide_answer(app.state.provider, payload.message, passages, deadline)
+        photo = app.state.embeddings.embed_photo(base64.b64decode(payload.image), deadline) if with_photo else None
         constraints = app.state.store.merge_constraints(
             payload.userId, payload.sessionId, new, removed_constraints(payload.message),
         )
-        results = _rank(app, posts, vectors, payload.message, constraints, DEFAULT_LIMIT)
+        results = _rank(app, posts, vectors, payload.message, constraints, DEFAULT_LIMIT, photo)
         app.state.store.record_search(payload.userId, constraints)
         items = answer_results(posts, results)
         provider = app.state.provider
@@ -342,6 +365,9 @@ def create_app() -> FastAPI:
             yield _sse("constraints", constraints)
             yield _sse("results", results)
             mode, warnings = "template", []
+            if with_photo and photo is None:
+                # Words alone were searched, which the shopper should be told.
+                warnings.append(IMAGE_UNAVAILABLE)
             tokens = None
             if provider is not None and items:
                 try:

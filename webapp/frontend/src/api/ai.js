@@ -1,7 +1,17 @@
 import { api } from './client.js';
 
-export async function streamChat({ sessionId, message }, signal, onEvent) {
-  const response = await api.post('/ai/chat', { sessionId, message }, { stream: true, signal });
+// `image` is a File to search by; with one the request is multipart, as the backend expects.
+function chatBody({ sessionId, message, image }) {
+  if (!image) return { sessionId, message };
+  const form = new FormData();
+  form.append('sessionId', sessionId);
+  form.append('message', message);
+  form.append('image', image);
+  return form;
+}
+
+export async function streamChat(turn, signal, onEvent) {
+  const response = await api.post('/ai/chat', chatBody(turn), { stream: true, signal });
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';

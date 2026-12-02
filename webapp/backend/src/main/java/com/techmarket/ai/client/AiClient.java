@@ -19,6 +19,7 @@ import org.springframework.web.client.RestClientException;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.time.Duration;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -122,8 +123,19 @@ public class AiClient {
     }
 
     public ClientHttpResponse chat(long userId, AiDtos.ChatRequest request) {
-        return call(() -> post("/v1/chat",
-                Map.of("userId", userId, "sessionId", request.sessionId(), "message", request.message()))
+        return chat(userId, request, null);
+    }
+
+    /** With a picture to search by, sent in base64 and never stored by the AI service. */
+    public ClientHttpResponse chat(long userId, AiDtos.ChatRequest request, byte[] image) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("userId", userId);
+        body.put("sessionId", request.sessionId());
+        body.put("message", request.message());
+        if (image != null) {
+            body.put("image", Base64.getEncoder().encodeToString(image));
+        }
+        return call(() -> post("/v1/chat", body)
                 .accept(MediaType.TEXT_EVENT_STREAM)
                 .exchange((sent, response) -> openStream(response), false));
     }

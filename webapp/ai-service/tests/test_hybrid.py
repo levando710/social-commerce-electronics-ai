@@ -1,3 +1,4 @@
+import base64
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -128,6 +129,51 @@ class HybridTests(unittest.TestCase):
         result = client.post("/v1/search", json={"query": "Dell"}).json()["results"][0]
         self.assertEqual(result["channels"], {"bm25": 1, "text": None, "image": None})
         self.assertIsNone(result["citedImage"])
+
+    def test_chat_with_a_photo_searches_by_the_picture_as_its_own_channel(self):
+        client = self.client()
+        client.put("/v1/posts/1", json={**POST, "title": "Dell RAM 16GB", "imageUrls": [FRONT, BACK]})
+        client.put("/v1/posts/2", json={**POST, "title": "Acer", "brand": "Acer", "imageUrls": [FRONT]})
+        photo = base64.b64encode(BACK.encode()).decode()
+        chat = {"userId": 3, "sessionId": "abc", "message": "", "image": photo}
+        events = sse_events(client.post("/v1/chat", json=chat))
+        first, second = events[1][1]
+        # Only the picture asked: the words channels have no query. The best of a post's photos counts.
+        self.assertEqual(first["postId"], 1)
+        self.assertEqual(first["channels"], {"bm25": None, "text": None, "image": None, "photo": 1})
+        self.assertEqual(second["channels"]["photo"], 2)
+        self.assertEqual(first["citedImage"], {"url": BACK})
+        self.assertEqual(events[-1], ("done", {"mode": "template", "warnings": []}))
+        # Words and picture together: the same listing leads and both kinds of channel give it a rank.
+        both = sse_events(client.post("/v1/chat", json={**chat, "message": "notebook"}))[1][1][0]
+        self.assertEqual(both["postId"], 1)
+        self.assertEqual(both["channels"], {"bm25": None, "text": 1, "image": 1, "photo": 1})
+        # A greeting with a picture is still a search.
+        self.assertEqual(sse_events(client.post("/v1/chat", json={**chat, "message": "xin chào"}))[-1][1]["mode"],
+                         "template")
+        # Without a picture nothing changes.
+        plain = sse_events(client.post("/v1/chat", json={**chat, "message": "notebook", "image": None}))[1][1][0]
+        self.assertEqual(plain["channels"], {"bm25": None, "text": 1, "image": 1})
+
+    def test_chat_rejects_a_photo_that_is_not_base64(self):
+        client = self.client()
+        chat = {"userId": 3, "sessionId": "abc", "message": "x"}
+        for bad in ("not base64!", "", base64.b64encode(b"x" * (5 * 1024 * 1024 + 1)).decode()):
+            with self.subTest(size=len(bad)):
+                self.assertEqual(client.post("/v1/chat", json={**chat, "image": bad}).status_code, 422)
+
+    def test_chat_with_a_photo_tells_when_the_picture_could_not_be_used(self):
+        def fail():
+            raise RuntimeError("missing offline cache")
+
+        client = self.client(load=fail)
+        with self.assertLogs(level="WARNING"):
+            client.put("/v1/posts/1", json=POST)
+        photo = base64.b64encode(b"picture").decode()
+        events = sse_events(client.post("/v1/chat", json={"userId": 3, "sessionId": "a", "message": "Dell",
+                                                          "image": photo}))
+        self.assertEqual(events[-1][1]["warnings"], ["image_unavailable"])
+        self.assertEqual(events[1][1][0]["channels"], {"bm25": 1, "text": None, "image": None})
 
     def test_image_cap_and_model_revision_invalidate_only_changed_vectors(self):
         client = self.client()
