@@ -7,6 +7,7 @@ from typing import Callable
 
 from encoders import Encoder, EncoderConfig, LocalEncoder
 from image_files import ImageFetcher
+from spec_text import spec_line
 from store import Store
 
 
@@ -16,14 +17,15 @@ CATEGORY_NAMES = {
     "laptop": "Laptop",
     "tai-nghe": "Tai nghe",
 }
-DOCUMENT_FIELDS = ("title", "brand", "model", "description")
+DOCUMENT_FIELDS = ("title", "brand", "model")
 
 
 def document_text(post: dict) -> str:
+    """The spec line goes before the description: the encoder reads only the first words of a long text."""
     slug = post.get("categorySlug") or ""
     category = CATEGORY_NAMES.get(slug, slug.replace("-", " "))
     fields = [post.get(field) for field in DOCUMENT_FIELDS]
-    fields.append(category)
+    fields.extend((spec_line(post), post.get("description"), category))
     return "\n".join(value for value in fields if value)
 
 

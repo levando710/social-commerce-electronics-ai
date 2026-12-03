@@ -25,7 +25,7 @@ Mọi đường dẫn `/v1/**` yêu cầu header `X-AI-Token` bằng biến môi
 | GET | `/health` | trạng thái, số bài trong chỉ mục, chế độ trả lời, tên mô hình LLM và thông tin các kênh truy hồi |
 | PUT | `/v1/posts/{postId}` | thêm hoặc cập nhật một bài (idempotent) |
 | DELETE | `/v1/posts/{postId}` | gỡ bài |
-| POST | `/v1/events` | ghi tương tác `VIEW`, `SAVE`, `UNSAVE`, `LIKE`, `UNLIKE` (thả/bỏ tim), `COMMENT`, `MESSAGE` (nhắn người bán về bài) |
+| POST | `/v1/events` | ghi tương tác `VIEW`, `SAVE`, `UNSAVE`, `LIKE`, `UNLIKE` (thả/bỏ tim), `COMMENT`, `MESSAGE` (nhắn người bán về bài); từ 1.8.0 mỗi dòng có thêm giờ UTC (`created_at`), dòng cũ để trống |
 | POST | `/v1/searches` | `{userId, query, categorySlug?}`: ghi điều kiện hiểu được từ lần tìm ngoài trợ lý |
 | POST | `/v1/search` | tìm kiếm có kiểm ràng buộc |
 | GET | `/v1/recommendations?userId=&limit=&mode=` | gợi ý cho người dùng; `mode=graph` là chế độ thử nghiệm dùng mô hình đồ thị (`graph_model.py`), phản hồi ghi `mode` thực dùng; không có lịch sử thì trả bài mới nhất và ghi rõ lý do. Mỗi kết quả `{postId, score, reason, basis}`; `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` (gồm cả khi mô hình đồ thị thiếu dữ liệu), `graph` |
@@ -84,7 +84,7 @@ Danh mục là bộ lọc cứng. Khi truy vấn có ràng buộc danh mục, ch
 Hệ số `a = 0,2`, `b = 0,1`, `c = 0,8` là giá trị thí nghiệm C1 (`retrieval_study_v1`) chọn trên tập validation. Thí nghiệm
 chạy trên danh mục tiếng Anh, nên trọng số các kênh dưới đây được giữ riêng cho nền tảng và chưa được chọn bằng thực nghiệm.
 
-RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.7.0` đặt độ sâu
+RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.8.0` đặt độ sâu
 mặc định 100 bài mỗi kênh, với trọng số BM25 là 1, văn bản là 1 và ảnh là 0,5. Kênh thứ tư, `photo` (trọng số 1, đặt
 tay và chưa được đánh giá), chỉ chạy khi người mua gửi ảnh; xem "Hội thoại".
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.
@@ -177,7 +177,15 @@ Nếu bước sinh câu trả lời gặp lỗi, dịch vụ dùng mẫu và g�
 Ba giao diện tách rời để thay bằng mô hình đã huấn luyện mà không đổi API:
 
 - `Retriever.search(query, limit) -> [(postId, score)]`: các kênh BM25, vector văn bản và vector ảnh chạy riêng
-  rồi hợp nhất bằng RRF. BM25 bỏ dấu tiếng Việt khi so khớp.
+  rồi hợp nhất bằng RRF. BM25 bỏ dấu tiếng Việt khi so khớp. Từ phiên bản 1.8.0, thông số người bán điền (`specs`:
+  RAM, bộ nhớ, màn hình, pin, màu, chống ồn và vài trường khác) được ghép thành một dòng như
+  `RAM 12GB, bộ nhớ 256GB, màu tím` (`spec_text.py`). BM25 đọc dòng này, còn bộ mã hóa văn bản đọc nó **trước** mô tả
+  (bộ mã hóa chỉ đọc phần đầu của văn bản dài). Vì văn bản mã hóa đổi, bài đã lập chỉ mục sẽ tính lại vector văn bản
+  ở lần PUT hoặc lập lại chỉ mục kế tiếp.
+- **Hỏi tiếp trong cùng phiên chat** (`follow_up.py`): một câu ngắn (tối đa 6 từ) chỉ thêm hoặc bỏ điều kiện, cùng
+  ngành hàng, được tìm cùng với phần mô tả của câu trước ("điện thoại màu tím chụp đẹp" rồi "dưới 15 triệu thôi").
+  Đổi ngành hàng, "bỏ hết điều kiện" hoặc một câu không có điều kiện thì bắt đầu lại. Các câu gõ chỉ nằm trong bộ nhớ
+  (tối đa 1000 phiên, mất khi khởi động lại), không ghi vào cơ sở dữ liệu. Chưa được đánh giá bằng phép đo.
 - `Recommender.recommend(userId, limit) -> [(postId, score, reason)]`: độ gần nội dung (vector chữ và ảnh, tỉ lệ
   `recommendation.text_weight`) với các bài đã xem, lưu, nhắn người bán, cộng `category_weight` × tỷ trọng loại hàng,
   `spec_weight` × độ gần cấu hình và giá (`interest.py`), `search_weight` × độ khớp lần tìm gần đây. Chỉ lưu điều kiện

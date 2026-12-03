@@ -21,6 +21,7 @@ from constraints import (OUT_OF_SCOPE, SATISFIED, STATE_ORDER, UNKNOWN, VIOLATED
 from graph_model import GraphMapping
 from interest import Interest
 from listing_warnings import listing_warnings
+from spec_text import spec_line
 from store import Store, newest_first
 
 
@@ -137,7 +138,7 @@ class BM25Retriever:
         self.total_length = 0
         for post_id in newest_first(posts):
             post = posts[post_id]
-            text = " ".join(post[field] for field in SEARCH_FIELDS if post.get(field))
+            text = " ".join([post[field] for field in SEARCH_FIELDS if post.get(field)] + [spec_line(post)])
             terms = _terms(text)
             self.documents[post_id] = Counter(terms), len(terms)
             self.document_frequencies.update(set(terms))

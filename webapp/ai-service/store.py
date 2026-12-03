@@ -69,6 +69,9 @@ class Store:
                     request_count INTEGER NOT NULL
                 );
             """)
+            # Events had no time. Old rows stay NULL: the time cannot be recovered.
+            if "created_at" not in {row[1] for row in db.execute("PRAGMA table_info(events)")}:
+                db.execute("ALTER TABLE events ADD COLUMN created_at TEXT")
 
     @contextmanager
     def connection(self, *, timeout: float = SQLITE_TIMEOUT_SECONDS):
@@ -177,8 +180,8 @@ class Store:
     def record_event(self, user_id: int, post_id: int, kind: str) -> None:
         with self.connection() as db:
             db.execute(
-                "INSERT INTO events (user_id, post_id, kind) VALUES (?, ?, ?)",
-                (user_id, post_id, kind),
+                "INSERT INTO events (user_id, post_id, kind, created_at) VALUES (?, ?, ?, ?)",
+                (user_id, post_id, kind, datetime.now(timezone.utc).isoformat(timespec="seconds")),
             )
 
     def record_search(self, user_id: int, constraints: list[dict], keep: int = 50) -> None:

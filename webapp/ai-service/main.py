@@ -28,6 +28,7 @@ from engines import (
     category_matches,
     rank_posts,
 )
+from follow_up import SessionText
 from graph_model import GraphMapping
 from image_files import MAX_IMAGE_BYTES, ImageFetcher
 from knowledge import find_passages, is_question, quoted_answer, source_line, split_passages
@@ -210,6 +211,7 @@ def create_app() -> FastAPI:
         app.state.ranking = RankingConfig.load()
         app.state.graph = GraphMapping.load()
         app.state.prices = PriceEstimator.load()
+        app.state.session_text = SessionText()
         app.state.store = Store(os.environ.get("AI_DB_PATH") or DEFAULT_DB_PATH)
         app.state.token = (os.environ.get("AI_SERVICE_TOKEN") or "").encode("utf-8")
         app.state.provider = LLMAnswerGenerator.from_environment(app.state.store)
@@ -353,10 +355,13 @@ def create_app() -> FastAPI:
         ):
             return _guide_answer(app.state.provider, payload.message, passages, deadline)
         photo = app.state.embeddings.embed_photo(base64.b64decode(payload.image), deadline) if with_photo else None
-        constraints = app.state.store.merge_constraints(
-            payload.userId, payload.sessionId, new, removed_constraints(payload.message),
+        removed = removed_constraints(payload.message)
+        constraints = app.state.store.merge_constraints(payload.userId, payload.sessionId, new, removed)
+        # A short follow-up is searched together with what the shopper described before.
+        text = app.state.session_text.query(
+            payload.userId, payload.sessionId, payload.message, new, removed, constraints,
         )
-        results = _rank(app, posts, vectors, payload.message, constraints, DEFAULT_LIMIT, photo)
+        results = _rank(app, posts, vectors, text, constraints, DEFAULT_LIMIT, photo)
         app.state.store.record_search(payload.userId, constraints)
         items = answer_results(posts, results)
         provider = app.state.provider
