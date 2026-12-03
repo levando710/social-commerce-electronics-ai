@@ -21,10 +21,10 @@ const SESSION_ID_WORDS = 4;
 const LABELS = {
   category: 'Danh mục', brand: 'Thương hiệu', price: 'Giá', ramGb: 'RAM',
   storageGb: 'Bộ nhớ', batteryHealth: 'Sức khỏe pin', screenInch: 'Màn hình',
-  connectivity: 'Kết nối', noiseCancelling: 'Chống ồn', color: 'Màu',
+  connectivity: 'Kết nối', noiseCancelling: 'Chống ồn', color: 'Màu', chipTier: 'Bậc chip (1-5)',
 };
 const CATEGORIES = { 'dien-thoai': 'Điện thoại', laptop: 'Máy tính xách tay', 'tai-nghe': 'Tai nghe', 'ngoai-pham-vi': 'Ngoài ba ngành hàng của sàn' };
-const OPERATORS = { eq: '=', gte: '≥', lte: '≤' };
+const OPERATORS = { eq: '=', ne: '≠', gte: '≥', lte: '≤' };
 const UNITS = { ramGb: ' GB', storageGb: ' GB', batteryHealth: '%', screenInch: ' inch' };
 const STATES = { SATISFIED: 'Đã xác minh', UNKNOWN: 'Chưa xác định', VIOLATED: 'Vi phạm' };
 const STATE_TONES = { SATISFIED: 'success', UNKNOWN: 'warning', VIOLATED: 'danger' };
@@ -56,7 +56,7 @@ function displayValue(name, value) {
 
 function displayRequired({ name, required }) {
   const [operator, ...value] = required.split(' ');
-  const symbol = { '>=': '≥', '<=': '≤' }[operator] ?? operator;
+  const symbol = { '>=': '≥', '<=': '≤', '!=': '≠' }[operator] ?? operator;
   return `${symbol} ${displayValue(name, value.join(' '))}`;
 }
 
@@ -176,7 +176,7 @@ function Turn({ turn, onRetry }) {
                 {turn.constraints.length ? (
                   <ul>
                     {turn.constraints.map(({ name, operator, value }) => (
-                      <li key={`${name}:${operator}`}>
+                      <li key={`${name}:${operator}:${value}`}>
                         <StatusBadge tone="ai">{LABELS[name] ?? name} {OPERATORS[operator]} {displayValue(name, value)}</StatusBadge>
                       </li>
                     ))}

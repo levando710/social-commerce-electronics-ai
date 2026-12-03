@@ -64,6 +64,13 @@ Yêu cầu: `{"query": "laptop dell ram 16gb dưới 15 triệu", "userId": 3, "
 
 Trạng thái của một ràng buộc: `SATISFIED` (dữ liệu của bài xác nhận), `UNKNOWN` (bài không có dữ liệu),
 `VIOLATED` (dữ liệu của bài mâu thuẫn). Trạng thái của bài là trạng thái xấu nhất trong các ràng buộc.
+
+Toán tử: `eq`, `gte`, `lte`, và từ 1.9.0 có `ne` (không bằng) cho thương hiệu và màu bị từ chối ("không phải Samsung",
+"không phải màu trắng"); bài khớp giá trị bị từ chối là `VIOLATED`, bài không có dữ liệu là `UNKNOWN`. Một nhu cầu hiệu
+năng ("chơi game", "máy khỏe", "cấu hình cao"; không áp dụng cho tai nghe) được đổi thành tiêu chí `ramGb >= 8` (nếu
+người mua chưa nêu RAM) và `chipTier >= 4`. `chipTier` không do người bán điền: nó được suy từ trường `cpu` hoặc tiêu đề
+bằng luật viết tay (`interest.chip_tier`, thang 1 đến 5), nên bài không nêu chip là `UNKNOWN`. Các ngưỡng 8 và 4 đặt
+tay, chưa được đánh giá. Bộ tách điều kiện vẫn chưa hiểu "hoặc" ("Dell hoặc HP" chỉ lấy hãng đầu).
 `source` cho biết giá trị lấy từ đâu (`specs.ramGb`, `price`, `title`...). Không suy đoán thông số từ ảnh hay đánh giá.
 
 Mỗi kênh trong `channels` trả thứ hạng bắt đầu từ 1 hoặc `null` nếu bài không có hạng trong kênh đó.
@@ -84,7 +91,7 @@ Danh mục là bộ lọc cứng. Khi truy vấn có ràng buộc danh mục, ch
 Hệ số `a = 0,2`, `b = 0,1`, `c = 0,8` là giá trị thí nghiệm C1 (`retrieval_study_v1`) chọn trên tập validation. Thí nghiệm
 chạy trên danh mục tiếng Anh, nên trọng số các kênh dưới đây được giữ riêng cho nền tảng và chưa được chọn bằng thực nghiệm.
 
-RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.8.0` đặt độ sâu
+RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.9.0` đặt độ sâu
 mặc định 100 bài mỗi kênh, với trọng số BM25 là 1, văn bản là 1 và ảnh là 0,5. Kênh thứ tư, `photo` (trọng số 1, đặt
 tay và chưa được đánh giá), chỉ chạy khi người mua gửi ảnh; xem "Hội thoại".
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.

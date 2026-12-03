@@ -30,6 +30,11 @@ REMOVE_PRICE = (r"\b(?:bo|khong) gioi han (?:gia|ngan sach)\b|\bbo (?:dieu kien 
                 r"\b(?:gia|ngan sach) (?:nao|bao nhieu) cung duoc\b|\bany price\b|\bno price limit\b")
 REMOVE_ALL = r"\b(?:bo|xoa) (?:tat ca|het)(?: cac)? (?:dieu kien|rang buoc|bo loc)\b"
 NEGATION = r"(?:khong phai|khong lay|khong thich|khong muon|tru|ngoai tru|not|except|without)(?: \w+){0,2} $"
+# A need, not a spec: it becomes criteria the listings can be checked against (RAM and chip tier).
+PERFORMANCE_NEED = (r"choi game|game nang|gaming|may khoe|may manh|cau hinh (?:cao|manh|khung)|hieu nang cao|"
+                    r"chip manh|play games?|powerful")
+GAMING_RAM_GB = 8
+GAMING_CHIP_TIER = 4
 APPROXIMATE = r"(?:khoang|tam|xap xi|around|about|approximately)\s*$"
 APPROXIMATE_MARGIN = 0.15
 BRANDS = (
@@ -92,7 +97,7 @@ MIN_BATTERY_PERCENT = 0
 MAX_BATTERY_PERCENT = 100
 SATISFIED, UNKNOWN, VIOLATED = "SATISFIED", "UNKNOWN", "VIOLATED"
 STATE_ORDER = (SATISFIED, UNKNOWN, VIOLATED)
-OPERATOR_TEXT = {"eq": "=", "gte": ">=", "lte": "<="}
+OPERATOR_TEXT = {"eq": "=", "ne": "!=", "gte": ">=", "lte": "<="}
 
 
 def normalize(text: str) -> str:
@@ -227,6 +232,16 @@ def _color(text: str) -> str | None:
     return None
 
 
+def _refused_colors(text: str) -> list[str]:
+    """Colours the shopper does not want ("không phải màu trắng")."""
+    found = [(match.start(), colour) for word, colour in COLOR_QUERY
+             for match in re.finditer(rf"\bmau {word}\b", text)]
+    found += [(match.start(), colour) for word, colour in ENGLISH_COLORS.items()
+              for match in re.finditer(rf"\b{word}\b", text)]
+    refused = [colour for start, colour in sorted(found) if re.search(NEGATION, text[:start])]
+    return list(dict.fromkeys(refused))
+
+
 def _expand_money(query: str) -> str:
     """Rewrite spoken amounts: "15 củ" is 15 million, "5tr5" is 5.5 million."""
     text = unicodedata.normalize("NFC", query.casefold())
@@ -263,17 +278,26 @@ def parse_constraints(query: str, indexed_brands=()) -> list[dict]:
     brands = {normalize(brand): brand for brand in (*indexed_brands, *BRANDS) if brand and normalize(brand)}
     brands = {**BRAND_ALIASES, **brands}
     brand_pattern = "|".join(map(re.escape, sorted(brands, key=lambda key: (-len(key), key))))
-    # A refused brand ("không phải Samsung") adds no constraint rather than the opposite one. On something not sold
-    # here the product line often names the compatible device, not the maker.
+    # A refused brand ("không phải Samsung") becomes a "not equal" constraint, never the opposite one. On something
+    # not sold here the product line often names the compatible device, not the maker.
+    wanted, refused_brands = None, []
     for brand_match in re.finditer(rf"\b(?:{brand_pattern})\b", text):
-        if re.search(NEGATION, text[:brand_match.start()]) or unsupported and brand_match[0] in BRAND_ALIASES:
+        if unsupported and brand_match[0] in BRAND_ALIASES:
             continue
-        constraints.append(_constraint("brand", "eq", brands[brand_match[0]]))
-        break
+        brand = brands[brand_match[0]]
+        if re.search(NEGATION, text[:brand_match.start()]):
+            refused_brands.append(brand)
+        elif wanted is None:
+            wanted = brand
+            constraints.append(_constraint("brand", "eq", brand))
+    constraints.extend(_constraint("brand", "ne", brand) for brand in dict.fromkeys(refused_brands) if brand != wanted)
 
     constraints.extend(_spec_constraints(text))
     if not unsupported and (colour := _color(text)):
         constraints.append(_constraint("color", "eq", colour))
+    if not unsupported:
+        constraints.extend(_constraint("color", "ne", refused) for refused in _refused_colors(text)
+                           if refused != colour)
     connectivity = re.search(r"\b(khong day|wireless|bluetooth|co day|wired)\b", text)
     if connectivity:
         wireless = connectivity[0] in {"khong day", "wireless", "bluetooth"}
@@ -285,6 +309,12 @@ def parse_constraints(query: str, indexed_brands=()) -> list[dict]:
     )
     if noise:
         constraints.append(_constraint("noiseCancelling", "eq", noise[1] is None))
+    if not unsupported and re.search(rf"\b(?:{PERFORMANCE_NEED})\b", text) and not any(
+        item["name"] == "category" and item["value"] == "tai-nghe" for item in constraints
+    ):
+        if not any(item["name"] == "ramGb" for item in constraints):
+            constraints.append(_constraint("ramGb", "gte", GAMING_RAM_GB))
+        constraints.append(_constraint("chipTier", "gte", GAMING_CHIP_TIER))
     return constraints + _price_constraints(text)
 
 
@@ -297,7 +327,12 @@ def constraint_field(name: str) -> str:
 def check_constraint(post: dict, constraint: dict) -> dict:
     name, operator, value = (constraint[key] for key in ("name", "operator", "value"))
     source = constraint_field(name)
-    observed = post["specs"].get(name) if source.startswith("specs.") else post.get(source)
+    if name == "chipTier":
+        # Worked out from the CPU field or the title, not typed in by the seller.
+        from interest import chip_tier
+        observed = chip_tier(post)
+    else:
+        observed = post["specs"].get(name) if source.startswith("specs.") else post.get(source)
 
     if isinstance(value, bool):
         valid = isinstance(observed, bool)
@@ -314,7 +349,7 @@ def check_constraint(post: dict, constraint: dict) -> dict:
             matched = any(re.search(rf"\b{word}\b", seen) for word in COLORS[value])
             # A seller who wrote only "xanh" confirms neither blue nor green.
             if not matched and value in ("xanh lá", "xanh dương") and seen == "xanh":
-                return {"name": name, "required": f"= {value}", "observed": observed, "state": UNKNOWN,
+                return {"name": name, "required": f"{OPERATOR_TEXT[operator]} {value}", "observed": observed, "state": UNKNOWN,
                         "source": source}
         elif operator == "gte":
             matched = observed >= value
@@ -324,6 +359,8 @@ def check_constraint(post: dict, constraint: dict) -> dict:
             matched = normalize(observed) == normalize(value)
         else:
             matched = observed == value
+        if operator == "ne":
+            matched = not matched
         state = SATISFIED if matched else VIOLATED
 
     required_value = str(value).lower() if isinstance(value, bool) else value

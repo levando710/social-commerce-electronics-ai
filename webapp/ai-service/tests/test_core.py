@@ -108,8 +108,23 @@ class EverydayPhrasingTest(unittest.TestCase):
     def parsed(self, query):
         return [(c["name"], c["operator"], c["value"]) for c in parse_constraints(query)]
 
-    def test_refused_brand_adds_no_constraint(self):
-        self.assertEqual(self.parsed("điện thoại không phải của samsung"), [("category", "eq", "dien-thoai")])
+    def test_a_refused_brand_is_a_not_equal_constraint_never_the_opposite(self):
+        self.assertEqual(self.parsed("điện thoại không phải của samsung"),
+                         [("category", "eq", "dien-thoai"), ("brand", "ne", "Samsung")])
+        self.assertEqual(self.parsed("laptop dell không lấy hp"),
+                         [("category", "eq", "laptop"), ("brand", "eq", "Dell"), ("brand", "ne", "HP")])
+
+    def test_a_refused_colour_is_a_not_equal_constraint(self):
+        self.assertEqual(self.parsed("điện thoại không phải màu trắng dưới 15 triệu"),
+                         [("category", "eq", "dien-thoai"), ("color", "ne", "trắng"), ("price", "lte", 15_000_000)])
+
+    def test_a_need_for_performance_becomes_ram_and_chip_criteria(self):
+        self.assertEqual(self.parsed("máy khoẻ để chơi game dưới 10 triệu"),
+                         [("ramGb", "gte", 8), ("chipTier", "gte", 4), ("price", "lte", 10_000_000)])
+        # The shopper's own RAM figure is kept; headphones have no chip.
+        self.assertEqual(self.parsed("laptop chơi game ram 16gb"),
+                         [("category", "eq", "laptop"), ("ramGb", "gte", 16), ("chipTier", "gte", 4)])
+        self.assertEqual(self.parsed("tai nghe chơi game"), [("category", "eq", "tai-nghe")])
 
     def test_approximate_price_is_a_range_and_a_bare_price_is_a_budget(self):
         self.assertEqual(self.parsed("laptop khoảng 10 triệu")[1:],
@@ -129,7 +144,8 @@ class EverydayPhrasingTest(unittest.TestCase):
 
 class ColorTest(unittest.TestCase):
     def colour(self, query):
-        return next((c["value"] for c in parse_constraints(query) if c["name"] == "color"), None)
+        return next((c["value"] for c in parse_constraints(query) if c["name"] == "color" and c["operator"] == "eq"),
+                    None)
 
     def test_colour_needs_the_word_mau_in_vietnamese(self):
         self.assertEqual(self.colour("điện thoại màu tím"), "tím")

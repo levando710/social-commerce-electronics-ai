@@ -259,8 +259,9 @@ class Store:
                 # RAM, brand or noise cancelling belonged to the other kind of product; the budget still holds.
                 previous = [item for item in previous if item["name"] == "price"]
             previous = [] if "*" in removed else [item for item in previous if item["name"] not in removed]
-            replaced = {constraint["name"] for constraint in new}
-            merged = [item for item in previous if item["name"] not in replaced] + new
+            # "Not Samsung" and "Apple" are different things to say about the brand, so neither replaces the other.
+            replaced = {(constraint["name"], constraint["operator"] == "ne") for constraint in new}
+            merged = [item for item in previous if (item["name"], item["operator"] == "ne") not in replaced] + new
             db.execute("""
                 INSERT INTO sessions VALUES (?, ?, ?)
                 ON CONFLICT(user_id, session_id) DO UPDATE
