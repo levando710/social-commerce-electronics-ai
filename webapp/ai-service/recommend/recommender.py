@@ -1,7 +1,6 @@
 from collections import Counter
 from typing import Protocol
 
-from recommend.graph_model import GraphMapping
 from recommend.interest import Interest
 from search.constraints import normalize
 from settings import RecommendationConfig
@@ -17,8 +16,6 @@ CATEGORY_REASON = "Có danh mục hoặc thương hiệu trùng với bài bạn
 NEWEST_REASON = "Bài mới theo thời gian cập nhật."
 SEARCH_REASON = "Khớp với nội dung bạn vừa tìm."
 SPECS_REASON = "Cấu hình và giá gần với món bạn đã quan tâm."
-GRAPH_NO_DATA_REASON = "Mô hình đồ thị cần bài bạn đã xem, thả tim hoặc lưu có đủ dữ liệu."
-GRAPH_REASON = "Theo mô hình đồ thị đã huấn luyện (thử nghiệm)."
 
 
 # A stable code for each reason, so that callers need not compare the Vietnamese text.
@@ -29,9 +26,6 @@ REASON_BASIS = {
     NEWEST_REASON: "newest",
     SEARCH_REASON: "search",
     SPECS_REASON: "specs",
-    # the graph model had nothing to go on: these are only the newest listings
-    GRAPH_NO_DATA_REASON: "newest",
-    GRAPH_REASON: "graph",
 }
 
 
@@ -87,9 +81,7 @@ class ContentRecommender:
         self.models = models or {}
         self.config = config or RecommendationConfig()
 
-    def recommend(self, userId: int, limit: int,
-                  graph: GraphMapping | None = None) -> list[tuple[int, float, str]]:
-        """With graph, the score is the trained model's alone (experimental); nothing hand-set is added to it."""
+    def recommend(self, userId: int, limit: int) -> list[tuple[int, float, str]]:
         posts, history, vectors = self.store.recommendation_data(userId, self.models)
         searches = self.store.recent_searches(userId, self.config.search_limit)
         seen = {post_id for post_id, _ in history}
@@ -98,11 +90,8 @@ class ContentRecommender:
         weights = {"VIEW": self.config.view_weight, "LIKE": self.config.like_weight,
                    "SAVE": self.config.save_weight, "MESSAGE": self.config.message_weight}
         recent = [(post_id, weights[kind]) for post_id, kind in history[-self.config.history_limit:]]
-        if not recent and (graph is not None or not searches):
+        if not recent and not searches:
             return [(post_id, 0.0, COLD_START_REASON) for post_id in candidates[:limit]]
-
-        if graph is not None:
-            return self._by_graph(graph, posts, vectors, candidates, recent, limit)
 
         items = _content_vectors(vectors, self.config.text_weight)
         profile = None
@@ -139,16 +128,6 @@ class ContentRecommender:
             ranked.append((tier, score, post_id, reason))
         ranked.sort(key=lambda entry: (entry[0], entry[1]), reverse=True)
         return self._one_per_product(posts, [(post_id, score, reason) for _, score, post_id, reason in ranked], limit)
-
-    def _by_graph(self, graph, posts, vectors, candidates, recent, limit):
-        items = graph.item_vectors(vectors)
-        liked = [(items[post_id], weight) for post_id, weight in recent if post_id in items]
-        if not liked:
-            return [(post_id, 0.0, GRAPH_NO_DATA_REASON) for post_id in candidates[:limit]]
-        profile = sum(vector * weight for vector, weight in liked) / sum(weight for _, weight in liked)
-        ranked = sorted(((post_id, float(profile @ items[post_id]), GRAPH_REASON) for post_id in candidates
-                         if post_id in items), key=lambda entry: entry[1], reverse=True)
-        return self._one_per_product(posts, ranked, limit)
 
     @staticmethod
     def _one_per_product(posts, ranked, limit):

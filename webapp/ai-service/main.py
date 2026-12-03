@@ -17,7 +17,6 @@ from assistant.knowledge import find_passages, is_question, quoted_answer, sourc
 from assistant.llm import LLMAnswerGenerator, LLMFailure
 from assistant.smalltalk import small_talk
 from listing.price import PriceEstimator
-from recommend.graph_model import GraphMapping
 from recommend.recommender import REASON_BASIS, ContentRecommender
 from search.constraints import parse_constraints, removed_constraints
 from search.embeddings import Embeddings
@@ -212,7 +211,6 @@ def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.ranking = RankingConfig.load()
-        app.state.graph = GraphMapping.load()
         app.state.prices = PriceEstimator.load()
         app.state.session_text = SessionText()
         app.state.store = Store(os.environ.get("AI_DB_PATH") or DEFAULT_DB_PATH)
@@ -327,15 +325,16 @@ def create_app() -> FastAPI:
     def recommendations(userId: Annotated[int, Query(gt=0, le=MAX_SQLITE_INTEGER)],
                         limit: Annotated[int, Query(ge=1, le=MAX_LIMIT)] = DEFAULT_LIMIT,
                         mode: Literal["content", "graph"] = "content"):
+        """`mode=graph` is still accepted, because the web backend sends it, but there is no graph model any more:
+        every request is answered in content mode."""
         recommender = ContentRecommender(
             app.state.store, app.state.embeddings.model_keys(), app.state.ranking.recommendation,
         )
-        graph = app.state.graph if mode == "graph" else None
         return {
-            "mode": "graph" if graph is not None else "content",
+            "mode": "content",
             "results": [
                 {"postId": post_id, "score": score, "reason": reason, "basis": REASON_BASIS[reason]}
-                for post_id, score, reason in recommender.recommend(userId, limit, graph)
+                for post_id, score, reason in recommender.recommend(userId, limit)
             ]
         }
 
