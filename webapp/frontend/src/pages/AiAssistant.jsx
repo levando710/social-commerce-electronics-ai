@@ -24,6 +24,12 @@ const LABELS = {
   connectivity: 'Kết nối', noiseCancelling: 'Chống ồn', color: 'Màu', chipTier: 'Bậc chip (1-5)',
 };
 const CATEGORIES = { 'dien-thoai': 'Điện thoại', laptop: 'Máy tính xách tay', 'tai-nghe': 'Tai nghe', 'ngoai-pham-vi': 'Ngoài ba ngành hàng của sàn' };
+// Needs the assistant turns into criteria (ai-service config/needs.json).
+const NEED_LABELS = {
+  gaming: 'chơi game, máy khỏe', creative: 'đồ họa, dựng video', office: 'học tập, văn phòng',
+  portable: 'mỏng nhẹ', big_screen: 'màn hình lớn', long_battery: 'pin trâu', lots_of_storage: 'nhiều dung lượng',
+  quiet: 'chỗ ồn', sport: 'tập thể thao', photography: 'chụp ảnh',
+};
 const OPERATORS = { eq: '=', ne: '≠', gte: '≥', lte: '≤' };
 const UNITS = { ramGb: ' GB', storageGb: ' GB', batteryHealth: '%', screenInch: ' inch' };
 const STATES = { SATISFIED: 'Đã xác minh', UNKNOWN: 'Chưa xác định', VIOLATED: 'Vi phạm' };
@@ -175,8 +181,8 @@ function Turn({ turn, onRetry }) {
                 <h3>Ràng buộc đã hiểu</h3>
                 {turn.constraints.length ? (
                   <ul>
-                    {turn.constraints.map(({ name, operator, value }) => (
-                      <li key={`${name}:${operator}:${value}`}>
+                    {turn.constraints.map(({ name, operator, value, need }) => (
+                      <li key={`${name}:${operator}:${value}`} title={need ? `Từ nhu cầu: ${NEED_LABELS[need] ?? need}` : undefined}>
                         <StatusBadge tone="ai">{LABELS[name] ?? name} {OPERATORS[operator]} {displayValue(name, value)}</StatusBadge>
                       </li>
                     ))}

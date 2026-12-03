@@ -1,0 +1,253 @@
+{
+  "version": "1.0.0",
+  "status": "Tra ngày 04/12/2026 trên web công khai (chủ yếu trang bán lẻ, có thể thiên về sản phẩm); chưa tìm được nguồn từ Voz, Tinhte, Reddit. Mức kiểm chứng ghi ở từng nhu cầu. Ngưỡng chưa đo bằng số. Chỉ dùng các thông tin dự án đang có: ramGb, storageGb, screenInch, batteryHealth, noiseCancelling, connectivity, chipTier.",
+  "needs": [
+    {
+      "id": "gaming",
+      "name": "chơi game, máy khỏe, cấu hình cao",
+      "means": "cần chip mạnh và RAM lớn",
+      "criteria": {
+        "laptop": [
+          [
+            "ramGb",
+            "gte",
+            16
+          ],
+          [
+            "chipTier",
+            "gte",
+            4
+          ]
+        ],
+        "dien-thoai": [
+          [
+            "ramGb",
+            "gte",
+            8
+          ],
+          [
+            "chipTier",
+            "gte",
+            4
+          ]
+        ],
+        "default": [
+          [
+            "ramGb",
+            "gte",
+            8
+          ],
+          [
+            "chipTier",
+            "gte",
+            4
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "có nguồn",
+        "note": "Các bài tư vấn: điện thoại từ 8 GB RAM chơi game ổn (6 GB đủ game nhẹ, game nặng cần chip đầu bảng); laptop gaming nên bắt đầu từ 16 GB RAM. Chưa có trường card đồ họa nên chưa kiểm GPU."
+      }
+    },
+    {
+      "id": "creative",
+      "name": "đồ họa, dựng video, thiết kế",
+      "means": "cần chip mạnh, RAM từ 16GB và ổ lưu trữ lớn",
+      "criteria": {
+        "laptop": [
+          [
+            "ramGb",
+            "gte",
+            16
+          ],
+          [
+            "chipTier",
+            "gte",
+            4
+          ],
+          [
+            "storageGb",
+            "gte",
+            512
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "một phần",
+        "note": "RAM 16 GB và SSD 512 GB được khuyên cho nhiều năm sử dụng; ngưỡng chip bậc 4 do nhóm đặt."
+      }
+    },
+    {
+      "id": "office",
+      "name": "học tập, văn phòng, sinh viên",
+      "means": "RAM và ổ cứng vừa đủ, không cần chip đầu bảng",
+      "criteria": {
+        "laptop": [
+          [
+            "ramGb",
+            "gte",
+            8
+          ],
+          [
+            "storageGb",
+            "gte",
+            256
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "chưa có nguồn",
+        "note": "Không tìm thấy nguồn nêu riêng mức tối thiểu cho văn phòng; nhiều bài khuyên 16 GB cho đa nhiệm. 8 GB và 256 GB là mức tối thiểu do nhóm đặt."
+      }
+    },
+    {
+      "id": "portable",
+      "name": "mỏng nhẹ, mang đi nhiều",
+      "means": "màn hình nhỏ gọn",
+      "criteria": {
+        "laptop": [
+          [
+            "screenInch",
+            "lte",
+            14
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "một phần",
+        "note": "Laptop 14 inch được khuyên cho việc mang đi; nguồn dùng ngưỡng dưới 1,5 kg nhưng dự án chưa có trường cân nặng."
+      }
+    },
+    {
+      "id": "big_screen",
+      "name": "màn hình lớn, xem phim, dễ nhìn",
+      "means": "màn hình có kích thước lớn",
+      "criteria": {
+        "laptop": [
+          [
+            "screenInch",
+            "gte",
+            15
+          ]
+        ],
+        "dien-thoai": [
+          [
+            "screenInch",
+            "gte",
+            6.5
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "chưa có nguồn",
+        "note": "Không tìm được nguồn xác nhận ngưỡng 6,5 inch (điện thoại) và 15 inch (laptop); do nhóm đặt."
+      }
+    },
+    {
+      "id": "long_battery",
+      "name": "pin trâu, pin lâu, dùng cả ngày",
+      "means": "sức khỏe pin còn cao",
+      "criteria": {
+        "laptop": [
+          [
+            "batteryHealth",
+            "gte",
+            85
+          ]
+        ],
+        "dien-thoai": [
+          [
+            "batteryHealth",
+            "gte",
+            85
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "một phần",
+        "note": "Các bài tư vấn hiểu pin trâu là dung lượng từ 5.000 mAh, nhưng dự án chưa có trường dung lượng pin. Với máy cũ dùng sức khỏe pin làm thay: từ 90% là tốt, 85 đến 89% phổ biến và chấp nhận được, dưới 80% đáng lo."
+      }
+    },
+    {
+      "id": "lots_of_storage",
+      "name": "lưu nhiều ảnh, nhiều game, nhiều dữ liệu",
+      "means": "bộ nhớ trong lớn",
+      "criteria": {
+        "laptop": [
+          [
+            "storageGb",
+            "gte",
+            512
+          ]
+        ],
+        "dien-thoai": [
+          [
+            "storageGb",
+            "gte",
+            256
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "chưa có nguồn",
+        "note": "Ngưỡng 256 GB (điện thoại) và 512 GB (laptop) do nhóm đặt."
+      }
+    },
+    {
+      "id": "quiet",
+      "name": "đi tàu xe, chỗ ồn, cần tập trung",
+      "means": "tai nghe chống ồn chủ động",
+      "criteria": {
+        "tai-nghe": [
+          [
+            "noiseCancelling",
+            "eq",
+            true
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "chưa có nguồn",
+        "note": "Chống ồn chủ động là tính năng có hoặc không; chưa tìm nguồn riêng."
+      }
+    },
+    {
+      "id": "sport",
+      "name": "tập gym, chạy bộ, không vướng dây",
+      "means": "tai nghe không dây",
+      "criteria": {
+        "tai-nghe": [
+          [
+            "connectivity",
+            "eq",
+            "wireless"
+          ]
+        ]
+      },
+      "grounding": {
+        "level": "chưa có nguồn",
+        "note": "Tai nghe không dây cho thể thao là suy luận thông thường, chưa tìm nguồn."
+      }
+    },
+    {
+      "id": "photography",
+      "name": "chụp ảnh đẹp, quay phim",
+      "means": "cần thông tin camera",
+      "criteria": {},
+      "missing": "Dự án chưa có trường camera nên chưa kiểm được bằng điều kiện; chỉ đưa vào câu tìm.",
+      "grounding": {
+        "level": "không áp dụng",
+        "note": "Cần trường camera, dự án chưa có."
+      }
+    }
+  ],
+  "sources": [
+    "https://fptshop.com.vn/tin-tuc/danh-gia/dien-thoai-choi-game-can-chip-gi-216385",
+    "https://baohatinh.vn/tv/top-dien-thoai-choi-game-tot-nhat-nam-2026-phan-tich-cau-hinh-tu-flagship-den-phan-khuc-pho-thong-48759.html",
+    "https://fptshop.com.vn/tin-tuc/danh-gia/cach-chon-laptop-gaming-cho-sinh-vien-voi-chi-phi-hop-ly-61565",
+    "https://fptshop.com.vn/tin-tuc/danh-gia/laptop-sinh-vien-14-inch-2026-207551",
+    "https://hoanghamobile.com/tin-tuc/dien-thoai-pin-trau/",
+    "https://cellphones.com.vn/sforum/co-nen-mua-iphone-pin-85-khong",
+    "https://fptshop.com.vn/tin-tuc/for-gamers/nen-mua-iphone-cu-pin-bao-nhieu-la-tot-201361"
+  ]
+}

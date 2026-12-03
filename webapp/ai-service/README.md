@@ -10,7 +10,9 @@ ai-service/
   settings.py             cấu hình xếp hạng và gợi ý (đọc config/ranking.json)
   store.py                SQLite: bài, vector, sự kiện, phiên chat
   search/                 tìm kiếm và xếp hạng
-    constraints.py          tách điều kiện từ câu hỏi và kiểm điều kiện với bài
+    llm_understanding.py    mô hình ngôn ngữ đọc câu hỏi trước, mã kiểm lại từng trường
+    needs.py                nhu cầu phổ biến thành điều kiện (đọc config/needs.json)
+    constraints.py          bộ luật tách điều kiện (dự phòng) và kiểm điều kiện với bài
     follow_up.py            giữ ý mô tả khi hỏi tiếp
     spec_text.py            thông số người bán thành một dòng chữ
     retrieval.py            kênh BM25 và kênh vector
@@ -20,7 +22,7 @@ ai-service/
     smalltalk.py            chào hỏi
     knowledge.py            trả lời câu hỏi hướng dẫn từ tài liệu
     answers.py              câu trả lời theo mẫu và bằng chứng
-    llm.py                  câu trả lời bằng mô hình ngôn ngữ (Gemini, OpenAI...)
+    llm.py                  câu trả lời bằng mô hình ngôn ngữ (DeepSeek, OpenAI...)
   recommend/              gợi ý
     recommender.py          gợi ý theo nội dung
     interest.py             sở thích suy từ lịch sử và lần tìm

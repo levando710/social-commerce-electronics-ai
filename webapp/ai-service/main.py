@@ -24,6 +24,7 @@ from search.embeddings import Embeddings
 from search.encoders import EncoderConfig
 from search.follow_up import SessionText
 from search.image_files import MAX_IMAGE_BYTES, ImageFetcher
+from search.llm_understanding import LLMUnderstander, Understanding
 from search.ranking import rank_posts
 from search.retrieval import BM25Retriever, VectorRetriever, category_matches
 from settings import RankingConfig
@@ -198,6 +199,15 @@ def _rank(app: FastAPI, posts, vectors, query, constraints, limit, photo=None):
     return rank_posts(eligible, BM25Retriever(eligible), query, constraints, limit, app.state.ranking, channels)
 
 
+def _understand(app: FastAPI, message: str, posts, deadline: float) -> Understanding:
+    """What the shopper wants. The language model reads first; the hand-written parser steps in when it cannot."""
+    brands = [post["brand"] for post in posts.values()]
+    understander = app.state.understander
+    if understander is not None and (result := understander.understand(message, brands, deadline)) is not None:
+        return result
+    return Understanding(parse_constraints(message, brands), source="rules")
+
+
 def create_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -208,6 +218,7 @@ def create_app() -> FastAPI:
         app.state.store = Store(os.environ.get("AI_DB_PATH") or DEFAULT_DB_PATH)
         app.state.token = (os.environ.get("AI_SERVICE_TOKEN") or "").encode("utf-8")
         app.state.provider = LLMAnswerGenerator.from_environment(app.state.store)
+        app.state.understander = LLMUnderstander.from_environment(app.state.store)
         mode = os.environ.get("AI_ENCODERS", "off")
         app.state.embeddings = Embeddings.create(
             EncoderConfig.load(), mode, ImageFetcher.from_environment() if mode == "local" else None,
@@ -341,7 +352,8 @@ def create_app() -> FastAPI:
         if not with_photo and (reply := small_talk(payload.message)):
             return _fixed_answer(reply, "greeting")
         posts, vectors = _search_data(app)
-        new = parse_constraints(payload.message, (post["brand"] for post in posts.values()))
+        understood = _understand(app, payload.message, posts, deadline)
+        new = understood.constraints
         # A how-to question is answered before it can change what the shopper is looking for.
         if not with_photo and is_question(payload.message, new) and (
             passages := find_passages(app.state.store.passages(), payload.message)
@@ -352,7 +364,7 @@ def create_app() -> FastAPI:
         constraints = app.state.store.merge_constraints(payload.userId, payload.sessionId, new, removed)
         # A short follow-up is searched together with what the shopper described before.
         text = app.state.session_text.query(
-            payload.userId, payload.sessionId, payload.message, new, removed, constraints,
+            payload.userId, payload.sessionId, understood.search_text or payload.message, new, removed, constraints,
         )
         results = _rank(app, posts, vectors, text, constraints, DEFAULT_LIMIT, photo)
         app.state.store.record_search(payload.userId, constraints)
@@ -383,7 +395,10 @@ def create_app() -> FastAPI:
             for token in tokens:
                 yield _sse("token", {"text": token})
             yield _sse("evidence", [entry for item in items for entry in item.evidence])
-            yield _sse("done", {"mode": mode, "warnings": warnings})
+            done = {"mode": mode, "warnings": warnings}
+            if understood.source == "llm":
+                done["understanding"] = "llm"
+            yield _sse("done", done)
 
         return _stream(stream())
 

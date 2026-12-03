@@ -37,6 +37,8 @@ class LLMTests(unittest.TestCase):
             "AI_DB_PATH": self.db_path,
             "AI_SERVICE_TOKEN": HEADERS["X-AI-Token"],
             "AI_LLM_API_KEY": FAKE_KEY,
+            # These tests are about the answer; the model reading the question has its own tests.
+            "AI_UNDERSTANDING": "rules",
             "AI_LLM_MODEL": "test-model",
         }
 

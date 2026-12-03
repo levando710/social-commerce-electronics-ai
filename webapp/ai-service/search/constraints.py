@@ -2,6 +2,8 @@ import re
 import unicodedata
 from math import isfinite
 
+from search.needs import expand as expand_needs
+
 
 CATEGORIES = {
     "dien-thoai": r"dien[ -]thoai|dt|smartphones?|phones?|mobiles?",
@@ -30,11 +32,10 @@ REMOVE_PRICE = (r"\b(?:bo|khong) gioi han (?:gia|ngan sach)\b|\bbo (?:dieu kien 
                 r"\b(?:gia|ngan sach) (?:nao|bao nhieu) cung duoc\b|\bany price\b|\bno price limit\b")
 REMOVE_ALL = r"\b(?:bo|xoa) (?:tat ca|het)(?: cac)? (?:dieu kien|rang buoc|bo loc)\b"
 NEGATION = r"(?:khong phai|khong lay|khong thich|khong muon|tru|ngoai tru|not|except|without)(?: \w+){0,2} $"
-# A need, not a spec: it becomes criteria the listings can be checked against (RAM and chip tier).
+# A need, not a spec: config/needs.json says which criteria the listings are checked against.
 PERFORMANCE_NEED = (r"choi game|game nang|gaming|may khoe|may manh|cau hinh (?:cao|manh|khung)|hieu nang cao|"
                     r"chip manh|play games?|powerful")
-GAMING_RAM_GB = 8
-GAMING_CHIP_TIER = 4
+EITHER_BRAND = r"\s*(?:,|/|hoac|hay|or)\s*"
 APPROXIMATE = r"(?:khoang|tam|xap xi|around|about|approximately)\s*$"
 APPROXIMATE_MARGIN = 0.15
 BRANDS = (
@@ -280,7 +281,7 @@ def parse_constraints(query: str, indexed_brands=()) -> list[dict]:
     brand_pattern = "|".join(map(re.escape, sorted(brands, key=lambda key: (-len(key), key))))
     # A refused brand ("không phải Samsung") becomes a "not equal" constraint, never the opposite one. On something
     # not sold here the product line often names the compatible device, not the maker.
-    wanted, refused_brands = None, []
+    wanted, refused_brands, first_end = None, [], 0
     for brand_match in re.finditer(rf"\b(?:{brand_pattern})\b", text):
         if unsupported and brand_match[0] in BRAND_ALIASES:
             continue
@@ -289,9 +290,12 @@ def parse_constraints(query: str, indexed_brands=()) -> list[dict]:
             refused_brands.append(brand)
         elif wanted is None:
             wanted = brand
+            first_end = brand_match.end()
             constraints.append(_constraint("brand", "eq", brand))
+        elif brand != wanted and re.fullmatch(EITHER_BRAND, text[first_end:brand_match.start()]):
+            # "Dell hoặc HP": one brand cannot be required, and both stay in the words that are searched.
+            constraints = [item for item in constraints if item["name"] != "brand"]
     constraints.extend(_constraint("brand", "ne", brand) for brand in dict.fromkeys(refused_brands) if brand != wanted)
-
     constraints.extend(_spec_constraints(text))
     if not unsupported and (colour := _color(text)):
         constraints.append(_constraint("color", "eq", colour))
@@ -309,12 +313,9 @@ def parse_constraints(query: str, indexed_brands=()) -> list[dict]:
     )
     if noise:
         constraints.append(_constraint("noiseCancelling", "eq", noise[1] is None))
-    if not unsupported and re.search(rf"\b(?:{PERFORMANCE_NEED})\b", text) and not any(
-        item["name"] == "category" and item["value"] == "tai-nghe" for item in constraints
-    ):
-        if not any(item["name"] == "ramGb" for item in constraints):
-            constraints.append(_constraint("ramGb", "gte", GAMING_RAM_GB))
-        constraints.append(_constraint("chipTier", "gte", GAMING_CHIP_TIER))
+    if not unsupported and re.search(rf"\b(?:{PERFORMANCE_NEED})\b", text):
+        category = next((item["value"] for item in constraints if item["name"] == "category"), None)
+        constraints.extend(expand_needs(["gaming"], category, {item["name"] for item in constraints}))
     return constraints + _price_constraints(text)
 
 

@@ -80,6 +80,12 @@ class LLMSettings(BaseModel):
         return base.copy_with(path=base.path.rstrip("/") + "/chat/completions")
 
 
+def provider_options(endpoint: httpx.URL) -> dict:
+    """Extra request fields some providers need. DeepSeek reasons before it answers unless told not to, and the
+    reasoning uses up max_tokens, so a short answer comes back cut off."""
+    return {"thinking": {"type": "disabled"}} if endpoint.host == "api.deepseek.com" else {}
+
+
 class LLMFailure(Exception):
     def __init__(self, warning: str):
         super().__init__(warning)
@@ -203,7 +209,7 @@ class LLMAnswerGenerator:
             raise LLMFailure("llm_daily_limit")
         token_field = "max_completion_tokens" if endpoint.host == "api.openai.com" else "max_tokens"
         payload = {"model": self._model, "messages": messages,
-                   token_field: settings.max_output_tokens, "stream": False}
+                   token_field: settings.max_output_tokens, "stream": False, **provider_options(endpoint)}
         headers = {"Authorization": f"Bearer {self._api_key}"}
         async with httpx.AsyncClient(trust_env=False, timeout=settings.timeout) as client:
             async with client.stream("POST", endpoint, headers=headers, json=payload) as response:

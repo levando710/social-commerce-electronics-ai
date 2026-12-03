@@ -66,11 +66,28 @@ Trạng thái của một ràng buộc: `SATISFIED` (dữ liệu của bài xác
 `VIOLATED` (dữ liệu của bài mâu thuẫn). Trạng thái của bài là trạng thái xấu nhất trong các ràng buộc.
 
 Toán tử: `eq`, `gte`, `lte`, và từ 1.9.0 có `ne` (không bằng) cho thương hiệu và màu bị từ chối ("không phải Samsung",
-"không phải màu trắng"); bài khớp giá trị bị từ chối là `VIOLATED`, bài không có dữ liệu là `UNKNOWN`. Một nhu cầu hiệu
-năng ("chơi game", "máy khỏe", "cấu hình cao"; không áp dụng cho tai nghe) được đổi thành tiêu chí `ramGb >= 8` (nếu
-người mua chưa nêu RAM) và `chipTier >= 4`. `chipTier` không do người bán điền: nó được suy từ trường `cpu` hoặc tiêu đề
-bằng luật viết tay (`recommend.interest.chip_tier`, thang 1 đến 5), nên bài không nêu chip là `UNKNOWN`. Các ngưỡng 8 và 4 đặt
-tay, chưa được đánh giá. Bộ tách điều kiện vẫn chưa hiểu "hoặc" ("Dell hoặc HP" chỉ lấy hãng đầu).
+"không phải màu trắng"); bài khớp giá trị bị từ chối là `VIOLATED`, bài không có dữ liệu là `UNKNOWN`.
+
+**Nhu cầu phổ biến (từ 1.10.0).** `ai-service/config/needs.json` ghi các nhu cầu thường gặp ("chơi game", "đồ họa", "pin
+trâu", "đi tàu xe ồn"...) và mỗi nhu cầu ứng với điều kiện nào trên thông tin dự án đang có (RAM, bộ nhớ, màn hình, sức khỏe
+pin, chống ồn, kết nối, `chipTier`), theo từng loại hàng. Điều kiện sinh ra từ nhu cầu có thêm khóa `need` (giao diện hiện
+tên nhu cầu khi rê chuột). Điều kiện người mua tự nêu (ví dụ RAM 16GB) không bị ghi đè. Nhu cầu chưa có trường dữ liệu
+tương ứng (chụp ảnh đẹp, vì chưa có trường camera) không sinh điều kiện, chỉ nằm trong câu tìm. `chipTier` không do người bán
+điền: nó được suy từ trường `cpu` hoặc tiêu đề bằng luật viết tay (`recommend.interest.chip_tier`, thang 1 đến 5), nên bài
+không nêu chip là `UNKNOWN`. Mọi ngưỡng đặt tay theo `docs/knowledge/chon-may-va-thong-so.md`, chưa được đánh giá.
+`scripts/build_needs_doc.py` sinh `docs/knowledge/nhu-cau-pho-bien.md` từ cùng file này để lời khuyên và điều kiện không
+lệch nhau.
+
+**Mô hình ngôn ngữ đọc câu hỏi trước (từ 1.10.0).** Khi có `AI_LLM_API_KEY` và `AI_LLM_MODEL`, mỗi tin nhắn của trợ lý
+(trừ lời chào) được gửi tới nhà cung cấp mô hình để đóng gói thành điều kiện, mã nhu cầu và một câu tìm ngắn
+(`search/llm_understanding.py`). Mô hình chỉ đề xuất; mã kiểm lại từng trường: hãng và màu phải là loại sàn biết và phải
+xuất hiện trong câu hỏi, số phải hợp lý, mã nhu cầu phải nằm trong `needs.json`; trường nào không qua thì bỏ, không đoán.
+Câu tìm ngắn của mô hình (nếu có) thay câu gốc khi tìm; câu gốc vẫn dùng để viết câu trả lời. Khi mô hình tắt, hết hạn mức
+ngày, quá 6 giây hoặc trả kết quả không dùng được thì quay về bộ luật `search/constraints.py` (cùng bảng nhu cầu).
+`AI_UNDERSTANDING=rules` tắt bước này. Sự kiện `done` có `"understanding": "llm"` khi mô hình đã đọc câu hỏi. Mỗi tin nhắn
+tốn tối đa 2 lượt trong hạn mức ngày (đọc câu hỏi và viết câu trả lời). `POST /v1/search` và `/v1/searches` (trang tìm
+từ khóa) vẫn dùng luật, không gọi mô hình. **Câu hỏi của người mua được gửi ra ngoài tới nhà cung cấp mô hình.** Bước này
+đã thử trên 20 câu tự soạn (xem `Y_TUONG_CAI_TIEN.md`), chưa đo trên bộ câu độc lập.
 `source` cho biết giá trị lấy từ đâu (`specs.ramGb`, `price`, `title`...). Không suy đoán thông số từ ảnh hay đánh giá.
 
 Mỗi kênh trong `channels` trả thứ hạng bắt đầu từ 1 hoặc `null` nếu bài không có hạng trong kênh đó.
@@ -91,7 +108,7 @@ Danh mục là bộ lọc cứng. Khi truy vấn có ràng buộc danh mục, ch
 Hệ số `a = 0,2`, `b = 0,1`, `c = 0,8` là giá trị thí nghiệm C1 (`retrieval_study_v1`) chọn trên tập validation. Thí nghiệm
 chạy trên danh mục tiếng Anh, nên trọng số các kênh dưới đây được giữ riêng cho nền tảng và chưa được chọn bằng thực nghiệm.
 
-RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.9.0` đặt độ sâu
+RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.10.0` đặt độ sâu
 mặc định 100 bài mỗi kênh, với trọng số BM25 là 1, văn bản là 1 và ảnh là 0,5. Kênh thứ tư, `photo` (trọng số 1, đặt
 tay và chưa được đánh giá), chỉ chạy khi người mua gửi ảnh; xem "Hội thoại".
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.

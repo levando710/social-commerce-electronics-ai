@@ -18,6 +18,19 @@ NOT_WHITE = {"name": "color", "operator": "ne", "value": "trắng"}
 STRONG = {"name": "chipTier", "operator": "gte", "value": 4}
 
 
+class EitherBrandTest(unittest.TestCase):
+    def brands(self, query):
+        return [(c["operator"], c["value"]) for c in parse_constraints(query) if c["name"] == "brand"]
+
+    def test_either_brand_requires_neither(self):
+        for query in ("laptop Dell hoặc HP", "laptop dell or hp", "laptop Dell, HP", "laptop dell/hp dưới 10 triệu"):
+            self.assertEqual(self.brands(query), [], query)
+
+    def test_single_and_refused_brand_unchanged(self):
+        self.assertEqual(self.brands("laptop Dell"), [("eq", "Dell")])
+        self.assertEqual(self.brands("laptop Dell không phải HP"), [("eq", "Dell"), ("ne", "HP")])
+
+
 class NotEqualTest(unittest.TestCase):
     def test_brand(self):
         self.assertEqual(state({"brand": "Samsung"}, **NOT_SAMSUNG), VIOLATED)
