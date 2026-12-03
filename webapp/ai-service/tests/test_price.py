@@ -8,7 +8,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from main import create_app
-from price import PriceEstimator
+from listing.price import PriceEstimator
 from test_api import HEADERS
 
 

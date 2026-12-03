@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from math import log2
 
-from constraints import SATISFIED, check_constraint, normalize
+from search.constraints import SATISFIED, check_constraint, normalize
 
 
 # A gap of this many doublings (RAM, storage, price) or tiers (chip) counts as "not alike at all".

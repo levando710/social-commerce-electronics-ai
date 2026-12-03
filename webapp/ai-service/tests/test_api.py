@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from engines import RankingConfig
+from settings import RankingConfig
 from main import create_app
 
 

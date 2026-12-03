@@ -10,7 +10,7 @@ understood, never the words typed.
 from collections import OrderedDict
 from threading import Lock
 
-from constraints import normalize
+from search.constraints import normalize
 
 
 MAX_FOLLOW_UP_WORDS = 6

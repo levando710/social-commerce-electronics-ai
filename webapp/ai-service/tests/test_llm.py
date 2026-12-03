@@ -11,7 +11,8 @@ from unittest.mock import patch
 import httpx
 from fastapi.testclient import TestClient
 
-from engines import ANSWER_LIMIT, MAX_ANSWER_CHARS, MAX_EVIDENCE_STRING_CHARS, MAX_QUESTION_CHARS, SYSTEM_PROMPT
+from assistant.answers import ANSWER_LIMIT
+from assistant.llm import MAX_ANSWER_CHARS, MAX_EVIDENCE_STRING_CHARS, MAX_QUESTION_CHARS, SYSTEM_PROMPT
 from main import create_app
 from store import Store
 from test_api import HEADERS, POST, sse_events
@@ -44,7 +45,7 @@ class LLMTests(unittest.TestCase):
         async_client = httpx.AsyncClient
         transport = httpx.MockTransport(handler)
         with patch.dict("os.environ", {**self.environment, **environment}, clear=True), patch(
-            "engines.httpx.AsyncClient", side_effect=lambda **options: async_client(transport=transport, **options),
+            "assistant.llm.httpx.AsyncClient", side_effect=lambda **options: async_client(transport=transport, **options),
         ), TestClient(create_app(), headers=HEADERS) as client:
             yield client
 

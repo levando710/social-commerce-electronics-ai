@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 
-MAPPING_PATH = Path(__file__).parent / "config" / "graph_mapping.npz"
+MAPPING_PATH = Path(__file__).resolve().parents[1] / "config" / "graph_mapping.npz"
 
 
 class GraphMapping:

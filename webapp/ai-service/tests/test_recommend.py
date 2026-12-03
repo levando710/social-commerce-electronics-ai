@@ -6,8 +6,9 @@ from unittest.mock import patch
 import numpy as np
 from fastapi.testclient import TestClient
 
-from constraints import parse_constraints, removed_constraints
-from engines import REASON_BASIS, ContentRecommender, RecommendationConfig
+from search.constraints import parse_constraints, removed_constraints
+from recommend.recommender import REASON_BASIS, ContentRecommender
+from settings import RecommendationConfig
 from main import create_app
 from store import Store
 from test_api import HEADERS, POST, sse_events

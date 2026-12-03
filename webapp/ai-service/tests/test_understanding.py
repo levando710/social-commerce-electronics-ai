@@ -1,7 +1,11 @@
 import unittest
 
-from constraints import SATISFIED, UNKNOWN, VIOLATED, check_constraint, parse_constraints
-from engines import SYSTEM_PROMPT, BM25Retriever, RankingConfig, _failed, rank_posts
+from search.constraints import SATISFIED, UNKNOWN, VIOLATED, check_constraint, parse_constraints
+from assistant.answers import _failed
+from assistant.llm import SYSTEM_PROMPT
+from search.ranking import rank_posts
+from search.retrieval import BM25Retriever
+from settings import RankingConfig
 
 
 

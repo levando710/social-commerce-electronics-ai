@@ -4,7 +4,7 @@ Only a message that is small talk from start to end counts, so "chào shop, tìm
 """
 import re
 
-from constraints import normalize
+from search.constraints import normalize
 
 
 # Words that only address or soften, e.g. "chào bạn nhé", "cảm ơn shop nhiều ạ".

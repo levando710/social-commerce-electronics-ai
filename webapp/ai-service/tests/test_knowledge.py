@@ -8,8 +8,8 @@ from unittest.mock import patch
 import httpx
 from fastapi.testclient import TestClient
 
-from constraints import parse_constraints
-from knowledge import MAX_PASSAGE_CHARS, find_passages, is_question, split_passages
+from search.constraints import parse_constraints
+from assistant.knowledge import MAX_PASSAGE_CHARS, find_passages, is_question, split_passages
 from main import create_app
 from test_api import HEADERS, POST, sse_events
 
@@ -92,7 +92,7 @@ class KnowledgeChatTests(unittest.TestCase):
         async_client = httpx.AsyncClient
         transport = httpx.MockTransport(handler or (lambda request: httpx.Response(500)))
         with patch.dict("os.environ", environment, clear=True), patch(
-            "engines.httpx.AsyncClient", side_effect=lambda **options: async_client(transport=transport, **options),
+            "assistant.llm.httpx.AsyncClient", side_effect=lambda **options: async_client(transport=transport, **options),
         ), TestClient(create_app(), headers=HEADERS) as client:
             yield client
 

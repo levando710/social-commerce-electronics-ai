@@ -5,9 +5,9 @@ from threading import Lock
 from time import monotonic
 from typing import Callable
 
-from encoders import Encoder, EncoderConfig, LocalEncoder
-from image_files import ImageFetcher
-from spec_text import spec_line
+from search.encoders import Encoder, EncoderConfig, LocalEncoder
+from search.image_files import ImageFetcher
+from search.spec_text import spec_line
 from store import Store
 
 

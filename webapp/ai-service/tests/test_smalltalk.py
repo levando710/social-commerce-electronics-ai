@@ -1,6 +1,6 @@
 import unittest
 
-from smalltalk import INTRO, small_talk
+from assistant.smalltalk import INTRO, small_talk
 import test_knowledge
 from test_knowledge import answer, chat
 

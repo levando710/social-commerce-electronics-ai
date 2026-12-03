@@ -6,8 +6,9 @@ from unittest.mock import patch
 import numpy as np
 from fastapi.testclient import TestClient
 
-from engines import REASON_BASIS, ContentRecommender, RecommendationConfig
-from graph_model import GraphMapping
+from recommend.recommender import REASON_BASIS, ContentRecommender
+from settings import RecommendationConfig
+from recommend.graph_model import GraphMapping
 from main import create_app
 from store import Store
 from test_api import HEADERS, POST

@@ -14,11 +14,11 @@ import numpy as np
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from embeddings import Embeddings
-from engines import RankingConfig
-from encoders import EncoderConfig
-from image_files import ImageFetcher, open_image
-from listing_warnings import listing_warnings
+from search.embeddings import Embeddings
+from settings import RankingConfig
+from search.encoders import EncoderConfig
+from search.image_files import ImageFetcher, open_image
+from listing.listing_warnings import listing_warnings
 from main import create_app
 from test_api import HEADERS, POST, sse_events
 
@@ -261,7 +261,7 @@ class ImageAndWarningTests(unittest.TestCase):
                 return response
 
             transport = httpx.MockTransport(reply)
-            with patch("image_files.httpx.AsyncClient", side_effect=lambda **kw: real_client(transport=transport, **kw)):
+            with patch("search.image_files.httpx.AsyncClient", side_effect=lambda **kw: real_client(transport=transport, **kw)):
                 with self.assertRaises(error):
                     fetcher.fetch(FRONT, monotonic() + 2)
         self.assertEqual(requests, [f"{INTERNAL}/front.png"] * 2)
@@ -271,7 +271,7 @@ class ImageAndWarningTests(unittest.TestCase):
         Image.new("RGB", (4, 4)).save(png, format="PNG")
         with open_image(png.getvalue()) as opened:
             self.assertEqual(opened.size, (4, 4))
-        with patch("image_files.MAX_IMAGE_PIXELS", 15), self.assertRaises(ValueError):
+        with patch("search.image_files.MAX_IMAGE_PIXELS", 15), self.assertRaises(ValueError):
             open_image(png.getvalue())
         gif = BytesIO()
         Image.new("RGB", (4, 4)).save(gif, format="GIF")
@@ -285,7 +285,7 @@ class ImageAndWarningTests(unittest.TestCase):
                 Image.new(mode, (4, 4)).save(webp, format="WEBP", **options)
                 with open_image(webp.getvalue()) as opened:
                     self.assertEqual(opened.size, (4, 4))
-                with patch("image_files.MAX_IMAGE_PIXELS", 15), patch.object(Image, "open") as decoder:
+                with patch("search.image_files.MAX_IMAGE_PIXELS", 15), patch.object(Image, "open") as decoder:
                     with self.assertRaises(ValueError):
                         open_image(webp.getvalue())
                     decoder.assert_not_called()

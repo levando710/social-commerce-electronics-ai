@@ -69,7 +69,7 @@ Toán tử: `eq`, `gte`, `lte`, và từ 1.9.0 có `ne` (không bằng) cho thư
 "không phải màu trắng"); bài khớp giá trị bị từ chối là `VIOLATED`, bài không có dữ liệu là `UNKNOWN`. Một nhu cầu hiệu
 năng ("chơi game", "máy khỏe", "cấu hình cao"; không áp dụng cho tai nghe) được đổi thành tiêu chí `ramGb >= 8` (nếu
 người mua chưa nêu RAM) và `chipTier >= 4`. `chipTier` không do người bán điền: nó được suy từ trường `cpu` hoặc tiêu đề
-bằng luật viết tay (`interest.chip_tier`, thang 1 đến 5), nên bài không nêu chip là `UNKNOWN`. Các ngưỡng 8 và 4 đặt
+bằng luật viết tay (`recommend.interest.chip_tier`, thang 1 đến 5), nên bài không nêu chip là `UNKNOWN`. Các ngưỡng 8 và 4 đặt
 tay, chưa được đánh giá. Bộ tách điều kiện vẫn chưa hiểu "hoặc" ("Dell hoặc HP" chỉ lấy hãng đầu).
 `source` cho biết giá trị lấy từ đâu (`specs.ramGb`, `price`, `title`...). Không suy đoán thông số từ ảnh hay đánh giá.
 
@@ -186,16 +186,16 @@ Ba giao diện tách rời để thay bằng mô hình đã huấn luyện mà k
 - `Retriever.search(query, limit) -> [(postId, score)]`: các kênh BM25, vector văn bản và vector ảnh chạy riêng
   rồi hợp nhất bằng RRF. BM25 bỏ dấu tiếng Việt khi so khớp. Từ phiên bản 1.8.0, thông số người bán điền (`specs`:
   RAM, bộ nhớ, màn hình, pin, màu, chống ồn và vài trường khác) được ghép thành một dòng như
-  `RAM 12GB, bộ nhớ 256GB, màu tím` (`spec_text.py`). BM25 đọc dòng này, còn bộ mã hóa văn bản đọc nó **trước** mô tả
+  `RAM 12GB, bộ nhớ 256GB, màu tím` (`search/spec_text.py`). BM25 đọc dòng này, còn bộ mã hóa văn bản đọc nó **trước** mô tả
   (bộ mã hóa chỉ đọc phần đầu của văn bản dài). Vì văn bản mã hóa đổi, bài đã lập chỉ mục sẽ tính lại vector văn bản
   ở lần PUT hoặc lập lại chỉ mục kế tiếp.
-- **Hỏi tiếp trong cùng phiên chat** (`follow_up.py`): một câu ngắn (tối đa 6 từ) chỉ thêm hoặc bỏ điều kiện, cùng
+- **Hỏi tiếp trong cùng phiên chat** (`search/follow_up.py`): một câu ngắn (tối đa 6 từ) chỉ thêm hoặc bỏ điều kiện, cùng
   ngành hàng, được tìm cùng với phần mô tả của câu trước ("điện thoại màu tím chụp đẹp" rồi "dưới 15 triệu thôi").
   Đổi ngành hàng, "bỏ hết điều kiện" hoặc một câu không có điều kiện thì bắt đầu lại. Các câu gõ chỉ nằm trong bộ nhớ
   (tối đa 1000 phiên, mất khi khởi động lại), không ghi vào cơ sở dữ liệu. Chưa được đánh giá bằng phép đo.
 - `Recommender.recommend(userId, limit) -> [(postId, score, reason)]`: độ gần nội dung (vector chữ và ảnh, tỉ lệ
   `recommendation.text_weight`) với các bài đã xem, lưu, nhắn người bán, cộng `category_weight` × tỷ trọng loại hàng,
-  `spec_weight` × độ gần cấu hình và giá (`interest.py`), `search_weight` × độ khớp lần tìm gần đây. Chỉ lưu điều kiện
+  `spec_weight` × độ gần cấu hình và giá (`recommend/interest.py`), `search_weight` × độ khớp lần tìm gần đây. Chỉ lưu điều kiện
   hiểu được từ lần tìm, không lưu câu gõ. Các trọng số này đặt bằng tay, chưa đánh giá. Chế độ `mode=graph` dùng ánh xạ C3 xuất từ mô hình đã
   huấn luyện (`config/graph_mapping.npz`, tạo bằng `export_web_graph_mapping` ở mã nghiên cứu); mặc định tắt vì thí
   nghiệm không cho thấy hơn.

@@ -3,10 +3,10 @@ import re
 from math import isfinite
 from pathlib import Path
 
-from constraints import GB_PER_TB, LABELED_PRICE, NUMBER, SPEC_LABELS, STANDALONE_PRICE, _money, normalize
+from search.constraints import GB_PER_TB, LABELED_PRICE, NUMBER, SPEC_LABELS, STANDALONE_PRICE, _money, normalize
 
 
-CONFIG = json.loads((Path(__file__).parent / "config" / "warnings.json").read_text(encoding="utf-8"))
+CONFIG = json.loads((Path(__file__).resolve().parents[1] / "config" / "warnings.json").read_text(encoding="utf-8"))
 LABELS = {"ramGb": "RAM", "storageGb": "Bộ nhớ", "screenInch": "Kích thước màn hình", "batteryHealth": "Sức khỏe pin"}
 CAPACITY = r"(?<![\w.,])(?P<amount>" + NUMBER + r")\s*(?P<unit>tb|gb)\b"
 CAPACITY_LABELS = {key: SPEC_LABELS[key][0] for key in ("ramGb", "storageGb")}

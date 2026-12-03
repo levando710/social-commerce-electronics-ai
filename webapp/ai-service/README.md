@@ -2,6 +2,39 @@
 
 Dịch vụ FastAPI nội bộ cho TechMarket. Dịch vụ lưu chỉ mục bài đăng, tương tác và ràng buộc hội thoại trong SQLite. BM25 tìm bài theo văn bản đã bỏ dấu tiếng Việt. Công thức RRF và các ràng buộc mềm quyết định thứ tự kết quả. Gợi ý dựa trên nội dung, loại hàng, cấu hình và giá của những bài người dùng đã quan tâm.
 
+## Cấu trúc mã
+
+```
+ai-service/
+  main.py                 API FastAPI: nối các phần bên dưới, không chứa luật tìm kiếm
+  settings.py             cấu hình xếp hạng và gợi ý (đọc config/ranking.json)
+  store.py                SQLite: bài, vector, sự kiện, phiên chat
+  search/                 tìm kiếm và xếp hạng
+    constraints.py          tách điều kiện từ câu hỏi và kiểm điều kiện với bài
+    follow_up.py            giữ ý mô tả khi hỏi tiếp
+    spec_text.py            thông số người bán thành một dòng chữ
+    retrieval.py            kênh BM25 và kênh vector
+    ranking.py              hợp nhất RRF và chấm C1
+    embeddings.py, encoders.py, image_files.py   mã hóa chữ và ảnh
+  assistant/              trợ lý chat
+    smalltalk.py            chào hỏi
+    knowledge.py            trả lời câu hỏi hướng dẫn từ tài liệu
+    answers.py              câu trả lời theo mẫu và bằng chứng
+    llm.py                  câu trả lời bằng mô hình ngôn ngữ (Gemini, OpenAI...)
+  recommend/              gợi ý
+    recommender.py          gợi ý theo nội dung
+    interest.py             sở thích suy từ lịch sử và lần tìm
+    graph_model.py          ánh xạ mô hình đồ thị (thử nghiệm)
+  listing/                kiểm tra tin đăng
+    price.py                gợi ý giá
+    listing_features.py, listing_warnings.py
+  config/                 ranking.json, warnings.json, encoders.json, graph_mapping.npz
+  tests/
+```
+
+Quy ước: `search` không phụ thuộc `assistant` hay `recommend`; `assistant` và `recommend` được dùng `search`. Mã mới đặt vào gói
+đúng nhóm; thêm gói mới thì phải thêm dòng `COPY` tương ứng vào `Dockerfile`.
+
 ## Chạy cục bộ
 
 Từ thư mục `webapp/`, chạy bằng Python 3.10+ với các thư viện trong `requirements.txt` đã có sẵn. Ví dụ PowerShell dùng môi trường Python của dự án.
@@ -49,7 +82,7 @@ Hợp đồng chính nằm trong [tài liệu tích hợp](../docs/AI_INTEGRATIO
 
 ## Tài liệu tri thức của trợ lý
 
-Admin thêm tài liệu ở trang Knowledge Base; backend giữ bản gốc và gửi sang đây (`knowledge.py`).
+Admin thêm tài liệu ở trang Knowledge Base; backend giữ bản gốc và gửi sang đây (`assistant/knowledge.py`).
 
 - `/v1/chat` trả lời từ tài liệu khi câu hỏi có dạng hỏi cách làm (“làm sao”, “thế nào”, “có nên”…), không có điều kiện giá, và một đoạn trùng ít nhất hai từ và một nửa số từ có nghĩa với câu hỏi. Còn lại vẫn là tìm bài đăng như trước.
 - Chỉ so theo từ (BM25), chưa dùng tìm theo ngữ nghĩa. Danh sách từ và ngưỡng đặt bằng tay, chưa đánh giá.

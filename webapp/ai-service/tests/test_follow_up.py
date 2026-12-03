@@ -3,10 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from embeddings import document_text
-from engines import BM25Retriever
-from follow_up import SessionText
-from spec_text import spec_line
+from search.embeddings import document_text
+from search.retrieval import BM25Retriever
+from search.follow_up import SessionText
+from search.spec_text import spec_line
 from store import Store
 
 

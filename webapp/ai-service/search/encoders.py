@@ -29,7 +29,7 @@ class EncoderConfig:
 
     @classmethod
     def load(cls):
-        path = Path(__file__).parent / "config" / "encoders.json"
+        path = Path(__file__).resolve().parents[1] / "config" / "encoders.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         return cls(
             {role: ModelId(**model) for role, model in data["models"].items()},
@@ -84,7 +84,7 @@ class LocalEncoder:
         return self._embed("text", text)
 
     def embed_image(self, data):
-        from image_files import open_image
+        from search.image_files import open_image
 
         with open_image(data) as image:
             return self._embed("image", image)

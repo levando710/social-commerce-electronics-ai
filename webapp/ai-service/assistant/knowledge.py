@@ -6,8 +6,8 @@ evaluated.
 """
 import re
 
-from constraints import normalize
-from engines import BM25Retriever
+from search.constraints import normalize
+from search.retrieval import BM25Retriever
 
 
 MAX_PASSAGE_CHARS = 900

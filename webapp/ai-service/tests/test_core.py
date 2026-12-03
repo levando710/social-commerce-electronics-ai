@@ -2,8 +2,11 @@ import unittest
 
 from pydantic import ValidationError
 
-from constraints import check_constraint, parse_constraints
-from engines import BM25Retriever, RankingConfig, TemplateAnswerGenerator, answer_results, rank_posts
+from search.constraints import check_constraint, parse_constraints
+from assistant.answers import TemplateAnswerGenerator, answer_results
+from search.ranking import rank_posts
+from search.retrieval import BM25Retriever
+from settings import RankingConfig
 
 
 def constraints_by_name(query):

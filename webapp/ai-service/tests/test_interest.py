@@ -5,8 +5,9 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from engines import ContentRecommender, RecommendationConfig
-from interest import Interest, chip_tier
+from recommend.recommender import ContentRecommender
+from settings import RecommendationConfig
+from recommend.interest import Interest, chip_tier
 from main import create_app
 from store import Store
 from test_api import HEADERS, POST

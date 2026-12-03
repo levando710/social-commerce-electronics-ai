@@ -10,10 +10,10 @@ import math
 import os
 from pathlib import Path
 
-import listing_features as lf
+from listing import listing_features as lf
 
 CATEGORY_BY_SLUG = {"laptop": "laptop", "dien-thoai": "phone", "tai-nghe": "headphones"}
-DEFAULT_DIR = Path(__file__).with_name("price_model")
+DEFAULT_DIR = Path(__file__).resolve().parents[1] / "price_model"
 FEW_SIMILAR = 20
 # Above this median error on test rows the author is told the figure is only a rough guide.
 ROUGH_ERROR = 0.25

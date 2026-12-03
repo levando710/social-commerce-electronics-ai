@@ -329,7 +329,7 @@ def check_constraint(post: dict, constraint: dict) -> dict:
     source = constraint_field(name)
     if name == "chipTier":
         # Worked out from the CPU field or the title, not typed in by the seller.
-        from interest import chip_tier
+        from recommend.interest import chip_tier
         observed = chip_tier(post)
     else:
         observed = post["specs"].get(name) if source.startswith("specs.") else post.get(source)

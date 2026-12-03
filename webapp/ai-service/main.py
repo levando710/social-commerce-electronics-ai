@@ -12,28 +12,21 @@ from fastapi import FastAPI, Query, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, FiniteFloat, field_validator
 
-from constraints import parse_constraints, removed_constraints
-from embeddings import Embeddings
-from encoders import EncoderConfig
-from engines import (
-    BM25Retriever,
-    ContentRecommender,
-    REASON_BASIS,
-    LLMAnswerGenerator,
-    LLMFailure,
-    RankingConfig,
-    TemplateAnswerGenerator,
-    VectorRetriever,
-    answer_results,
-    category_matches,
-    rank_posts,
-)
-from follow_up import SessionText
-from graph_model import GraphMapping
-from image_files import MAX_IMAGE_BYTES, ImageFetcher
-from knowledge import find_passages, is_question, quoted_answer, source_line, split_passages
-from price import PriceEstimator
-from smalltalk import small_talk
+from assistant.answers import TemplateAnswerGenerator, answer_results
+from assistant.knowledge import find_passages, is_question, quoted_answer, source_line, split_passages
+from assistant.llm import LLMAnswerGenerator, LLMFailure
+from assistant.smalltalk import small_talk
+from listing.price import PriceEstimator
+from recommend.graph_model import GraphMapping
+from recommend.recommender import REASON_BASIS, ContentRecommender
+from search.constraints import parse_constraints, removed_constraints
+from search.embeddings import Embeddings
+from search.encoders import EncoderConfig
+from search.follow_up import SessionText
+from search.image_files import MAX_IMAGE_BYTES, ImageFetcher
+from search.ranking import rank_posts
+from search.retrieval import BM25Retriever, VectorRetriever, category_matches
+from settings import RankingConfig
 from store import Store
 
 
