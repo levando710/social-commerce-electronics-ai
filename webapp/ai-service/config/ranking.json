@@ -21,6 +21,8 @@
     "category_weight": 0.3,
     "spec_weight": 0.4,
     "search_weight": 0.3,
-    "search_limit": 5
+    "search_limit": 5,
+    "history_half_life": 20.0,
+    "diversity": 0.7
   }
 }

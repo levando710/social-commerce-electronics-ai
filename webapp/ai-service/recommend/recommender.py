@@ -89,7 +89,7 @@ class ContentRecommender:
                       if post_id not in seen and posts[post_id].get("authorId") != userId]
         weights = {"VIEW": self.config.view_weight, "LIKE": self.config.like_weight,
                    "SAVE": self.config.save_weight, "MESSAGE": self.config.message_weight}
-        recent = [(post_id, weights[kind]) for post_id, kind in history[-self.config.history_limit:]]
+        recent = self._decayed([(post_id, weights[kind]) for post_id, kind in history[-self.config.history_limit:]])
         if not recent and not searches:
             return [(post_id, 0.0, COLD_START_REASON) for post_id in candidates[:limit]]
 
@@ -127,7 +127,47 @@ class ContentRecommender:
                 reason = SPECS_REASON
             ranked.append((tier, score, post_id, reason))
         ranked.sort(key=lambda entry: (entry[0], entry[1]), reverse=True)
-        return self._one_per_product(posts, [(post_id, score, reason) for _, score, post_id, reason in ranked], limit)
+        ranked = [(post_id, score, reason, tier) for tier, score, post_id, reason in ranked]
+        ranked = self._diversified(ranked, items, limit)
+        return self._one_per_product(posts, [(post_id, score, reason) for post_id, score, reason, _ in ranked], limit)
+
+    def _decayed(self, recent):
+        """Older events count less: the weight halves for every history_half_life newer events (oldest first)."""
+        half_life = self.config.history_half_life
+        if not half_life:
+            return recent
+        last = len(recent) - 1
+        return [(post_id, weight * 0.5 ** ((last - position) / half_life))
+                for position, (post_id, weight) in enumerate(recent)]
+
+    def _diversified(self, ranked, items, limit):
+        """Maximal marginal relevance within each tier: a listing too like one already picked drops down the list.
+
+        Relevance is the score scaled to 0..1 inside the pool; likeness is the cosine of the content vectors, and
+        a listing without a vector is not compared. The pool is only as long as the answer can reach. Each listing
+        keeps its likeness to the closest one picked so far, so a step costs one comparison per listing left.
+        """
+        share = self.config.diversity
+        if share >= 1 or len(ranked) < 2:
+            return ranked
+        pool = ranked[:max(limit * 4, 20)]
+        result = []
+        for tier in sorted({entry[3] for entry in pool}, reverse=True):
+            left = [entry for entry in pool if entry[3] == tier]
+            low, high = min(entry[1] for entry in left), max(entry[1] for entry in left)
+            relevance = {entry[0]: (entry[1] - low) / (high - low) if high > low else 1.0 for entry in left}
+            closest = {}
+            while left:
+                best = max(left, key=lambda entry: share * relevance[entry[0]]
+                           - (1 - share) * closest.get(entry[0], 0.0))
+                left.remove(best)
+                result.append(best)
+                if best[0] in items:
+                    for entry in left:
+                        if entry[0] in items:
+                            alike = float(items[entry[0]] @ items[best[0]])
+                            closest[entry[0]] = max(closest.get(entry[0], alike), alike)
+        return result + ranked[len(pool):]
 
     @staticmethod
     def _one_per_product(posts, ranked, limit):

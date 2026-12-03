@@ -17,6 +17,11 @@ class RecommendationConfig(BaseModel):
     spec_weight: FiniteFloat = Field(default=0.4, ge=0)
     search_weight: FiniteFloat = Field(default=0.3, ge=0)
     search_limit: int = Field(default=5, ge=0)
+    # Hand-set like the rest. An event counts half as much for every history_half_life newer events (0 turns it off);
+    # diversity is the MMR share given to closeness to the profile, the rest penalises likeness to listings already
+    # picked (1 turns it off).
+    history_half_life: FiniteFloat = Field(default=20.0, ge=0)
+    diversity: FiniteFloat = Field(default=0.7, ge=0, le=1)
 
 
 class RankingConfig(BaseModel):

@@ -211,7 +211,9 @@ Ba giao diện tách rời để thay bằng mô hình đã huấn luyện mà k
   (tối đa 1000 phiên, mất khi khởi động lại), không ghi vào cơ sở dữ liệu. Chưa được đánh giá bằng phép đo.
 - `Recommender.recommend(userId, limit) -> [(postId, score, reason)]`: độ gần nội dung (vector chữ và ảnh, tỉ lệ
   `recommendation.text_weight`) với các bài đã xem, lưu, nhắn người bán, cộng `category_weight` × tỷ trọng loại hàng,
-  `spec_weight` × độ gần cấu hình và giá (`recommend/interest.py`), `search_weight` × độ khớp lần tìm gần đây. Chỉ lưu điều kiện
+  `spec_weight` × độ gần cấu hình và giá (`recommend/interest.py`), `search_weight` × độ khớp lần tìm gần đây. Sự kiện cũ nhẹ dần: trọng số giảm một nửa cho mỗi `history_half_life` (20) sự kiện mới hơn (0 là tắt). Sau khi
+  chấm, danh sách được đa dạng hóa theo MMR (`diversity` = 0,7): chọn dần từng bài, mỗi bài được 70% điểm theo độ phù hợp
+  trừ 30% theo độ giống với bài đã chọn (cosine vector nội dung); 1 là tắt. Cả hai tham số đặt bằng tay, chưa đánh giá. Chỉ lưu điều kiện
   hiểu được từ lần tìm, không lưu câu gõ. Các trọng số này đặt bằng tay, chưa đánh giá.
 - `TemplateAnswerGenerator` sinh câu trả lời theo mẫu. `LLMAnswerGenerator` trả câu trả lời đã kiểm tra
   khi môi trường có cả khóa và tên mô hình.
