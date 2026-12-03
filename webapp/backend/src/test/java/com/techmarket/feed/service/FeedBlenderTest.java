@@ -29,18 +29,6 @@ class FeedBlenderTest {
     private final Map<Long, PostSummary> visible = new HashMap<>();
 
     @Test
-    void mergeAlternatesStartingWithContentAndKeepsTheFirstOccurrence() {
-        var merged = FeedBlender.merge(List.of(content(1), content(2), content(3), content(4)),
-                List.of(graph(5), graph(1), graph(6)));
-        assertThat(merged).containsExactly(content(1), graph(5), content(2), content(3), graph(6), content(4));
-        assertThat(FeedBlender.merge(List.of(), List.of(graph(1)))).containsExactly(graph(1));
-        assertThat(FeedBlender.merge(List.of(content(1)), List.of())).containsExactly(content(1));
-        // the same post second in the content list but first in the graph list stays a graph recommendation
-        assertThat(FeedBlender.merge(List.of(content(1), content(2)), List.of(graph(2))))
-                .containsExactly(content(1), graph(2));
-    }
-
-    @Test
     void queueDropsOwnSavedReactedOldAndInvisiblePosts() {
         put(post(1, 1, minutes(1)));
         put(post(2, VIEWER, minutes(1)));
@@ -50,58 +38,50 @@ class FeedBlenderTest {
         put(post(7, 1, NOW.minus(Duration.ofDays(29))));
 
         var queue = FeedBlender.queue(List.of(content(1), content(2), content(3), content(4), content(5),
-                content(6), graph(7)), visible, VIEWER, NOW);
+                content(6), content(7)), visible, VIEWER, NOW);
 
         // one author may have any number of places
-        assertThat(queue).containsExactly(content(1), graph(7));
+        assertThat(queue).containsExactly(content(1), content(7));
     }
 
     @Test
-    void queueKeepsFifteenOfEachSourceInOrder() {
+    void queueKeepsThirtyInOrder() {
         List<Entry> ranked = new ArrayList<>();
         for (long id = 1; id <= 40; id++) {
             put(post(id, 1, minutes(id)));
-            ranked.add(id % 2 == 0 ? graph(id) : content(id));
+            ranked.add(content(id));
         }
         var queue = FeedBlender.queue(ranked, visible, VIEWER, NOW);
         assertThat(queue).isEqualTo(ranked.subList(0, 30));
-        assertThat(queue.stream().filter(Entry::fromGraph)).hasSize(15);
     }
 
     @Test
-    void aPageOfTenHasFourRegularThreeContentAndThreeGraphPostsInOrder() {
-        var queue = recommendations(5, 5);
+    void aPageOfTenHasFourRegularAndSixRecommendedPostsInOrder() {
+        var queue = recommendations(10);
         var page = FeedBlender.blend(10, queue, visible, List.of(), rows(regular(20)));
 
-        assertThat(sources(page.items())).isEqualTo("NCGNCGNCGN");
-        assertThat(ids(page.items())).containsExactly(1000L, 101L, 201L, 999L, 102L, 202L, 998L, 103L, 203L, 997L);
+        assertThat(sources(page.items())).isEqualTo("NCCNCCNCCN");
+        assertThat(ids(page.items())).containsExactly(1000L, 101L, 102L, 999L, 103L, 104L, 998L, 105L, 106L, 997L);
         assertThat(page.items().get(1).recommendation().basis()).isEqualTo("SIMILAR");
-        assertThat(page.items().get(2).recommendation().basis()).isEqualTo("GRAPH");
-        assertThat(page.excluded()).containsExactlyInAnyOrder(101L, 102L, 103L, 201L, 202L, 203L);
-        assertThat(page.queue()).extracting(Entry::postId).containsExactly(104L, 204L, 105L, 205L);
+        assertThat(page.excluded()).containsExactlyInAnyOrder(101L, 102L, 103L, 104L, 105L, 106L);
+        assertThat(page.queue()).extracting(Entry::postId).containsExactly(107L, 108L, 109L, 110L);
         assertThat(page.boundary()).isEqualTo(new CursorCodec.Cursor(minutes(103), 997));
     }
 
     @Test
     void thePatternScalesWithTheSize() {
-        var queue = recommendations(15, 15);
+        var queue = recommendations(30);
         assertThat(sources(FeedBlender.blend(1, queue, visible, List.of(), rows(regular(30))).items())).isEqualTo("N");
         assertThat(sources(FeedBlender.blend(5, queue, visible, List.of(), rows(regular(30))).items()))
-                .isEqualTo("NCGNC");
+                .isEqualTo("NCCNC");
         assertThat(sources(FeedBlender.blend(20, queue, visible, List.of(), rows(regular(30))).items()))
-                .isEqualTo("NCGNCGNCGNNCGNCGNCGN");
+                .isEqualTo("NCCNCCNCCNNCCNCCNCCN");
     }
 
     @Test
-    void anEmptySourceIsFilledByTheOtherAndThenByRegularPosts() {
-        var onlyGraph = recommendations(0, 8);
-        assertThat(sources(FeedBlender.blend(10, onlyGraph, visible, List.of(), rows(regular(20))).items()))
-                .isEqualTo("NGGNGGNGGN");
-
-        var few = recommendations(1, 2);
-        var page = FeedBlender.blend(10, few, visible, List.of(), rows(regular(20)));
-        // the second content slot takes the graph post that is left, the rest are regular
-        assertThat(sources(page.items())).isEqualTo("NCGNGNNNNN");
+    void fewRecommendationsAreFollowedByRegularPosts() {
+        var page = FeedBlender.blend(10, recommendations(2), visible, List.of(), rows(regular(20)));
+        assertThat(sources(page.items())).isEqualTo("NCCNNNNNNN");
         assertThat(page.items()).hasSize(10);
 
         var none = FeedBlender.blend(10, List.of(), visible, List.of(), rows(regular(20)));
@@ -113,7 +93,7 @@ class FeedBlenderTest {
         put(post(1, 5, minutes(500)));
         put(post(2, 5, minutes(501)));
         put(post(3, 6, minutes(502)));
-        var queue = List.of(content(1), graph(2), graph(3));
+        var queue = List.of(content(1), content(2), content(3));
         var page = FeedBlender.blend(3, queue, visible, List.of(), rows(regular(20)));
         assertThat(ids(page.items())).containsExactly(1000L, 1L, 3L);
 
@@ -130,7 +110,7 @@ class FeedBlenderTest {
         PostSummary newer = post(50, 1, minutes(102));
         PostSummary sameTimeEarlierId = post(60, 2, minutes(103));
         PostSummary older = post(70, 3, minutes(300));
-        var queue = new ArrayList<>(recommendations(3, 3));
+        var queue = new ArrayList<>(recommendations(6));
         for (PostSummary p : List.of(newer, sameTimeEarlierId, older)) {
             put(p);
             queue.add(content(p.id()));
@@ -143,7 +123,7 @@ class FeedBlenderTest {
     @Test
     void nothingIsLeftWaitingOnTheLastPage() {
         var regular = new ArrayList<>(regular(2));
-        var queue = recommendations(8, 0);
+        var queue = recommendations(8);
         queue.forEach(e -> regular.add(new Row(visible.get(e.postId()).createdAt(), e.postId(),
                 visible.get(e.postId()))));
         var page = FeedBlender.blend(10, queue, visible, List.of(), rows(regular));
@@ -179,7 +159,7 @@ class FeedBlenderTest {
                 }
                 if (random.nextInt(3) == 0) {
                     put(post);
-                    candidates.add(random.nextBoolean() ? graph(id) : content(id));
+                    candidates.add(content(id));
                 }
             }
             Collections.shuffle(candidates, random);
@@ -252,19 +232,14 @@ class FeedBlenderTest {
         return rows;
     }
 
-    /** Content posts 101…, graph posts 201…, all older than the regular rows, each by its own author. */
-    private List<Entry> recommendations(int contentCount, int graphCount) {
-        List<Entry> content = new ArrayList<>();
-        List<Entry> graph = new ArrayList<>();
-        for (long id = 101; id < 101 + contentCount; id++) {
+    /** Recommended posts 101…, all older than the regular rows, each by its own author. */
+    private List<Entry> recommendations(int count) {
+        List<Entry> entries = new ArrayList<>();
+        for (long id = 101; id < 101 + count; id++) {
             put(post(id, id, minutes(1000 + id)));
-            content.add(content(id));
+            entries.add(content(id));
         }
-        for (long id = 201; id < 201 + graphCount; id++) {
-            put(post(id, id, minutes(1000 + id)));
-            graph.add(graph(id));
-        }
-        return FeedBlender.merge(content, graph);
+        return entries;
     }
 
     private void put(PostSummary post) {
@@ -275,18 +250,13 @@ class FeedBlenderTest {
         return new Entry(id, Basis.SIMILAR);
     }
 
-    private static Entry graph(long id) {
-        return new Entry(id, Basis.GRAPH);
-    }
-
     private static Instant minutes(long ago) {
         return NOW.minus(Duration.ofMinutes(ago));
     }
 
     private static String sources(List<PostSummary> items) {
         StringBuilder out = new StringBuilder();
-        items.forEach(i -> out.append(i.recommendation() == null ? 'N'
-                : i.recommendation().basis().equals("GRAPH") ? 'G' : 'C'));
+        items.forEach(i -> out.append(i.recommendation() == null ? 'N' : 'C'));
         return out.toString();
     }
 

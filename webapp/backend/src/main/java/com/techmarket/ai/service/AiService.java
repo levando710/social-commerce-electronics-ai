@@ -38,12 +38,9 @@ public class AiService {
     }
 
     @RateLimited(action = "ai-recommendations", user = "user")
-    public ObjectNode recommendations(AuthUser user, int limit, boolean graph) {
-        JsonNode upstream = graph ? client.graphRecommendations(user.id(), spare(limit))
-                : client.recommendations(user.id(), spare(limit));
+    public ObjectNode recommendations(AuthUser user, int limit) {
+        JsonNode upstream = client.recommendations(user.id(), spare(limit));
         ObjectNode response = mapper.createObjectNode();
-        // "graph" only when the experimental model was really used
-        response.put("mode", upstream.path("mode").asText("content"));
         response.set("results", first(filter.filter(user, upstream.path("results"), true).items(), limit));
         return response;
     }

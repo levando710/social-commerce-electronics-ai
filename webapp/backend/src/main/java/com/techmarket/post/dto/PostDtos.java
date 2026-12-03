@@ -57,7 +57,7 @@ public final class PostDtos {
         }
     }
 
-    /** Lý do một bài được gợi ý trong bảng tin; basis: SIMILAR, CATEGORY, SEARCH, SPECS hoặc GRAPH. */
+    /** Lý do một bài được gợi ý trong bảng tin; basis: SIMILAR, CATEGORY, SEARCH hoặc SPECS. */
     public record Recommendation(String basis, String reason) {
     }
 

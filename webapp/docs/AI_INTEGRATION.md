@@ -28,7 +28,7 @@ Mọi đường dẫn `/v1/**` yêu cầu header `X-AI-Token` bằng biến môi
 | POST | `/v1/events` | ghi tương tác `VIEW`, `SAVE`, `UNSAVE`, `LIKE`, `UNLIKE` (thả/bỏ tim), `COMMENT`, `MESSAGE` (nhắn người bán về bài); từ 1.8.0 mỗi dòng có thêm giờ UTC (`created_at`), dòng cũ để trống |
 | POST | `/v1/searches` | `{userId, query, categorySlug?}`: ghi điều kiện hiểu được từ lần tìm ngoài trợ lý |
 | POST | `/v1/search` | tìm kiếm có kiểm ràng buộc |
-| GET | `/v1/recommendations?userId=&limit=&mode=` | gợi ý cho người dùng theo nội dung; `mode=graph` vẫn được nhận nhưng không còn mô hình đồ thị nên luôn trả `mode: content`; không có lịch sử thì trả bài mới nhất và ghi rõ lý do. Mỗi kết quả `{postId, score, reason, basis}`; `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` |
+| GET | `/v1/recommendations?userId=&limit=` | gợi ý cho người dùng theo nội dung; không có lịch sử thì trả bài mới nhất và ghi rõ lý do. Mỗi kết quả `{postId, score, reason, basis}`; `basis` là mã ổn định của lý do: `similar`, `category`, `search`, `specs`, `newest` |
 | POST | `/v1/chat` | hội thoại, trả về theo luồng SSE |
 
 ### Bài đăng
@@ -142,19 +142,17 @@ chỉ có ảnh lưu thành `(Tìm bằng ảnh)`, ảnh không được lưu. G
 
 `GET /api/v1/feed` của người đã đăng nhập trộn bài gợi ý vào bảng tin (`feed/service`). Khách không có gợi ý.
 
-- Một trang 10 mục theo thứ tự `N C G N C G N C G N` (N bài thường theo thời gian, C gợi ý theo nội dung, G dành cho
-  gợi ý của mô hình đồ thị, nay không còn nên ô G lấy từ nguồn nội dung); trang cỡ khác lặp hoặc cắt mẫu này, tổng số mục không quá `size`. Nguồn gợi ý hết thì ô của nó lấy
-  nguồn kia; cả hai hết (hoặc AI tắt, lỗi, chưa có lịch sử) thì lấy bài thường.
-- Trang đầu gọi `/v1/recommendations` hai lần (`mode=content`, rồi `mode=graph`; `limit=60`). Chỉ dùng `basis`
-  `similar`, `category`, `search`, `specs`, `graph`; câu trả lời của lần gọi đồ thị có `mode` khác `graph` bị bỏ, và
-  từ khi bỏ mô hình đồ thị thì ai-service luôn trả `content` nên lần gọi thứ hai không còn tác dụng (mã Java chưa gỡ).
-  Bỏ bài của chính mình, đã lưu, đã thả tim, cũ hơn 30 ngày, không còn được xem; giữ tối đa 15 bài mỗi nguồn.
+- Một trang 10 mục theo thứ tự `N C C N C C N C C N` (N bài thường theo thời gian, C gợi ý theo nội dung); trang cỡ
+  khác lặp hoặc cắt mẫu này, tổng số mục không quá `size`. Hết gợi ý (hoặc AI tắt, lỗi, chưa có lịch sử) thì ô đó lấy
+  bài thường.
+- Trang đầu gọi `/v1/recommendations` một lần (`limit=60`). Chỉ dùng `basis` `similar`, `category`, `search`, `specs`.
+  Bỏ bài của chính mình, đã lưu, đã thả tim, cũ hơn 30 ngày, không còn được xem; giữ tối đa 30 bài.
 - Hàng đợi và các bài đã chèn nằm trong `nextCursor`, nên trang sau không gọi AI. Mỗi bài xuất hiện đúng một lần: bài
   đã chèn bị loại khỏi truy vấn bài thường, bài đã tới lượt ở vị trí thường thì bỏ khỏi hàng đợi. Lượt chia sẻ không
   bị ảnh hưởng. Quyền xem được kiểm tra lại ở mọi trang.
 - Mục được gợi ý có `recommendation: {basis, reason}`, các mục khác là `null`.
 - Thời gian chờ riêng: `AI_FEED_CONNECT_TIMEOUT` (300ms), `AI_FEED_READ_TIMEOUT` (800ms). Kết quả được nhớ 60 giây
-  cho mỗi người. Lỗi ở chế độ nội dung: bỏ qua AI 30 giây; lỗi ở chế độ đồ thị: chỉ bỏ qua chế độ đồ thị 30 giây.
+  cho mỗi người. Khi lỗi: bỏ qua AI 30 giây.
   Không tính vào giới hạn `ai-recommendations`; `GET /api/v1/ai/recommendations` vẫn như cũ.
 
 ## Bật mô hình ngôn ngữ
@@ -214,9 +212,7 @@ Ba giao diện tách rời để thay bằng mô hình đã huấn luyện mà k
 - `Recommender.recommend(userId, limit) -> [(postId, score, reason)]`: độ gần nội dung (vector chữ và ảnh, tỉ lệ
   `recommendation.text_weight`) với các bài đã xem, lưu, nhắn người bán, cộng `category_weight` × tỷ trọng loại hàng,
   `spec_weight` × độ gần cấu hình và giá (`recommend/interest.py`), `search_weight` × độ khớp lần tìm gần đây. Chỉ lưu điều kiện
-  hiểu được từ lần tìm, không lưu câu gõ. Các trọng số này đặt bằng tay, chưa đánh giá. Mô hình đồ thị (đề xuất C3) đã được gỡ khỏi dịch vụ web: nó học trên người dùng
-  Amazon, thí nghiệm thăm dò không cho thấy hơn gợi ý theo món phổ biến, và đồ cũ bán một lần không tích lũy được hành vi chung
-  của nhiều người. Mã huấn luyện và kết quả vẫn nằm ở `rag/`.
+  hiểu được từ lần tìm, không lưu câu gõ. Các trọng số này đặt bằng tay, chưa đánh giá.
 - `TemplateAnswerGenerator` sinh câu trả lời theo mẫu. `LLMAnswerGenerator` trả câu trả lời đã kiểm tra
   khi môi trường có cả khóa và tên mô hình.
 

@@ -23,7 +23,7 @@ public class FeedController {
 
     @Operation(summary = "FEED-01 Bảng tin", description = "Phân trang cursor; 400 VALIDATION_ERROR khi cursor sai. "
             + "Với người đã đăng nhập, một phần của trang là bài gợi ý (recommendation khác null): "
-            + "mỗi 10 mục gồm 4 bài thường, 3 gợi ý theo nội dung và 3 gợi ý của mô hình đồ thị")
+            + "mỗi 10 mục gồm 4 bài thường và 6 gợi ý theo nội dung")
     @GetMapping
     public ApiResponse<CursorResponse<PostDtos.PostSummary>> feed(ViewerContext viewer,
                                                                   @RequestParam(required = false) String cursor,

@@ -457,7 +457,7 @@ Theo yêu cầu chủ dự án: **không bỏ tính năng nào**; dựng theo "k
 | Sửa bài từ thẻ bài (chủ bài) | `FeedPost.jsx` | Đưa vào menu ••• (giống menu "Bài đăng của tôi") |
 | Bình luận mở rộng ngay trong bảng tin | `FeedPost.jsx` | Thiết kế: bấm "Bình luận" mở chi tiết bài (modal) → đề xuất mở modal chi tiết, cuộn tới ô bình luận (Q6) |
 | Sửa/xoá bình luận, xem trả lời | `Comments.jsx` | Thêm "Sửa · Xoá" vào hàng meta "15 phút · Trả lời · Báo cáo" |
-| Gợi ý cho bạn (AI recommendations) | `PostCard.jsx` | Trộn vào bảng tin (mỗi 10 mục: 4 bài thường, 3 gợi ý theo nội dung, 3 ô dành cho mô hình đồ thị, nay lấy từ nguồn nội dung); mỗi bài gợi ý có một dòng `sparkles` "Gợi ý cho bạn · {lý do}" phía trên đầu thẻ. Không còn thẻ riêng và checkbox thử nghiệm |
+| Gợi ý cho bạn (AI recommendations) | `PostCard.jsx` | Trộn vào bảng tin (mỗi 10 mục: 4 bài thường, 6 gợi ý theo nội dung); mỗi bài gợi ý có một dòng `sparkles` "Gợi ý cho bạn · {lý do}" phía trên đầu thẻ. Không còn thẻ riêng và checkbox thử nghiệm |
 | Gợi ý nhóm ở cột phải | `Feed.jsx#RightSidebar` | Thiết kế cột phải không có → dùng `UserRow`-kiểu cho nhóm (GroupAvatar) dưới "Người liên hệ" hoặc bỏ khỏi bảng tin vì đã có ở "Khám phá nhóm" (Q5) |
 | Trạng thái hoạt động "Hoạt động 5 phút trước" trên hồ sơ | `Profile.jsx#ProfilePresence` | Dòng meta 13 muted dưới tên |
 | Tab "Người theo dõi" / "Đang theo dõi" và "Bài viết (timeline)" trên hồ sơ | `Profile.jsx` | Thiết kế có Bài đăng · Đánh giá · Giới thiệu. Danh sách người theo dõi đã có ở trang Bạn bè (tab). Đề xuất giữ 2 tab cũ theo `Tabs` hoặc link số "312 người theo dõi" sang danh sách (Q5) |

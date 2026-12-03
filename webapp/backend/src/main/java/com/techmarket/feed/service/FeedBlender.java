@@ -15,12 +15,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Predicate;
 
 /**
  * Trộn bài gợi ý vào bảng tin (hàm thuần, không I/O).
  * <p>
- * Mỗi trang 10 mục gồm 4 bài thường (theo thời gian), 3 gợi ý theo nội dung và 3 gợi ý của mô hình đồ thị.
+ * Mỗi trang 10 mục gồm 4 bài thường (theo thời gian) và 6 gợi ý theo nội dung.
  * Thành viên vốn đã thấy các bài được gợi ý ở đúng vị trí thời gian của chúng, nên mỗi bài phải xuất hiện đúng
  * một lần: gợi ý của trang được chọn trước và loại khỏi truy vấn bài thường từ đó về sau; bài còn chờ mà đã tới
  * lượt ở vị trí thường thì bỏ khỏi hàng đợi.
@@ -28,9 +27,9 @@ import java.util.function.Predicate;
 public final class FeedBlender {
 
     static final Duration MAX_AGE = Duration.ofDays(30);
-    static final int QUEUE_PER_SOURCE = 15;
-    /** N = bài thường, C = gợi ý theo nội dung, G = gợi ý của mô hình đồ thị; lặp lại khi trang dài hơn. */
-    private static final String PATTERN = "NCGNCGNCGN";
+    static final int QUEUE_SIZE = 30;
+    /** N = bài thường, C = gợi ý theo nội dung; lặp lại khi trang dài hơn. */
+    private static final String PATTERN = "NCCNCCNCCN";
 
     private FeedBlender() {
     }
@@ -40,8 +39,7 @@ public final class FeedBlender {
         SIMILAR('s', "Nội dung gần với bài bạn đã xem, lưu hoặc hỏi người bán"),
         CATEGORY('c', "Cùng loại hàng hoặc thương hiệu bạn đã quan tâm"),
         SEARCH('q', "Khớp với nội dung bạn vừa tìm"),
-        SPECS('p', "Cấu hình và giá gần với món bạn đã quan tâm"),
-        GRAPH('g', "Theo mô hình đồ thị đã huấn luyện (thử nghiệm)");
+        SPECS('p', "Cấu hình và giá gần với món bạn đã quan tâm");
 
         private final char code;
         private final String reason;
@@ -79,12 +77,8 @@ public final class FeedBlender {
         }
     }
 
-    /** Một bài gợi ý chờ được chèn; basis GRAPH nghĩa là của mô hình đồ thị, còn lại là theo nội dung. */
+    /** Một bài gợi ý chờ được chèn. */
     public record Entry(long postId, Basis basis) {
-
-        boolean fromGraph() {
-            return basis == Basis.GRAPH;
-        }
     }
 
     /** Nguồn bài thường: tối đa size mục kể từ vị trí hiện tại, bỏ các bài trong excluded. */
@@ -101,52 +95,30 @@ public final class FeedBlender {
     }
 
     /**
-     * Xen kẽ hai danh sách, bắt đầu từ content; bài trùng giữ lần xuất hiện đầu (và basis của lần đó); hết một
-     * danh sách thì lấy tiếp từ danh sách kia.
-     */
-    static List<Entry> merge(List<Entry> content, List<Entry> graph) {
-        Set<Long> seen = new HashSet<>();
-        List<Entry> merged = new ArrayList<>(content.size() + graph.size());
-        for (int i = 0; i < Math.max(content.size(), graph.size()); i++) {
-            for (List<Entry> source : List.of(content, graph)) {
-                if (i < source.size() && seen.add(source.get(i).postId())) {
-                    merged.add(source.get(i));
-                }
-            }
-        }
-        return merged;
-    }
-
-    /**
-     * Hàng đợi lập ở trang đầu, giữ thứ tự của AI: bỏ bài của chính mình, đã lưu, đã thả tim, cũ hơn 30 ngày;
-     * mỗi nguồn tối đa {@link #QUEUE_PER_SOURCE} bài.
+     * Hàng đợi lập ở trang đầu, giữ thứ tự của AI: bỏ bài của chính mình, đã lưu, đã thả tim, cũ hơn 30 ngày; giữ
+     * tối đa {@link #QUEUE_SIZE} bài.
      *
      * @param visible các bài người xem được thấy và còn bán
      */
     static List<Entry> queue(List<Entry> ranked, Map<Long, PostSummary> visible, long viewerId, Instant now) {
         Instant oldest = now.minus(MAX_AGE);
         List<Entry> queue = new ArrayList<>();
-        int content = 0;
-        int graph = 0;
         for (Entry entry : ranked) {
             PostSummary post = visible.get(entry.postId());
             if (post == null || post.author().id() == viewerId || post.isSaved() || post.isReacted()
-                    || post.createdAt().isBefore(oldest)
-                    || (entry.fromGraph() ? graph : content) == QUEUE_PER_SOURCE) {
+                    || post.createdAt().isBefore(oldest)) {
                 continue;
             }
             queue.add(entry);
-            if (entry.fromGraph()) {
-                graph++;
-            } else {
-                content++;
+            if (queue.size() == QUEUE_SIZE) {
+                break;
             }
         }
         return queue;
     }
 
     /**
-     * Một trang: chọn gợi ý cho các ô C và G, lấy bài thường cho phần còn lại, rồi ghép theo mẫu.
+     * Một trang: chọn gợi ý cho các ô C, lấy bài thường cho phần còn lại, rồi ghép theo mẫu.
      *
      * @param size     số mục tối đa của trang (≥ 1)
      * @param visible  các bài trong queue mà người xem còn được thấy (kiểm tra lại ở mỗi trang)
@@ -184,26 +156,20 @@ public final class FeedBlender {
     }
 
     /**
-     * Chọn bài cho các ô gợi ý và bỏ chúng khỏi waiting. Hết nguồn của ô thì lấy nguồn kia; hết cả hai thì ô đó
-     * dành cho bài thường. Nếu được thì tránh hai gợi ý liền nhau của cùng một người bán.
+     * Chọn bài cho các ô gợi ý và bỏ chúng khỏi waiting. Hết gợi ý thì ô đó dành cho bài thường. Nếu được thì tránh
+     * hai gợi ý liền nhau của cùng một người bán.
      */
     private static Map<Integer, Entry> pick(int size, List<Entry> waiting, Map<Long, PostSummary> visible) {
         Map<Integer, Entry> picks = new HashMap<>();
         for (int slot = 0; slot < size; slot++) {
-            char kind = PATTERN.charAt(slot % PATTERN.length());
-            if (kind == 'N' || waiting.isEmpty()) {
+            if (PATTERN.charAt(slot % PATTERN.length()) == 'N' || waiting.isEmpty()) {
                 continue;
-            }
-            Predicate<Entry> own = e -> e.fromGraph() == (kind == 'G');
-            List<Entry> candidates = waiting.stream().filter(own).toList();
-            if (candidates.isEmpty()) {
-                candidates = waiting;
             }
             Entry previous = picks.get(slot - 1);
             Long avoid = previous == null ? null : visible.get(previous.postId()).author().id();
-            Entry chosen = candidates.stream()
+            Entry chosen = waiting.stream()
                     .filter(e -> avoid == null || visible.get(e.postId()).author().id() != avoid)
-                    .findFirst().orElse(candidates.getFirst());
+                    .findFirst().orElse(waiting.getFirst());
             picks.put(slot, chosen);
             waiting.remove(chosen);
         }

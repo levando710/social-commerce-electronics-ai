@@ -56,10 +56,7 @@ class AiIntegrationTest extends IntegrationTest {
 
     private static volatile String results = "[]";
     private static volatile String chatResponse;
-    /** Answer to mode=graph; null: no graph mapping, so the content answer in content mode. */
-    private static volatile String graphResults;
     private static final Answering CONTENT = new Answering();
-    private static final Answering GRAPH = new Answering();
 
     @Autowired
     private FeedRecommendations feedRecommendations;
@@ -67,9 +64,7 @@ class AiIntegrationTest extends IntegrationTest {
     @BeforeEach
     void resetRecommendations() {
         results = "[]";
-        graphResults = null;
         CONTENT.reset();
-        GRAPH.reset();
         forgetRecommendations();
     }
 
@@ -113,12 +108,8 @@ class AiIntegrationTest extends IntegrationTest {
                 .andExpect(jsonPath("$.data.results[0].post.id").value(visible))
                 .andExpect(jsonPath("$.data.results[0].post.reactionCount").value(0))
                 .andExpect(jsonPath("$.data.results[0].post.isReacted").value(false));
-        mvc.perform(getAs("/api/v1/ai/recommendations?graph=true", viewer))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.results[0].post.id").value(visible));
         mvc.perform(getAs("/api/v1/ai/recommendations", viewer))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.mode").value("content"))
                 .andExpect(jsonPath("$.data.results.length()").value(1))
                 .andExpect(jsonPath("$.data.results[0].post.id").value(visible));
 
@@ -403,7 +394,7 @@ class AiIntegrationTest extends IntegrationTest {
 
         JsonNode page = feedPage(viewer, null, 5);
 
-        // N C G N C: the only usable recommendation takes the first content slot, regular posts fill the rest
+        // N C C N C: the only usable recommendation takes the first content slot, regular posts fill the rest
         assertThat(page.path("items")).hasSize(5);
         assertThat(flagged(page)).containsExactly(Map.entry(visible, "SIMILAR"));
         assertThat(page.at("/items/1/id").asLong()).isEqualTo(visible);
@@ -413,31 +404,26 @@ class AiIntegrationTest extends IntegrationTest {
     }
 
     @Test
-    void feedPageHasFourRegularThreeContentAndThreeGraphPosts() throws Exception {
+    void feedPageHasFourRegularAndSixRecommendedPosts() throws Exception {
         TestUser viewer = createUser("feed-mix-viewer");
         TestUser seller = createUser("feed-mix-seller");
         List<Long> content = new ArrayList<>();
-        List<Long> graph = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 8; i++) {
             content.add(oldPost(seller, Map.of()));
-            graph.add(oldPost(seller, Map.of()));
         }
         for (int i = 0; i < 4; i++) {
             createPost(seller);
         }
         results = hits("category", content.toArray(Long[]::new));
-        graphResults = hits("graph", graph.toArray(Long[]::new));
 
         JsonNode page = feedPage(viewer, null, 10);
 
         List<String> bases = new ArrayList<>();
         page.path("items").forEach(item -> bases.add(item.path("recommendation").path("basis").asText("-")));
-        assertThat(bases).containsExactly("-", "CATEGORY", "GRAPH", "-", "CATEGORY", "GRAPH", "-", "CATEGORY",
-                "GRAPH", "-");
-        assertThat(List.of(1, 4, 7).stream().map(i -> page.at("/items/" + i + "/id").asLong()).toList())
-                .isEqualTo(content.subList(0, 3));
-        assertThat(List.of(2, 5, 8).stream().map(i -> page.at("/items/" + i + "/id").asLong()).toList())
-                .isEqualTo(graph.subList(0, 3));
+        assertThat(bases).containsExactly("-", "CATEGORY", "CATEGORY", "-", "CATEGORY", "CATEGORY", "-", "CATEGORY",
+                "CATEGORY", "-");
+        assertThat(List.of(1, 2, 4, 5, 7, 8).stream().map(i -> page.at("/items/" + i + "/id").asLong()).toList())
+                .isEqualTo(content.subList(0, 6));
     }
 
     @Test
@@ -446,14 +432,12 @@ class AiIntegrationTest extends IntegrationTest {
         TestUser seller = createUser("feed-all-seller");
         TestUser sharer = createUser("feed-all-sharer");
         List<Long> content = new ArrayList<>();
-        List<Long> graph = new ArrayList<>();
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 10; i++) {
             content.add(oldPost(seller, Map.of()));
-            graph.add(oldPost(seller, Map.of()));
         }
         // recommendations that are also about to appear at their normal place, and one that is shared
         content.add(createPost(seller));
-        graph.add(createPost(seller));
+        content.add(createPost(seller));
         mvc.perform(authed(postJson("/api/v1/posts/" + content.getFirst() + "/shares", Map.of()), sharer))
                 .andExpect(status().isCreated());
         for (int i = 0; i < 8; i++) {
@@ -462,19 +446,17 @@ class AiIntegrationTest extends IntegrationTest {
 
         for (int size : new int[]{5, 10}) {
             results = "[]";
-            graphResults = null;
             forgetRecommendations();
             Walk plain = walk(viewer, size);
             assertThat(plain.flagged()).isEmpty();
 
             results = hits("search", content.toArray(Long[]::new));
-            graphResults = hits("graph", graph.toArray(Long[]::new));
             forgetRecommendations();
             Walk blended = walk(viewer, size);
 
             assertThat(blended.posts()).doesNotHaveDuplicates().containsExactlyInAnyOrderElementsOf(plain.posts());
             assertThat(blended.shares()).containsExactlyInAnyOrderElementsOf(plain.shares()).isNotEmpty();
-            assertThat(blended.flagged().keySet()).contains(content.getFirst(), graph.getFirst());
+            assertThat(blended.flagged().keySet()).contains(content.getFirst(), content.get(1));
         }
     }
 
@@ -488,12 +470,8 @@ class AiIntegrationTest extends IntegrationTest {
         }
         JsonNode plain = feedPage(viewer, null, 3);
 
-        // "newest" is no recommendation, and a "graph" request answered in content mode is ignored
+        // "newest" is no recommendation
         results = hits("newest", old);
-        forgetRecommendations();
-        assertThat(feedPage(viewer, null, 3)).isEqualTo(plain);
-        // the same when the graph model has no history to go on
-        graphResults = hits("newest", old);
         forgetRecommendations();
         assertThat(feedPage(viewer, null, 3)).isEqualTo(plain);
         assertThat(new String(Base64.getUrlDecoder().decode(plain.path("nextCursor").asText()),
@@ -513,18 +491,15 @@ class AiIntegrationTest extends IntegrationTest {
 
         mvc.perform(get("/api/v1/feed")).andExpect(status().isOk());
         assertThat(CONTENT.calls.get()).isZero();
-        assertThat(GRAPH.calls.get()).isZero();
 
         JsonNode page = feedPage(viewer, null, 2);
         assertThat(flagged(page)).containsExactly(Map.entry(first, "SPECS"));
         assertThat(CONTENT.calls.get()).isEqualTo(1);
-        assertThat(GRAPH.calls.get()).isEqualTo(1);
         // even with nothing cached, later pages take the queue from the cursor
         forgetRecommendations();
         JsonNode next = feedPage(viewer, page.path("nextCursor").asText(), 2);
         assertThat(flagged(next)).containsExactly(Map.entry(second, "SPECS"));
         assertThat(CONTENT.calls.get()).isEqualTo(1);
-        assertThat(GRAPH.calls.get()).isEqualTo(1);
         // a guest holding a member's cursor gets the plain feed
         JsonNode guest = body(mvc.perform(get("/api/v1/feed").param("cursor", page.path("nextCursor").asText()))
                 .andExpect(status().isOk()).andReturn()).path("data");
@@ -544,7 +519,6 @@ class AiIntegrationTest extends IntegrationTest {
         for (boolean slow : new boolean[]{true, false}) {
             forgetRecommendations();
             CONTENT.reset();
-            GRAPH.reset();
             CONTENT.delay = slow ? Duration.ofSeconds(2) : Duration.ZERO;
             CONTENT.status = slow ? 200 : 503;
             TestUser first = createUser("feed-down-first");
@@ -555,39 +529,11 @@ class AiIntegrationTest extends IntegrationTest {
             assertThat(Duration.ofNanos(System.nanoTime() - started)).isLessThan(Duration.ofMillis(1800));
             assertThat(flagged(feedPage(second, null, 3))).isEmpty();
             assertThat(CONTENT.calls.get()).isEqualTo(1);
-            assertThat(GRAPH.calls.get()).isZero();
 
             CONTENT.reset();
             clock.advance(Duration.ofSeconds(31));
             // the access token stays valid for 15 minutes, so the same users can ask again
             assertThat(flagged(feedPage(second, null, 3))).containsKey(old);
-        }
-    }
-
-    @Test
-    void feedKeepsContentRecommendationsWhenTheGraphCallFails() throws Exception {
-        TestUser seller = createUser("feed-graph-seller");
-        long old = oldPost(seller, Map.of());
-        for (int i = 0; i < 3; i++) {
-            createPost(seller);
-        }
-        results = hits("similar", old);
-        graphResults = "[]";
-        feedPage(createUser("feed-graph-warmup"), null, 3);
-
-        for (boolean slow : new boolean[]{true, false}) {
-            forgetRecommendations();
-            CONTENT.reset();
-            GRAPH.reset();
-            GRAPH.delay = slow ? Duration.ofSeconds(2) : Duration.ZERO;
-            GRAPH.status = slow ? 200 : 503;
-
-            long started = System.nanoTime();
-            assertThat(flagged(feedPage(createUser("feed-graph-first"), null, 3))).containsKey(old);
-            assertThat(Duration.ofNanos(System.nanoTime() - started)).isLessThan(Duration.ofMillis(1800));
-            assertThat(flagged(feedPage(createUser("feed-graph-second"), null, 3))).containsKey(old);
-            assertThat(CONTENT.calls.get()).isEqualTo(2);
-            assertThat(GRAPH.calls.get()).isEqualTo(1);
         }
     }
 
@@ -748,11 +694,9 @@ class AiIntegrationTest extends IntegrationTest {
     }
 
     private static void recommend(HttpExchange exchange) throws IOException {
-        boolean graph = exchange.getRequestURI().getQuery().contains("mode=graph");
-        Answering answering = graph ? GRAPH : CONTENT;
-        answering.calls.incrementAndGet();
-        Duration delay = answering.delay;
-        int status = answering.status;
+        CONTENT.calls.incrementAndGet();
+        Duration delay = CONTENT.delay;
+        int status = CONTENT.status;
         try {
             Thread.sleep(delay);
         } catch (InterruptedException ex) {
@@ -762,10 +706,7 @@ class AiIntegrationTest extends IntegrationTest {
             exchange.sendResponseHeaders(status, -1);
             return;
         }
-        String ownResults = graph ? graphResults : null;
-        respond(exchange, MediaType.APPLICATION_JSON_VALUE, ownResults == null
-                ? "{\"mode\":\"content\",\"results\":" + results + "}"
-                : "{\"mode\":\"graph\",\"results\":" + ownResults + "}");
+        respond(exchange, MediaType.APPLICATION_JSON_VALUE, "{\"results\":" + results + "}");
     }
 
     private static void respond(HttpExchange exchange, String contentType, String body) throws IOException {

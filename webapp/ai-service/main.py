@@ -323,15 +323,11 @@ def create_app() -> FastAPI:
 
     @app.get("/v1/recommendations")
     def recommendations(userId: Annotated[int, Query(gt=0, le=MAX_SQLITE_INTEGER)],
-                        limit: Annotated[int, Query(ge=1, le=MAX_LIMIT)] = DEFAULT_LIMIT,
-                        mode: Literal["content", "graph"] = "content"):
-        """`mode=graph` is still accepted, because the web backend sends it, but there is no graph model any more:
-        every request is answered in content mode."""
+                        limit: Annotated[int, Query(ge=1, le=MAX_LIMIT)] = DEFAULT_LIMIT):
         recommender = ContentRecommender(
             app.state.store, app.state.embeddings.model_keys(), app.state.ranking.recommendation,
         )
         return {
-            "mode": "content",
             "results": [
                 {"postId": post_id, "score": score, "reason": reason, "basis": REASON_BASIS[reason]}
                 for post_id, score, reason in recommender.recommend(userId, limit)

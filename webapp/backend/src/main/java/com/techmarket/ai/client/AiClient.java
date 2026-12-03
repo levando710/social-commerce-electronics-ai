@@ -106,15 +106,9 @@ public class AiClient {
                 .retrieve().body(JsonNode.class));
     }
 
-    /** With the short timeouts of the home feed; graph asks for the experimental graph model. */
-    public JsonNode feedRecommendations(long userId, int limit, boolean graph) {
-        String uri = "/v1/recommendations?userId={userId}&limit={limit}" + (graph ? "&mode=graph" : "");
-        return call(() -> feedHttp.get().uri(uri, userId, limit).retrieve().body(JsonNode.class));
-    }
-
-    public JsonNode graphRecommendations(long userId, int limit) {
-        return call(() -> http.get()
-                .uri("/v1/recommendations?userId={userId}&limit={limit}&mode=graph", userId, limit)
+    /** With the short timeouts of the home feed. */
+    public JsonNode feedRecommendations(long userId, int limit) {
+        return call(() -> feedHttp.get().uri("/v1/recommendations?userId={userId}&limit={limit}", userId, limit)
                 .retrieve().body(JsonNode.class));
     }
 

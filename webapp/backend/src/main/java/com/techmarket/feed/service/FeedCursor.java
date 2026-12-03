@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
  */
 public record FeedCursor(CursorCodec.Cursor position, List<FeedBlender.Entry> queue, List<Long> excluded) {
 
-    public static final int MAX_ENTRIES = 2 * FeedBlender.QUEUE_PER_SOURCE;
+    public static final int MAX_ENTRIES = FeedBlender.QUEUE_SIZE;
     private static final String QUEUE = "r=";
     private static final String EXCLUDED = "x=";
 

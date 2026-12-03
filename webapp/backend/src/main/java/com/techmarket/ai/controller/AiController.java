@@ -61,9 +61,8 @@ public class AiController {
 
     @GetMapping("/recommendations")
     public ApiResponse<JsonNode> recommendations(@CurrentUser AuthUser user,
-            @RequestParam(defaultValue = AiDtos.DEFAULT_LIMIT) @Min(AiDtos.MIN_LIMIT) @Max(AiDtos.MAX_LIMIT) int limit,
-            @RequestParam(defaultValue = "false") boolean graph) {
-        return ApiResponse.ok(ai.recommendations(user, limit, graph));
+            @RequestParam(defaultValue = AiDtos.DEFAULT_LIMIT) @Min(AiDtos.MIN_LIMIT) @Max(AiDtos.MAX_LIMIT) int limit) {
+        return ApiResponse.ok(ai.recommendations(user, limit));
     }
 
     @PostMapping("/chat")

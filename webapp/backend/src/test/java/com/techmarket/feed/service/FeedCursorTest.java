@@ -31,12 +31,12 @@ class FeedCursorTest {
     @Test
     void queueAndExcludedRoundTrip() {
         List<Entry> queue = List.of(new Entry(12, Basis.SIMILAR), new Entry(15, Basis.CATEGORY),
-                new Entry(16, Basis.SEARCH), new Entry(17, Basis.SPECS), new Entry(18, Basis.GRAPH));
+                new Entry(16, Basis.SEARCH), new Entry(17, Basis.SPECS), new Entry(18, Basis.SIMILAR));
         List<Long> excluded = List.of(3L, 4L);
 
         String cursor = FeedCursor.encode(POSITION, queue, excluded);
 
-        assertThat(CursorCodec.unpack(cursor)).isEqualTo("1700000000000_-7|r=12s,15c,16q,17p,18g|x=3,4");
+        assertThat(CursorCodec.unpack(cursor)).isEqualTo("1700000000000_-7|r=12s,15c,16q,17p,18s|x=3,4");
         assertThat(FeedCursor.decode(cursor)).isEqualTo(new FeedCursor(POSITION, queue, excluded));
         for (var only : List.of(new FeedCursor(POSITION, queue, List.of()),
                 new FeedCursor(POSITION, List.of(), excluded))) {
