@@ -30,7 +30,8 @@ RAM_STORAGE = re.compile(
 )
 REMOVE_PRICE = (r"\b(?:bo|khong) gioi han (?:gia|ngan sach)\b|\bbo (?:dieu kien |loc )?(?:gia|ngan sach)\b|"
                 r"\b(?:gia|ngan sach) (?:nao|bao nhieu) cung duoc\b|\bany price\b|\bno price limit\b")
-REMOVE_ALL = r"\b(?:bo|xoa) (?:tat ca|het)(?: cac)? (?:dieu kien|rang buoc|bo loc)\b"
+REMOVE_ALL = (r"\b(?:bo|xoa) (?:tat ca|het)(?: cac)? (?:dieu kien|rang buoc|bo loc|tieu chi|yeu cau)\b|"
+              r"\bdoi y\b|\bchange my mind\b")
 NEGATION = r"(?:khong phai|khong lay|khong thich|khong muon|tru|ngoai tru|not|except|without)(?: \w+){0,2} $"
 # A need, not a spec: config/needs.json says which criteria the listings are checked against.
 PERFORMANCE_NEED = (r"choi game|game nang|gaming|may khoe|may manh|cau hinh (?:cao|manh|khung)|hieu nang cao|"

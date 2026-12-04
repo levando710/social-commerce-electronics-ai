@@ -93,7 +93,7 @@ class FakeStore:
 def understander(store, answer=None, error=None):
     base = LLMUnderstander(store, "key", "model", __import__("assistant.llm", fromlist=["x"]).LLMSettings(
         base_url="https://example.test/v1", daily_limit=10))
-    def ask(message, deadline):
+    def ask(message, deadline, previous=()):
         if error:
             raise error
         return answer
@@ -154,7 +154,7 @@ class ChatTest(unittest.TestCase):
         return events
 
     def test_the_model_is_read_first_and_the_done_event_says_so(self):
-        events = self.chat(lambda self, message, deadline: {"category": "laptop", "priceMax": 9_000_000,
+        events = self.chat(lambda self, message, deadline, previous=(): {"category": "laptop", "priceMax": 9_000_000,
                                                             "needs": ["gaming"]}, "máy chơi game dưới 9 triệu")
         got = [(c["name"], c["operator"], c["value"]) for c in events["constraints"]]
         self.assertEqual(got, [("category", "eq", "laptop"), ("price", "lte", 9_000_000), ("ramGb", "gte", 16),
@@ -163,7 +163,7 @@ class ChatTest(unittest.TestCase):
         self.assertEqual(events["done"]["understanding"], "llm")
 
     def test_a_failed_model_falls_back_to_the_parser(self):
-        def ask(self, message, deadline):
+        def ask(self, message, deadline, previous=()):
             raise LLMFailure("llm_timeout")
         events = self.chat(ask, "laptop dưới 9 triệu")
         got = [(c["name"], c["operator"], c["value"]) for c in events["constraints"]]
@@ -183,3 +183,76 @@ class ProviderOptionsTest(unittest.TestCase):
         self.assertEqual(provider_options(httpx.URL("https://api.deepseek.com/chat/completions")),
                          {"thinking": {"type": "disabled"}})
         self.assertEqual(provider_options(httpx.URL("https://api.openai.com/v1/chat/completions")), {})
+
+
+class BuildSessionFieldsTest(unittest.TestCase):
+    def test_intent_and_what_to_take_back_are_read_and_checked(self):
+        raw = {"intent": "guide", "clearPrevious": True, "dropPrevious": ["gaming", "price", "nonsense", 5]}
+        result = build(raw, "x")
+        self.assertEqual((result.intent, result.clear_all, result.drop), ("guide", True, frozenset({"gaming", "price"})))
+        empty = build({"intent": "other", "clearPrevious": "yes", "dropPrevious": "price"}, "x")
+        self.assertEqual((empty.intent, empty.clear_all, empty.drop), (None, False, frozenset()))
+
+
+class SessionStoreTest(unittest.TestCase):
+    def test_a_constraint_can_be_taken_back_by_the_need_that_made_it(self):
+        from store import Store
+        with tempfile.TemporaryDirectory() as folder:
+            store = Store(str(Path(folder) / "db.sqlite3"))
+            first = [{"name": "category", "operator": "eq", "value": "laptop"},
+                     {"name": "price", "operator": "lte", "value": 20_000_000},
+                     {"name": "ramGb", "operator": "gte", "value": 16, "need": "gaming"},
+                     {"name": "chipTier", "operator": "gte", "value": 4, "need": "gaming"}]
+            store.merge_constraints(1, "s", first)
+            self.assertEqual(store.session_constraints(1, "s"), first)
+            kept = store.merge_constraints(1, "s", [], frozenset({"gaming"}))
+            self.assertEqual([item["name"] for item in kept], ["category", "price"])
+            self.assertEqual(store.merge_constraints(1, "s", [], frozenset({"*"})), [])
+            self.assertEqual(store.session_constraints(2, "other"), [])
+
+
+class ConversationTest(unittest.TestCase):
+    def test_the_model_can_drop_one_condition_or_all_of_them_in_a_later_turn(self):
+        from fastapi.testclient import TestClient
+
+        import main
+        from test_api import HEADERS, POST
+
+        script = {
+            "điện thoại chơi game dưới 15 triệu": {"category": "dien-thoai", "priceMax": 15_000_000,
+                                                   "needs": ["gaming"]},
+            "bỏ tiêu chí chơi game": {"dropPrevious": ["gaming"]},
+            "tôi đổi ý, muốn tìm máy có màn hình đẹp": {"clearPrevious": True, "searchText": "máy màn hình đẹp"},
+        }
+        seen = []
+
+        def ask(self, message, deadline, previous=()):
+            seen.append([item["name"] for item in previous])
+            return script[message]
+
+        with tempfile.TemporaryDirectory() as folder:
+            environment = {"AI_DB_PATH": str(Path(folder) / "db.sqlite3"), "AI_SERVICE_TOKEN": "test-token",
+                           "AI_PRICE_MODEL_DIR": folder, "AI_LLM_API_KEY": "k", "AI_LLM_MODEL": "m",
+                           "AI_LLM_BASE_URL": "https://example.test/v1", "AI_LLM_DAILY_REQUEST_LIMIT": "100"}
+            with patch.dict("os.environ", environment, clear=True), patch.object(LLMUnderstander, "_ask", ask), \
+                    patch("assistant.llm.httpx.AsyncClient", side_effect=RuntimeError("no network")), \
+                    TestClient(main.create_app()) as client:
+                client.put("/v1/posts/1", headers=HEADERS, json=POST)
+                names = []
+                for message in script:
+                    response = client.post("/v1/chat", headers=HEADERS,
+                                           json={"userId": 1, "sessionId": "s", "message": message})
+                    first = response.text.strip().split("\n\n")[0]
+                    data = json.loads(first.splitlines()[1].removeprefix("data: "))
+                    names.append([item["name"] for item in data])
+        self.assertEqual(names, [["category", "price", "ramGb", "chipTier"], ["category", "price"], []])
+        # the model was shown what the session had so far
+        self.assertEqual(seen, [[], ["category", "price", "ramGb", "chipTier"], ["category", "price"]])
+
+
+class ChangeOfMindRuleTest(unittest.TestCase):
+    def test_the_parser_alone_also_takes_back_everything_on_a_change_of_mind(self):
+        from search.constraints import removed_constraints
+        for message in ("tôi đổi ý rồi, muốn tìm máy có màn hình đẹp", "bỏ hết tiêu chí đi", "I change my mind"):
+            self.assertEqual(removed_constraints(message), frozenset({"*"}), message)
+        self.assertEqual(removed_constraints("iphone 13 màu tím"), frozenset())

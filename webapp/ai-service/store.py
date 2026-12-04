@@ -242,6 +242,14 @@ class Store:
                        for post_id in sorted((viewed | saved | messaged | liked) & posts.keys(), key=latest.__getitem__)]
             return posts, history, self._vectors(db, models)
 
+    def session_constraints(self, user_id: int, session_id: str) -> list[dict]:
+        """What the shopper has asked for so far in this session."""
+        with self.connection() as db:
+            row = db.execute("""
+                SELECT constraints_json FROM sessions WHERE user_id = ? AND session_id = ?
+            """, (user_id, session_id)).fetchone()
+        return json.loads(row[0]) if row else []
+
     def merge_constraints(
         self, user_id: int, session_id: str, new: list[dict], removed: frozenset[str] = frozenset(),
     ) -> list[dict]:
@@ -258,7 +266,9 @@ class Store:
             if before and after and before != after:
                 # RAM, brand or noise cancelling belonged to the other kind of product; the budget still holds.
                 previous = [item for item in previous if item["name"] == "price"]
-            previous = [] if "*" in removed else [item for item in previous if item["name"] not in removed]
+            # A constraint can be taken back by its name ("price") or by the need that produced it ("gaming").
+            previous = [] if "*" in removed else [item for item in previous
+                                                  if item["name"] not in removed and item.get("need") not in removed]
             # "Not Samsung" and "Apple" are different things to say about the brand, so neither replaces the other.
             replaced = {(constraint["name"], constraint["operator"] == "ne") for constraint in new}
             merged = [item for item in previous if (item["name"], item["operator"] == "ne") not in replaced] + new

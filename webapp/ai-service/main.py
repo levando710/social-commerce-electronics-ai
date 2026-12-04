@@ -198,11 +198,11 @@ def _rank(app: FastAPI, posts, vectors, query, constraints, limit, photo=None):
     return rank_posts(eligible, BM25Retriever(eligible), query, constraints, limit, app.state.ranking, channels)
 
 
-def _understand(app: FastAPI, message: str, posts, deadline: float) -> Understanding:
+def _understand(app: FastAPI, message: str, posts, deadline: float, previous=()) -> Understanding:
     """What the shopper wants. The language model reads first; the hand-written parser steps in when it cannot."""
     brands = [post["brand"] for post in posts.values()]
     understander = app.state.understander
-    if understander is not None and (result := understander.understand(message, brands, deadline)) is not None:
+    if understander is not None and (result := understander.understand(message, brands, deadline, previous)) is not None:
         return result
     return Understanding(parse_constraints(message, brands), source="rules")
 
@@ -347,15 +347,20 @@ def create_app() -> FastAPI:
         if not with_photo and (reply := small_talk(payload.message)):
             return _fixed_answer(reply, "greeting")
         posts, vectors = _search_data(app)
-        understood = _understand(app, payload.message, posts, deadline)
+        understood = _understand(app, payload.message, posts, deadline,
+                                 app.state.store.session_constraints(payload.userId, payload.sessionId))
         new = understood.constraints
+        # The model says whether this is a how-to question; without it, the hand-written rule guesses.
+        guide = understood.intent == "guide" if understood.intent else is_question(payload.message, new)
         # A how-to question is answered before it can change what the shopper is looking for.
-        if not with_photo and is_question(payload.message, new) and (
+        if not with_photo and guide and (
             passages := find_passages(app.state.store.passages(), payload.message)
         ):
             return _guide_answer(app.state.provider, payload.message, passages, deadline)
         photo = app.state.embeddings.embed_photo(base64.b64decode(payload.image), deadline) if with_photo else None
-        removed = removed_constraints(payload.message)
+        removed = removed_constraints(payload.message) | understood.drop
+        if understood.clear_all:
+            removed |= {"*"}
         constraints = app.state.store.merge_constraints(payload.userId, payload.sessionId, new, removed)
         # A short follow-up is searched together with what the shopper described before.
         text = app.state.session_text.query(

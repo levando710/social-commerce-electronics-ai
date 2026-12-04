@@ -82,7 +82,13 @@ lệch nhau.
 (trừ lời chào) được gửi tới nhà cung cấp mô hình để đóng gói thành điều kiện, mã nhu cầu và một câu tìm ngắn
 (`search/llm_understanding.py`). Mô hình chỉ đề xuất; mã kiểm lại từng trường: hãng và màu phải là loại sàn biết và phải
 xuất hiện trong câu hỏi, số phải hợp lý, mã nhu cầu phải nằm trong `needs.json`; trường nào không qua thì bỏ, không đoán.
-Câu tìm ngắn của mô hình (nếu có) thay câu gốc khi tìm; câu gốc vẫn dùng để viết câu trả lời. Khi mô hình tắt, hết hạn mức
+Câu tìm ngắn của mô hình (nếu có) thay câu gốc khi tìm; câu gốc vẫn dùng để viết câu trả lời. Mô hình cũng được xem các điều
+kiện đang áp dụng trong phiên (`previous`) và trả thêm `clearPrevious` (người mua đổi ý, bỏ hết điều kiện cũ),
+`dropPrevious` (bỏ riêng vài điều kiện, theo tên hoặc theo mã nhu cầu, ví dụ "bỏ tiêu chí chơi game" giữ lại giá) và `intent`
+(`guide` nếu là câu hỏi kiến thức, `search` nếu là tìm hàng; chỉ `guide` mới đi tra tài liệu hướng dẫn, nên chữ "chọn" trong
+"không cần chọn mấy máy đó nữa" không còn bị hiểu nhầm là câu hỏi hướng dẫn). Mã chỉ nhận tên điều kiện và mã nhu cầu có thật.
+Khi mô hình tắt thì luật tự hiểu "đổi ý", "bỏ hết điều kiện" là bỏ tất cả, còn bỏ riêng từng điều kiện thì chưa làm được.
+Khi mô hình tắt, hết hạn mức
 ngày, quá 6 giây hoặc trả kết quả không dùng được thì quay về bộ luật `search/constraints.py` (cùng bảng nhu cầu).
 `AI_UNDERSTANDING=rules` tắt bước này. Sự kiện `done` có `"understanding": "llm"` khi mô hình đã đọc câu hỏi. Mỗi tin nhắn
 tốn tối đa 2 lượt trong hạn mức ngày (đọc câu hỏi và viết câu trả lời). `POST /v1/search` và `/v1/searches` (trang tìm
