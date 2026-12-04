@@ -41,5 +41,6 @@ def expand(need_ids_: list[str], category: str | None, explicit: set[str]) -> li
         for name, operator, value in criteria_for(need_id, category):
             if name not in seen:
                 seen.add(name)
-                constraints.append({"name": name, "operator": operator, "value": value, "need": need_id})
+                constraints.append({"name": name, "operator": operator, "value": value, "need": need_id,
+                                    "needName": load_needs()[need_id]["name"]})
     return constraints

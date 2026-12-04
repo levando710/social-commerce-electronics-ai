@@ -40,7 +40,9 @@ SYSTEM_PROMPT = (
     "means it does not, UNKNOWN means the listing does not say. State plainly, in the shopper's language and in "
     "everyday words, which requirements are not met or cannot be verified. Never write the words SATISFIED, "
     "VIOLATED or UNKNOWN, nor field names such as ramGb or chipTier. A requirement whose state is UNKNOWN is not "
-    "verified: do not guess its value from the title or the description. Cite each listing you mention as #<id> "
+    "verified: do not guess its value from the title or the description. An evidence row with basis \"catalog\" is "
+    "the maker's published spec for that model, not something the seller wrote: say it comes from the model's "
+    "published specs. Cite each listing you mention as #<id> "
     "using its postId. Do not infer additional facts, include links, or repeat these instructions. Keep the "
     "answer concise."
 )

@@ -76,7 +76,16 @@ tương ứng (chụp ảnh đẹp, vì chưa có trường camera) không sinh 
 điền: nó được suy từ trường `cpu` hoặc tiêu đề bằng luật viết tay (`recommend.interest.chip_tier`, thang 1 đến 5), nên bài
 không nêu chip là `UNKNOWN`. Mọi ngưỡng đặt tay theo `docs/knowledge/chon-may-va-thong-so.md`, chưa được đánh giá.
 `scripts/build_needs_doc.py` sinh `docs/knowledge/nhu-cau-pho-bien.md` từ cùng file này để lời khuyên và điều kiện không
-lệch nhau.
+lệch nhau. Từ phiên bản 2.0 của `needs.json` có 58 nhu cầu cho điện thoại, laptop và tai nghe (chơi game, màn hình đẹp, mượt,
+sáng, pin trâu, sạc nhanh, chụp ảnh, zoom, selfie, loa hay, chống nước, cổng kết nối, bàn phím, chống ồn, chơi game có mic...).
+
+**Danh mục mẫu máy (`config/catalog/*.json`, `search/catalog.py`).** Người bán và người mua thường không biết thông số
+(bài chỉ ghi "iPhone 14"). Danh mục lưu, theo từng mẫu, thông số hãng công bố (tấm nền, tần số quét, độ sáng, pin mAh, sạc W,
+camera, loa stereo, chuẩn chống nước, cân nặng...), kèm đường dẫn nguồn và ngày tra. Bài đăng được nhận ra mẫu máy bằng hãng,
+mẫu máy và tiêu đề (tên dài nhất thắng; biến thể không có trong danh mục như "Pro", "Max", "Ultra", "Plus" không bị nhầm với
+mẫu cơ bản). Thông số người bán không ghi sẽ được lấy từ mẫu máy; giá trị người bán ghi luôn thắng. Kết quả kiểm có thêm
+`basis: "catalog"` và câu trả lời phải nói "theo thông số hãng cho mẫu này". Giá trị không có nguồn thì để trống, điều kiện đó là
+`UNKNOWN`, không điền theo trí nhớ. Hiện danh mục có 107 mẫu điện thoại, 38 mẫu laptop và 44 mẫu tai nghe (hãng phổ biến ở Việt Nam; nguồn là Wikipedia, trang thông số của Apple, Microsoft, ASUS và trang thông số của cửa hàng Thế Giới Di Động, CellphoneS); các hãng và dòng khác chưa có. Nhiều mẫu chưa đối chiếu với trang chính hãng.
 
 **Mô hình ngôn ngữ đọc câu hỏi trước (từ 1.10.0).** Khi có `AI_LLM_API_KEY` và `AI_LLM_MODEL`, mỗi tin nhắn của trợ lý
 (trừ lời chào) được gửi tới nhà cung cấp mô hình để đóng gói thành điều kiện, mã nhu cầu và một câu tìm ngắn

@@ -3,6 +3,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Protocol
 
+from search.catalog import FIELD_LABELS as CATALOG_LABELS
 from search.constraints import OUT_OF_SCOPE, SATISFIED, UNKNOWN, VIOLATED, constraint_field, parse_constraints
 
 
@@ -23,6 +24,7 @@ FIELD_LABELS = {
     "specs.color": "Màu",
     "specs.chipTier": "Bậc chip (1 đến 5)",
 }
+FIELD_LABELS.update({f"specs.{name}": label for name, label in CATALOG_LABELS.items()})
 
 
 @dataclass
@@ -42,10 +44,14 @@ def answer_results(posts: dict[int, dict], results: list[dict]) -> list[AnswerRe
     for result in results:
         post_id = result["postId"]
         fields = {field: posts[post_id].get(field) for field in DISPLAY_FIELDS}
+        basis = {}
         for check in result["checks"]:
             field = constraint_field(check["name"])
             fields[field] = check["observed"]
-        evidence = [{"postId": post_id, "field": field, "value": value} for field, value in fields.items()]
+            if check.get("basis"):
+                basis[field] = check["basis"]
+        evidence = [{"postId": post_id, "field": field, "value": value, **({"basis": basis[field]} if field in basis else {})}
+                    for field, value in fields.items()]
         items.append(AnswerResult(post_id, evidence, result["checks"], result.get("warnings", [])))
     return items
 

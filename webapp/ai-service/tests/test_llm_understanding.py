@@ -16,7 +16,9 @@ def pairs(understanding):
 
 class NeedsTableTest(unittest.TestCase):
     def test_every_criterion_names_a_field_the_site_has(self):
-        known = {"ramGb", "storageGb", "screenInch", "batteryHealth", "noiseCancelling", "connectivity", "chipTier"}
+        from search.catalog import FIELD_LABELS
+        known = {"ramGb", "storageGb", "screenInch", "batteryHealth", "noiseCancelling", "connectivity",
+                 "chipTier", *FIELD_LABELS}
         from search.needs import load_needs
         for need in load_needs().values():
             for category, rows in need["criteria"].items():
@@ -34,11 +36,13 @@ class NeedsTableTest(unittest.TestCase):
 
     def test_a_field_the_shopper_named_is_not_overridden(self):
         rows = expand(["gaming"], "laptop", {"ramGb"})
-        self.assertEqual([(r["name"], r["need"]) for r in rows], [("chipTier", "gaming")])
+        self.assertEqual([(r["name"], r["need"]) for r in rows], [("chipTier", "gaming"), ("gpuDiscrete", "gaming")])
 
     def test_a_need_without_a_field_adds_no_constraint(self):
-        self.assertIn("photography", need_ids())
-        self.assertEqual(expand(["photography"], "dien-thoai", set()), [])
+        self.assertIn("quiet", need_ids())
+        # noise cancelling means something only for headphones
+        self.assertEqual(expand(["quiet"], "dien-thoai", set()), [])
+        self.assertEqual(expand(["quiet"], None, set()), [])
 
 
 class BuildTest(unittest.TestCase):
@@ -48,7 +52,7 @@ class BuildTest(unittest.TestCase):
         result = build(raw, "laptop Dell chơi game dưới 12 triệu ram 16gb")
         self.assertEqual(pairs(result), [("category", "eq", "laptop"), ("brand", "eq", "Dell"),
                                          ("price", "lte", 12_000_000), ("ramGb", "gte", 16),
-                                         ("chipTier", "gte", 4)])
+                                         ("chipTier", "gte", 4), ("gpuDiscrete", "eq", True)])
         self.assertEqual(result.search_text, "laptop gaming")
         self.assertEqual(result.needs, ["gaming"])
 
@@ -158,7 +162,7 @@ class ChatTest(unittest.TestCase):
                                                             "needs": ["gaming"]}, "máy chơi game dưới 9 triệu")
         got = [(c["name"], c["operator"], c["value"]) for c in events["constraints"]]
         self.assertEqual(got, [("category", "eq", "laptop"), ("price", "lte", 9_000_000), ("ramGb", "gte", 16),
-                               ("chipTier", "gte", 4)])
+                               ("chipTier", "gte", 4), ("gpuDiscrete", "eq", True)])
         self.assertEqual(events["constraints"][2]["need"], "gaming")
         self.assertEqual(events["done"]["understanding"], "llm")
 

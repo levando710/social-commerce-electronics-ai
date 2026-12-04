@@ -1,253 +1,1250 @@
 {
-  "version": "1.0.0",
-  "status": "Tra ngày 04/12/2026 trên web công khai (chủ yếu trang bán lẻ, có thể thiên về sản phẩm); chưa tìm được nguồn từ Voz, Tinhte, Reddit. Mức kiểm chứng ghi ở từng nhu cầu. Ngưỡng chưa đo bằng số. Chỉ dùng các thông tin dự án đang có: ramGb, storageGb, screenInch, batteryHealth, noiseCancelling, connectivity, chipTier.",
-  "needs": [
-    {
-      "id": "gaming",
-      "name": "chơi game, máy khỏe, cấu hình cao",
-      "means": "cần chip mạnh và RAM lớn",
-      "criteria": {
-        "laptop": [
-          [
-            "ramGb",
-            "gte",
-            16
-          ],
-          [
-            "chipTier",
-            "gte",
-            4
-          ]
-        ],
-        "dien-thoai": [
-          [
-            "ramGb",
-            "gte",
-            8
-          ],
-          [
-            "chipTier",
-            "gte",
-            4
-          ]
-        ],
-        "default": [
-          [
-            "ramGb",
-            "gte",
-            8
-          ],
-          [
-            "chipTier",
-            "gte",
-            4
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "có nguồn",
-        "note": "Các bài tư vấn: điện thoại từ 8 GB RAM chơi game ổn (6 GB đủ game nhẹ, game nặng cần chip đầu bảng); laptop gaming nên bắt đầu từ 16 GB RAM. Chưa có trường card đồ họa nên chưa kiểm GPU."
-      }
-    },
-    {
-      "id": "creative",
-      "name": "đồ họa, dựng video, thiết kế",
-      "means": "cần chip mạnh, RAM từ 16GB và ổ lưu trữ lớn",
-      "criteria": {
-        "laptop": [
-          [
-            "ramGb",
-            "gte",
-            16
-          ],
-          [
-            "chipTier",
-            "gte",
-            4
-          ],
-          [
-            "storageGb",
-            "gte",
-            512
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "một phần",
-        "note": "RAM 16 GB và SSD 512 GB được khuyên cho nhiều năm sử dụng; ngưỡng chip bậc 4 do nhóm đặt."
-      }
-    },
-    {
-      "id": "office",
-      "name": "học tập, văn phòng, sinh viên",
-      "means": "RAM và ổ cứng vừa đủ, không cần chip đầu bảng",
-      "criteria": {
-        "laptop": [
-          [
-            "ramGb",
-            "gte",
-            8
-          ],
-          [
-            "storageGb",
-            "gte",
-            256
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "chưa có nguồn",
-        "note": "Không tìm thấy nguồn nêu riêng mức tối thiểu cho văn phòng; nhiều bài khuyên 16 GB cho đa nhiệm. 8 GB và 256 GB là mức tối thiểu do nhóm đặt."
-      }
-    },
-    {
-      "id": "portable",
-      "name": "mỏng nhẹ, mang đi nhiều",
-      "means": "màn hình nhỏ gọn",
-      "criteria": {
-        "laptop": [
-          [
-            "screenInch",
-            "lte",
-            14
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "một phần",
-        "note": "Laptop 14 inch được khuyên cho việc mang đi; nguồn dùng ngưỡng dưới 1,5 kg nhưng dự án chưa có trường cân nặng."
-      }
-    },
-    {
-      "id": "big_screen",
-      "name": "màn hình lớn, xem phim, dễ nhìn",
-      "means": "màn hình có kích thước lớn",
-      "criteria": {
-        "laptop": [
-          [
-            "screenInch",
-            "gte",
-            15
-          ]
-        ],
-        "dien-thoai": [
-          [
-            "screenInch",
-            "gte",
-            6.5
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "chưa có nguồn",
-        "note": "Không tìm được nguồn xác nhận ngưỡng 6,5 inch (điện thoại) và 15 inch (laptop); do nhóm đặt."
-      }
-    },
-    {
-      "id": "long_battery",
-      "name": "pin trâu, pin lâu, dùng cả ngày",
-      "means": "sức khỏe pin còn cao",
-      "criteria": {
-        "laptop": [
-          [
-            "batteryHealth",
-            "gte",
-            85
-          ]
-        ],
-        "dien-thoai": [
-          [
-            "batteryHealth",
-            "gte",
-            85
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "một phần",
-        "note": "Các bài tư vấn hiểu pin trâu là dung lượng từ 5.000 mAh, nhưng dự án chưa có trường dung lượng pin. Với máy cũ dùng sức khỏe pin làm thay: từ 90% là tốt, 85 đến 89% phổ biến và chấp nhận được, dưới 80% đáng lo."
-      }
-    },
-    {
-      "id": "lots_of_storage",
-      "name": "lưu nhiều ảnh, nhiều game, nhiều dữ liệu",
-      "means": "bộ nhớ trong lớn",
-      "criteria": {
-        "laptop": [
-          [
-            "storageGb",
-            "gte",
-            512
-          ]
-        ],
-        "dien-thoai": [
-          [
-            "storageGb",
-            "gte",
-            256
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "chưa có nguồn",
-        "note": "Ngưỡng 256 GB (điện thoại) và 512 GB (laptop) do nhóm đặt."
-      }
-    },
-    {
-      "id": "quiet",
-      "name": "đi tàu xe, chỗ ồn, cần tập trung",
-      "means": "tai nghe chống ồn chủ động",
-      "criteria": {
-        "tai-nghe": [
-          [
-            "noiseCancelling",
-            "eq",
-            true
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "chưa có nguồn",
-        "note": "Chống ồn chủ động là tính năng có hoặc không; chưa tìm nguồn riêng."
-      }
-    },
-    {
-      "id": "sport",
-      "name": "tập gym, chạy bộ, không vướng dây",
-      "means": "tai nghe không dây",
-      "criteria": {
-        "tai-nghe": [
-          [
-            "connectivity",
-            "eq",
-            "wireless"
-          ]
-        ]
-      },
-      "grounding": {
-        "level": "chưa có nguồn",
-        "note": "Tai nghe không dây cho thể thao là suy luận thông thường, chưa tìm nguồn."
-      }
-    },
-    {
-      "id": "photography",
-      "name": "chụp ảnh đẹp, quay phim",
-      "means": "cần thông tin camera",
-      "criteria": {},
-      "missing": "Dự án chưa có trường camera nên chưa kiểm được bằng điều kiện; chỉ đưa vào câu tìm.",
-      "grounding": {
-        "level": "không áp dụng",
-        "note": "Cần trường camera, dự án chưa có."
-      }
-    }
-  ],
-  "sources": [
-    "https://fptshop.com.vn/tin-tuc/danh-gia/dien-thoai-choi-game-can-chip-gi-216385",
-    "https://baohatinh.vn/tv/top-dien-thoai-choi-game-tot-nhat-nam-2026-phan-tich-cau-hinh-tu-flagship-den-phan-khuc-pho-thong-48759.html",
-    "https://fptshop.com.vn/tin-tuc/danh-gia/cach-chon-laptop-gaming-cho-sinh-vien-voi-chi-phi-hop-ly-61565",
-    "https://fptshop.com.vn/tin-tuc/danh-gia/laptop-sinh-vien-14-inch-2026-207551",
-    "https://hoanghamobile.com/tin-tuc/dien-thoai-pin-trau/",
-    "https://cellphones.com.vn/sforum/co-nen-mua-iphone-pin-85-khong",
-    "https://fptshop.com.vn/tin-tuc/for-gamers/nen-mua-iphone-cu-pin-bao-nhieu-la-tot-201361"
-  ]
+ "version": "2.0.0",
+ "status": "Tra ngày 04/12/2026 trên web công khai (chủ yếu trang bán lẻ, có thể thiên về sản phẩm); chưa tìm được nguồn từ Voz, Tinhte, Reddit. Mức kiểm chứng ghi ở từng nhu cầu. Ngưỡng chưa đo bằng số. Một nhu cầu dùng thông số của người bán (RAM, bộ nhớ, màn hình, sức khỏe pin...) hoặc thông số chuẩn của mẫu máy trong config/catalog; mẫu máy chưa có trong danh mục thì điều kiện đó là 'chưa rõ'.",
+ "needs": [
+  {
+   "id": "gaming",
+   "name": "chơi game, máy khỏe, cấu hình cao",
+   "means": "cần chip mạnh và RAM lớn",
+   "criteria": {
+    "laptop": [
+     [
+      "ramGb",
+      "gte",
+      16
+     ],
+     [
+      "chipTier",
+      "gte",
+      4
+     ],
+     [
+      "gpuDiscrete",
+      "eq",
+      true
+     ]
+    ],
+    "dien-thoai": [
+     [
+      "ramGb",
+      "gte",
+      8
+     ],
+     [
+      "chipTier",
+      "gte",
+      4
+     ]
+    ],
+    "default": [
+     [
+      "ramGb",
+      "gte",
+      8
+     ],
+     [
+      "chipTier",
+      "gte",
+      4
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "có nguồn",
+    "note": "Điện thoại từ 8 GB RAM chơi game ổn, laptop gaming nên bắt đầu từ 16 GB; card đồ họa rời là yêu cầu của laptop gaming. Ngưỡng chip bậc 4 do nhóm đặt."
+   }
+  },
+  {
+   "id": "programming",
+   "name": "lập trình, chạy nhiều máy ảo",
+   "means": "RAM từ 16 GB, chip khá, ổ lưu trữ rộng",
+   "criteria": {
+    "laptop": [
+     [
+      "ramGb",
+      "gte",
+      16
+     ],
+     [
+      "chipTier",
+      "gte",
+      3
+     ],
+     [
+      "storageGb",
+      "gte",
+      512
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "creative",
+   "name": "đồ họa, dựng video, thiết kế",
+   "means": "chip mạnh, RAM từ 16 GB, ổ lớn, màu chuẩn",
+   "criteria": {
+    "laptop": [
+     [
+      "ramGb",
+      "gte",
+      16
+     ],
+     [
+      "chipTier",
+      "gte",
+      4
+     ],
+     [
+      "storageGb",
+      "gte",
+      512
+     ],
+     [
+      "srgbPercent",
+      "gte",
+      100
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "một phần",
+    "note": "RAM 16 GB, SSD 512 GB và 100% sRGB cho thiết kế có nguồn; chip bậc 4 do nhóm đặt."
+   }
+  },
+  {
+   "id": "office",
+   "name": "học tập, văn phòng, sinh viên",
+   "means": "RAM và ổ cứng vừa đủ, không cần chip đầu bảng",
+   "criteria": {
+    "laptop": [
+     [
+      "ramGb",
+      "gte",
+      8
+     ],
+     [
+      "storageGb",
+      "gte",
+      256
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Nhiều bài tư vấn khuyên 16 GB cho đa nhiệm; 8 GB và 256 GB là mức tối thiểu do nhóm đặt."
+   }
+  },
+  {
+   "id": "lots_of_ram",
+   "name": "RAM lớn, mở nhiều ứng dụng cùng lúc",
+   "means": "RAM cao",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "ramGb",
+      "gte",
+      12
+     ]
+    ],
+    "laptop": [
+     [
+      "ramGb",
+      "gte",
+      16
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "lots_of_storage",
+   "name": "lưu nhiều ảnh, nhiều game, nhiều dữ liệu",
+   "means": "bộ nhớ trong lớn",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "storageGb",
+      "gte",
+      256
+     ]
+    ],
+    "laptop": [
+     [
+      "storageGb",
+      "gte",
+      512
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "beautiful_display",
+   "name": "màn hình đẹp, màu sắc đẹp, OLED, AMOLED",
+   "means": "tấm nền OLED hoặc AMOLED",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "panelType",
+      "eq",
+      "OLED"
+     ]
+    ],
+    "laptop": [
+     [
+      "panelType",
+      "eq",
+      "OLED"
+     ]
+    ],
+    "default": [
+     [
+      "panelType",
+      "eq",
+      "OLED"
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "một phần",
+    "note": "OLED/AMOLED thường được xem là đẹp hơn LCD; đây là cách quy đổi của nhóm, không phải đánh giá thực tế."
+   }
+  },
+  {
+   "id": "smooth_display",
+   "name": "màn hình mượt, tần số quét cao, 90Hz, 120Hz",
+   "means": "tần số quét cao",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "refreshHz",
+      "gte",
+      90
+     ]
+    ],
+    "laptop": [
+     [
+      "refreshHz",
+      "gte",
+      120
+     ]
+    ],
+    "default": [
+     [
+      "refreshHz",
+      "gte",
+      90
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "có nguồn",
+    "note": "Các bài tư vấn nêu 90, 120 hoặc 144 Hz cho màn hình mượt."
+   }
+  },
+  {
+   "id": "bright_display",
+   "name": "màn hình sáng, dùng ngoài trời nắng",
+   "means": "độ sáng tối đa cao",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "peakBrightnessNits",
+      "gte",
+      1000
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "color_accurate",
+   "name": "màu chuẩn, chỉnh ảnh, thiết kế màu",
+   "means": "độ phủ màu sRGB cao",
+   "criteria": {
+    "laptop": [
+     [
+      "srgbPercent",
+      "gte",
+      100
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "có nguồn",
+    "note": "Học thiết kế nên ưu tiên màn hình 100% sRGB."
+   }
+  },
+  {
+   "id": "big_screen",
+   "name": "màn hình lớn, xem phim, dễ nhìn",
+   "means": "màn hình có kích thước lớn",
+   "criteria": {
+    "laptop": [
+     [
+      "screenInch",
+      "gte",
+      15
+     ]
+    ],
+    "dien-thoai": [
+     [
+      "screenInch",
+      "gte",
+      6.5
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Không tìm được nguồn xác nhận ngưỡng 6,5 inch (điện thoại) và 15 inch (laptop)."
+   }
+  },
+  {
+   "id": "compact_phone",
+   "name": "nhỏ gọn, cầm một tay",
+   "means": "màn hình nhỏ",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "screenInch",
+      "lte",
+      6.1
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "touchscreen",
+   "name": "màn hình cảm ứng",
+   "means": "có cảm ứng",
+   "criteria": {
+    "laptop": [
+     [
+      "touchscreen",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "two_in_one",
+   "name": "xoay gập 2 trong 1, dùng như máy tính bảng",
+   "means": "màn hình xoay gập",
+   "criteria": {
+    "laptop": [
+     [
+      "convertible",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "portable",
+   "name": "mỏng nhẹ, mang đi nhiều",
+   "means": "màn hình nhỏ gọn",
+   "criteria": {
+    "laptop": [
+     [
+      "screenInch",
+      "lte",
+      14
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "một phần",
+    "note": "Laptop 14 inch được khuyên cho việc mang đi."
+   }
+  },
+  {
+   "id": "light_weight",
+   "name": "nhẹ, không nặng tay",
+   "means": "cân nặng thấp",
+   "criteria": {
+    "laptop": [
+     [
+      "weightKg",
+      "lte",
+      1.5
+     ]
+    ],
+    "dien-thoai": [
+     [
+      "weightG",
+      "lte",
+      175
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "một phần",
+    "note": "Laptop dưới 1,5 kg được nhiều bài tư vấn dùng làm chuẩn; 175 g cho điện thoại do nhóm đặt."
+   }
+  },
+  {
+   "id": "long_battery",
+   "name": "pin trâu, pin lâu, dùng cả ngày",
+   "means": "dung lượng pin lớn",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "batteryMah",
+      "gte",
+      5000
+     ]
+    ],
+    "laptop": [
+     [
+      "batteryWh",
+      "gte",
+      56
+     ]
+    ],
+    "tai-nghe": [
+     [
+      "batteryHours",
+      "gte",
+      8
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "một phần",
+    "note": "Điện thoại từ 5.000 mAh là mốc các bài tư vấn dùng; tai nghe từ 8 giờ cho dạng true wireless; 56 Wh cho laptop do nhóm đặt."
+   }
+  },
+  {
+   "id": "healthy_battery",
+   "name": "pin còn tốt, chưa chai",
+   "means": "sức khỏe pin còn cao (máy cũ)",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "batteryHealth",
+      "gte",
+      85
+     ]
+    ],
+    "laptop": [
+     [
+      "batteryHealth",
+      "gte",
+      85
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "có nguồn",
+    "note": "Từ 90% là tốt, 85 đến 89% phổ biến và chấp nhận được, dưới 80% đáng lo."
+   }
+  },
+  {
+   "id": "fast_charge",
+   "name": "sạc nhanh",
+   "means": "công suất sạc cao",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "wiredChargeW",
+      "gte",
+      25
+     ]
+    ],
+    "tai-nghe": [
+     [
+      "fastCharge",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "một phần",
+    "note": "Sạc nhanh từ 25 W là mức các bài tư vấn nêu cho người chơi game."
+   }
+  },
+  {
+   "id": "wireless_charge",
+   "name": "sạc không dây",
+   "means": "hỗ trợ sạc không dây",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "wirelessCharging",
+      "eq",
+      true
+     ]
+    ],
+    "tai-nghe": [
+     [
+      "wirelessChargingCase",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "photography",
+   "name": "chụp ảnh đẹp, quay phim đẹp",
+   "means": "camera chính độ phân giải khá và có chống rung quang học",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "mainCameraMp",
+      "gte",
+      12
+     ],
+     [
+      "ois",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Chất lượng ảnh không đo được bằng một thông số; đây chỉ là chỉ báo thay thế do nhóm đặt."
+   }
+  },
+  {
+   "id": "zoom_camera",
+   "name": "zoom xa, chụp từ xa",
+   "means": "có camera tele",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "telephotoZoomX",
+      "gte",
+      2
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "selfie",
+   "name": "selfie đẹp, gọi video",
+   "means": "camera trước phân giải cao",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "selfieMp",
+      "gte",
+      12
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "wide_angle",
+   "name": "chụp góc rộng, chụp phong cảnh",
+   "means": "có camera góc siêu rộng",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "ultrawide",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "webcam",
+   "name": "họp trực tuyến, webcam rõ nét",
+   "means": "webcam Full HD",
+   "criteria": {
+    "laptop": [
+     [
+      "webcamP",
+      "gte",
+      1080
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "good_speaker",
+   "name": "loa hay, loa to, xem phim nghe nhạc",
+   "means": "loa stereo",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "stereoSpeakers",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "headphone_jack",
+   "name": "có giắc tai nghe 3,5 mm",
+   "means": "giắc tai nghe",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "headphoneJack",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "music_quality",
+   "name": "nghe nhạc chất lượng cao, âm thanh hay",
+   "means": "hỗ trợ codec chất lượng cao",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "hiResCodec",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "quiet",
+   "name": "đi tàu xe, chỗ ồn, cần tập trung",
+   "means": "tai nghe chống ồn chủ động",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "noiseCancelling",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "transparency",
+   "name": "nghe được tiếng xung quanh khi đi đường",
+   "means": "có chế độ xuyên âm",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "transparencyMode",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "gaming_headset",
+   "name": "chơi game có mic, ít trễ",
+   "means": "độ trễ thấp và có mic",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "lowLatencyMode",
+      "eq",
+      true
+     ],
+     [
+      "micCount",
+      "gte",
+      1
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "có nguồn",
+    "note": "Chơi game cạnh tranh cần độ trễ thấp (2,4 GHz hoặc Bluetooth 5.3 trở lên) và mic."
+   }
+  },
+  {
+   "id": "calls",
+   "name": "gọi điện, họp online, mic rõ",
+   "means": "nhiều mic khử ồn",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "micCount",
+      "gte",
+      2
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "sport",
+   "name": "tập gym, chạy bộ, không vướng dây",
+   "means": "không dây và chống nước",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "connectivity",
+      "eq",
+      "wireless"
+     ],
+     [
+      "waterproofLevel",
+      "gte",
+      4
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "một phần",
+    "note": "Tập thể thao cần loại chắc và chống nước (ví dụ IPX4)."
+   }
+  },
+  {
+   "id": "wired_audio",
+   "name": "dùng có dây, không lo hết pin",
+   "means": "kết nối có dây",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "connectivity",
+      "eq",
+      "wired"
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "over_ear",
+   "name": "chụp tai, đeo thoải mái lâu",
+   "means": "kiểu chụp tai",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "headphoneType",
+      "eq",
+      "over-ear"
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "in_ear",
+   "name": "nhét tai, gọn nhẹ",
+   "means": "kiểu nhét tai",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "headphoneType",
+      "eq",
+      "in-ear"
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "travel_audio",
+   "name": "đi du lịch, đi máy bay",
+   "means": "chống ồn và gập gọn",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "noiseCancelling",
+      "eq",
+      true
+     ],
+     [
+      "foldable",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "multipoint",
+   "name": "dùng cùng lúc điện thoại và laptop",
+   "means": "kết nối nhiều thiết bị",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "multipoint",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "spatial_audio",
+   "name": "âm thanh không gian, xem phim",
+   "means": "hỗ trợ âm thanh không gian",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "spatialAudio",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "latest_bluetooth",
+   "name": "Bluetooth mới, kết nối ổn định",
+   "means": "Bluetooth 5.3 trở lên",
+   "criteria": {
+    "tai-nghe": [
+     [
+      "bluetoothVersion",
+      "gte",
+      5.3
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "waterproof",
+   "name": "chống nước, chống bụi",
+   "means": "chuẩn chống nước IP67 trở lên",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "waterproofLevel",
+      "gte",
+      7
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "five_g",
+   "name": "hỗ trợ 5G",
+   "means": "có 5G",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "fiveG",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "expandable_storage",
+   "name": "gắn thẻ nhớ",
+   "means": "có khe thẻ nhớ",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "microSd",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "nfc_pay",
+   "name": "thanh toán bằng điện thoại, NFC",
+   "means": "có NFC",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "nfc",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "recent_model",
+   "name": "máy đời mới",
+   "means": "ra mắt từ năm 2022",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "releaseYear",
+      "gte",
+      2022
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "long_support",
+   "name": "dùng được lâu, cập nhật phần mềm lâu",
+   "means": "cập nhật bảo mật từ 4 năm",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "securityUpdateYears",
+      "gte",
+      4
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "elderly",
+   "name": "cho người lớn tuổi, chữ to, loa to",
+   "means": "màn hình lớn và loa stereo",
+   "criteria": {
+    "dien-thoai": [
+     [
+      "screenInch",
+      "gte",
+      6.5
+     ],
+     [
+      "stereoSpeakers",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "hdmi",
+   "name": "cắm máy chiếu, màn hình rời (HDMI)",
+   "means": "có cổng HDMI",
+   "criteria": {
+    "laptop": [
+     [
+      "hdmi",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "thunderbolt",
+   "name": "cổng Thunderbolt, ổ cứng nhanh, màn hình 4K",
+   "means": "có Thunderbolt",
+   "criteria": {
+    "laptop": [
+     [
+      "thunderbolt",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "usb_c",
+   "name": "cổng USB-C, sạc qua USB-C",
+   "means": "có USB-C",
+   "criteria": {
+    "laptop": [
+     [
+      "usbC",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "sd_card",
+   "name": "đọc thẻ SD, cho nhiếp ảnh",
+   "means": "có khe thẻ SD",
+   "criteria": {
+    "laptop": [
+     [
+      "sdCardSlot",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "ethernet",
+   "name": "cắm dây mạng",
+   "means": "có cổng mạng",
+   "criteria": {
+    "laptop": [
+     [
+      "ethernet",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "backlit_keyboard",
+   "name": "gõ phím trong tối, bàn phím có đèn",
+   "means": "bàn phím có đèn nền",
+   "criteria": {
+    "laptop": [
+     [
+      "backlitKeyboard",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "numpad",
+   "name": "nhập số liệu, kế toán, bàn phím số",
+   "means": "có bàn phím số",
+   "criteria": {
+    "laptop": [
+     [
+      "numpad",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "upgradable",
+   "name": "nâng cấp RAM, SSD sau này",
+   "means": "RAM và SSD nâng cấp được",
+   "criteria": {
+    "laptop": [
+     [
+      "upgradableRam",
+      "eq",
+      true
+     ],
+     [
+      "upgradableSsd",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "có nguồn",
+    "note": "Một số laptop cho nâng RAM và SSD, nhưng không phải máy nào cũng hỗ trợ."
+   }
+  },
+  {
+   "id": "fingerprint",
+   "name": "mở máy bằng vân tay",
+   "means": "có cảm biến vân tay",
+   "criteria": {
+    "laptop": [
+     [
+      "fingerprint",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "silent_laptop",
+   "name": "êm, không ồn quạt",
+   "means": "máy không quạt",
+   "criteria": {
+    "laptop": [
+     [
+      "fanless",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  },
+  {
+   "id": "rugged",
+   "name": "bền, đi công trình, va đập",
+   "means": "đạt chuẩn bền quân sự",
+   "criteria": {
+    "laptop": [
+     [
+      "militaryGrade",
+      "eq",
+      true
+     ]
+    ]
+   },
+   "grounding": {
+    "level": "chưa có nguồn",
+    "note": "Ngưỡng do nhóm đặt, chưa đo."
+   }
+  }
+ ],
+ "sources": [
+  "https://fptshop.com.vn/tin-tuc/danh-gia/dien-thoai-choi-game-can-chip-gi-216385",
+  "https://baohatinh.vn/tv/top-dien-thoai-choi-game-tot-nhat-nam-2026-phan-tich-cau-hinh-tu-flagship-den-phan-khuc-pho-thong-48759.html",
+  "https://fptshop.com.vn/tin-tuc/danh-gia/cach-chon-laptop-gaming-cho-sinh-vien-voi-chi-phi-hop-ly-61565",
+  "https://fptshop.com.vn/tin-tuc/danh-gia/laptop-sinh-vien-14-inch-2026-207551",
+  "https://hoanghamobile.com/tin-tuc/dien-thoai-pin-trau/",
+  "https://cellphones.com.vn/sforum/co-nen-mua-iphone-pin-85-khong",
+  "https://fptshop.com.vn/tin-tuc/for-gamers/nen-mua-iphone-cu-pin-bao-nhieu-la-tot-201361",
+  "https://fptshop.com.vn/tin-tuc/for-gamers/nhung-tieu-chi-lua-chon-dien-thoai-phu-hop-4293",
+  "https://vnexpress.net/nhung-tieu-chi-chon-dien-thoai-choi-game-4580552.html",
+  "https://www.thegioididong.com/tin-tuc/chon-mua-laptop-dung-nhu-cau-1413925",
+  "https://gearvn.com/blogs/danh-gia-tu-van/tieu-chi-khi-mua-laptop",
+  "https://gearvn.com/blogs/thu-thuat-giai-dap/cach-chon-tai-nghe-bluetooth",
+  "https://fptshop.com.vn/tin-tuc/danh-gia/cach-chon-tai-nghe-gaming-214831"
+ ]
 }

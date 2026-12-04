@@ -335,6 +335,13 @@ def check_constraint(post: dict, constraint: dict) -> dict:
         observed = chip_tier(post)
     else:
         observed = post["specs"].get(name) if source.startswith("specs.") else post.get(source)
+    basis = None
+    if observed is None and source.startswith("specs."):
+        # The seller did not say: what the maker publishes for this model, if the catalogue holds it.
+        from search.catalog import value as catalog_value
+        found = catalog_value(post, name)
+        if found is not None:
+            observed, basis = found[0], "catalog"
 
     if isinstance(value, bool):
         valid = isinstance(observed, bool)
@@ -366,10 +373,14 @@ def check_constraint(post: dict, constraint: dict) -> dict:
         state = SATISFIED if matched else VIOLATED
 
     required_value = str(value).lower() if isinstance(value, bool) else value
-    return {
+    result = {
         "name": name,
         "required": f"{OPERATOR_TEXT[operator]} {required_value}",
         "observed": observed,
         "state": state,
         "source": source,
     }
+    if basis and state != UNKNOWN:
+        # Not written by the seller: the answer has to say where the figure comes from.
+        result["basis"] = basis
+    return result

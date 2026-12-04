@@ -126,7 +126,7 @@ class EverydayPhrasingTest(unittest.TestCase):
                          [("ramGb", "gte", 8), ("chipTier", "gte", 4), ("price", "lte", 10_000_000)])
         # The shopper's own RAM figure is kept; headphones have no chip.
         self.assertEqual(self.parsed("laptop chơi game ram 16gb"),
-                         [("category", "eq", "laptop"), ("ramGb", "gte", 16), ("chipTier", "gte", 4)])
+                         [("category", "eq", "laptop"), ("ramGb", "gte", 16), ("chipTier", "gte", 4), ("gpuDiscrete", "eq", True)])
         self.assertEqual(self.parsed("tai nghe chơi game"), [("category", "eq", "tai-nghe")])
 
     def test_approximate_price_is_a_range_and_a_bare_price_is_a_budget(self):

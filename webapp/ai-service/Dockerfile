@@ -21,5 +21,6 @@ COPY assistant/ ./assistant/
 COPY recommend/ ./recommend/
 COPY listing/ ./listing/
 COPY config/ranking.json config/warnings.json config/needs.json ./config/
+COPY config/catalog/ ./config/catalog/
 EXPOSE 8001
 CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]

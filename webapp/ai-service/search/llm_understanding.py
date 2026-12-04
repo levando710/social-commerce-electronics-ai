@@ -17,6 +17,7 @@ from time import monotonic
 import httpx
 
 from assistant.llm import LLMFailure, LLMSettings, provider_options
+from search.catalog import FIELD_LABELS as CATALOG_LABELS
 from search.constraints import BRANDS, BRAND_ALIASES, CATEGORIES, COLORS, OUT_OF_SCOPE, normalize
 from search.needs import expand as expand_needs, need_ids, prompt_lines
 from store import Store
@@ -61,7 +62,7 @@ Nhu cầu phổ biến (mã: ý nghĩa):
 
 CATEGORY_VALUES = frozenset(CATEGORIES)
 CONSTRAINT_NAMES = ("category", "brand", "price", "ramGb", "storageGb", "screenInch", "batteryHealth", "color",
-                    "noiseCancelling", "connectivity", "chipTier")
+                    "noiseCancelling", "connectivity", "chipTier", *CATALOG_LABELS)
 MAX_PREVIOUS = 12
 KNOWN_BRANDS = {normalize(brand): brand for brand in BRANDS}
 

@@ -22,14 +22,62 @@ const LABELS = {
   category: 'Danh mục', brand: 'Thương hiệu', price: 'Giá', ramGb: 'RAM',
   storageGb: 'Bộ nhớ', batteryHealth: 'Sức khỏe pin', screenInch: 'Màn hình',
   connectivity: 'Kết nối', noiseCancelling: 'Chống ồn', color: 'Màu', chipTier: 'Bậc chip (1-5)',
+  // specs read from the catalogue of models (ai-service config/catalog)
+  panelType: "Loại màn hình",
+  refreshHz: "Tần số quét (Hz)",
+  peakBrightnessNits: "Độ sáng tối đa (nit)",
+  batteryMah: "Dung lượng pin (mAh)",
+  wiredChargeW: "Công suất sạc (W)",
+  wirelessCharging: "Sạc không dây",
+  mainCameraMp: "Camera chính (MP)",
+  ois: "Chống rung quang học",
+  telephotoZoomX: "Zoom quang học (lần)",
+  ultrawide: "Camera góc siêu rộng",
+  selfieMp: "Camera selfie (MP)",
+  stereoSpeakers: "Loa stereo",
+  headphoneJack: "Giắc tai nghe 3,5 mm",
+  waterproofLevel: "Cấp chống nước (IPx)",
+  fiveG: "Hỗ trợ 5G",
+  nfc: "NFC",
+  microSd: "Khe thẻ nhớ",
+  weightG: "Cân nặng (g)",
+  releaseYear: "Năm ra mắt",
+  securityUpdateYears: "Năm cập nhật bảo mật",
+  gpuDiscrete: "Card đồ họa rời",
+  gpuVramGb: "VRAM card đồ họa (GB)",
+  srgbPercent: "Độ phủ sRGB (%)",
+  weightKg: "Cân nặng (kg)",
+  batteryWh: "Dung lượng pin (Wh)",
+  touchscreen: "Màn hình cảm ứng",
+  convertible: "Xoay gập 2 trong 1",
+  hdmi: "Cổng HDMI",
+  thunderbolt: "Cổng Thunderbolt",
+  usbC: "Cổng USB-C",
+  sdCardSlot: "Khe thẻ SD",
+  ethernet: "Cổng mạng",
+  backlitKeyboard: "Bàn phím có đèn nền",
+  numpad: "Bàn phím số",
+  upgradableRam: "RAM nâng cấp được",
+  upgradableSsd: "SSD nâng cấp được",
+  webcamP: "Độ phân giải webcam (p)",
+  fingerprint: "Cảm biến vân tay",
+  fanless: "Không quạt",
+  militaryGrade: "Chuẩn bền quân sự",
+  thicknessMm: "Độ dày (mm)",
+  headphoneType: "Kiểu đeo",
+  transparencyMode: "Chế độ xuyên âm",
+  hiResCodec: "Âm thanh chất lượng cao",
+  bluetoothVersion: "Phiên bản Bluetooth",
+  lowLatencyMode: "Chế độ độ trễ thấp",
+  micCount: "Số mic",
+  batteryHours: "Giờ nghe mỗi lần sạc",
+  fastCharge: "Sạc nhanh",
+  multipoint: "Kết nối nhiều thiết bị",
+  wirelessChargingCase: "Hộp sạc không dây",
+  spatialAudio: "Âm thanh không gian",
+  foldable: "Gập gọn",
 };
 const CATEGORIES = { 'dien-thoai': 'Điện thoại', laptop: 'Máy tính xách tay', 'tai-nghe': 'Tai nghe', 'ngoai-pham-vi': 'Ngoài ba ngành hàng của sàn' };
-// Needs the assistant turns into criteria (ai-service config/needs.json).
-const NEED_LABELS = {
-  gaming: 'chơi game, máy khỏe', creative: 'đồ họa, dựng video', office: 'học tập, văn phòng',
-  portable: 'mỏng nhẹ', big_screen: 'màn hình lớn', long_battery: 'pin trâu', lots_of_storage: 'nhiều dung lượng',
-  quiet: 'chỗ ồn', sport: 'tập thể thao', photography: 'chụp ảnh',
-};
 const OPERATORS = { eq: '=', ne: '≠', gte: '≥', lte: '≤' };
 const UNITS = { ramGb: ' GB', storageGb: ' GB', batteryHealth: '%', screenInch: ' inch' };
 const STATES = { SATISFIED: 'Đã xác minh', UNKNOWN: 'Chưa xác định', VIOLATED: 'Vi phạm' };
@@ -181,8 +229,8 @@ function Turn({ turn, onRetry }) {
                 <h3>Ràng buộc đã hiểu</h3>
                 {turn.constraints.length ? (
                   <ul>
-                    {turn.constraints.map(({ name, operator, value, need }) => (
-                      <li key={`${name}:${operator}:${value}`} title={need ? `Từ nhu cầu: ${NEED_LABELS[need] ?? need}` : undefined}>
+                    {turn.constraints.map(({ name, operator, value, needName }) => (
+                      <li key={`${name}:${operator}:${value}`} title={needName ? `Từ nhu cầu: ${needName}` : undefined}>
                         <StatusBadge tone="ai">{LABELS[name] ?? name} {OPERATORS[operator]} {displayValue(name, value)}</StatusBadge>
                       </li>
                     ))}
