@@ -769,7 +769,7 @@ Cách đo, tập lệnh và kết quả gốc: `webapp/docs/DANH_GIA_THUC_NGHIEM
 | 0,2, 0,1, 0,8 từ đâu ra? | Chọn trên validation của tập tổng hợp, cả ba ở mép lưới nên giá trị tốt nhất có thể nằm ngoài lưới; em không mở rộng lưới rồi chấm lại trên test. |
 | Vì sao vector chữ không giúp trên Amazon mà web vẫn dùng? | Trên tập Amazon tiếng Anh MiniLM riêng chỉ đạt Recall 0,041. Web dùng MiniLM đa ngữ cho bài tiếng Việt vì từ khóa bỏ sót câu diễn đạt khác chữ; chưa đo riêng nên em nêu là hạn chế. |
 | Gợi ý trên web đã hiệu quả chưa? | Giảm dần có hiệu quả trong mô phỏng khi sở thích đổi (+0,067 Hit@10), nhưng người dùng và khẩu vị đều giả lập; trên Amazon hồ sơ nội dung chưa hơn phổ biến. |
-| Mô hình ngôn ngữ hiểu sai thì sao? | Mã kiểm lại từng trường; không đạt thì bỏ trường hoặc dùng luật dự phòng. Notebook mục E0 cho thấy trực tiếp. |
+| Mô hình ngôn ngữ hiểu sai thì sao? | Mã kiểm lại từng trường; không đạt thì bỏ trường hoặc dùng luật dự phòng. Notebook mục D1a cho thấy trực tiếp. |
 | Câu trả lời của mô hình có đáng tin không? | 33/33 câu đi qua bước kiểm tra, nhưng kiểm tra chỉ chặn bài không hiển thị và đường dẫn, chưa đo câu chữ có đúng nghĩa thông số; cần chấm tay hoặc mô hình chấm thứ hai. |
 | Bảo mật cơ chế nào quan trọng cho phần AI? | Dịch vụ AI chỉ nhận yêu cầu có khóa nội bộ; hạn mức 300 lượt gọi mô hình mỗi ngày; kết quả AI lọc lại theo quyền xem; ảnh người dùng gửi không lưu; hội thoại riêng tư. |
 | Dữ liệu định giá có hợp pháp không? | Tin rao công khai, nguồn ghi không cho huấn luyện AI, nên chỉ dùng trong đồ án; nhóm công bố tệp mô hình để kiểm tra đồ án (ghi trong `THIRD_PARTY_NOTICES.md`), không công bố dữ liệu. |

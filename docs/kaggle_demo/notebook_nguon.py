@@ -9,22 +9,25 @@
 #
 # | Phần | Nội dung | File |
 # |---|---|---|
-# | A | Chuẩn bị, mô hình, dữ liệu mẫu | `download_models.py`, `search/encoders.py` |
+# | A | Chuẩn bị (làm sẵn): mã, mô hình, tài nguyên, dịch vụ, dữ liệu mẫu | `download_models.py`, `search/encoders.py`, `config/` |
 # | B | Ảnh, chữ → vector; so sánh vector | `search/encoders.py` |
-# | C | Lập chỉ mục bài đăng | `search/embeddings.py`, `store.py` |
-# | D | Tìm kiếm: từ khóa, vector, hợp nhất, ràng buộc (C1) | `search/retrieval.py`, `search/ranking.py`, `search/constraints.py` |
+# | C | Lập chỉ mục: bài đăng và tài liệu hướng dẫn | `search/embeddings.py`, `store.py`, `assistant/knowledge.py` |
+# | D | Một lượt tìm kiếm: hiểu câu hỏi, từ khóa, vector chữ và ảnh, hợp nhất, ràng buộc (C1) | `search/llm_understanding.py`, `search/constraints.py`, `search/retrieval.py`, `search/ranking.py` |
 # | E | Trợ lý trả lời trọn một câu | `main.py`, `assistant/smalltalk.py`, `assistant/knowledge.py` |
 # | F | Gợi ý | `recommend/recommender.py`, `recommend/interest.py` |
-# | G | Gợi ý giá | `listing/price.py`, `listing/listing_features.py` |
-# | H | Cảnh báo bài đăng | `listing/listing_warnings.py` |
+# | G | Hỗ trợ người bán: gợi ý giá, cảnh báo bài đăng | `listing/price.py`, `listing/listing_features.py`, `listing/listing_warnings.py` |
+# | H | Tóm tắt, câu hỏi thường gặp | |
+#
+# **Thứ tự đọc:** làm sẵn (A, B) → lúc đăng bài (C) → mỗi lượt hỏi (D, E) → gợi ý (F) → hỗ trợ người bán (G).
 #
 # **Lưu ý trung thực:** bài đăng trong notebook là **dữ liệu mẫu nhóm tự soạn** để minh họa, ảnh là ảnh quảng cáo
 # sản phẩm. Kết quả ở đây cho thấy *cách hoạt động*, không phải phép đo chất lượng.
 
 # %% [md]
-# ## A. Chuẩn bị
+# ## A. Chuẩn bị (làm sẵn)
 # ### A1. Nạp mã của web
-# Notebook không huấn luyện gì, chỉ dùng mô hình có sẵn. Trên Kaggle nên chọn **Accelerator: GPU**.
+# Notebook không huấn luyện gì, chỉ dùng mô hình có sẵn (riêng mô hình giá ở mục G1 được huấn luyện ngoài notebook).
+# Trên Kaggle nên chọn **Accelerator: GPU**.
 
 # %%
 import importlib.util, json, math, os, subprocess, sys, tempfile, time
@@ -91,7 +94,34 @@ download_models.main()   # tải một lần (cần bật Internet trong Setting
 print("Đã tải xong.")
 
 # %% [md]
-# ### A3. Bật dịch vụ AI ngay trong notebook
+# ### A3. Tài nguyên làm sẵn: nhu cầu phổ biến và danh mục mẫu máy
+# Người mua thường nói nhu cầu ("màn hình đẹp", "pin trâu", "chơi game") chứ không nói thông số, và người bán
+# nhiều khi không ghi đủ thông số. Hai bảng dữ liệu của web giải quyết việc này.
+#
+# **1. Bảng nhu cầu** (`config/needs.json`, `search/needs.py`): mỗi nhu cầu đổi thành điều kiện trên thông số có sẵn.
+# **2. Danh mục mẫu máy** (`config/catalog/*.json`, `search/catalog.py`): thông số hãng công bố cho từng mẫu máy,
+# kèm đường dẫn nguồn. Bài đăng thiếu thông số thì lấy từ danh mục; giá trị người bán ghi luôn được ưu tiên.
+# Giá trị nào không có nguồn thì để trống, không điền theo trí nhớ.
+#
+# Hệ số xếp hạng (`config/ranking.json`, dùng ở mục D6) và bộ mô hình giá (`price_model/`, dùng ở mục G1) cũng là tài nguyên làm sẵn.
+
+# %%
+from search import catalog, needs
+from search.constraints import check_constraint
+
+all_needs = needs.load_needs()
+print(len(all_needs), "nhu cầu; ví dụ:")
+for need_id in ("beautiful_display", "long_battery", "gaming", "gaming_headset"):
+    if need_id in all_needs:
+        need = all_needs[need_id]
+        print(f"  {need['name']}: {need['criteria']}")
+
+entries = catalog.load()
+print()
+print(len(entries), "mẫu trong danh mục:", {c: sum(e.category == c for e in entries) for c in ("dien-thoai", "laptop", "tai-nghe")})
+
+# %% [md]
+# ### A4. Bật dịch vụ AI ngay trong notebook
 # `main.create_app()` là chính ứng dụng mà web gọi. `TestClient` gửi yêu cầu vào nó mà không cần mở cổng mạng.
 
 # %%
@@ -148,7 +178,7 @@ else:
     print("Không có GPU: toàn bộ notebook chạy bằng CPU, kết quả như nhau.")
 
 # %% [md]
-# ### A4. Dữ liệu mẫu
+# ### A5. Dữ liệu mẫu
 # Ảnh được tải từ đường dẫn công khai lúc chạy.
 
 # %%
@@ -226,7 +256,6 @@ print("Độ dài vector:", round(float(np.linalg.norm(image_vector)), 4))
 # %% [md]
 # Từng con số **không có tên** ("số thứ 5 là màu đen" là sai). Chỉ cả vector mới có ý nghĩa, và ý nghĩa đó thể hiện
 # khi **so** hai vector với nhau.
-#
 
 # %% [md]
 # **Logic bên trong**
@@ -257,12 +286,12 @@ print("Phần chữ đem mã hóa:\n---\n" + text + "\n---")
 text_vector = encoder.embed_document(text)
 print("Số phần tử:", text_vector.shape[0], "| 8 số đầu:", np.round(text_vector[:8], 4))
 print("Mô hình đọc tối đa", encoder._loaded["text"].max_seq_length, "mảnh từ; phần dài hơn bị cắt.")
-print("Ô thông số (specs) KHÔNG nằm trong phần chữ này:", posts[EXAMPLE]["specs"])
+print("Ô thông số (specs) CÓ nằm trong phần chữ này, thành một dòng sau mẫu máy:", posts[EXAMPLE]["specs"])
 
 # %% [md]
 # **Logic bên trong**
 #
-# 1. Ghép tiêu đề, hãng, mẫu máy, mô tả, tên ngành hàng thành một đoạn chữ.
+# 1. Ghép tiêu đề, hãng, mẫu máy, dòng thông số (RAM, bộ nhớ, pin, màu...), mô tả, tên ngành hàng thành một đoạn chữ.
 # 2. Tách thành các mảnh từ, đưa qua mô hình, lấy trung bình thành 384 số, chia cho độ dài.
 # 3. Hai câu **cùng ý** nhưng khác chữ cho hai vector gần nhau; đây là điểm khác so với tìm từ khóa.
 
@@ -302,8 +331,8 @@ show_photos([EXAMPLE] + [ids[k] for k in order],
 # %% [md]
 # ### B4. Gõ chữ, tìm ảnh
 # Câu hỏi được mã hóa bằng mô hình CLIP **đa ngữ** (`embed_image_query`), cho ra vector **cùng không gian** với
-# vector ảnh, nên so trực tiếp được. Web cho phép tìm theo ảnh bài đăng bằng chữ theo cách này (người dùng chưa
-# tải ảnh lên để tìm).
+# vector ảnh, nên so trực tiếp được. Web tìm ảnh bài đăng bằng chữ theo cách này; còn tìm bằng ảnh do người mua gửi
+# là một kênh khác (mục D4b).
 
 # %%
 for question in ("điện thoại màu tím", "tai nghe chụp tai màu đen", "laptop màu bạc"):
@@ -315,8 +344,10 @@ for question in ("điện thoại màu tím", "tai nghe chụp tai màu đen", "
 # %% [md]
 # Chỉ **thứ tự** mới dùng được; trị số cosine giữa chữ và ảnh thường nhỏ, và mô hình có thể xếp nhầm.
 # Nhóm chưa đo riêng độ chính xác của kênh ảnh trên dữ liệu tiếng Việt.
-#
+
+# %% [md]
 # ## C. Lập chỉ mục: chuyện gì xảy ra khi đăng bài
+# ### C1. Bài đăng → vector → cơ sở dữ liệu
 # Web gửi bài sang dịch vụ AI (`PUT /v1/posts/{id}`). `store.py` lưu nội dung bài, `search/embeddings.py` tính vector chữ
 # và vector tối đa 4 ảnh rồi lưu lại. Vì vậy lúc tìm kiếm **không phải tính lại** vector của bài.
 
@@ -360,7 +391,18 @@ from search.embeddings import Embeddings
 show_code(main.PostPayload.is_indexable, Embeddings.put_post)
 
 # %% [md]
-# ## D. Tìm kiếm
+# ### C2. Tài liệu hướng dẫn → đoạn
+# Nạp tài liệu hướng dẫn, như quản trị viên làm trên web. Phần trợ lý dùng các đoạn này nằm ở mục E1.
+
+# %%
+for number, path in enumerate(sorted((DATA / "knowledge").glob("*.md")), 1):
+    content = path.read_text(encoding="utf-8")
+    title = content.lstrip("# ").split("\n")[0].strip()[:200]
+    client.put(f"/v1/documents/{number}", json={"title": title, "content": content}).raise_for_status()
+print(len(store.passages()), "đoạn từ", number, "tài liệu")
+
+# %% [md]
+# ## D. Một lượt tìm kiếm
 # Lấy một câu hỏi và đi qua từng bước.
 
 # %%
@@ -376,7 +418,37 @@ def name_of(post_id):
 print("Câu hỏi:", QUERY)
 
 # %% [md]
-# ### D1. Tách điều kiện bằng luật
+# ### D1a. Hiểu câu hỏi: mô hình đọc trước, mã kiểm lại
+# **File:** `search/llm_understanding.py`, hàm `build`. Trên web, mô hình ngôn ngữ đọc câu hỏi và trả về một bản JSON
+# (ngành hàng, hãng, giá, nhu cầu...). Mã **không tin** bản JSON đó: hãng và màu phải có trong câu của người dùng,
+# số phải trong giới hạn, mã nhu cầu phải thuộc bảng `needs.json`. Notebook này không có khóa mô hình, nên ta
+# đưa vào một bản JSON "sai cố ý" để xem mã loại bỏ phần sai thế nào.
+
+# %%
+from search.llm_understanding import build
+
+question = "điện thoại màn hình đẹp dưới 10 triệu"
+model_output = {                         # giả lập mô hình trả về, có 4 chỗ sai cố ý
+    "category": "dien-thoai",
+    "brand": "Samsung",                  # sai: câu hỏi không nhắc hãng nào
+    "color": "tím",                      # sai: câu hỏi không nhắc màu
+    "priceMax": 10_000_000,
+    "ramGbMin": 9999,                    # sai: ngoài giới hạn hợp lý
+    "needs": ["beautiful_display", "hack_the_planet"],   # nhu cầu thứ hai không có trong bảng
+    "searchText": "điện thoại màn hình đẹp", "intent": "search",
+}
+understood = build(model_output, question, ["Apple", "Samsung", "Xiaomi"])
+print("Điều kiện giữ lại:")
+for item in understood.constraints:
+    print("  ", {key: item[key] for key in ("name", "operator", "value")}, "← từ nhu cầu" if "need" in item else "")
+print("Nhu cầu giữ lại:", understood.needs, "| ý định:", understood.intent)
+
+# %% [md]
+# Kết quả: hãng "Samsung", màu "tím", RAM 9999 và nhu cầu "hack_the_planet" **bị bỏ**; giữ lại ngành hàng, giá và nhu cầu
+# "màn hình đẹp" (đổi thành điều kiện loại màn hình OLED). Mô hình hỏng hoặc quá giờ thì web quay về luật ở mục D1b.
+
+# %% [md]
+# ### D1b. Tách điều kiện bằng luật
 # **File:** `search/constraints.py`, `parse_constraints`. Đây là **dò mẫu chữ**, không phải mô hình học.
 
 # %%
@@ -392,17 +464,19 @@ for question in ("laptop RAM 16GB SSD 512 khoảng 15 triệu", "tai nghe chốn
     print(f"  {question!r}\n     → {[(x['name'], x['operator'], x['value']) for x in parse_constraints(question, brands)]}")
 
 # %% [md]
-# Luật xử lý được cả câu phủ định ("không phải Samsung"), "Dell hoặc HP" (không ràng buộc hãng) và nhu cầu như "chơi game",
-# "pin trâu" (đổi thành điều kiện qua bảng nhu cầu, xem mục E1). Luật vẫn **dò chữ**, nên câu diễn đạt lạ có thể sót;
-# trong chat, mô hình ngôn ngữ đọc câu trước, luật chỉ là phương án dự phòng.
-#
+# Luật xử lý được cả câu phủ định ("không phải Samsung"), "Dell hoặc HP" (không ràng buộc hãng) và nhu cầu hiệu năng như
+# "chơi game" (đổi thành điều kiện qua bảng nhu cầu, xem mục A3). Các nhu cầu khác như "pin trâu", "màn hình đẹp" luật
+# **không nhận ra** (câu "pin trâu" ở trên không ra điều kiện pin nào); chỉ mô hình ngôn ngữ đổi được chúng (mục D1a).
+# Luật vẫn **dò chữ**, nên câu diễn đạt lạ có thể sót; trong chat, mô hình ngôn ngữ đọc câu trước, luật chỉ là phương
+# án dự phòng. Trang tìm kiếm từ khóa của web (`/v1/search`) thì chỉ dùng luật này, không qua mô hình ngôn ngữ.
 
 # %% [md]
 # **Logic bên trong**
 #
 # 1. Chuyển "15 củ", "5tr5" về dạng số (`_expand_money`), rồi viết thường và bỏ dấu (`normalize`).
 # 2. Dò lần lượt: phụ kiện không bán → ngành hàng → hãng (có cả tên dòng máy: iPhone là Apple) → RAM, bộ nhớ, pin,
-#    màn hình → màu (phải có chữ "màu") → có dây hay không dây, chống ồn → giá.
+#    màn hình → màu (màu tiếng Việt phải có chữ "màu"; màu tiếng Anh như black, purple thì không cần) → có dây hay
+#    không dây, chống ồn → giá.
 # 3. "dưới" thành `lte` (nhỏ hơn hoặc bằng), "trên" thành `gte`, "khoảng" thành giá ±15%, số tiền đứng một mình là
 #    mức tối đa.
 
@@ -422,7 +496,8 @@ print(f"Còn {len(eligible)}/{len(posts_in_db)} bài:", sorted(eligible))
 
 # %% [md]
 # ### D3. Kênh 1: từ khóa (BM25)
-# Chữ được bỏ dấu, tách từ. Bài chứa nhiều từ hiếm của câu hỏi được điểm cao.
+# Chữ được bỏ dấu, tách từ. Chữ của bài gồm tiêu đề, mô tả, ngành hàng, hãng, mẫu máy, tình trạng, nơi bán và dòng
+# thông số. Bài chứa nhiều từ hiếm của câu hỏi được điểm cao.
 
 # %%
 from search.retrieval import _terms
@@ -460,7 +535,7 @@ by_hand = sum(p["điểm"] for p in parts)
 print(f"Tính tay cho {name_of(first_id)}: {by_hand:.2f} | web tính: {first_score:.2f}")
 
 # %% [md]
-# ### D4. Kênh 2 và 3: vector chữ, vector ảnh
+# ### D4a. Kênh 2 và 3: vector chữ, vector ảnh
 # Mã hóa **câu hỏi** rồi tính cosine với các vector đã lưu. Mỗi bài lấy ảnh giống nhất.
 
 # %%
@@ -482,14 +557,37 @@ for name, channel in channels.items():
 #
 # Kênh vector đem **nguyên câu hỏi** đi mã hóa, kể cả phần "dưới 8 triệu"; vector không hiểu so sánh số, nên việc
 # kiểm giá là của phần luật.
+#
+# **Trên web:** khi mô hình ngôn ngữ bật, các kênh nhận cụm `searchText` ngắn (đã bỏ giá, hãng, thông số) chứ không
+# phải nguyên câu; notebook này không có khóa mô hình nên dùng nguyên câu.
 
 # %%
 show_code(VectorRetriever.search)
 
 # %% [md]
+# ### D4b. Kênh 4: tìm bằng ảnh người mua gửi
+# **File:** `main.py` (`ChatPayload.image`, `chat`, `_rank`), `search/embeddings.py` (`embed_photo`), `search/ranking.py` (`rank_posts`).
+#
+# Người mua đính kèm một ảnh trong khung chat, có thể kèm chữ ("dưới 8 triệu"). Hệ thống làm hai việc:
+#
+# 1. Ảnh được đổi thành **vector 512 số bằng chính mô hình CLIP** đã dùng cho ảnh bài đăng, nên hai bên nằm trong
+#    cùng một không gian và so được với nhau bằng cosine (như phần B).
+# 2. Vector đó là **một kênh riêng, tên "photo"**, đứng cạnh các kênh BM25, vector chữ và "image" (chữ → ảnh). Các kênh
+#    được hợp nhất bằng RRF và chấm điều kiện như phần D. Một bài có tối đa 4 ảnh thì lấy **ảnh giống nhất**.
+#
+# Ảnh chỉ nằm trong bộ nhớ lúc tìm, **không được lưu**. Có ảnh thì trợ lý luôn tìm hàng (không coi là lời chào hay
+# câu hỏi hướng dẫn). Trên web, backend kiểm tra file có đúng là ảnh không và thu nhỏ trước khi gửi sang đây.
+
+# %%
+from search.embeddings import Embeddings
+
+show_code(Embeddings.embed_photo, main._rank)
+
+# %% [md]
 # ### D5. Hợp nhất ba bảng xếp hạng (RRF)
 # Điểm của ba kênh khác thang đo nên chỉ dùng **thứ hạng**: mỗi kênh cho `trọng số / (60 + hạng)`, cộng lại,
-# rồi chia cho mức tối đa (đứng đầu cả ba kênh).
+# rồi chia cho mức tối đa (đứng đầu cả ba kênh). Ví dụ dưới đây dùng ba kênh vì chưa có ảnh người mua gửi; khi có ảnh,
+# kênh "photo" (trọng số 1,0) thành kênh thứ tư và mức tối đa tính trên cả bốn kênh.
 
 # %%
 config = app.state.ranking
@@ -499,7 +597,7 @@ for name, channel in channels.items():
 top = sum(config.weights[name] for name in ranks) / (config.k0 + 1)
 rrf = {i: sum(config.weights[n] / (config.k0 + ranks[n][i]) for n in ranks if i in ranks[n]) / top for i in eligible}
 print("Trọng số:", {name: config.weights[name] for name in ranks}, "| k0 =", config.k0)
-# config.weights còn một kênh thứ tư, "photo", chỉ chạy khi người mua gửi ảnh (phần E2).
+# config.weights còn một kênh thứ tư, "photo", chỉ chạy khi người mua gửi ảnh (mục D4b).
 display(pd.DataFrame([{"bài": name_of(i), "hạng từ khóa": ranks["bm25"].get(i), "hạng chữ": ranks["text"].get(i),
                        "hạng ảnh": ranks["image"].get(i), "điểm RRF": round(value, 3)}
                       for i, value in sorted(rrf.items(), key=lambda kv: -kv[1])]))
@@ -507,7 +605,7 @@ display(pd.DataFrame([{"bài": name_of(i), "hạng từ khóa": ranks["bm25"].ge
 # %% [md]
 # **Ví dụ cách cộng:** bài đứng hạng 1 ở từ khóa, hạng 2 ở chữ, hạng 3 ở ảnh được
 # `1/61 + 1/62 + 0,5/63 = 0,0405`; tối đa là `2,5/61 = 0,0410`; vậy điểm là `0,99`. Bài không xuất hiện ở kênh nào thì
-# kênh đó cộng 0.
+# kênh đó cộng 0. Khi có thêm kênh "photo", mức tối đa là `3,5/61`.
 #
 # Số 60 làm cho chênh lệch giữa hạng 1 và hạng 2 không quá lớn. Kênh ảnh trọng số 0,5 vì kém tin cậy hơn.
 
@@ -555,6 +653,28 @@ show_code(check_constraint, rank_posts)
 # thể chỉ quên ghi. Ba hệ số được chọn trên tập validation của nghiên cứu (tiếng Anh).
 
 # %% [md]
+# ### D6b. Thông số thiếu thì lấy từ danh mục mẫu máy
+# Một bài đăng chỉ ghi "iPhone 14 128GB" (không nói loại màn hình). Danh mục nhận ra mẫu máy và trả lời thay,
+# kèm dấu `basis: "catalog"` để câu trả lời nói rõ "theo thông số hãng".
+
+# %%
+demo = {"categorySlug": "dien-thoai", "title": "iPhone 14 128GB màu tím", "brand": "Apple", "model": None, "specs": {}}
+entry = catalog.match(demo)
+print("Nhận ra mẫu:", entry.id if entry else None, "| nguồn:", entry.sources if entry else None)
+for name, operator, value in (("panelType", "eq", "OLED"), ("refreshHz", "gte", 90)):
+    print(" ", check_constraint(demo, {"name": name, "operator": operator, "value": value}))
+
+# Mỗi mẫu máy lấy đúng thông số của nó (iPhone 14: 60 Hz, 14 Pro Max: 120 Hz; cả hai đều là OLED nên loại màn hình
+# không phân biệt được), còn máy lạ thì "chưa rõ".
+for title in ("iPhone 14 128GB màu tím", "iPhone 14 Pro Max 256GB", "Điện thoại lạ không rõ mẫu"):
+    post = {**demo, "title": title}
+    print(f"{title!r:34} →", check_constraint(post, {"name": "refreshHz", "operator": "gte", "value": 90})["state"])
+
+# %% [md]
+# ### D6c. Cảnh báo bài đăng gắn vào kết quả
+# `rank_posts` còn gắn cảnh báo bài đăng bất thường vào từng kết quả; luật cảnh báo trình bày ở mục G2.
+
+# %% [md]
 # ## E. Trợ lý trả lời trọn một câu
 # **File:** `main.py`, hàm `chat`. Thứ tự xử lý:
 #
@@ -562,16 +682,12 @@ show_code(check_constraint, rank_posts)
 # 2. Câu hỏi "làm thế nào"? → trích đoạn tài liệu hướng dẫn (`assistant/knowledge.py`).
 # 3. Còn lại → tách điều kiện, **cộng dồn với các lượt trước**, tìm kiếm như phần D, viết câu trả lời theo mẫu.
 #
-# Trước hết nạp tài liệu hướng dẫn, như quản trị viên làm trên web.
+# **Trên web:** khi mô hình ngôn ngữ bật, bước hiểu câu hỏi (mục D1a) chạy ngay sau lời chào, và `intent` của mô hình
+# quyết định hướng dẫn hay tìm hàng; luật `is_question` ở dưới chỉ là phương án dự phòng.
+#
+# ### E1. Ba nhánh xử lý, nhớ điều kiện qua lượt
 
 # %%
-for number, path in enumerate(sorted((DATA / "knowledge").glob("*.md")), 1):
-    content = path.read_text(encoding="utf-8")
-    title = content.lstrip("# ").split("\n")[0].strip()[:200]
-    client.put(f"/v1/documents/{number}", json={"title": title, "content": content}).raise_for_status()
-print(len(store.passages()), "đoạn từ", number, "tài liệu")
-
-
 def ask(message, session="demo"):
     response = client.post("/v1/chat", json={"userId": 1, "sessionId": session, "message": message})
     response.raise_for_status()
@@ -593,23 +709,16 @@ ask("dưới 8 triệu thôi")
 ask("màu tím")
 
 # %% [md]
-# Câu trả lời mẫu chỉ nêu **dữ kiện có trong bài đăng** và nói rõ điều gì không đạt hoặc chưa xác định, nên không
-# bịa thông tin. Web có sẵn đường gọi mô hình ngôn ngữ (`LLMAnswerGenerator`), nhưng **đang tắt** vì không đặt khóa.
-#
-# Một giới hạn: câu lạc đề không phải lời chào vẫn bị đem đi tìm hàng.
-
-# %%
-ask("hôm nay trời mưa không", session="lac_de")
-
-# %% [md]
 # **Logic của ba nhánh**
 #
 # - **Chào hỏi:** chỉ khi **cả câu** là lời chào hay cảm ơn. "chào shop, tìm laptop" vẫn là tìm kiếm.
 # - **Câu hỏi cách làm:** câu có cụm như "thế nào", "kiểm tra", "lưu ý", và không nêu giá. Tài liệu được cắt thành đoạn
 #   tối đa 900 ký tự; đoạn phải trùng ít nhất 2 từ có nghĩa và một nửa số từ của câu; xếp bằng BM25, đoạn có tiêu đề
 #   khớp được cộng thêm. Không đoạn nào đạt thì chuyển sang tìm hàng.
-# - **Tìm hàng:** điều kiện mới thay điều kiện cùng tên; nói "bỏ giới hạn giá" thì xóa; **đổi ngành hàng** thì chỉ giữ
-#   lại giá.
+# - **Tìm hàng:** điều kiện mới thay điều kiện cùng tên (riêng hãng: "Apple" và "không phải Samsung" không thay nhau);
+#   nói "bỏ giới hạn giá" thì xóa; **đổi ngành hàng** thì chỉ giữ lại giá. Câu ngắn (tối đa 6 từ, cùng ngành hàng) chỉ
+#   thêm hoặc bỏ điều kiện, như "dưới 15 triệu thôi", được tìm cùng mô tả của lượt trước (`search/follow_up.py`, chỉ
+#   giữ trong bộ nhớ).
 
 # %%
 from assistant.smalltalk import small_talk
@@ -619,97 +728,20 @@ from store import Store
 show_code(small_talk, is_question, find_passages, Store.merge_constraints)
 
 # %% [md]
-# ## E0. Hiểu câu hỏi: mô hình đọc trước, mã kiểm lại
-# **File:** `search/llm_understanding.py`, hàm `build`. Trên web, mô hình ngôn ngữ đọc câu hỏi và trả về một bản JSON
-# (ngành hàng, hãng, giá, nhu cầu...). Mã **không tin** bản JSON đó: hãng và màu phải có trong câu của người dùng,
-# số phải trong giới hạn, mã nhu cầu phải thuộc bảng `needs.json`. Notebook này không có khóa mô hình, nên ta
-# đưa vào một bản JSON "sai cố ý" để xem mã loại bỏ phần sai thế nào.
+# ### E2. Câu trả lời có bằng chứng
+# Câu trả lời mẫu chỉ nêu **dữ kiện có trong bài đăng** và nói rõ điều gì không đạt hoặc chưa xác định, nên không
+# bịa thông tin. Web có sẵn đường gọi mô hình ngôn ngữ (`LLMAnswerGenerator`), nhưng **đang tắt** vì không đặt khóa.
+#
+# Một giới hạn: câu lạc đề không phải lời chào vẫn bị đem đi tìm hàng.
 
 # %%
-from search.llm_understanding import build
-
-question = "điện thoại màn hình đẹp dưới 10 triệu"
-model_output = {                         # giả lập mô hình trả về, có 4 chỗ sai cố ý
-    "category": "dien-thoai",
-    "brand": "Samsung",                  # sai: câu hỏi không nhắc hãng nào
-    "color": "tím",                      # sai: câu hỏi không nhắc màu
-    "priceMax": 10_000_000,
-    "ramGbMin": 9999,                    # sai: ngoài giới hạn hợp lý
-    "needs": ["beautiful_display", "hack_the_planet"],   # nhu cầu thứ hai không có trong bảng
-    "searchText": "điện thoại màn hình đẹp", "intent": "search",
-}
-understood = build(model_output, question, ["Apple", "Samsung", "Xiaomi"])
-print("Điều kiện giữ lại:")
-for item in understood.constraints:
-    print("  ", {key: item[key] for key in ("name", "operator", "value")}, "← từ nhu cầu" if "need" in item else "")
-print("Nhu cầu giữ lại:", understood.needs, "| ý định:", understood.intent)
+ask("hôm nay trời mưa không", session="lac_de")
 
 # %% [md]
-# Kết quả: hãng "Samsung", màu "tím", RAM 9999 và nhu cầu "hack_the_planet" **bị bỏ**; giữ lại ngành hàng, giá và nhu cầu
-# "màn hình đẹp" (đổi thành điều kiện loại màn hình OLED). Mô hình hỏng hoặc quá giờ thì web quay về luật ở mục D1.
-
-# %% [md]
-# ## E1. Nhu cầu phổ biến và danh mục mẫu máy
-# Người mua thường nói nhu cầu ("màn hình đẹp", "pin trâu", "chơi game") chứ không nói thông số, và người bán
-# nhiều khi không ghi đủ thông số. Hai bảng dữ liệu của web giải quyết việc này.
+# ### E3. Chat bằng ảnh
+# Kênh "photo" đã giải thích ở mục D4b; dưới đây chạy qua trợ lý.
 #
-# **1. Bảng nhu cầu** (`config/needs.json`, `search/needs.py`): mỗi nhu cầu đổi thành điều kiện trên thông số có sẵn.
-# **2. Danh mục mẫu máy** (`config/catalog/*.json`, `search/catalog.py`): thông số hãng công bố cho từng mẫu máy,
-# kèm đường dẫn nguồn. Bài đăng thiếu thông số thì lấy từ danh mục; giá trị người bán ghi luôn được ưu tiên.
-# Giá trị nào không có nguồn thì để trống, không điền theo trí nhớ.
-
-# %%
-from search import catalog, needs
-from search.constraints import check_constraint
-
-all_needs = needs.load_needs()
-print(len(all_needs), "nhu cầu; ví dụ:")
-for need_id in ("beautiful_display", "long_battery", "gaming", "gaming_headset"):
-    if need_id in all_needs:
-        need = all_needs[need_id]
-        print(f"  {need['name']}: {need['criteria']}")
-
-entries = catalog.load()
-print()
-print(len(entries), "mẫu trong danh mục:", {c: sum(e.category == c for e in entries) for c in ("dien-thoai", "laptop", "tai-nghe")})
-
-# %% [md]
-# Một bài đăng chỉ ghi "iPhone 14 128GB" (không nói loại màn hình). Danh mục nhận ra mẫu máy và trả lời thay,
-# kèm dấu `basis: "catalog"` để câu trả lời nói rõ "theo thông số hãng".
-
-# %%
-demo = {"categorySlug": "dien-thoai", "title": "iPhone 14 128GB màu tím", "brand": "Apple", "model": None, "specs": {}}
-entry = catalog.match(demo)
-print("Nhận ra mẫu:", entry.id if entry else None, "| nguồn:", entry.sources if entry else None)
-for name, operator, value in (("panelType", "eq", "OLED"), ("refreshHz", "gte", 90)):
-    print(" ", check_constraint(demo, {"name": name, "operator": operator, "value": value}))
-
-# Biến thể không có trong danh mục thì không bị nhầm sang mẫu cơ bản, và máy lạ thì "chưa rõ".
-for title in ("iPhone 14 Pro Max 256GB", "Điện thoại lạ không rõ mẫu"):
-    post = {**demo, "title": title}
-    print(f"{title!r:34} →", check_constraint(post, {"name": "panelType", "operator": "eq", "value": "OLED"})["state"])
-
-# %% [md]
-# ## E2. Tìm bằng ảnh người mua gửi
-# **File:** `main.py` (`ChatPayload.image`, `chat`, `_rank`), `search/embeddings.py` (`embed_photo`), `search/ranking.py` (`rank_posts`).
-#
-# Người mua đính kèm một ảnh trong khung chat, có thể kèm chữ ("dưới 8 triệu"). Hệ thống làm hai việc:
-#
-# 1. Ảnh được đổi thành **vector 512 số bằng chính mô hình CLIP** đã dùng cho ảnh bài đăng, nên hai bên nằm trong
-#    cùng một không gian và so được với nhau bằng cosine (như phần B).
-# 2. Vector đó là **một kênh riêng, tên "photo"**, đứng cạnh các kênh BM25, vector chữ và "image" (chữ → ảnh). Các kênh
-#    được hợp nhất bằng RRF và chấm điều kiện như phần D. Một bài có tối đa 4 ảnh thì lấy **ảnh giống nhất**.
-#
-# Ảnh chỉ nằm trong bộ nhớ lúc tìm, **không được lưu**. Có ảnh thì trợ lý luôn tìm hàng (không coi là lời chào hay
-# câu hỏi hướng dẫn). Trên web, backend kiểm tra file có đúng là ảnh không và thu nhỏ trước khi gửi sang đây.
-
-# %%
-from search.embeddings import Embeddings
-
-show_code(Embeddings.embed_photo, main._rank)
-
-# %% [md]
-# ### E2.1. Chuẩn bị ảnh dùng để hỏi
+# #### E3.1. Chuẩn bị ảnh dùng để hỏi
 # Mỗi sản phẩm mẫu có 3 ảnh, nhưng chỉ **2 ảnh đầu** đã lập chỉ mục. Ảnh thứ ba của cùng sản phẩm được dùng làm
 # ảnh hỏi, nên hệ thống chưa từng thấy đúng tấm ảnh này.
 
@@ -774,9 +806,8 @@ def show_photo_search(post_id, message=""):
     plt.show()
     return results
 
-
 # %% [md]
-# ### E2.2. Chỉ gửi ảnh, không kèm chữ
+# #### E3.2. Chỉ gửi ảnh, không kèm chữ
 # Hai kênh chữ không có câu hỏi nên bỏ qua; kết quả chỉ dựa vào độ giống của ảnh. Ảnh hỏi là chiếc **iPhone 14 màu tím**.
 #
 # Nhìn kết quả: chiếc tím đúng bài đứng **hạng 3**, sau iPhone 14 màu xanh và iPhone 13 Pro. Ba máy này nhìn rất
@@ -786,7 +817,7 @@ def show_photo_search(post_id, message=""):
 first = show_photo_search(1)
 
 # %% [md]
-# ### E2.3. Ảnh kèm chữ
+# #### E3.3. Ảnh kèm chữ
 # Cùng ảnh đó, thêm "dưới 8 triệu". Phần chữ được **tách điều kiện và chấm C1** như phần D: hai chiếc iPhone 14
 # (8,5 và 9,9 triệu) vượt giá nên bị trừ điểm và rơi khỏi đầu bảng. Còn lại các bài hợp giá, và ảnh chỉ quyết định thứ
 # tự giữa chúng.
@@ -798,7 +829,7 @@ first = show_photo_search(1)
 second = show_photo_search(1, "dưới 8 triệu")
 
 # %% [md]
-# ### E2.4. Thử vài sản phẩm khác
+# #### E3.4. Thử vài sản phẩm khác
 # Mỗi lần hỏi bằng ảnh thứ ba của một sản phẩm; ta xem sản phẩm đó đứng hạng mấy.
 
 # %%
@@ -854,9 +885,9 @@ show_photos([1, 2], columns=6)
 recommend()
 
 # %% [md]
-# Các trọng số này nhóm **đặt tay**, chưa đo trên người dùng thật. Trên web, bảng tin còn trộn gợi ý với bài theo
+# Các trọng số này nhóm **đặt tay**, chưa đo trên người dùng thật (trừ tỷ lệ chữ/ảnh 0,5 : 0,5 của vector bài, chọn trên
+# tập validation của nghiên cứu). Trên web, bảng tin còn trộn gợi ý với bài theo
 # thời gian; phần trộn nằm ở máy chủ Java nên không có trong notebook.
-#
 
 # %% [md]
 # **Logic bên trong**
@@ -898,7 +929,8 @@ print("Tính tay (thứ tự trên web có thể khác ở những chỗ MMR đ�
 display(pd.DataFrame(rows).sort_values("tổng", ascending=False).head(5).round(3))
 
 # %% [md]
-# ## G. Gợi ý giá khi đăng bài
+# ## G. Hỗ trợ người bán
+# ### G1. Gợi ý giá khi đăng bài
 # **File:** `listing/listing_features.py` rút đặc trưng từ tiêu đề, mô tả, thông số; `listing/price.py` ước lượng.
 # Giá viết trong chữ bị **xóa trước** để mô hình không "đọc trộm" đáp án.
 
@@ -922,17 +954,16 @@ display(pd.DataFrame(saved_prices["ket_qua"]))
 print(saved_prices["ghi_chu"])
 
 # %% [md]
-# Khi trình bày, nói rõ: **điện thoại** dùng mô hình CatBoost; **laptop và tai nghe** dùng trung vị giá của các tin
-# tương tự (mô hình không hơn cách này nên giữ cách đơn giản). Sai số của tai nghe lớn, chỉ nên xem là tham khảo.
-#
+# Khi trình bày, nói rõ: **điện thoại** dùng trung vị giá của các tin tương tự (mô hình không hơn cách này nên giữ
+# cách đơn giản); **laptop và tai nghe** dùng mô hình CatBoost. Sai số của tai nghe lớn, chỉ nên xem là tham khảo.
 
 # %% [md]
 # **Logic ước lượng giá**
 #
 # 1. Rút đặc trưng: hãng, dòng máy, RAM, bộ nhớ, chip, tình trạng, bảo hành, dấu hiệu hỏng…
 # 2. Không nhận ra dòng máy và thiếu quá nhiều thông số thì **không đoán**.
-# 3. Điện thoại: CatBoost (nhiều cây quyết định cộng lại) dự đoán **logarit** của giá, rồi đổi ngược.
-# 4. Laptop, tai nghe: lấy trung vị của nhóm cụ thể nhất có dữ liệu (hãng + dòng + cấu hình, rồi rộng dần).
+# 3. Laptop, tai nghe: CatBoost (nhiều cây quyết định cộng lại) dự đoán **logarit** của giá, rồi đổi ngược.
+# 4. Điện thoại: lấy trung vị của nhóm cụ thể nhất có dữ liệu (hãng + dòng + cấu hình, rồi rộng dần).
 # 5. Khoảng giá lấy từ độ lệch trên dữ liệu kiểm tra; dưới 20 tin tương tự thì cảnh báo.
 
 # %%
@@ -941,7 +972,7 @@ from listing.price import PriceEstimator
 show_code(PriceEstimator.estimate, listing_features.baseline_keys)
 
 # %% [md]
-# ## H. Cảnh báo bài đăng bất thường
+# ### G2. Cảnh báo bài đăng bất thường
 # **File:** `listing/listing_warnings.py`. Luật kiểm tra mâu thuẫn giữa tiêu đề và thông số, và giá trị ngoài khoảng.
 
 # %%
@@ -965,7 +996,25 @@ for label, post in cases.items():
 show_code(listing_warnings)
 
 # %% [md]
-# ## Câu hỏi thường gặp khi bảo vệ
+# ## H. Tóm tắt
+#
+# | Tính năng | Cách làm | Có học máy? |
+# |---|---|---|
+# | Mã hóa ảnh, chữ | Mô hình có sẵn (CLIP, MiniLM) | Có, không tự huấn luyện |
+# | Tìm từ khóa | BM25 | Không |
+# | Tìm bằng ảnh người mua gửi | Vector CLIP của ảnh, thêm một kênh (photo) | Dùng mô hình có sẵn |
+# | Hợp nhất | RRF có trọng số | Không |
+# | Tách và chấm điều kiện (C1) | Luật, công thức | Không; hệ số chọn trên tập validation |
+# | Trả lời của trợ lý | Mẫu câu, trích tài liệu | Không (mô hình ngôn ngữ đang tắt) |
+# | Gợi ý | Vector nội dung và luật | Dùng vector có sẵn |
+# | Gợi ý giá | Trung vị tin tương tự (điện thoại), CatBoost (laptop, tai nghe) | Một phần |
+# | Cảnh báo | Luật | Không |
+#
+# **Giới hạn chính:** hiểu câu hỏi còn đơn giản; chưa đo chất lượng trên người dùng thật; gợi ý chưa được đánh giá
+# trên sàn.
+
+# %% [md]
+# ### Câu hỏi thường gặp khi bảo vệ
 #
 # | Hỏi | Trả lời |
 # |---|---|
@@ -977,22 +1026,4 @@ show_code(listing_warnings)
 # | Có dùng mô hình ngôn ngữ không? | Web có đường gọi nhưng đang tắt; câu trả lời theo mẫu |
 # | Vector lưu ở đâu? | Bảng `post_vectors` trong SQLite của dịch vụ AI; so lần lượt, đủ nhanh khi ít bài |
 # | Nhiều bài thì sao? | Phải dùng chỉ mục tìm gần đúng (ví dụ HNSW); nhóm chưa làm |
-# | Có tìm bằng ảnh người dùng gửi không? | Có: ảnh thành vector bằng CLIP, thành kênh "photo" rồi hợp nhất như các kênh khác (phần E2). Ảnh không được lưu. Phép thử nhỏ: đúng hạng 1 ở 9/14 ảnh, chưa phải đánh giá |
-
-# %% [md]
-# ## Tóm tắt
-#
-# | Tính năng | Cách làm | Có học máy? |
-# |---|---|---|
-# | Mã hóa ảnh, chữ | Mô hình có sẵn (CLIP, MiniLM) | Có, không tự huấn luyện |
-# | Tìm từ khóa | BM25 | Không |
-# | Tìm bằng ảnh người mua gửi | Vector CLIP của ảnh, thêm một kênh (photo) | Dùng mô hình có sẵn |
-# | Hợp nhất | RRF có trọng số | Không |
-# | Tách và chấm điều kiện (C1) | Luật, công thức | Không; hệ số chọn trên tập validation |
-# | Trả lời của trợ lý | Mẫu câu, trích tài liệu | Không (mô hình ngôn ngữ đang tắt) |
-# | Gợi ý | Vector nội dung và luật | Dùng vector có sẵn |
-# | Gợi ý giá | CatBoost (điện thoại), trung vị (laptop, tai nghe) | Một phần |
-# | Cảnh báo | Luật | Không |
-#
-# **Giới hạn chính:** hiểu câu hỏi còn đơn giản; chưa đo chất lượng trên người dùng thật; gợi ý chưa được đánh giá
-# trên sàn.
+# | Có tìm bằng ảnh người dùng gửi không? | Có: ảnh thành vector bằng CLIP, thành kênh "photo" rồi hợp nhất như các kênh khác (mục D4b). Ảnh không được lưu. Phép thử nhỏ: đúng hạng 1 ở 9/14 ảnh, chưa phải đánh giá |
