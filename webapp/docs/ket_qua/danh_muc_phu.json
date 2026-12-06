@@ -1,0 +1,37 @@
+{
+ "posts": 125,
+ "by_category": {
+  "laptop": {
+   "matched": 17,
+   "total": 48
+  },
+  "dien-thoai": {
+   "matched": 25,
+   "total": 53
+  },
+  "tai-nghe": {
+   "matched": 0,
+   "total": 24
+  }
+ },
+ "matched": 42,
+ "specs_before": {
+  "panelType": 0,
+  "refreshHz": 0,
+  "batteryMah": 5,
+  "wiredChargeW": 0,
+  "mainCameraMp": 0,
+  "weightKg": 0,
+  "batteryWh": 0
+ },
+ "specs_after": {
+  "panelType": 30,
+  "refreshHz": 30,
+  "batteryMah": 25,
+  "wiredChargeW": 18,
+  "mainCameraMp": 23,
+  "weightKg": 7,
+  "batteryWh": 11
+ },
+ "catalogue_models": 189
+}

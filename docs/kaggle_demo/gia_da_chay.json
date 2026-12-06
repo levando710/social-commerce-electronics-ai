@@ -1,0 +1,59 @@
+{
+ "ket_qua": [
+  {
+   "bài": "iPhone 14 128GB màu tím",
+   "ngành": "dien-thoai",
+   "giá gợi ý": "7,990,000",
+   "khoảng": "6,410,000 – 9,420,000",
+   "sai số trung vị": "13%",
+   "tin tương tự": 22,
+   "cảnh báo": ""
+  },
+  {
+   "bài": "iPhone 13 Pro 128GB màu bạc",
+   "ngành": "dien-thoai",
+   "giá gợi ý": "6,770,000",
+   "khoảng": "5,430,000 – 7,980,000",
+   "sai số trung vị": "13%",
+   "tin tương tự": 22,
+   "cảnh báo": ""
+  },
+  {
+   "bài": "MacBook Air M1 8GB 256GB xám",
+   "ngành": "laptop",
+   "giá gợi ý": "10,800,000",
+   "khoảng": "9,310,000 – 12,500,000",
+   "sai số trung vị": "12%",
+   "tin tương tự": 85,
+   "cảnh báo": ""
+  },
+  {
+   "bài": "Dell XPS 13 9310 i7 16GB 512GB bạc",
+   "ngành": "laptop",
+   "giá gợi ý": "12,800,000",
+   "khoảng": "11,100,000 – 14,800,000",
+   "sai số trung vị": "12%",
+   "tin tương tự": 51,
+   "cảnh báo": ""
+  },
+  {
+   "bài": "Sony WH-1000XM5 màu đen",
+   "ngành": "tai-nghe",
+   "giá gợi ý": "3,540,000",
+   "khoảng": "2,050,000 – 6,040,000",
+   "sai số trung vị": "33%",
+   "tin tương tự": 23,
+   "cảnh báo": "rough_category"
+  },
+  {
+   "bài": "AirPods Pro 2 màu trắng",
+   "ngành": "tai-nghe",
+   "giá gợi ý": "2,360,000",
+   "khoảng": "1,360,000 – 4,030,000",
+   "sai số trung vị": "33%",
+   "tin tương tự": 62,
+   "cảnh báo": "rough_category"
+  }
+ ],
+ "ghi_chu": "Ngành có mô hình giá: headphones, laptop, phone. Khoảng giá được dựng để chứa khoảng 57-65% tin trong tập kiểm tra, nên giá thật vẫn có thể nằm ngoài."
+}

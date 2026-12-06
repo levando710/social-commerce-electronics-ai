@@ -1,0 +1,37 @@
+@startuml uc_tro_ly
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+left to right direction
+actor "Thành viên" as M
+actor "Dịch vụ AI" as S
+actor "Mô hình ngôn ngữ\n(tùy chọn)" as L
+rectangle "Tư vấn và gợi ý" {
+  usecase "Hỏi trợ lý mua sắm" as A
+  usecase "Hiểu ràng buộc\ntừ câu hỏi" as B
+  usecase "Truy hồi theo từ khóa,\nngữ nghĩa và hình ảnh" as C
+  usecase "Kiểm ràng buộc ba trạng thái" as D
+  usecase "Sinh câu trả lời\nkèm bằng chứng" as E
+  usecase "Xem bằng chứng và\ncảnh báo thông số" as F
+  usecase "Xem, tiếp tục, xóa\nlịch sử trò chuyện" as H
+  usecase "Xem gợi ý trên bảng tin" as I
+  usecase "Xem gợi ý giá\nkhi đăng bài" as P
+  usecase "Hỏi cách mua bán\n(trả lời từ tài liệu)" as K
+}
+M --> A
+M --> F
+M --> H
+M --> I
+M --> P
+M --> K
+A ..> B : <<include>>
+A ..> C : <<include>>
+A ..> D : <<include>>
+A ..> E : <<include>>
+S --> C
+S --> D
+S --> I
+S --> P
+S --> K
+L --> E
+@enduml

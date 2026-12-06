@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "case": "\"điện thoại màu tím\"",
+      "expected": "Ràng buộc ngành hàng và màu; bài đầu thỏa màu",
+      "passed": true,
+      "observed": "{'category': 'dien-thoai', 'color': 'tím'}; trạng thái màu bài đầu: SATISFIED"
+    },
+    {
+      "case": "\"laptop ram 16gb dưới 20 triệu\"",
+      "expected": "Bài đầu thỏa RAM và giá",
+      "passed": true,
+      "observed": "RAM SATISFIED, giá SATISFIED"
+    },
+    {
+      "case": "\"ốp lưng iphone\"",
+      "expected": "Trả lời sàn không bán",
+      "passed": true,
+      "observed": "Sàn chỉ mua bán điện thoại, laptop và tai nghe."
+    },
+    {
+      "case": "Hỏi hai lượt \"tai nghe không dây\" rồi \"dưới 3 triệu\"",
+      "expected": "Giữ ràng buộc lượt trước",
+      "passed": true,
+      "observed": "{'category': 'tai-nghe', 'price': 3000000, 'connectivity': 'wireless'}"
+    },
+    {
+      "case": "\"chào shop\" giữa cuộc trò chuyện",
+      "expected": "Đáp lời chào, không tìm bài",
+      "passed": true,
+      "observed": "greeting"
+    },
+    {
+      "case": "\"mua máy cũ cần lưu ý gì\"",
+      "expected": "Trả lời từ tài liệu hướng dẫn, có ghi nguồn",
+      "passed": true,
+      "observed": "knowledge_llm"
+    },
+    {
+      "case": "Người khác mở cuộc trò chuyện không phải của mình",
+      "expected": "Trả 404",
+      "passed": true,
+      "observed": "HTTP 404"
+    },
+    {
+      "case": "Thả tim một bài",
+      "expected": "Bài ghi nhận đã thả tim",
+      "passed": true,
+      "observed": "isReacted=True, số tim=1"
+    },
+    {
+      "case": "Xem vài laptop rồi mở bảng tin",
+      "expected": "Có bài ghi lý do gợi ý, không lặp bài trong trang",
+      "passed": true,
+      "observed": "6/10 bài là gợi ý: ['SEARCH', 'SEARCH', 'SEARCH', 'SEARCH', 'SEARCH', 'SEARCH']"
+    },
+    {
+      "case": "Bấm \"Gợi ý giá\" cho một laptop đủ thông số",
+      "expected": "Có giá và khoảng giá",
+      "passed": true,
+      "observed": "HTTP 200, {\"available\": true, \"enough\": true, \"price\": 11700000, \"low\": 10100000, \"high\": 13500000, \"rangeCoverage\": 0.57, \"median"
+    }
+  ],
+  "reindex": {
+    "status": 200,
+    "data": {
+      "indexed": 125,
+      "documents": 13
+    },
+    "seconds": 4.4
+  },
+  "off_topic": {
+    "mode": "template",
+    "results": 0
+  },
+  "feed": {
+    "size": 10,
+    "reasons": [
+      "SEARCH",
+      "SEARCH",
+      "SEARCH",
+      "SEARCH",
+      "SEARCH",
+      "SEARCH"
+    ]
+  },
+  "timing": {
+    "search_median": 0.251,
+    "search_p95": 0.39,
+    "search_max": 0.453,
+    "price_median": 0.047,
+    "price_max": 0.239,
+    "n_search": 25
+  }
+}

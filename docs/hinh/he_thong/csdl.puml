@@ -1,0 +1,111 @@
+@startuml csdl
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam linetype ortho
+hide circle
+hide methods
+entity users {
+  *id
+  --
+  email, password_hash
+  full_name, role, status
+}
+entity posts {
+  *id
+  --
+  author_id, group_id
+  category_id, brand_id, model_id
+  title, description, price
+  condition, specs (jsonb)
+  visibility, status, deleted_at
+}
+entity post_images {
+  *id
+  --
+  post_id, url, sort_order
+}
+entity categories {
+  *id
+  --
+  name, slug, is_active
+}
+entity brands {
+  *id
+  --
+  name
+}
+entity product_models {
+  *id
+  --
+  brand_id, category_id, name
+}
+entity groups {
+  *id
+  --
+  name, privacy, owner_id
+}
+entity group_members {
+  *group_id, user_id
+  --
+  role
+}
+entity saved_posts {
+  *user_id, post_id
+}
+entity comments {
+  *id
+  --
+  post_id, user_id, parent_id
+}
+entity ai_conversations {
+  *owner_id, session_id
+  --
+  title, updated_at
+}
+entity ai_turns {
+  *id
+  --
+  owner_id, session_id
+  message, constraints (jsonb)
+  results (jsonb), evidence (jsonb)
+  answer, mode, warnings (jsonb)
+}
+entity post_sales {
+  *post_id
+  --
+  buyer_id, created_at
+}
+entity post_reactions {
+  *post_id, user_id
+  --
+  type, created_at
+}
+entity knowledge_documents {
+  *id
+  --
+  title, file_name, content
+  created_by, indexed_at
+}
+users ||--o{ posts
+posts ||--o{ post_reactions
+users ||--o{ post_reactions
+users |o--o{ knowledge_documents
+posts ||--o| post_sales
+users ||--o{ post_sales
+groups |o--o{ posts
+categories ||--o{ posts
+brands ||--o{ posts
+product_models |o--o{ posts
+brands ||--o{ product_models
+categories ||--o{ product_models
+posts ||--o{ post_images
+users ||--o{ group_members
+groups ||--o{ group_members
+users ||--o{ saved_posts
+posts ||--o{ saved_posts
+posts ||--o{ comments
+users ||--o{ comments
+users ||--o{ ai_conversations
+ai_conversations ||--o{ ai_turns
+@enduml

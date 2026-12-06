@@ -1,0 +1,316 @@
+[
+ {
+  "id": 1,
+  "title": "iPhone 14 128GB màu tím",
+  "description": "Máy đẹp, dùng giữ gìn, chụp ảnh rõ nét.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 14",
+  "price": 8500000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 99,
+  "specs": {
+   "storageGb": 128,
+   "ramGb": 6,
+   "color": "Tím",
+   "batteryHealth": 91
+  },
+  "anhMau": "iPhone 14",
+  "anhMauSac": "Tím",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 2,
+  "title": "iPhone 14 256GB màu xanh",
+  "description": "Máy còn bảo hành, kèm hộp.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 14",
+  "price": 9900000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 98,
+  "specs": {
+   "storageGb": 256,
+   "ramGb": 6,
+   "color": "Xanh",
+   "batteryHealth": 93
+  },
+  "anhMau": "iPhone 14",
+  "anhMauSac": "Xanh",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 3,
+  "title": "iPhone 13 Pro 128GB màu bạc",
+  "description": "Màn hình 120Hz mượt, có vài vết xước nhẹ ở viền.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 13 Pro",
+  "price": 7200000,
+  "condition": "GOOD",
+  "conditionPercent": 95,
+  "specs": {
+   "storageGb": 128,
+   "ramGb": 6,
+   "color": "Bạc",
+   "batteryHealth": 84
+  },
+  "anhMau": "iPhone 13 Pro",
+  "anhMauSac": "Bạc",
+  "location": "TP. Hồ Chí Minh"
+ },
+ {
+  "id": 4,
+  "title": "Samsung Galaxy S23 8GB/128GB đen",
+  "description": "Chip mạnh, chơi game tốt, máy nhỏ gọn.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy S23",
+  "price": 7900000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 97,
+  "specs": {
+   "storageGb": 128,
+   "ramGb": 8,
+   "color": "Đen",
+   "cpu": "Snapdragon 8 Gen 2"
+  },
+  "anhMau": "Galaxy S23",
+  "anhMauSac": "Đen",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 5,
+  "title": "Samsung Galaxy A54 8GB/256GB trắng",
+  "description": "Pin dùng cả ngày, phù hợp học sinh sinh viên.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy A54",
+  "price": 5200000,
+  "condition": "GOOD",
+  "conditionPercent": 94,
+  "specs": {
+   "storageGb": 256,
+   "ramGb": 8,
+   "color": "Trắng"
+  },
+  "anhMau": "Galaxy A54",
+  "anhMauSac": "Trắng",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 6,
+  "title": "Xiaomi Redmi Note 12 xanh",
+  "description": "Máy giá rẻ, màn hình lớn.",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": "Redmi Note 12",
+  "price": 3100000,
+  "condition": "GOOD",
+  "conditionPercent": 92,
+  "specs": {
+   "storageGb": 128,
+   "color": "Xanh"
+  },
+  "anhMau": "Redmi Note 12",
+  "anhMauSac": "Xanh",
+  "location": "Đà Nẵng"
+ },
+ {
+  "id": 7,
+  "title": "OPPO Reno8 T cam",
+  "description": "Camera selfie đẹp, ít dùng.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 4300000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 98,
+  "specs": {
+   "storageGb": 256,
+   "ramGb": 8,
+   "color": "Cam"
+  },
+  "anhMau": "Reno8 T",
+  "anhMauSac": "Cam",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 8,
+  "title": "MacBook Air M1 8GB 256GB xám",
+  "description": "Pin lâu, máy mỏng nhẹ cho văn phòng.",
+  "categorySlug": "laptop",
+  "brand": "Apple",
+  "model": "MacBook Air M1",
+  "price": 11500000,
+  "condition": "GOOD",
+  "conditionPercent": 95,
+  "specs": {
+   "storageGb": 256,
+   "ramGb": 8,
+   "color": "Xám",
+   "cpu": "Apple M1"
+  },
+  "anhMau": "MacBook Air M1",
+  "anhMauSac": "Xám",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 9,
+  "title": "Dell XPS 13 9310 i7 16GB 512GB bạc",
+  "description": "Màn đẹp, vỏ nhôm, dùng cho lập trình.",
+  "categorySlug": "laptop",
+  "brand": "Dell",
+  "model": "XPS 13 9310",
+  "price": 13500000,
+  "condition": "GOOD",
+  "conditionPercent": 93,
+  "specs": {
+   "storageGb": 512,
+   "ramGb": 16,
+   "color": "Bạc",
+   "cpu": "Core i7-1165G7",
+   "screenInch": 13.4
+  },
+  "anhMau": "XPS 13 9310",
+  "anhMauSac": "Bạc",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 10,
+  "title": "Lenovo ThinkPad T14 Gen 2 i5 16GB",
+  "description": "Bàn phím tốt, bền bỉ.",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": "ThinkPad T14 Gen 2",
+  "price": 8500000,
+  "condition": "GOOD",
+  "conditionPercent": 90,
+  "specs": {
+   "storageGb": 512,
+   "ramGb": 16,
+   "color": "Đen",
+   "cpu": "Core i5-1135G7",
+   "screenInch": 14
+  },
+  "anhMau": "ThinkPad T14 Gen 2",
+  "anhMauSac": "Đen",
+  "location": "TP. Hồ Chí Minh"
+ },
+ {
+  "id": 11,
+  "title": "HP EliteBook 840 G8 i5 8GB 256GB",
+  "description": "Máy doanh nghiệp thanh lý.",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": "EliteBook 840 G8",
+  "price": 7900000,
+  "condition": "FAIR",
+  "conditionPercent": 85,
+  "specs": {
+   "storageGb": 256,
+   "ramGb": 8,
+   "color": "Bạc",
+   "cpu": "Core i5-1145G7",
+   "screenInch": 14
+  },
+  "anhMau": "EliteBook 840 G8",
+  "anhMauSac": "Bạc",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 12,
+  "title": "ASUS ZenBook 14 UX425 xám",
+  "description": "Nhẹ, sạc nhanh.",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": "ZenBook 14 UX425",
+  "price": 10500000,
+  "condition": "GOOD",
+  "conditionPercent": 92,
+  "specs": {
+   "storageGb": 512,
+   "color": "Xám",
+   "screenInch": 14
+  },
+  "anhMau": "ZenBook 14 UX425",
+  "anhMauSac": "Xám",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 13,
+  "title": "Sony WH-1000XM5 màu đen",
+  "description": "Chống ồn tốt, đệm tai còn mới.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 4200000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 97,
+  "specs": {
+   "connectivity": "wireless",
+   "noiseCancelling": true,
+   "color": "Đen"
+  },
+  "anhMau": "WH-1000XM5",
+  "anhMauSac": "Đen",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 14,
+  "title": "JBL Tune 510BT màu xanh",
+  "description": "Tai nghe chụp tai không dây giá rẻ.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 550000,
+  "condition": "GOOD",
+  "conditionPercent": 90,
+  "specs": {
+   "connectivity": "wireless",
+   "noiseCancelling": false,
+   "color": "Xanh"
+  },
+  "anhMau": "Tune 510BT",
+  "anhMauSac": "Xanh",
+  "location": "Đà Nẵng"
+ },
+ {
+  "id": 15,
+  "title": "AirPods Pro 2 màu trắng",
+  "description": "Đủ hộp, nghe gọi rõ.",
+  "categorySlug": "tai-nghe",
+  "brand": "Apple",
+  "model": "AirPods Pro 2",
+  "price": 2900000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 96,
+  "specs": {
+   "connectivity": "wireless",
+   "noiseCancelling": true,
+   "color": "Trắng"
+  },
+  "anhMau": "AirPods Pro 2",
+  "anhMauSac": "Trắng",
+  "location": "Hà Nội"
+ },
+ {
+  "id": 16,
+  "title": "Samsung Galaxy Buds2 Pro tím",
+  "description": "Nhét tai chống ồn, nhỏ gọn.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 1900000,
+  "condition": "GOOD",
+  "conditionPercent": 93,
+  "specs": {
+   "connectivity": "wireless",
+   "noiseCancelling": true,
+   "color": "Tím"
+  },
+  "anhMau": "Galaxy Buds2 Pro",
+  "anhMauSac": "Tím",
+  "location": "Hà Nội"
+ }
+]
