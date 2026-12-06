@@ -1,0 +1,28 @@
+@startuml tt_dong_bo_chi_muc
+skinparam shadowing false
+skinparam defaultFontName Arial
+actor "Người bán" as M
+participant "PostService" as P
+database "PostgreSQL" as DB
+participant "PostIndexing\nDispatcher" as D
+participant "AiEventForwarder\n(1 luồng nền)" as E
+participant "AiIndexService" as I
+participant "ai-service" as AI
+database "SQLite" as IDX
+M -> P : tạo / sửa / ẩn / xóa bài
+P -> DB : ghi (giao dịch)
+DB --> P : commit
+P ->> D : PostChangedEvent (sau commit)
+D -> E : onPostChanged
+E ->> I : syncPost(postId)
+I -> DB : đọc bài đủ điều kiện công khai
+alt còn đủ điều kiện
+  I -> AI : PUT /v1/posts/{id}
+  AI -> IDX : lưu bài
+  AI -> AI : vector văn bản và tối đa 4 ảnh
+  AI -> IDX : lưu vector (nếu bài chưa đổi tiếp)
+else bị ẩn, đã bán, nhóm kín, tác giả bị khóa
+  I -> AI : DELETE /v1/posts/{id}
+  AI -> IDX : xóa bài và vector
+end
+@enduml

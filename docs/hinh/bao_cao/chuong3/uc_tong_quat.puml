@@ -9,19 +9,19 @@ actor "Quản trị nhóm" as GA
 actor "Quản trị viên" as A
 M -up-|> G
 GA -up-|> M
-rectangle "TechSwap" {
+rectangle "TechMarket" {
   usecase "Xem bảng tin, bài đăng" as U1
   usecase "Tìm và lọc bài đăng" as U2
   usecase "Đăng ký, đăng nhập" as U3
   usecase "Đăng và quản lý bài bán" as U4
-  usecase "Tương tác xã hội\n(theo dõi, thả tim, bình luận,\nlưu, chia sẻ)" as U5
+  usecase "Tương tác xã hội\n(theo dõi, bình luận, lưu, chia sẻ)" as U5
   usecase "Nhắn tin, nhận thông báo" as U6
   usecase "Đánh giá, báo cáo vi phạm" as U7
   usecase "Hỏi trợ lý mua sắm" as U8
   usecase "Xem gợi ý sản phẩm" as U9
   usecase "Xem gợi ý giá khi đăng bài" as U12
   usecase "Quản lý nhóm" as U10
-  usecase "Quản trị hệ thống\n(người dùng, báo cáo, danh mục,\ntài liệu tri thức,\nlập lại chỉ mục AI)" as U11
+  usecase "Quản trị hệ thống\n(người dùng, báo cáo, danh mục,\nlập lại chỉ mục AI)" as U11
 }
 G --> U1
 G --> U2

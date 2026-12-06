@@ -1,0 +1,24 @@
+@startuml tt_hoi_tro_ly_phan_tich
+skinparam shadowing false
+skinparam defaultFontName Arial
+actor "Thành viên" as M
+boundary "Màn hình trợ lý" as UI
+control "Điều phối tư vấn" as C
+control "Hiểu câu hỏi" as P
+control "Truy hồi và\nkiểm ràng buộc" as R
+entity "Bài đăng" as B
+control "Sinh câu trả lời" as G
+M -> UI : nhập câu hỏi
+UI -> C : câu hỏi, mã phiên
+C -> P : phân tích
+P --> C : ràng buộc (cộng dồn theo phiên)
+C -> R : câu hỏi, ràng buộc
+R -> B : đọc bài được phép hiển thị
+B --> R : văn bản, thông số, ảnh
+R --> C : danh sách xếp hạng,\ntrạng thái từng ràng buộc
+C --> UI : ràng buộc đã hiểu, kết quả
+C -> G : câu hỏi, bằng chứng
+G --> C : câu trả lời
+C --> UI : câu trả lời, bằng chứng
+UI --> M : thẻ sản phẩm, huy hiệu, cảnh báo
+@enduml

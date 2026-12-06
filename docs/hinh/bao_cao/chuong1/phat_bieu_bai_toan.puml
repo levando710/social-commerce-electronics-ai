@@ -1,0 +1,38 @@
+@startuml phat_bieu_bai_toan
+skinparam shadowing false
+skinparam defaultFontName Arial
+!pragma layout smetana
+rectangle "Đầu vào X<sub>t</sub>" as X {
+  card "q<sub>t</sub>: câu hỏi hiện tại" as q
+  card "H<sub>t</sub>: các lượt trước" as H
+  card "I<sub>u</sub>: tương tác của người dùng" as I
+  card "D: bài đăng (chữ, ảnh, thông số)" as D
+}
+rectangle "Xử lý" as P {
+  card "1. Hiểu câu hỏi\n(q<sub>t</sub>, H<sub>t</sub>) → C<sub>t</sub>, P<sub>t</sub>" as s1
+  card "2. Truy hồi\n(q<sub>t</sub>, D) → tập ứng viên K<sub>t</sub>" as s2
+  card "3. Kiểm ràng buộc và xếp hạng\n(K<sub>t</sub>, C<sub>t</sub>) → F<sub>t</sub>" as s3
+  card "4. Chọn bằng chứng\n(F<sub>t</sub>, D) → E<sub>t</sub>, U<sub>t</sub>" as s4
+  card "5. Sinh câu trả lời\n(q<sub>t</sub>, E<sub>t</sub>, U<sub>t</sub>) → A<sub>t</sub>" as s5
+}
+rectangle "Đầu ra" as O {
+  card "F<sub>t</sub>: danh sách xếp hạng" as F
+  card "E<sub>t</sub>, U<sub>t</sub>: bằng chứng, điều chưa rõ" as E
+  card "A<sub>t</sub>: câu trả lời" as A
+}
+rectangle "Nhánh gợi ý trên bảng tin" as R {
+  card "(I<sub>u</sub>, D) → R<sub>u</sub>" as r1
+}
+q --> s1
+H --> s1
+s1 --> s2
+D --> s2
+s2 --> s3
+s3 --> s4
+s4 --> s5
+s3 --> F
+s4 --> E
+s5 --> A
+I --> r1
+D --> r1
+@enduml

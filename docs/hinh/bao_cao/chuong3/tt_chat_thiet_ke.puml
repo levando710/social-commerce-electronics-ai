@@ -1,0 +1,35 @@
+@startuml tt_chat_thiet_ke
+skinparam shadowing false
+skinparam defaultFontName Arial
+participant "React\nAiAssistant" as UI
+participant "AiController" as C
+participant "AiChatService" as S
+participant "AiClient" as CL
+participant "ai-service" as AI
+participant "AiPostFilter" as F
+participant "AiConversation\nService" as H
+UI -> C : POST /api/v1/ai/chat {sessionId, message}
+C -> S : chat(user, request)
+S -> S : giới hạn 10 lượt/phút
+S -> CL : chat(userId, request)
+CL -> AI : POST /v1/chat (X-AI-Token)
+AI -> AI : parse_constraints, cộng dồn theo phiên
+AI -> AI : rank_posts (BM25, văn bản, ảnh; RRF; C1)
+AI --> S : SSE constraints
+S --> UI : constraints
+AI --> S : SSE results
+S -> F : lọc theo quyền xem
+S --> UI : results (kèm tóm tắt bài)
+AI --> S : SSE token*, evidence
+S -> F : kiểm lại bằng chứng
+alt mọi bài đều được phép xem
+  S --> UI : token*
+else có bài bị ẩn
+  note over S : giữ lại câu trả lời
+end
+S --> UI : evidence
+AI --> S : SSE done {mode, warnings}
+S --> UI : done
+S ->> H : save(lượt đã hoàn tất)
+note over H : chạy nền, không làm chậm luồng
+@enduml

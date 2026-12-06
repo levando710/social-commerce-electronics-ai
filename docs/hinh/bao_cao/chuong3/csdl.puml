@@ -76,21 +76,7 @@ entity post_sales {
   --
   buyer_id, created_at
 }
-entity post_reactions {
-  *post_id, user_id
-  --
-  type, created_at
-}
-entity knowledge_documents {
-  *id
-  --
-  title, file_name, content
-  created_by, indexed_at
-}
 users ||--o{ posts
-posts ||--o{ post_reactions
-users ||--o{ post_reactions
-users |o--o{ knowledge_documents
 posts ||--o| post_sales
 users ||--o{ post_sales
 groups |o--o{ posts

@@ -1,0 +1,27 @@
+@startuml kien_truc
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+node "Trình duyệt" {
+  component "Giao diện React 18 + Vite" as FE
+}
+node "Máy chủ (Docker Compose)" {
+  component "Spring Boot 3.5 (Java 21)\nxác thực, nghiệp vụ, quyền xem,\ngiới hạn tần suất" as API
+  database "PostgreSQL 16\n(Flyway)" as DB
+  folder "Kho ảnh\n(ổ đĩa, qua /files)" as FS
+  component "ai-service (FastAPI)\ntruy hồi, ràng buộc, cảnh báo,\ngợi ý, sinh câu trả lời" as AI
+  database "SQLite\nchỉ mục, vector, phiên" as IDX
+  component "Mã hóa chạy trên CPU\nMiniLM đa ngữ, CLIP" as ENC
+  component "Mailpit (thư OTP)" as MAIL
+}
+cloud "API mô hình ngôn ngữ\n(tùy chọn)" as LLM
+FE --> API : HTTPS REST, SSE, WebSocket
+API --> DB : JDBC / JPA
+API --> FS
+API --> MAIL : SMTP
+API --> AI : HTTP nội bộ\nX-AI-Token
+AI --> IDX
+AI --> ENC
+AI --> FS : tải ảnh (chỉ /files)
+AI ..> LLM : HTTPS khi có khóa
+@enduml

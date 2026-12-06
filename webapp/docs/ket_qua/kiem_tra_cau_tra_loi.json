@@ -1,0 +1,422 @@
+{
+ "summary": {
+  "questions": 40,
+  "http_ok": 40,
+  "modes": {
+   "llm": 33,
+   "knowledge_llm": 3,
+   "template": 3,
+   "greeting": 1
+  },
+  "with_results": 33,
+  "with_results_llm_answer": 33,
+  "with_results_template_fallback": 0,
+  "warnings": {},
+  "understood_by_llm": 36,
+  "answers_with_link": 0,
+  "seconds_median": 5.07,
+  "seconds_max": 7.89
+ },
+ "rows": [
+  {
+   "question": "điện thoại màn hình đẹp",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 2.48
+  },
+  {
+   "question": "điện thoại pin trâu sạc nhanh",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.79
+  },
+  {
+   "question": "điện thoại chụp ảnh đẹp dưới 10 triệu",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.99
+  },
+  {
+   "question": "điện thoại chơi game mượt",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.74
+  },
+  {
+   "question": "iphone 128gb màu tím",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.55
+  },
+  {
+   "question": "samsung galaxy dưới 8 triệu",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.74
+  },
+  {
+   "question": "điện thoại không phải samsung",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.43
+  },
+  {
+   "question": "điện thoại nhỏ gọn một tay",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.81
+  },
+  {
+   "question": "điện thoại cho người lớn tuổi",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.5
+  },
+  {
+   "question": "điện thoại có loa to nghe nhạc",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.69
+  },
+  {
+   "question": "laptop mỏng nhẹ pin lâu dưới 25 triệu",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 2.44
+  },
+  {
+   "question": "máy chơi game khỏe dưới 20 triệu",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.82
+  },
+  {
+   "question": "laptop văn phòng giá rẻ",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 1.91
+  },
+  {
+   "question": "laptop ram 16gb ssd 512 khoảng 15 triệu",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 3.58
+  },
+  {
+   "question": "laptop dell hoặc hp",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 6.1
+  },
+  {
+   "question": "macbook làm đồ họa",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 6.56
+  },
+  {
+   "question": "laptop lập trình",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 4.84
+  },
+  {
+   "question": "laptop màn hình đẹp chuẩn màu",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 6.94
+  },
+  {
+   "question": "laptop có cổng hdmi và thunderbolt",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 5.86
+  },
+  {
+   "question": "laptop cảm ứng 2 trong 1",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 6.62
+  },
+  {
+   "question": "tai nghe chống ồn không dây",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 4.38
+  },
+  {
+   "question": "tai nghe chơi game ít trễ",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 7.18
+  },
+  {
+   "question": "tai nghe nhét tai chạy bộ",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 6.06
+  },
+  {
+   "question": "tai nghe chụp tai nghe nhạc hay",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 5.78
+  },
+  {
+   "question": "tai nghe dưới 1 triệu",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 5.66
+  },
+  {
+   "question": "tai nghe sony",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 5.31
+  },
+  {
+   "question": "tai nghe pin lâu đi du lịch",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 7.36
+  },
+  {
+   "question": "airpods",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 4.84
+  },
+  {
+   "question": "máy nào tốt nhất",
+   "http": 200,
+   "mode": "knowledge_llm",
+   "warnings": [],
+   "understanding": null,
+   "results": 0,
+   "answer_has_link": false,
+   "seconds": 6.47
+  },
+  {
+   "question": "tôi cần mua đồ",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 5.9
+  },
+  {
+   "question": "ốp lưng iphone",
+   "http": 200,
+   "mode": "template",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 0,
+   "answer_has_link": false,
+   "seconds": 4.77
+  },
+  {
+   "question": "bàn phím cơ",
+   "http": 200,
+   "mode": "template",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 0,
+   "answer_has_link": false,
+   "seconds": 5.88
+  },
+  {
+   "question": "iphone 17 pro max",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 7.6
+  },
+  {
+   "question": "laptop 5 triệu 64gb ram",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 5.71
+  },
+  {
+   "question": "điện thoại màu hồng giá 1 triệu",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 5.76
+  },
+  {
+   "question": "xe máy cũ",
+   "http": 200,
+   "mode": "template",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 0,
+   "answer_has_link": false,
+   "seconds": 4.73
+  },
+  {
+   "question": "mua máy cũ cần lưu ý gì",
+   "http": 200,
+   "mode": "knowledge_llm",
+   "warnings": [],
+   "understanding": null,
+   "results": 0,
+   "answer_has_link": false,
+   "seconds": 7.54
+  },
+  {
+   "question": "làm sao để đăng bài bán",
+   "http": 200,
+   "mode": "knowledge_llm",
+   "warnings": [],
+   "understanding": null,
+   "results": 0,
+   "answer_has_link": false,
+   "seconds": 5.76
+  },
+  {
+   "question": "xin chào",
+   "http": 200,
+   "mode": "greeting",
+   "warnings": [],
+   "understanding": null,
+   "results": 0,
+   "answer_has_link": false,
+   "seconds": 4.04
+  },
+  {
+   "question": "điện thoại xiaomi redmi note 12 pro",
+   "http": 200,
+   "mode": "llm",
+   "warnings": [],
+   "understanding": "llm",
+   "results": 10,
+   "answer_has_link": false,
+   "seconds": 7.89
+  }
+ ]
+}

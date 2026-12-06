@@ -19,14 +19,22 @@ Mọi hình nằm trong thư mục này (đã đưa lên GitHub), mỗi hình c�
 
 Mã vẽ lại: `docs/hinh/so_do/ve_so_do.py` (sơ đồ 0 đến 5 và 7 đến 9) và `docs/hinh/so_do/ve_pipeline_tong_the.py` (sơ đồ 6). Chạy `python -X utf8 <tệp>` rồi hình mới nằm cùng thư mục. Cần Chrome hoặc Edge để chụp SVG thành PNG.
 
-## 2. Cơ sở dữ liệu và ca sử dụng (thư mục `docs/hinh/he_thong/`)
+## 2. Hình của quyển báo cáo (thư mục `docs/hinh/bao_cao/`)
 
-| Hình | Dùng cho slide | Tệp |
+| Chương | Hình | Tệp |
 |---|---|---|
-| Sơ đồ cơ sở dữ liệu PostgreSQL (rút gọn) | Cơ sở dữ liệu | `docs/hinh/he_thong/csdl.png` |
-| Ca sử dụng tổng quát | Chức năng | `docs/hinh/he_thong/uc_tong_quat.png` |
-| Ca sử dụng của trợ lý | Trợ lý | `docs/hinh/he_thong/uc_tro_ly.png` |
+| 1 | Phát biểu bài toán | `docs/hinh/bao_cao/chuong1/phat_bieu_bai_toan.png` |
+| 2 | Kiến trúc tổng thể của mô hình nghiên cứu (có nhánh đồ thị, đây là **mô hình nghiên cứu**, không phải bản chạy trên web) | `docs/hinh/bao_cao/chuong2/kien_truc_tong_the.png` |
+| 3 | Kiến trúc hệ thống | `docs/hinh/bao_cao/chuong3/kien_truc.png` |
+| 3 | Ca sử dụng tổng quát | `docs/hinh/bao_cao/chuong3/uc_tong_quat.png` |
+| 3 | Ca sử dụng của trợ lý | `docs/hinh/bao_cao/chuong3/uc_tro_ly.png` |
+| 3 | Sơ đồ cơ sở dữ liệu PostgreSQL (rút gọn) | `docs/hinh/bao_cao/chuong3/csdl.png` |
+| 3 | Lớp phân tích | `docs/hinh/bao_cao/chuong3/lop_phan_tich.png` |
+| 3 | Thực thể thiết kế: bán hàng; xã hội và tư vấn | `docs/hinh/bao_cao/chuong3/thuc_the_thiet_ke_ban_hang.png`, `docs/hinh/bao_cao/chuong3/thuc_the_thiet_ke_xa_hoi_tu_van.png` |
+| 3 | Tuần tự: hỏi trợ lý (phân tích); chat (thiết kế); đồng bộ chỉ mục | `docs/hinh/bao_cao/chuong3/tt_hoi_tro_ly_phan_tich.png`, `tt_chat_thiet_ke.png`, `tt_dong_bo_chi_muc.png` (cùng thư mục) |
+| 2 | Kết quả cũ: C3 (HR@10), C5 (chênh lệch), độ thưa, C1 theo loại câu | `docs/hinh/bao_cao/thuc_nghiem/*.png` |
 
+Hai hình lớp thiết kế (`lop_thiet_ke_ai`, `lop_thiet_ke_spring`) còn nhắc đồ thị gợi ý nên **chưa đưa vào**; cần vẽ lại trước khi dùng.
 Mã nguồn PlantUML nằm cạnh mỗi hình (`.puml`).
 
 ## 3. Biểu đồ thực nghiệm (thư mục `docs/hinh/`)
@@ -49,12 +57,13 @@ Mã vẽ lại: `docs/hinh/ve_hinh_thuc_nghiem.py`.
 | `ket_qua_he_thong.json` | 10 kịch bản kiểm thử hệ thống và thời gian tìm, gợi ý giá | `webapp/scripts/e2e_check.py` |
 | `mo_phong_goi_y.json` | Mô phỏng người dùng giả lập cho hệ gợi ý | `webapp/scripts/simulate_recommendation.py` |
 | `danh_muc_phu.json` | Độ phủ danh mục mẫu máy trên bài của kho demo | `webapp/scripts/measure_catalog_coverage.py` |
+| `kiem_tra_cau_tra_loi.json` | 40 câu hỏi qua trợ lý: bao nhiêu câu trả lời qua kiểm tra, bao nhiêu quay về câu mẫu | `webapp/scripts/measure_answer_validation.py` |
 
 Mô tả cách đo và cách đọc kết quả: `webapp/docs/DANH_GIA_THUC_NGHIEM.md`.
 
 ## 5. Ảnh chụp màn hình
 
-Chưa có ảnh chụp mới của giao diện. Chụp khi chạy demo (mở frontend ở `http://localhost:3000`): trang Trợ lý (câu "điện thoại màn hình đẹp"), thẻ điều kiện, bảng tin có "Gợi ý cho bạn", form đăng bài có "Gợi ý giá", trang quản trị (tài liệu tri thức). Đặt vào `docs/hinh/man_hinh/`.
+Ảnh chụp cũ (27/11) trong `docs/hinh/man_hinh_cu/`: `tro_ly.png`, `bang_chung.png`, `goi_y_gia.png`, `dang_tai_nghe.png`. Giao diện trợ lý đã thay đổi từ đó (thẻ điều kiện hiện tên nhu cầu, nhãn "theo thông số hãng"), nên nên **chụp lại khi chạy demo** (mở frontend ở `http://localhost:3000`): trang Trợ lý, bảng tin có "Gợi ý cho bạn", form đăng bài có "Gợi ý giá", trang quản trị (tài liệu tri thức). Đặt vào `docs/hinh/man_hinh/`.
 
 ## 6. Notebook Kaggle
 

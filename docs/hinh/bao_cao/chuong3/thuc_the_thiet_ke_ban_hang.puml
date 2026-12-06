@@ -1,0 +1,96 @@
+@startuml thuc_the_thiet_ke_ban_hang
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide methods
+hide circle
+
+class User {
+  id : Long
+  email : String
+  passwordHash : String
+  fullName : String
+  role : UserRole
+  status : UserStatus
+  ratingAvg : BigDecimal
+  createdAt : Instant
+}
+class Post {
+  id : Long
+  authorId : Long
+  groupId : Long
+  categoryId : Long
+  brandId : Long
+  modelId : Long
+  title : String
+  description : String
+  price : long
+  condition : PostCondition
+  specs : Map<String, Object>
+  visibility : PostVisibility
+  status : PostStatus
+  viewCount : int
+  saveCount : int
+  deletedAt : Instant
+}
+class PostImage {
+  id : Long
+  postId : Long
+  url : String
+  thumbnailUrl : String
+  sortOrder : short
+}
+class Category {
+  id : Long
+  name : String
+  slug : String
+  parentId : Long
+  active : boolean
+}
+class Brand {
+  id : Long
+  name : String
+  logoUrl : String
+  active : boolean
+}
+class ProductModel {
+  id : Long
+  brandId : Long
+  categoryId : Long
+  name : String
+  releaseYear : Short
+}
+class Comment {
+  id : Long
+  postId : Long
+  userId : Long
+  parentId : Long
+  content : String
+  deletedAt : Instant
+}
+class SavedPost <<bảng saved_posts>> {
+  userId : Long
+  postId : Long
+  createdAt : Instant
+}
+class PostSale <<bảng post_sales>> {
+  postId : Long
+  buyerId : Long
+  createdAt : Instant
+}
+
+User "1" -- "0..*" Post : author
+Post "1" *-- "1..10" PostImage
+Category "1" -- "0..*" Post
+Brand "0..1" -- "0..*" Post
+ProductModel "0..1" -- "0..*" Post
+Brand "1" -- "0..*" ProductModel
+Category "1" -- "0..*" ProductModel
+Post "1" -- "0..*" Comment
+User "1" -- "0..*" Comment
+User "1" -- "0..*" SavedPost
+Post "1" -- "0..*" SavedPost
+Post "1" -- "0..1" PostSale
+User "1" -- "0..*" PostSale : buyer
+@enduml

@@ -18,7 +18,7 @@ Tài liệu này ghi các phép đo **chạy trên chính hệ thống web** (kh
 Gợi ý giá: trung vị 0,031 đến 0,047 giây. Chênh giữa hai lần do máy đang chạy việc khác; lần đo đầu tiên của nhóm ngày 04/12 là 0,094 giây (kho 93 bài). Lập chỉ mục lại 125 bài: 4 đến 31 giây (phụ thuộc mô hình đã nạp sẵn chưa).
 
 - **Thời gian trợ lý chat đầy đủ** (18 yêu cầu, gồm gọi mô hình ngôn ngữ hai lần: hiểu câu và viết câu trả lời): trung vị 2,29 giây, p95 6,18 giây, lớn nhất 6,22 giây. 15 yêu cầu đi theo đường tìm hàng với mô hình ngôn ngữ, 3 yêu cầu là câu hướng dẫn. Phụ thuộc mạng và nhà cung cấp mô hình.
-- **Kiểm thử đơn vị:** 157 bài của dịch vụ AI đạt (`python -m unittest discover -s tests` trong `webapp/ai-service`).
+- **Kiểm thử đơn vị:** dịch vụ AI 157 bài đạt (`python -m unittest discover -s tests` trong `webapp/ai-service`); máy chủ nghiệp vụ Java 244 bài đạt, 0 lỗi (`./mvnw -o test`, 2 phút 21 giây, đo ngày 06/12/2026).
 
 ## 2. Danh mục mẫu máy: phủ bao nhiêu
 
@@ -83,3 +83,22 @@ docker exec -i backend-ai-service-1 python - < webapp/scripts/measure_catalog_co
 # vẽ lại biểu đồ
 python -X utf8 docs/hinh/ve_hinh_thuc_nghiem.py
 ```
+
+## 6. Kiểm tra câu trả lời của trợ lý (đo ngày 05/12/2026)
+
+- **Mục tiêu:** trong phần sinh của RAG, bao nhiêu câu trả lời do mô hình viết vượt qua bước kiểm tra (chỉ nhắc bài đang hiển thị, không có đường dẫn) và bao nhiêu phải quay về câu mẫu.
+- **Cách đo:** `webapp/scripts/measure_answer_validation.py` gửi 40 câu hỏi qua backend như trình duyệt (36 câu tìm hàng gồm điện thoại, laptop, tai nghe; một số câu cố ý khó hoặc ngoài phạm vi; 2 câu hướng dẫn; 1 lời chào), mỗi câu một phiên mới. Kết quả gốc: `kiem_tra_cau_tra_loi.json`.
+- **Kết quả:**
+
+| Chỉ số | Giá trị |
+|---|---|
+| Câu trả lời HTTP 200 | 40/40 |
+| Câu có kết quả tìm được | 33 |
+| Trong đó câu trả lời do mô hình viết và qua kiểm tra | **33/33** (không cảnh báo, không đường dẫn) |
+| Quay về câu mẫu khi có kết quả | **0** |
+| Câu mẫu vì không tìm được bài (hàng ngoài phạm vi: ốp lưng, bàn phím cơ, xe máy) | 3 (đúng thiết kế) |
+| Câu hướng dẫn trả lời từ tài liệu | 3 |
+| Lời chào | 1 |
+| Số câu được mô hình ngôn ngữ đọc hiểu | 36 |
+
+- **Hạn chế:** bước kiểm tra chỉ chặn bài không hiển thị và đường dẫn; **không** đo câu chữ có đúng nghĩa với thông số hay không (cần chấm tay hoặc mô hình chấm thứ hai, chưa làm). Bộ 40 câu do nhóm viết, không độc lập. Thời gian mỗi câu trong tệp (trung vị 5,07 giây) gồm cả thời gian chờ giới hạn 10 câu mỗi phút, nên số đáng tin về độ trễ là phép đo ở mục 1 (trung vị 2,29 giây).

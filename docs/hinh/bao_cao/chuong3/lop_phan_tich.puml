@@ -1,0 +1,85 @@
+@startuml lop_phan_tich
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide methods
+class "Người dùng" as User {
+  họ tên
+  email
+  vai trò
+  trạng thái
+}
+class "Bài đăng" as Post {
+  tiêu đề
+  mô tả
+  giá
+  tình trạng
+  thông số
+  trạng thái
+  quyền xem
+}
+class "Ảnh" as Image {
+  đường dẫn
+  thứ tự
+}
+class "Danh mục" as Category {
+  điện thoại
+  laptop
+  tai nghe
+}
+class "Thương hiệu" as Brand {
+  tên
+}
+class "Mẫu máy" as Model {
+  tên
+  năm
+}
+class "Nhóm" as Group {
+  tên
+  quyền riêng tư
+}
+class "Tương tác" as Interaction {
+  loại: xem, lưu,
+  bỏ lưu, bình luận
+}
+class "Cuộc trò chuyện\nvới trợ lý" as Conversation {
+  tiêu đề
+}
+class "Lượt hỏi đáp" as Turn {
+  câu hỏi
+  câu trả lời
+  chế độ sinh
+}
+class "Ràng buộc" as Constraint {
+  tên
+  phép so sánh
+  giá trị
+}
+class "Kết quả đối chiếu" as Check {
+  trạng thái: thỏa,
+  chưa xác định, vi phạm
+}
+class "Bằng chứng" as Evidence {
+  trường dữ liệu
+  giá trị
+  ảnh được trích
+}
+User "1" -- "0..*" Post : đăng >
+Post "1" *-- "1..10" Image
+Post "0..*" -- "1" Category
+Post "0..*" -- "1" Brand
+Post "0..*" -- "0..1" Model
+Group "0..1" -- "0..*" Post
+User "0..*" -- "0..*" Group : tham gia >
+User "1" -- "0..*" Interaction
+Interaction "0..*" -- "1" Post
+User "1" -- "0..*" Conversation
+Conversation "1" *-- "1..50" Turn
+Turn "1" *-- "0..*" Constraint
+Turn "1" -- "0..*" Check
+Check "0..*" -- "1" Constraint
+Check "0..*" -- "1" Post
+Turn "1" -- "0..*" Evidence
+Evidence "0..*" -- "1" Post
+@enduml

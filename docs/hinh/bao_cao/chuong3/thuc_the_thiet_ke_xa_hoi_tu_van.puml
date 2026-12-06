@@ -1,0 +1,90 @@
+@startuml thuc_the_thiet_ke_xa_hoi_tu_van
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide methods
+hide circle
+left to right direction
+
+class User {
+  id : Long
+  fullName : String
+}
+class Group <<bảng groups>> {
+  id : Long
+  name : String
+  privacy : String
+  autoApprove : boolean
+  ownerId : Long
+  status : String
+}
+class GroupMember <<bảng group_members>> {
+  groupId : Long
+  userId : Long
+  role : GroupRole
+  joinedAt : Instant
+}
+class Follow <<bảng follows>> {
+  followerId : Long
+  followingId : Long
+}
+class Conversation <<bảng conversations>> {
+  id : Long
+  user1Id : Long
+  user2Id : Long
+  lastMessageAt : Instant
+}
+class Message <<bảng messages>> {
+  id : Long
+  conversationId : Long
+  senderId : Long
+  type : String
+  content : String
+  postId : Long
+  readAt : Instant
+}
+class UserRating <<bảng user_ratings>> {
+  id : Long
+  raterId : Long
+  rateeId : Long
+  stars : short
+  comment : String
+}
+class Report <<bảng reports>> {
+  id : Long
+  reporterId : Long
+  targetType : String
+  targetId : Long
+  reason : String
+  status : String
+}
+class AiConversation <<bảng ai_conversations>> {
+  ownerId : Long
+  sessionId : String
+  title : String
+  updatedAt : Instant
+}
+class AiTurn <<bảng ai_turns>> {
+  id : Long
+  ownerId : Long
+  sessionId : String
+  message : String
+  constraints : JSON
+  results : JSON
+  evidence : JSON
+  answer : String
+  mode : String
+  warnings : JSON
+}
+
+User "1" -- "0..*" GroupMember
+Group "1" *-- "1..*" GroupMember
+User "1" -- "0..*" Follow
+User "2" -- "0..*" Conversation
+Conversation "1" *-- "0..*" Message
+User "1" -- "0..*" UserRating : rater, ratee
+User "1" -- "0..*" Report : reporter
+User "1" -- "0..*" AiConversation
+AiConversation "1" *-- "0..*" AiTurn
+@enduml
