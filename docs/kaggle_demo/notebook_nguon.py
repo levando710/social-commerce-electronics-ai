@@ -16,7 +16,6 @@
 # | E | Trợ lý trả lời trọn một câu | `main.py`, `assistant/smalltalk.py`, `assistant/knowledge.py` |
 # | F | Gợi ý | `recommend/recommender.py`, `recommend/interest.py` |
 # | G | Hỗ trợ người bán: gợi ý giá, cảnh báo bài đăng | `listing/price.py`, `listing/listing_features.py`, `listing/listing_warnings.py` |
-# | H | Tóm tắt, câu hỏi thường gặp | |
 #
 # **Thứ tự đọc:** làm sẵn (A, B) → lúc đăng bài (C) → mỗi lượt hỏi (D, E) → gợi ý (F) → hỗ trợ người bán (G).
 #
@@ -184,6 +183,18 @@ else:
 # %%
 from urllib.request import Request, urlopen
 
+
+def to_rgb(image):
+    """Ảnh có nền trong suốt (PNG, GIF dùng bảng màu): dán lên nền trắng thay vì bỏ mất độ trong suốt."""
+    if image.mode in ("P", "LA") or "transparency" in image.info:
+        image = image.convert("RGBA")
+    if image.mode == "RGBA":
+        page = Image.new("RGBA", image.size, "white")
+        page.alpha_composite(image)
+        return page.convert("RGB")
+    return image.convert("RGB")
+
+
 SAMPLES = json.loads((DATA / "bai_dang.json").read_text(encoding="utf-8"))
 PHOTO_LINKS = json.loads((DATA / "demo_photos.json").read_text(encoding="utf-8"))
 PHOTOS = WORK / "anh"
@@ -196,7 +207,7 @@ for item in SAMPLES:
         name = f"{post_id}_{number}.jpg"
         try:
             with urlopen(Request(link, headers={"User-Agent": "demo-notebook"}), timeout=30) as response:
-                image = Image.open(BytesIO(response.read())).convert("RGB")
+                image = to_rgb(Image.open(BytesIO(response.read())))
         except OSError as error:
             print("Không tải được ảnh của bài", post_id, "-", error)
             continue
@@ -759,7 +770,7 @@ def query_photo(post_id):
         return None
     try:
         with urlopen(Request(links[2], headers={"User-Agent": "demo-notebook"}), timeout=30) as response:
-            image = Image.open(BytesIO(response.read())).convert("RGB")
+            image = to_rgb(Image.open(BytesIO(response.read())))
     except OSError as error:
         print("Không tải được ảnh hỏi của bài", post_id, "-", error)
         return None
@@ -994,36 +1005,3 @@ for label, post in cases.items():
 
 # %%
 show_code(listing_warnings)
-
-# %% [md]
-# ## H. Tóm tắt
-#
-# | Tính năng | Cách làm | Có học máy? |
-# |---|---|---|
-# | Mã hóa ảnh, chữ | Mô hình có sẵn (CLIP, MiniLM) | Có, không tự huấn luyện |
-# | Tìm từ khóa | BM25 | Không |
-# | Tìm bằng ảnh người mua gửi | Vector CLIP của ảnh, thêm một kênh (photo) | Dùng mô hình có sẵn |
-# | Hợp nhất | RRF có trọng số | Không |
-# | Tách và chấm điều kiện (C1) | Luật, công thức | Không; hệ số chọn trên tập validation |
-# | Trả lời của trợ lý | Mẫu câu, trích tài liệu | Không (mô hình ngôn ngữ đang tắt) |
-# | Gợi ý | Vector nội dung và luật | Dùng vector có sẵn |
-# | Gợi ý giá | Trung vị tin tương tự (điện thoại), CatBoost (laptop, tai nghe) | Một phần |
-# | Cảnh báo | Luật | Không |
-#
-# **Giới hạn chính:** hiểu câu hỏi còn đơn giản; chưa đo chất lượng trên người dùng thật; gợi ý chưa được đánh giá
-# trên sàn.
-
-# %% [md]
-# ### Câu hỏi thường gặp khi bảo vệ
-#
-# | Hỏi | Trả lời |
-# |---|---|
-# | Nhóm có huấn luyện mô hình mã hóa không? | Không. Dùng CLIP và MiniLM có sẵn, ghim phiên bản |
-# | Vậy phần nhóm làm là gì? | Ghép các kênh, tách và chấm điều kiện (C1), luồng trợ lý, gợi ý, đưa vào web |
-# | Sao dùng cả từ khóa và vector? | Từ khóa giỏi khớp tên máy chính xác; vector bắt được cách nói khác |
-# | Sao không cộng thẳng điểm ba kênh? | Ba loại điểm khác thang đo, nên chỉ dùng thứ hạng |
-# | Sao điều kiện không phải bộ lọc cứng? | Người bán hay bỏ trống thông số; lọc cứng làm mất bài tốt |
-# | Có dùng mô hình ngôn ngữ không? | Web có đường gọi nhưng đang tắt; câu trả lời theo mẫu |
-# | Vector lưu ở đâu? | Bảng `post_vectors` trong SQLite của dịch vụ AI; so lần lượt, đủ nhanh khi ít bài |
-# | Nhiều bài thì sao? | Phải dùng chỉ mục tìm gần đúng (ví dụ HNSW); nhóm chưa làm |
-# | Có tìm bằng ảnh người dùng gửi không? | Có: ảnh thành vector bằng CLIP, thành kênh "photo" rồi hợp nhất như các kênh khác (mục D4b). Ảnh không được lưu. Phép thử nhỏ: đúng hạng 1 ở 9/14 ảnh, chưa phải đánh giá |
