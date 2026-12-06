@@ -63,7 +63,19 @@ Mô tả cách đo và cách đọc kết quả: `webapp/docs/DANH_GIA_THUC_NGHI
 
 ## 5. Ảnh chụp màn hình
 
-Ảnh chụp cũ (27/11) trong `docs/hinh/man_hinh_cu/`: `tro_ly.png`, `bang_chung.png`, `goi_y_gia.png`, `dang_tai_nghe.png`. Giao diện trợ lý đã thay đổi từ đó (thẻ điều kiện hiện tên nhu cầu, nhãn "theo thông số hãng"), nên nên **chụp lại khi chạy demo** (mở frontend ở `http://localhost:3000`): trang Trợ lý, bảng tin có "Gợi ý cho bạn", form đăng bài có "Gợi ý giá", trang quản trị (tài liệu tri thức). Đặt vào `docs/hinh/man_hinh/`.
+Ảnh chụp mới (06/12/2026) từ hệ thống đang chạy, trong `docs/hinh/man_hinh/`:
+
+| Ảnh | Nội dung |
+|---|---|
+| `tro_ly_man_hinh_dep.png` | Trợ lý trả lời "điện thoại màn hình đẹp": thẻ điều kiện, nhãn "Đã xác minh" |
+| `tro_ly_choi_game.png` | "máy chơi game khỏe dưới 20 triệu", bằng chứng đối chiếu đang mở |
+| `tro_ly_huong_dan.png` | Câu hỏi hướng dẫn, trả lời từ tài liệu |
+| `bang_tin.png` | Bảng tin có "Gợi ý cho bạn" |
+| `dang_bai_goi_y_gia.png` | Form đăng bài với khung "Giá gợi ý từ AI" |
+| `cho_tim_kiem.png` | Trang Chợ (tìm kiếm) |
+| `quan_tri_tong_quan.png`, `quan_tri_tai_lieu.png`, `quan_tri_bao_cao.png`, `quan_tri_nhat_ky.png` | Trang quản trị |
+
+Ảnh cũ (27/11) còn trong `docs/hinh/man_hinh_cu/`. Chụp lại: mở frontend `http://localhost:3000`, dùng tài khoản demo.
 
 ## 6. Notebook Kaggle
 

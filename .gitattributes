@@ -31,3 +31,4 @@ pricing/docs/** -text
 *.pt binary
 *.npz binary
 *.zip binary
+*.pptx binary
