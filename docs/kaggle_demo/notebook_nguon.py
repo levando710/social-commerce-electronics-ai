@@ -569,8 +569,10 @@ for name, channel in channels.items():
 # Kênh vector đem **nguyên câu hỏi** đi mã hóa, kể cả phần "dưới 8 triệu"; vector không hiểu so sánh số, nên việc
 # kiểm giá là của phần luật.
 #
-# **Trên web:** khi mô hình ngôn ngữ bật, các kênh nhận cụm `searchText` ngắn (đã bỏ giá, hãng, thông số) chứ không
-# phải nguyên câu; notebook này không có khóa mô hình nên dùng nguyên câu.
+# **Trên web:** khi mô hình ngôn ngữ bật, các kênh nhận cụm `searchText` ngắn chứ không phải nguyên câu. Cụm này bỏ giá
+# và nhu cầu; hãng, màu, RAM, bộ nhớ, màn hình, pin mà người mua nói rõ thì được code viết lại đúng dạng dòng thông số
+# của bài ("RAM 12GB", "bộ nhớ 256GB", "màu tím") để các kênh khớp được. Điều kiện "không muốn" ("không phải Samsung")
+# không được viết lại, vì sẽ kéo đúng hãng đó lên. Notebook này không có khóa mô hình nên dùng nguyên câu.
 
 # %%
 show_code(VectorRetriever.search)
@@ -741,7 +743,9 @@ show_code(small_talk, is_question, find_passages, Store.merge_constraints)
 # %% [md]
 # ### E2. Câu trả lời có bằng chứng
 # Câu trả lời mẫu chỉ nêu **dữ kiện có trong bài đăng** và nói rõ điều gì không đạt hoặc chưa xác định, nên không
-# bịa thông tin. Web có sẵn đường gọi mô hình ngôn ngữ (`LLMAnswerGenerator`), nhưng **đang tắt** vì không đặt khóa.
+# bịa thông tin. Trên web, mô hình ngôn ngữ (`LLMAnswerGenerator`) viết câu trả lời rồi code kiểm lại (chỉ được nhắc bài đang
+# hiển thị, không có đường dẫn); không qua kiểm thì quay về câu mẫu. Trong notebook này khóa mô hình bị xóa (mục A1),
+# nên trợ lý luôn trả lời theo câu mẫu.
 #
 # Một giới hạn: câu lạc đề không phải lời chào vẫn bị đem đi tìm hàng.
 
