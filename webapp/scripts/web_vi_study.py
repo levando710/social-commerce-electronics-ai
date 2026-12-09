@@ -583,9 +583,95 @@ def draft(_):
         print("duplicate:", [r["qid"] for r in rows if r["draft"] == text], text)
 
 
+REVIEW_COLUMNS = ["qid", "split", "group", "type", "target_id", "target_title", "target_color", "target_price",
+                  "target_condition", "query_draft", "query_final", "edited", "reviewer", "note"]
+
+
+def review_export(_):
+    """queries_draft.json -> review_queries.csv (UTF-8 with BOM, opens in Excel); the team edits query_final."""
+    import csv
+    catalog = {row["id"]: row for row in json.loads((OUT / "catalog.json").read_text(encoding="utf-8"))}
+    drafts = json.loads((OUT / "queries_draft.json").read_text(encoding="utf-8"))["queries"]
+    with (OUT / "review_queries.csv").open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(REVIEW_COLUMNS)
+        for q in drafts:
+            row = catalog[q["target"]]
+            writer.writerow([q["qid"], q["split"], q["group"], q["type"], q["target"], row["title"],
+                             (row["specs"] or {}).get("color", ""), row["price"], row["condition"], q["draft"],
+                             q["final"], "", "", ""])
+    print(f"{len(drafts)} rows -> review_queries.csv")
+
+
+def review_import(_):
+    """review_queries.csv -> queries_final.json, with the leakage checks run again on every final text."""
+    import csv
+    catalog = {row["id"]: row for row in json.loads((OUT / "catalog.json").read_text(encoding="utf-8"))}
+    drafts = {q["qid"]: q for q in json.loads((OUT / "queries_draft.json").read_text(encoding="utf-8"))["queries"]}
+    with (OUT / "review_queries.csv").open(encoding="utf-8-sig", newline="") as handle:
+        sheet = list(csv.DictReader(handle))
+    if {r["qid"] for r in sheet} != set(drafts) or len(sheet) != len(drafts):
+        sys.exit("review_queries.csv must have exactly one row for each of the 200 query ids")
+    rows, problems = [], []
+    for r in sheet:
+        q = dict(drafts[r["qid"]])
+        final = " ".join((r["query_final"] or "").split())
+        if not final:
+            problems.append((r["qid"], ["query_final is empty"], ""))
+            continue
+        q["final"], q["edited"] = final, final != q["draft"]
+        q["reviewer"], q["note"] = r.get("reviewer", ""), r.get("note", "")
+        post = catalog[q["target"]]
+        reasons = leaks(final, post)
+        if q["type"] == "need" and re.search(r"\d", final):
+            reasons.append("need query contains a digit")
+        if q["type"] != "brand" and post.get("brand") and post["brand"] != "Khác" and post["brand"].lower() in final.lower():
+            reasons.append("non-brand query names the brand")
+        if q["type"] == "brand" and post.get("brand") and post["brand"].lower() not in final.lower():
+            reasons.append("brand query does not name the brand")
+        q["leakage"] = reasons
+        if reasons:
+            problems.append((r["qid"], reasons, final))
+        rows.append(q)
+    for qid, reasons, text in problems:
+        print(qid, reasons, "|", text)
+    if problems:
+        sys.exit(f"{len(problems)} rows fail the checks: fix query_final in the CSV and run again (nothing written)")
+    src = json.loads((OUT / "queries_draft.json").read_text(encoding="utf-8"))
+    path = OUT / "queries_final.json"
+    path.write_text(json.dumps({**src, "queries": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    dup = [t for t, n in Counter(r["final"] for r in rows).items() if n > 1]
+    print(f"{len(rows)} queries, {sum(r['edited'] for r in rows)} edited, {len(dup)} duplicated texts -> queries_final.json")
+
+
+PHOTO_LOOK = {
+    "dien-thoai": "mặt lưng hoặc cả hai mặt máy, thấy rõ cụm camera và màu máy",
+    "laptop": "máy mở nắp góc chéo 3/4, thấy màn hình, bàn phím và logo; hoặc ảnh nắp đóng thấy logo",
+    "tai-nghe": "cả sản phẩm (tai nghe, kèm hộp sạc nếu là tai nghe true wireless), nền trơn",
+}
+
+
+def photo_sheet(_):
+    """photo_targets.json -> photo_sheet.csv: what to find for each of the 30 photo queries."""
+    import csv
+    rows = json.loads((OUT / "photo_targets.json").read_text(encoding="utf-8"))
+    with (OUT / "photo_sheet.csv").open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["pid", "split", "group", "brand", "model", "color_of_the_post", "target_id", "file_name",
+                         "what_the_photo_shows", "search_keywords", "photo_source", "source_url_or_who_took_it",
+                         "optional_text", "done"])
+        for r in rows:
+            name = f"{r['pid']}_{re.sub(r'[^a-z0-9]+', '-', (r['model'] or '').lower()).strip('-')}.jpg"
+            writer.writerow([r["pid"], r["split"], r["group"], r["brand"], r["model"], r["color"] or "",
+                             r["target"], name, PHOTO_LOOK[r["group"]],
+                             f"{r['brand']} {r['model']} {r['color'] or ''}".strip(), "", "", "", ""])
+    print(f"{len(rows)} rows -> photo_sheet.csv")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    stages = {"export": export, "cards": cards, "draft": draft, "photos": photos, "evaluate": evaluate}
+    stages = {"export": export, "cards": cards, "draft": draft, "photos": photos, "evaluate": evaluate,
+              "review_export": review_export, "review_import": review_import, "photo_sheet": photo_sheet}
     parser.add_argument("stage", choices=stages)
     parser.add_argument("--split", choices=("validation", "test"), default="validation")
     parser.add_argument("--queries", default="queries_final.json")
