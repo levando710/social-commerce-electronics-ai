@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, có thông tin về màu sắc là \"Just Black\" (đen) cho Google Pixel 4 XL và Google Pixel 3 XL (cả bản 128GB và 64GB). Tuy nhiên, không có mô tả hoặc hình ảnh cụ thể về vị trí hoặc hình dáng camera trong các dữ liệu này. Vì vậy, chưa xác minh được màu sắc cụ thể của camera hay vị trí camera trên sản phẩm từ các bằng chứng hiện có.\n\nNguồn evidence:  \n- Google Pixel 4 XL 64 GB Verizon (Just Black) [B084GZ1V9V]  \n- Google Pixel 3 XL (128GB, 4GB RAM) (Just Black) [B07WWJB1MN]  \n- Google Pixel 3 XL Verizon Just Black, 64GB [B07J6MSJ17]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1331,
+    "candidatesTokenCount": 180,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1511
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 5.064,
+  "worst_case_usd": 0.002607
+}

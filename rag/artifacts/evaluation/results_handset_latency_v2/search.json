@@ -1,0 +1,43 @@
+{
+  "phase": "search",
+  "source_sha256": "030b3a4bc688c917b4f935643d34d3ec33e0e23a210c5b6918fec4a086ce6123",
+  "runtime_manifest_sha256": "94fa7b3c1d608cbac53fbd981cc971049413e219d5b001cd015ad695d5d01d52",
+  "queries": 16,
+  "api_calls": 0,
+  "device": "cpu",
+  "threads": 2,
+  "scope": "Single-process local microbenchmark, not a concurrent service or LLM generation latency benchmark.",
+  "timings": {
+    "bm25": {
+      "samples": 48,
+      "mean_ms": 1.3337812585329327,
+      "p50_ms": 1.3177500222809613,
+      "p95_ms": 2.1574200363829723
+    },
+    "text_cosine": {
+      "samples": 48,
+      "mean_ms": 1.1837833323321927,
+      "p50_ms": 1.0849499958567321,
+      "p95_ms": 1.8255349714308977
+    },
+    "clip_cosine": {
+      "samples": 48,
+      "mean_ms": 1.0966624977299944,
+      "p50_ms": 1.0301499860361218,
+      "p95_ms": 1.5934799739625303
+    },
+    "fusion": {
+      "samples": 48,
+      "mean_ms": 0.20536041362599158,
+      "p50_ms": 0.18704996909946203,
+      "p95_ms": 0.33469003392383445
+    },
+    "total_cached_search": {
+      "samples": 48,
+      "mean_ms": 3.819587502221111,
+      "p50_ms": 3.7459000013768673,
+      "p95_ms": 5.072950018802657
+    }
+  },
+  "exclusions": "Excludes query encoding/model load, planner, fact guard, web transport and generation. One warmup repetition discarded."
+}

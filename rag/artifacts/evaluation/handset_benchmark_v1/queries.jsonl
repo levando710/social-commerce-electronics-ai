@@ -1,0 +1,72 @@
+{"id": "samsung_vi_0", "intent_id": "samsung", "cohort": "development", "language": "vi", "query": "điện thoại Samsung", "constraints": {"brand": "samsung"}, "kind": "retrieval"}
+{"id": "samsung_vi_1", "intent_id": "samsung", "cohort": "development", "language": "vi", "query": "Tìm giúp tôi điện thoại Samsung", "constraints": {"brand": "samsung"}, "kind": "retrieval"}
+{"id": "samsung_en_0", "intent_id": "samsung", "cohort": "development", "language": "en", "query": "Samsung phone", "constraints": {"brand": "samsung"}, "kind": "retrieval"}
+{"id": "samsung_en_1", "intent_id": "samsung", "cohort": "development", "language": "en", "query": "Please find Samsung phone", "constraints": {"brand": "samsung"}, "kind": "retrieval"}
+{"id": "apple_vi_0", "intent_id": "apple", "cohort": "development", "language": "vi", "query": "điện thoại Apple iPhone", "constraints": {"brand": "apple"}, "kind": "retrieval"}
+{"id": "apple_vi_1", "intent_id": "apple", "cohort": "development", "language": "vi", "query": "Tìm giúp tôi điện thoại Apple iPhone", "constraints": {"brand": "apple"}, "kind": "retrieval"}
+{"id": "apple_en_0", "intent_id": "apple", "cohort": "development", "language": "en", "query": "Apple iPhone phone", "constraints": {"brand": "apple"}, "kind": "retrieval"}
+{"id": "apple_en_1", "intent_id": "apple", "cohort": "development", "language": "en", "query": "Please find Apple iPhone phone", "constraints": {"brand": "apple"}, "kind": "retrieval"}
+{"id": "samsung128_vi_0", "intent_id": "samsung128", "cohort": "development", "language": "vi", "query": "điện thoại Samsung 128GB", "constraints": {"brand": "samsung", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "samsung128_vi_1", "intent_id": "samsung128", "cohort": "development", "language": "vi", "query": "Tìm giúp tôi điện thoại Samsung 128GB", "constraints": {"brand": "samsung", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "samsung128_en_0", "intent_id": "samsung128", "cohort": "development", "language": "en", "query": "Samsung phone with 128GB storage", "constraints": {"brand": "samsung", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "samsung128_en_1", "intent_id": "samsung128", "cohort": "development", "language": "en", "query": "Please find Samsung phone with 128GB storage", "constraints": {"brand": "samsung", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "samsung64_vi_0", "intent_id": "samsung64", "cohort": "development", "language": "vi", "query": "điện thoại Samsung 64GB", "constraints": {"brand": "samsung", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "samsung64_vi_1", "intent_id": "samsung64", "cohort": "development", "language": "vi", "query": "Tìm giúp tôi điện thoại Samsung 64GB", "constraints": {"brand": "samsung", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "samsung64_en_0", "intent_id": "samsung64", "cohort": "development", "language": "en", "query": "Samsung phone with 64GB storage", "constraints": {"brand": "samsung", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "samsung64_en_1", "intent_id": "samsung64", "cohort": "development", "language": "en", "query": "Please find Samsung phone with 64GB storage", "constraints": {"brand": "samsung", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "apple128_vi_0", "intent_id": "apple128", "cohort": "development", "language": "vi", "query": "iPhone 128GB", "constraints": {"brand": "apple", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "apple128_vi_1", "intent_id": "apple128", "cohort": "development", "language": "vi", "query": "Tìm giúp tôi iPhone 128GB", "constraints": {"brand": "apple", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "apple128_en_0", "intent_id": "apple128", "cohort": "development", "language": "en", "query": "Apple iPhone 128GB storage", "constraints": {"brand": "apple", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "apple128_en_1", "intent_id": "apple128", "cohort": "development", "language": "en", "query": "Please find Apple iPhone 128GB storage", "constraints": {"brand": "apple", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "ram8_vi_0", "intent_id": "ram8", "cohort": "development", "language": "vi", "query": "điện thoại 8GB RAM 128GB", "constraints": {"ram_gb": 8, "storage_gb": 128}, "kind": "retrieval"}
+{"id": "ram8_vi_1", "intent_id": "ram8", "cohort": "development", "language": "vi", "query": "Tìm giúp tôi điện thoại 8GB RAM 128GB", "constraints": {"ram_gb": 8, "storage_gb": 128}, "kind": "retrieval"}
+{"id": "ram8_en_0", "intent_id": "ram8", "cohort": "development", "language": "en", "query": "phone 8GB RAM and 128GB storage", "constraints": {"ram_gb": 8, "storage_gb": 128}, "kind": "retrieval"}
+{"id": "ram8_en_1", "intent_id": "ram8", "cohort": "development", "language": "en", "query": "Please find phone 8GB RAM and 128GB storage", "constraints": {"ram_gb": 8, "storage_gb": 128}, "kind": "retrieval"}
+{"id": "unlocked64_vi_0", "intent_id": "unlocked64", "cohort": "development", "language": "vi", "query": "điện thoại 64GB không khóa mạng", "constraints": {"network": "unlocked", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "unlocked64_vi_1", "intent_id": "unlocked64", "cohort": "development", "language": "vi", "query": "Tìm giúp tôi điện thoại 64GB không khóa mạng", "constraints": {"network": "unlocked", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "unlocked64_en_0", "intent_id": "unlocked64", "cohort": "development", "language": "en", "query": "unlocked phone 64GB storage", "constraints": {"network": "unlocked", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "unlocked64_en_1", "intent_id": "unlocked64", "cohort": "development", "language": "en", "query": "Please find unlocked phone 64GB storage", "constraints": {"network": "unlocked", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "battery4000_vi_0", "intent_id": "battery4000", "cohort": "development", "language": "vi", "query": "điện thoại pin ít nhất 4000 mAh", "constraints": {"battery_min_mah": 4000}, "kind": "retrieval"}
+{"id": "battery4000_vi_1", "intent_id": "battery4000", "cohort": "development", "language": "vi", "query": "Tìm giúp tôi điện thoại pin ít nhất 4000 mAh", "constraints": {"battery_min_mah": 4000}, "kind": "retrieval"}
+{"id": "battery4000_en_0", "intent_id": "battery4000", "cohort": "development", "language": "en", "query": "phone with at least 4000 mAh battery", "constraints": {"battery_min_mah": 4000}, "kind": "retrieval"}
+{"id": "battery4000_en_1", "intent_id": "battery4000", "cohort": "development", "language": "en", "query": "Please find phone with at least 4000 mAh battery", "constraints": {"battery_min_mah": 4000}, "kind": "retrieval"}
+{"id": "motorola_vi_0", "intent_id": "motorola", "cohort": "test", "language": "vi", "query": "điện thoại Motorola", "constraints": {"brand": "motorola"}, "kind": "retrieval"}
+{"id": "motorola_vi_1", "intent_id": "motorola", "cohort": "test", "language": "vi", "query": "Tìm giúp tôi điện thoại Motorola", "constraints": {"brand": "motorola"}, "kind": "retrieval"}
+{"id": "motorola_en_0", "intent_id": "motorola", "cohort": "test", "language": "en", "query": "Motorola phone", "constraints": {"brand": "motorola"}, "kind": "retrieval"}
+{"id": "motorola_en_1", "intent_id": "motorola", "cohort": "test", "language": "en", "query": "Please find Motorola phone", "constraints": {"brand": "motorola"}, "kind": "retrieval"}
+{"id": "nokia_vi_0", "intent_id": "nokia", "cohort": "test", "language": "vi", "query": "điện thoại Nokia", "constraints": {"brand": "nokia"}, "kind": "retrieval"}
+{"id": "nokia_vi_1", "intent_id": "nokia", "cohort": "test", "language": "vi", "query": "Tìm giúp tôi điện thoại Nokia", "constraints": {"brand": "nokia"}, "kind": "retrieval"}
+{"id": "nokia_en_0", "intent_id": "nokia", "cohort": "test", "language": "en", "query": "Nokia phone", "constraints": {"brand": "nokia"}, "kind": "retrieval"}
+{"id": "nokia_en_1", "intent_id": "nokia", "cohort": "test", "language": "en", "query": "Please find Nokia phone", "constraints": {"brand": "nokia"}, "kind": "retrieval"}
+{"id": "google_vi_0", "intent_id": "google", "cohort": "test", "language": "vi", "query": "điện thoại Google Pixel", "constraints": {"brand": "google"}, "kind": "retrieval"}
+{"id": "google_vi_1", "intent_id": "google", "cohort": "test", "language": "vi", "query": "Tìm giúp tôi điện thoại Google Pixel", "constraints": {"brand": "google"}, "kind": "retrieval"}
+{"id": "google_en_0", "intent_id": "google", "cohort": "test", "language": "en", "query": "Google Pixel phone", "constraints": {"brand": "google"}, "kind": "retrieval"}
+{"id": "google_en_1", "intent_id": "google", "cohort": "test", "language": "en", "query": "Please find Google Pixel phone", "constraints": {"brand": "google"}, "kind": "retrieval"}
+{"id": "samsung256_vi_0", "intent_id": "samsung256", "cohort": "test", "language": "vi", "query": "điện thoại Samsung 256GB", "constraints": {"brand": "samsung", "storage_gb": 256}, "kind": "retrieval"}
+{"id": "samsung256_vi_1", "intent_id": "samsung256", "cohort": "test", "language": "vi", "query": "Tìm giúp tôi điện thoại Samsung 256GB", "constraints": {"brand": "samsung", "storage_gb": 256}, "kind": "retrieval"}
+{"id": "samsung256_en_0", "intent_id": "samsung256", "cohort": "test", "language": "en", "query": "Samsung phone 256GB storage", "constraints": {"brand": "samsung", "storage_gb": 256}, "kind": "retrieval"}
+{"id": "samsung256_en_1", "intent_id": "samsung256", "cohort": "test", "language": "en", "query": "Please find Samsung phone 256GB storage", "constraints": {"brand": "samsung", "storage_gb": 256}, "kind": "retrieval"}
+{"id": "apple64_vi_0", "intent_id": "apple64", "cohort": "test", "language": "vi", "query": "iPhone 64GB", "constraints": {"brand": "apple", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "apple64_vi_1", "intent_id": "apple64", "cohort": "test", "language": "vi", "query": "Tìm giúp tôi iPhone 64GB", "constraints": {"brand": "apple", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "apple64_en_0", "intent_id": "apple64", "cohort": "test", "language": "en", "query": "Apple iPhone phone 64GB storage", "constraints": {"brand": "apple", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "apple64_en_1", "intent_id": "apple64", "cohort": "test", "language": "en", "query": "Please find Apple iPhone phone 64GB storage", "constraints": {"brand": "apple", "storage_gb": 64}, "kind": "retrieval"}
+{"id": "ram4_vi_0", "intent_id": "ram4", "cohort": "test", "language": "vi", "query": "điện thoại 4GB RAM 64GB", "constraints": {"ram_gb": 4, "storage_gb": 64}, "kind": "retrieval"}
+{"id": "ram4_vi_1", "intent_id": "ram4", "cohort": "test", "language": "vi", "query": "Tìm giúp tôi điện thoại 4GB RAM 64GB", "constraints": {"ram_gb": 4, "storage_gb": 64}, "kind": "retrieval"}
+{"id": "ram4_en_0", "intent_id": "ram4", "cohort": "test", "language": "en", "query": "phone 4GB RAM 64GB storage", "constraints": {"ram_gb": 4, "storage_gb": 64}, "kind": "retrieval"}
+{"id": "ram4_en_1", "intent_id": "ram4", "cohort": "test", "language": "en", "query": "Please find phone 4GB RAM 64GB storage", "constraints": {"ram_gb": 4, "storage_gb": 64}, "kind": "retrieval"}
+{"id": "unlocked128_vi_0", "intent_id": "unlocked128", "cohort": "test", "language": "vi", "query": "điện thoại 128GB không khóa mạng", "constraints": {"network": "unlocked", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "unlocked128_vi_1", "intent_id": "unlocked128", "cohort": "test", "language": "vi", "query": "Tìm giúp tôi điện thoại 128GB không khóa mạng", "constraints": {"network": "unlocked", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "unlocked128_en_0", "intent_id": "unlocked128", "cohort": "test", "language": "en", "query": "unlocked phone 128GB storage", "constraints": {"network": "unlocked", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "unlocked128_en_1", "intent_id": "unlocked128", "cohort": "test", "language": "en", "query": "Please find unlocked phone 128GB storage", "constraints": {"network": "unlocked", "storage_gb": 128}, "kind": "retrieval"}
+{"id": "lg32_vi_0", "intent_id": "lg32", "cohort": "test", "language": "vi", "query": "điện thoại LG 32GB", "constraints": {"brand": "lg", "storage_gb": 32}, "kind": "retrieval"}
+{"id": "lg32_vi_1", "intent_id": "lg32", "cohort": "test", "language": "vi", "query": "Tìm giúp tôi điện thoại LG 32GB", "constraints": {"brand": "lg", "storage_gb": 32}, "kind": "retrieval"}
+{"id": "lg32_en_0", "intent_id": "lg32", "cohort": "test", "language": "en", "query": "LG phone 32GB storage", "constraints": {"brand": "lg", "storage_gb": 32}, "kind": "retrieval"}
+{"id": "lg32_en_1", "intent_id": "lg32", "cohort": "test", "language": "en", "query": "Please find LG phone 32GB storage", "constraints": {"brand": "lg", "storage_gb": 32}, "kind": "retrieval"}
+{"id": "price_unknown_vi", "intent_id": "price_unknown", "cohort": "development", "language": "vi", "query": "điện thoại Samsung dưới 5 triệu", "constraints": {}, "kind": "expected_abstention"}
+{"id": "price_unknown_en", "intent_id": "price_unknown", "cohort": "development", "language": "en", "query": "Samsung phone under 300 USD", "constraints": {}, "kind": "expected_abstention"}
+{"id": "case_outside_vi", "intent_id": "case_outside", "cohort": "development", "language": "vi", "query": "ốp lưng cho iPhone 13", "constraints": {}, "kind": "expected_abstention"}
+{"id": "case_outside_en", "intent_id": "case_outside", "cohort": "development", "language": "en", "query": "case for iPhone 13", "constraints": {}, "kind": "expected_abstention"}
+{"id": "tablet_outside_vi", "intent_id": "tablet_outside", "cohort": "test", "language": "vi", "query": "tìm máy tính bảng iPad", "constraints": {}, "kind": "expected_abstention"}
+{"id": "tablet_outside_en", "intent_id": "tablet_outside", "cohort": "test", "language": "en", "query": "find an iPad tablet", "constraints": {}, "kind": "expected_abstention"}
+{"id": "charger_outside_vi", "intent_id": "charger_outside", "cohort": "test", "language": "vi", "query": "tìm củ sạc cho Samsung", "constraints": {}, "kind": "expected_abstention"}
+{"id": "charger_outside_en", "intent_id": "charger_outside", "cohort": "test", "language": "en", "query": "charger for Samsung", "constraints": {}, "kind": "expected_abstention"}

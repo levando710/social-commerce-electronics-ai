@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Rankie\",\n    \"source\": \"own_text\",\n    \"quote\": \"Rankie Micro USB Cable High Speed Data and Charging\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 369,
+    "candidatesTokenCount": 177,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 546
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.628,
+  "worst_case_usd": 0.000976
+}

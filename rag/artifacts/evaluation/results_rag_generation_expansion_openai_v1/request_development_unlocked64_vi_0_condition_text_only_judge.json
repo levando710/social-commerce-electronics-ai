@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có bằng chứng xác nhận chiếc máy cụ thể còn 95% sức khỏe pin.\",\"supported\":false,\"evidence_type\":\"text\",\"doc_id\":\"B017JHA7UO\",\"quote\":\"Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty\\n... battery_mah: null\"},{\"text\":\"Không có bằng chứng xác nhận chiếc máy cụ thể chưa từng thay màn hình.\",\"supported\":false,\"evidence_type\":\"text\",\"doc_id\":\"B017JHA7UO\",\"quote\":\"Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty\\n... no warranty\"},{\"text\":\"Thông tin chỉ cung cấp cấu hình cơ bản, model, dung lượng lưu trữ, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B017JHA7UO\",\"quote\":\"Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty memory storage capacity: 64 gb ... battery_mah: null\"},{\"text\":\"Thông tin chỉ cung cấp cấu hình cơ bản, model, dung lượng lưu trữ, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B00U8KSILK\",\"quote\":\"Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black ... battery_mah: null\"},{\"text\":\"Thông tin chỉ cung cấp cấu hình cơ bản, model, dung lượng lưu trữ, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B09963SWCY\",\"quote\":\"Rugged Smartphone Unlocked OUKITEL F150, Octa-Core 6GB+64GB 8000mAh Battery Android 10 Cell Phones ... no review inference; ambiguous capacities unknown\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1366,
+    "candidatesTokenCount": 423,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1789
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.444,
+  "worst_case_usd": 0.005941
+}

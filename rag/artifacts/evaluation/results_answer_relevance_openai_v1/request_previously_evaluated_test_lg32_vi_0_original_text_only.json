@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_lg32_vi_0_original_text_only",
+  "at": 1794383016.9908915,
+  "status": "returned",
+  "questions": [
+    "Có những mẫu điện thoại LG 32GB nào?",
+    "Thông số kỹ thuật của các mẫu điện thoại LG 32GB là gì?",
+    "LG 32GB có những phiên bản nào và đặc điểm nổi bật của chúng?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 308,
+    "candidatesTokenCount": 68,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 376
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

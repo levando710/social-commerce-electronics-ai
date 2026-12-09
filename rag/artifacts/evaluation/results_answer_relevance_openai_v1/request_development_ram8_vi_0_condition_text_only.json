@@ -1,0 +1,18 @@
+{
+  "case_id": "development_ram8_vi_0_condition_text_only",
+  "at": 1794382909.2294393,
+  "status": "returned",
+  "questions": [
+    "Có thể xác nhận sức khỏe pin và lịch sử thay màn hình của các điện thoại được liệt kê không?",
+    "Thông tin về dung lượng pin và cấu hình phần cứng của các điện thoại này là gì?",
+    "Có dữ liệu kiểm định pin hoặc sửa chữa cho các mẫu điện thoại ASUS ROG Phone 2, OnePlus 7T và Motorola Moto G200 không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 288,
+    "candidatesTokenCount": 100,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 388
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

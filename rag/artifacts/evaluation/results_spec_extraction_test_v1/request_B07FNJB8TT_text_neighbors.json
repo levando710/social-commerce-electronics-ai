@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Graphite\",\n    \"source\": \"own_text\",\n    \"quote\": \"Rechargeable, Graphite\"\n  },\n  \"brand\": {\n    \"value\": \"Logitech\",\n    \"source\": \"own_text\",\n    \"quote\": \"Logitech MX Vertical Wireless Mouse\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows 10 or later, macOS 10.15 or later, iPadOS 13.4 or later, Chrome OS, Linux\",\n    \"source\": \"own_text\",\n    \"quote\": \"Bluetooth details: Bluetooth low energy technology, Windows 10 or later, macOS 10.15 or later, iPadOS 13.4 or later 8, Chrome OS 9 and Linux 10\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1193,
+    "candidatesTokenCount": 194,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1387
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.884,
+  "worst_case_usd": 0.001781
+}

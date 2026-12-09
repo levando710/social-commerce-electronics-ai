@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Sản phẩm LG G2 VS980 có màu trắng, camera sau được nhắc đến nhưng không có mô tả cụ thể về vị trí camera trong CONTEXT [1].  \nSản phẩm LG G3 D850 có màu đen kim loại (Metallic Black), không có mô tả vị trí camera rõ ràng trong CONTEXT [2].  \nSản phẩm LG G5 H860 có màu hồng (Pink), tuy có camera kép 16MP + 8MP nhưng CONTEXT không mô tả vị trí cụ thể của camera trên máy [3].\n\nTóm lại, chỉ có màu sắc của từng sản phẩm được xác nhận rõ (trắng, đen kim loại, hồng), còn vị trí camera không được mô tả chi tiết trong dữ liệu hiện có.\n\nNguồn evidence:  \n- LG G2 VS980 White [1]  \n- LG G3 D850 Metallic Black [2]  \n- LG G5 H860 Pink [3]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1335,
+    "candidatesTokenCount": 201,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1536
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.811,
+  "worst_case_usd": 0.002586
+}

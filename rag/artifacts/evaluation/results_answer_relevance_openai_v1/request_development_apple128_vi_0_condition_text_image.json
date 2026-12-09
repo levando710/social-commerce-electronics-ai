@@ -1,0 +1,18 @@
+{
+  "case_id": "development_apple128_vi_0_condition_text_image",
+  "at": 1794382850.0722907,
+  "status": "returned",
+  "questions": [
+    "Có thông tin nào về sức khỏe pin của các thiết bị không?",
+    "Lịch sử thay màn hình của các máy có được cung cấp không?",
+    "Dữ liệu có cho biết tình trạng kỹ thuật hoặc kiểm định pin không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 276,
+    "candidatesTokenCount": 69,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 345
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

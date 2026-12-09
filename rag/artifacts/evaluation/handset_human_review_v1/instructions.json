@@ -1,0 +1,35 @@
+{
+  "retrieval_experiment_sha256": "8c9ab3b0adf417614fa8763e17aa5fc1345794c3b2beb58057e8ec5f469b6397",
+  "answers_source_sha256": "c700cbb0b3b72d46597924aa3cfe4b9a9c12ab3a55b2adb1012911a1d26e6847",
+  "retrieval_pairs": 137,
+  "answer_rows": 3,
+  "human_labels_filled": 0,
+  "ai_diagnostic_observations": [
+    {
+      "query_id": "apple128_vi_0",
+      "item_id": "B01LYT97PP",
+      "old_ram_gb": 128.0,
+      "current_ram_gb": null,
+      "raw_evidence": [
+        {
+          "field": "details.RAM",
+          "quote": "128 GB"
+        }
+      ],
+      "warnings": [
+        "ram_capacity_requires_review"
+      ],
+      "citation_normalization_preview": {
+        "normalized": 7,
+        "unresolved_numeric": []
+      }
+    }
+  ],
+  "instructions": [
+    "manual_relevance: 2 relevant, 1 partial, 0 irrelevant, uncertain if insufficient evidence; blanks are unreviewed.",
+    "Judge independently; automatic qrels/scores and contributing method names are not shown in the retrieval sheet.",
+    "Answer failures are not correct answers. No automatic or AI review is a human label.",
+    "RAM warnings are conservative suspected metadata issues, not confirmed corrections. Do not guess replacement values.",
+    "Citation previews only normalize indexes to supplied doc IDs; they are not regenerated answers or evidence of factual support."
+  ]
+}

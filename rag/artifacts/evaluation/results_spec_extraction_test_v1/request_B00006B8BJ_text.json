@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"StarTech.com\",\n    \"source\": \"own_text\",\n    \"quote\": \"StarTech.com 10' RS232 Serial Null Modem Cable\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 383,
+    "candidatesTokenCount": 181,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 564
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.778,
+  "worst_case_usd": 0.000954
+}

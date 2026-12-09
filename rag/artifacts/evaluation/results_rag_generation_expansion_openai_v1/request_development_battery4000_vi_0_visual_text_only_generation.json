@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp:\n\n- BLU VIVO X6 có màu sắc \"Gradient Blue\" (xanh chuyển sắc) được ghi rõ trong tiêu đề sản phẩm [B0843HCT63]. Tuy nhiên, không có mô tả cụ thể về vị trí camera trong CONTEXT.\n- Ulefone Note 14 có camera kép (8MP+5MP) nhưng không có mô tả màu sắc hay vị trí camera trực tiếp trong CONTEXT [B0BGPFNML1].\n- OUKITEL C22 chỉ ghi màu \"Green\" (xanh lá) trong tiêu đề, không có ảnh hoặc mô tả vị trí camera rõ ràng [B08P891PCB].\n\nTóm lại, chỉ có BLU VIVO X6 có màu sắc rõ ràng là Gradient Blue, nhưng vị trí camera chưa được mô tả cụ thể trong dữ liệu. Các sản phẩm khác không có mô tả hình dáng hoặc vị trí camera rõ ràng.\n\nNguồn evidence:  \n- BLU VIVO X6 [B0843HCT63]  \n- Ulefone Note 14 [B0BGPFNML1]  \n- OUKITEL C22 [B08P891PCB]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1711,
+    "candidatesTokenCount": 256,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1967
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.169,
+  "worst_case_usd": 0.00283
+}

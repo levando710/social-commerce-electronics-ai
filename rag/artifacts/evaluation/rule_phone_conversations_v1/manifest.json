@@ -1,0 +1,36 @@
+{
+  "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+  "products_sha256": "b6b1eb4ddb0c929ec183a818088e9100a3e1e74510923de1a80b40e5c9571f4c",
+  "source_sha256": "d8724e9676ea8b14d0617e4a3302face5c54c770a8f0d7976f94937431af3704",
+  "counts": {
+    "train": {
+      "queries": 1912,
+      "users": 956
+    },
+    "validation": {
+      "queries": 152,
+      "users": 76
+    },
+    "test": {
+      "queries": 152,
+      "users": 76
+    }
+  },
+  "rejected": {
+    "no_train_query_history_or_other_eval_user": 9297
+  },
+  "evaluation_texts_also_in_train": 294,
+  "scope": "Rule-generated target-metadata-conditioned proxy; not public observed dialogue, not human labels or evidence of real preference understanding.",
+  "limitations": [
+    "Two language variants per goal are correlated; user-goal cohorts are disjoint but all train histories are transductive graph context.",
+    "Train query targets are already train-positive edges; query profiles exclude their goal, but graph training legitimately sees the train edge.",
+    "One held-out goal per query is incomplete relevance: many catalog phones satisfy the same brand/storage template.",
+    "Identical generic query texts may occur across cohorts with different target items; no unseen-language-generalization claim.",
+    "No query ASIN/model title, target review, future assistant answer or held-out interaction is inserted into model inputs."
+  ],
+  "artifacts_sha256": {
+    "labels.jsonl": "24ad946bb5767725a88fc32a6de7a355f5071dcea844a6552d1a22c3e1b605da",
+    "profiles.jsonl": "5377f8709829b2699a76e1fc68a68a25907115470bff003bb48de2ef69cfb418",
+    "queries.jsonl": "d55c8ce7943b1b9dc9957d026e851ee048155d8873ff7f02d2c8801d3f11f4e4"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, có thể mô tả về màu sắc và vị trí camera của Apple iPhone 7 (Jet Black) như sau:\n\n- Màu sắc: Jet Black (đen bóng).\n- Vị trí camera: Qua ảnh catalog [B01M9AWZMG] và [B01LYT97PP], mặt trước của máy có camera trước nằm ở cạnh trên giữa, bên cạnh loa thoại. Tuy nhiên, ảnh catalog không cho thấy rõ camera sau hay vị trí cụ thể của camera sau.\n\nVề Apple iPhone 7 Plus 128 GB màu đỏ [B06XTKMWV9], không có ảnh hoặc mô tả trực tiếp về vị trí camera trong dữ liệu hiện tại, nên chưa xác minh được.\n\nNhận xét thực tế: iPhone 7 Jet Black có màu đen bóng khá đặc trưng, camera trước nằm ở vị trí trung tâm cạnh trên màn hình, phù hợp với thiết kế iPhone 7. Tuy nhiên, không có ảnh rõ ràng về camera sau trong dữ liệu để mô tả.\n\nNguồn evidence: [B01M9AWZMG], [B01LYT97PP], [B06XTKMWV9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4834,
+    "candidatesTokenCount": 252,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5086
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 4.456,
+  "worst_case_usd": 0.004578
+}

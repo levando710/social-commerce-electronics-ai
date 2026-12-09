@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"(Black)\"\n  },\n  \"brand\": {\n    \"value\": \"i-unik\",\n    \"source\": \"own_text\",\n    \"quote\": \"i-unik CASE for RCA 10 Viking Pro\"\n  },\n  \"screen_inch\": {\n    \"value\": 10.1,\n    \"source\": \"own_text\",\n    \"quote\": \"RCA 10 Viking Pro 10.1\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3232,
+    "candidatesTokenCount": 135,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3367
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.925,
+  "worst_case_usd": 0.002019
+}

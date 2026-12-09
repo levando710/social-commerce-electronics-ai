@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Brown\",\n    \"source\": \"own_text\",\n    \"quote\": \"iPad Mini Case, ESR Folio Stand Case Cover with Elastic Strap and Auto Wake Up/Sleep Function [Business Style Case] for iPad Mini 3 / iPad Mini 2 / iPad Mini (Brown)\"\n  },\n  \"brand\": {\n    \"value\": \"ESR\",\n    \"source\": \"own_text\",\n    \"quote\": \"ESR Designed exclusively for Apple iPad Mini1 / iPad Mini2 / iPad Mini3.\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1921,
+    "candidatesTokenCount": 153,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2074
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.261,
+  "worst_case_usd": 0.002002
+}

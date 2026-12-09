@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Sản phẩm Apple iPhone 11 64GB (màu trắng) có camera kép đặt ở góc trên bên trái mặt sau máy, cụm camera hình vuông với hai ống kính màu đen bên trong nền trắng của máy [B08126B44P].\n\nCác sản phẩm còn lại (iPhone X màu Space Gray và iPhone SE màu Rose Gold) không có ảnh hoặc mô tả rõ vị trí camera trong CONTEXT để xác minh.\n\nNguồn evidence: [B08126B44P], [B075QJSXDW], [B01G7PGCNU]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3852,
+    "candidatesTokenCount": 126,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3978
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.91,
+  "worst_case_usd": 0.004562
+}

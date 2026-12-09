@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_ram4_vi_0_visual_text_image",
+  "at": 1794383081.2752507,
+  "status": "returned",
+  "questions": [
+    "Màu sắc và thiết kế camera của AGM H5 Rugged Smartphone như thế nào?",
+    "Camera sau của OUKITEL WP8 Pro được bố trí ra sao?",
+    "Có thông tin gì về màu sắc và camera của Samsung Galaxy S8 không?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 346,
+    "candidatesTokenCount": 75,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 421
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

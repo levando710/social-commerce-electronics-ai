@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Google Pixel 4 XL has a 64GB storage capacity and uses a USB-C connector.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B084GZ1V9V\",\n      \"quote\": \"Google Pixel 4 XL 64 GB Verizon (Just Black)... 64 GB... connectors: [\\\"usb_c\\\"]\"\n    },\n    {\n      \"text\": \"Google Pixel 4 XL is noted for having a good camera and integrated Google Assistant.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B084GZ1V9V\",\n      \"quote\": \"Google Pixel 4 XL is the phone made the Google Way, with a camera that takes a perfect shot every time and the new Google Assistant.\"\n    },\n    {\n      \"text\": \"Google Pixel 3 XL has a 128GB storage version with 4GB RAM, Snapdragon 845 processor, IP68 water resistance, and a 6.3\\\" QHD+ screen.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07WWJB1MN\",\n      \"quote\": \"Google Pixel 3 XL (128GB, 4GB RAM) 6.3\\\" QHD+, IP68 Water Resistant, Snapdragon 845\"\n    },\n    {\n      \"text\": \"Google Pixel 3 XL supports Google Assistant.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07WWJB1MN\",\n      \"quote\": \"Screen phone calls and get answers with Google Assistant.\"\n    },\n    {\n      \"text\": \"Google Pixel 3 XL 64GB version supports wireless charging and has an all-day battery.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07J6MSJ17\",\n      \"quote\": \"The Google Pixel 3 XL features wireless charging and an all-day battery for more power on the go.\"\n    },\n    {\n      \"text\": \"Google Pixel 3 XL 64GB version RAM is not clearly stated but possibly 4GB.\",\n      \"supported\": null,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07J6MSJ17\",\n      \"quote\": \"ram_capacity_requires_review\"\n    },\n    {\n      \"text\": \"Google Pixel 3 XL 64GB version storage is 64GB.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07J6MSJ17\",\n      \"quote\": \"Google Pixel 3 XL Verizon Just Black, 64GB\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3645,
+    "candidatesTokenCount": 591,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4236
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 5.174,
+  "worst_case_usd": 0.008078
+}

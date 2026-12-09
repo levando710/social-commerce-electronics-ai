@@ -1,0 +1,386 @@
+{
+  "case_id": "development_ram8_vi_0_condition_text_only",
+  "pair_id": "development_ram8_vi_0_condition",
+  "source_id": "ram8_vi_0",
+  "intent_id": "ram8",
+  "cohort": "development",
+  "question_type": "condition",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.",
+  "contexts": [
+    {
+      "doc_id": "B07X1WL39V",
+      "score": 0.01639344262295082,
+      "title": "ASUS ROG Phone 2 (ZS660KL) Smartphone 8GB RAM 128GB ROM Snapdragon 855 Plus 6000 mAh NFC Android 9.0 Chinese Version - Unlocked GSM - No Warranty",
+      "brand": "ASUS",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07X1WL39V.img"
+      ],
+      "evidence": "ASUS ROG Phone 2 (ZS660KL) Smartphone 8GB RAM 128GB ROM Snapdragon 855 Plus 6000 mAh NFC Android 9.0 Chinese Version - Unlocked GSM - No Warranty ram: 8 gb memory storage capacity: 128 gb",
+      "catalog_facts": {
+        "brands": [],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 8.0,
+        "battery_mah": 6000,
+        "price": null,
+        "price_currency": null,
+        "model_text": "asus rog phone 2 (zs660kl) smartphone 8gb ram 128gb rom snapdragon 855 plus 6000 mah nfc android 9.0 chinese version - unlocked gsm - no warranty rog phone 2",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "asus",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "8 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 8GB RAM 128GB",
+        "query_rewrite": "điện thoại 8GB RAM 128GB phone 128 GB 8 GB RAM",
+        "constraints": {
+          "ram_gb": 8,
+          "storage_gb": 128,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "ram_gb": 8,
+          "storage_gb": 128,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B07X1WL39V",
+          "B0874FGXMB",
+          "B09Z4C3JZ9",
+          "B07J6N3BRG",
+          "B07MNF76BD",
+          "B0BWMNYGJM",
+          "B08BGCQZWW",
+          "B08PJZS28K",
+          "B07CK7KB95",
+          "B07VZNDZY6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0874FGXMB",
+      "score": 0.015384615384615385,
+      "title": "OnePlus 7T Dual-SIM 128GB/8GB RAM (GSM, CDMA) Factory Unlocked 4G/LTE Android Smartphone - International Version (Glacier Blue) (Renewed)",
+      "brand": "OnePlus",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0874FGXMB.img"
+      ],
+      "evidence": "OnePlus 7T Dual-SIM 128GB/8GB RAM (GSM, CDMA) Factory Unlocked 4G/LTE Android Smartphone - International Version (Glacier Blue) (Renewed) 128GB Storage, 8GB RAM, No Card slot ram: 8 gb",
+      "catalog_facts": {
+        "brands": [
+          "oneplus"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 8.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "oneplus 7t dual-sim 128gb/8gb ram (gsm, cdma) factory unlocked 4g/lte android smartphone - international version (glacier blue) (renewed) 7t",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "oneplus",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Snapdragon 855"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "8 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[4]",
+              "quote": "Snapdragon 855"
+            },
+            {
+              "field": "description[0]",
+              "quote": "Snapdragon 855"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 8GB RAM 128GB",
+        "query_rewrite": "điện thoại 8GB RAM 128GB phone 128 GB 8 GB RAM",
+        "constraints": {
+          "ram_gb": 8,
+          "storage_gb": 128,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "ram_gb": 8,
+          "storage_gb": 128,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B07X1WL39V",
+          "B0874FGXMB",
+          "B09Z4C3JZ9",
+          "B07J6N3BRG",
+          "B07MNF76BD",
+          "B0BWMNYGJM",
+          "B08BGCQZWW",
+          "B08PJZS28K",
+          "B07CK7KB95",
+          "B07VZNDZY6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 5,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B09Z4C3JZ9",
+      "score": 0.01282051282051282,
+      "title": "Motorola Moto G200 Dual-SIM 128GB ROM + 8GB RAM (GSM Only | No CDMA) Factory Unlocked 5G Smart Phone (Glacier Green) - International Version",
+      "brand": "Motorola",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B09Z4C3JZ9.img"
+      ],
+      "evidence": "Motorola Moto G200 Dual-SIM 128GB ROM + 8GB RAM (GSM Only | No CDMA) Factory Unlocked 5G Smart Phone (Glacier Green) - International Version 128GB Storage, 8GB RAM ram: 8 gb",
+      "catalog_facts": {
+        "brands": [
+          "motorola"
+        ],
+        "storage_gb": 128,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 8.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "motorola moto g200 dual-sim 128gb rom + 8gb ram (gsm only | no cdma) factory unlocked 5g smart phone (glacier green) - international version ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "motorola",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Snapdragon 888"
+        ],
+        "fact_evidence": {
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "8 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[4]",
+              "quote": "Snapdragon 888"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 8GB RAM 128GB",
+        "query_rewrite": "điện thoại 8GB RAM 128GB phone 128 GB 8 GB RAM",
+        "constraints": {
+          "ram_gb": 8,
+          "storage_gb": 128,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "ram_gb": 8,
+          "storage_gb": 128,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B07X1WL39V",
+          "B0874FGXMB",
+          "B09Z4C3JZ9",
+          "B07J6N3BRG",
+          "B07MNF76BD",
+          "B0BWMNYGJM",
+          "B08BGCQZWW",
+          "B08PJZS28K",
+          "B07CK7KB95",
+          "B07VZNDZY6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 18,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm được liệt kê. Các thông tin chỉ xác nhận cấu hình phần cứng cơ bản như RAM, bộ nhớ, chip xử lý, dung lượng pin (chỉ có ASUS ROG Phone 2 ghi 6000 mAh) nhưng không có dữ liệu kiểm định pin hay sửa chữa.\n\nDo đó, không thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình dựa trên bằng chứng hiện có.\n\nNguồn evidence: ASUS ROG Phone 2 [B07X1WL39V], OnePlus 7T [B0874FGXMB], Motorola Moto G200 [B09Z4C3JZ9]",
+  "raw_answer": "Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm được liệt kê. Các thông tin chỉ xác nhận cấu hình phần cứng cơ bản như RAM, bộ nhớ, chip xử lý, dung lượng pin (chỉ có ASUS ROG Phone 2 ghi 6000 mAh) nhưng không có dữ liệu kiểm định pin hay sửa chữa.\n\nDo đó, không thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình dựa trên bằng chứng hiện có.\n\nNguồn evidence: ASUS ROG Phone 2 [B07X1WL39V], OnePlus 7T [B0874FGXMB], Motorola Moto G200 [B09Z4C3JZ9]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1460,
+    "candidatesTokenCount": 177,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1637
+  },
+  "generation_latency_seconds": 1.672,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Không có thông tin về sức khỏe pin (ví dụ 95%) của bất kỳ chiếc máy nào trong các sản phẩm được liệt kê.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07X1WL39V",
+        "quote": "ASUS ROG Phone 2 (ZS660KL) Smartphone 8GB RAM 128GB ROM Snapdragon 855 Plus 6000 mAh NFC Android 9.0 Chinese Version - Unlocked GSM - No Warranty\n... ram: 8 gb memory storage capacity: 128 gb\n... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Không có thông tin về lịch sử thay màn hình của bất kỳ chiếc máy nào trong các sản phẩm được liệt kê.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0874FGXMB",
+        "quote": "OnePlus 7T Dual-SIM 128GB/8GB RAM (GSM, CDMA) Factory Unlocked 4G/LTE Android Smartphone - International Version (Glacier Blue) (Renewed)\n... explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Các thông tin chỉ xác nhận cấu hình phần cứng cơ bản như RAM, bộ nhớ, chip xử lý, dung lượng pin (chỉ có ASUS ROG Phone 2 ghi 6000 mAh) nhưng không có dữ liệu kiểm định pin hay sửa chữa.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B09Z4C3JZ9",
+        "quote": "Motorola Moto G200 Dual-SIM 128GB ROM + 8GB RAM (GSM Only | No CDMA) Factory Unlocked 5G Smart Phone (Glacier Green) - International Version\n... 128GB Storage, 8GB RAM ram: 8 gb\n... explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Không thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình dựa trên bằng chứng hiện có.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B07X1WL39V",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 4,
+      "supported": 1,
+      "unsupported": 0,
+      "unknown": 3,
+      "judge_coverage": 0.25,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1548,
+      "candidatesTokenCount": 555,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 2103
+    },
+    "latency_seconds": 3.664
+  }
+}

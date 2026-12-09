@@ -1,0 +1,13 @@
+{
+  "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+  "source_sha256": "496118aad814569f5532d7bfde00013b01c876dc942e48f8c6d0fedd921a06a5",
+  "queries": 72,
+  "retrieval_intents": 16,
+  "cohort_policy": "8 development and 8 test criteria; paraphrases/languages stay in one cohort",
+  "label_policy": "Independent raw structured metadata criteria, binary relevant/irrelevant and unjudged for missing fields; not human relevance labels.",
+  "scope": "Researcher-authored catalog-template diagnostic, not user dialogs, joint-training examples or an external untouched benchmark.",
+  "artifacts_sha256": {
+    "qrels.json": "d81fa24569a3a7a2d1fffd2df798b39f1c7af26b3e8d70d07aa2bc6a6d3d823c",
+    "queries.jsonl": "763271844195aaa7fd4e3065ac7992882afc9c0c5d64f397f410dc313ab119a9"
+  }
+}

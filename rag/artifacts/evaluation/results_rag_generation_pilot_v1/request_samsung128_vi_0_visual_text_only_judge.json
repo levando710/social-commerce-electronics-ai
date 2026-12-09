@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone c\u00f3 m\u00e0u \\\"Celestial Black\\\".\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone c\u00f3 m\u00e0u \\\"Prism Crush Blue\\\".\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09SZRGR28\",\n      \"quote\": \"Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed)\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"V\u1ecb tr\u00ed camera tr\u00ean b\u1ea5t k\u1ef3 s\u1ea3n ph\u1ea9m n\u00e0o kh\u00f4ng \u0111\u01b0\u1ee3c m\u00f4 t\u1ea3 r\u00f5 r\u00e0ng trong d\u1eef li\u1ec7u \u0111\u01b0\u1ee3c cung c\u1ea5p.\",\n      \"supported\": false,\n      \"evidence_type\": \"null\",\n      \"doc_id\": null,\n      \"quote\": null,\n      \"image_id\": null\n    }\n  ]\n}",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 1641,
+    "candidatesTokenCount": 344,
+    "totalTokenCount": 1985,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1641
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

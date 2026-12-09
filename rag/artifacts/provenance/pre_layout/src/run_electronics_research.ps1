@@ -1,0 +1,97 @@
+param(
+    [ValidateSet('Prepare', 'Features', 'Train', 'Retrieval', 'Coupling', 'Joint', 'All')]
+    [string]$Stage = 'All',
+    [string]$Python = "$PSScriptRoot/../.venv/Scripts/python.exe",
+    [int]$EncoderBatchSize = 4,
+    [int]$CpuThreadCount = 2,
+    [int]$TrainingEpochs = 100,
+    [int]$MaximumSupportUsers = 2000,
+    [int]$MinimumPositiveItems = 5,
+    [int]$TrainingDimension = 16,
+    [int]$TrainingBatchSize = 1024
+)
+$ErrorActionPreference = 'Stop'
+$ragRoot = (Resolve-Path -LiteralPath "$PSScriptRoot/..").Path
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+$sourceSplit = "$ragRoot/external_datasets/benchmarks/electronics_v1"
+$draftSplit = "$ragRoot/external_datasets/benchmarks/connected_electronics_v1"
+$split = "$ragRoot/external_datasets/benchmarks/connected_electronics_v2"
+$archive = "$ragRoot/external_datasets/amazon_5core_electronics/Electronics.csv.gz"
+$work = "$ragRoot/.cache/electronics_catalog_work_v1"
+$catalogFeatures = "$ragRoot/.cache/electronics_catalog_features_v1"
+$features = "$ragRoot/.cache/electronics_features_v1"
+$queries = "$ragRoot/.cache/electronics_query_vectors_v1"
+$runName = 'electronics_multimodal_v1'
+
+function Invoke-ResearchPython {
+    param([string[]]$CommandArguments)
+    & $Python -B @CommandArguments
+    if ($LASTEXITCODE -ne 0) { throw "Research step failed: $($CommandArguments[0])" }
+}
+
+if ($Stage -in @('Prepare', 'All')) {
+    Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/fetch_electronics_5core.py")
+    if (-not (Test-Path -LiteralPath "$draftSplit/manifest.json")) {
+        Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/prepare_connected_recsys.py", '--base', $sourceSplit,
+            '--source', $archive, '--output', $draftSplit, '--max-support-users', "$MaximumSupportUsers", '--min-support-items', "$MinimumPositiveItems")
+    }
+    if (-not (Test-Path -LiteralPath "$split/manifest.json")) {
+        Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/finalize_electronics_split.py", '--source', $draftSplit, '--output', $split)
+    }
+}
+if ($Stage -in @('Features', 'All')) {
+    if (-not (Test-Path -LiteralPath "$catalogFeatures/manifest.json")) {
+        foreach ($phase in @('images', 'text', 'clip', 'finalize')) {
+            Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/build_connected_features.py", '--split', $sourceSplit,
+                '--work', $work, '--output', $catalogFeatures, '--phase', $phase,
+                '--batch-size', "$EncoderBatchSize", '--threads', "$CpuThreadCount")
+        }
+    }
+    if (-not (Test-Path -LiteralPath "$features/manifest.json")) {
+        Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/rebind_catalog_features.py", '--source-split', $sourceSplit,
+            '--source-features', $catalogFeatures, '--target-split', $split, '--output', $features)
+    }
+    Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/audit_training_readiness.py", '--split', $split, '--base', $sourceSplit,
+        '--features', $features, '--output', "$ragRoot/data_discovery/electronics_training_audit.json")
+}
+if ($Stage -in @('Train', 'All')) {
+    $trainingParameters = @{
+        Python = $Python; Split = $split; Features = $features; RunName = $runName; Device = 'cpu';
+        Methods = @('lightgcn', 'vbpr', 'bm3', 'graph_text_only', 'graph_multimodal', 'graph_multimodal_gcl');
+        Seeds = @(42, 43, 44); Epochs = $TrainingEpochs; Dim = $TrainingDimension; BatchSize = $TrainingBatchSize
+    }
+    if (Test-Path -LiteralPath "$ragRoot/evaluation/results_$runName/run_plan.json") { $trainingParameters.Resume = $true }
+    & "$PSScriptRoot/run_portable_training.ps1" @trainingParameters
+    Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/verify_recsys_checkpoints.py", '--split', $split,
+        '--features', $features, '--models', "$ragRoot/recsys_models/$runName",
+        '--experiment', "$ragRoot/evaluation/results_$runName/experiment.json")
+}
+if ($Stage -in @('Retrieval', 'All')) {
+    foreach ($phase in @('text-queries', 'clip-queries')) {
+        Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/evaluate_connected_retrieval.py", '--split', $split,
+            '--features', $features, '--work', $queries, '--phase', $phase,
+            '--batch-size', "$EncoderBatchSize", '--threads', "$CpuThreadCount")
+    }
+    if (-not (Test-Path -LiteralPath "$ragRoot/evaluation/results_electronics_ir_v1/experiment.json")) {
+        Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/evaluate_connected_retrieval.py", '--split', $split,
+            '--features', $features, '--work', $queries, '--image-dir', "$work/images", '--phase', 'evaluate',
+            '--output', "$ragRoot/evaluation/results_electronics_ir_v1")
+    }
+    if (-not (Test-Path -LiteralPath "$ragRoot/.cache/electronics_runtime_v1/manifest.json")) {
+        Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/prepare_connected_runtime.py", '--split', $split,
+            '--features', $features, '--images', "$work/images", '--output', "$ragRoot/.cache/electronics_runtime_v1")
+    }
+}
+if ($Stage -in @('Coupling', 'All')) {
+    if (-not (Test-Path -LiteralPath "$ragRoot/evaluation/results_electronics_coupling_v1/experiment.json")) {
+        Invoke-ResearchPython -CommandArguments @("$PSScriptRoot/evaluate_electronics_coupling.py")
+    }
+}
+if ($Stage -in @('Joint', 'All')) {
+    $jointArguments = @("$PSScriptRoot/train_conversational_joint.py", '--split', $split,
+        '--features', $features, '--queries', $queries, '--epochs', "$TrainingEpochs",
+        '--output', "$ragRoot/evaluation/results_electronics_joint_v1", '--models', "$ragRoot/recsys_joint_models/electronics_v1")
+    if (Test-Path -LiteralPath "$ragRoot/evaluation/results_electronics_joint_v1/run_plan.json") { $jointArguments += '--resume' }
+    Invoke-ResearchPython -CommandArguments $jointArguments
+}

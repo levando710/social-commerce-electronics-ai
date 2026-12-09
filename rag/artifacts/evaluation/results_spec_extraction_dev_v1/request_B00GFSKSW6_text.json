@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Light-Grey\",\n    \"source\": \"own_text\",\n    \"quote\": \"LaCie 2Tb Porsche Design Usb3.0 - P 9223 Usb3.0 Mobile Light-Grey\"\n  },\n  \"brand\": {\n    \"value\": \"LaCie\",\n    \"source\": \"own_text\",\n    \"quote\": \"LaCie Porsche Design 2TB USB 3.0 External Hard Drive\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": {\n    \"value\": 2000,\n    \"source\": \"own_text\",\n    \"quote\": \"LaCie Porsche Design 2TB USB 3.0 External Hard Drive\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 288,
+    "candidatesTokenCount": 172,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 460
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.636,
+  "worst_case_usd": 0.000878
+}

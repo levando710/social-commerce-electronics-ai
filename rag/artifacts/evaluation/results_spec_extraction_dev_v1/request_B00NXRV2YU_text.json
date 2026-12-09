@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Funlux\",\n    \"source\": \"own_text\",\n    \"quote\": \"Funlux 8CH 960H Network DVR 8 Outdoor Metal CCTV IR-Cut Surveillance Camera System\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 500,\n    \"source\": \"own_text\",\n    \"quote\": \"500GB HDD\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 339,
+    "candidatesTokenCount": 193,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 532
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.65,
+  "worst_case_usd": 0.000942
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"White\",\n    \"source\": \"own_text\",\n    \"quote\": \"10.1-Inch Netbook (White)\"\n  },\n  \"brand\": {\n    \"value\": \"ASUS\",\n    \"source\": \"own_text\",\n    \"quote\": \"ASUS Eee PC 1001PXD-MU17-WT\"\n  },\n  \"screen_inch\": {\n    \"value\": 10.1,\n    \"source\": \"own_text\",\n    \"quote\": \"10.1-Inch Netbook\"\n  },\n  \"os\": {\n    \"value\": \"Windows 7 Starter\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 7 Starter\"\n  },\n  \"storage_gb\": {\n    \"value\": 250,\n    \"source\": \"own_text\",\n    \"quote\": \"250GB Hard Drive\"\n  },\n  \"ram_gb\": {\n    \"value\": 1,\n    \"source\": \"own_text\",\n    \"quote\": \"1GB DDR3 RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 267,
+    "candidatesTokenCount": 226,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 493
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.199,
+  "worst_case_usd": 0.000857
+}

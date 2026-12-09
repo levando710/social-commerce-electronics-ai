@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Western Digital\",\n    \"source\": \"own_text\",\n    \"quote\": \"Western Digital\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows\",\n    \"source\": \"own_text\",\n    \"quote\": \"Plug-and-play ready for Windows PCs\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"1 TB\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2365,
+    "candidatesTokenCount": 143,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2508
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.862,
+  "worst_case_usd": 0.002258
+}

@@ -1,0 +1,41 @@
+{
+  "split_manifest_sha256": "3be9871575998e8d4ac998072c8dac60f6c14b1a38b55260d941c1ab674512b4",
+  "feature_manifest_sha256": "be8820760ba0e86a95736c4833bbe4fc5e1bdb2bb33d99634eb4d9ad67c018ce",
+  "runtime_manifest_sha256": "aed7281db02afb4f0b9ac1357b139874c27b9afb4e6e0ac9c7f1447749c9b36e",
+  "recommender_experiment_sha256": "1bb9df834e881bd2c6719bd76edebc1516f55c346e55b304e2e369a81ddcdace",
+  "source_sha256": {
+    "evaluate_electronics_coupling.py": "e55fedab77a19ebfc886d3a4e07448ea89dfe45e2302f235a82c0fd3757bfce6",
+    "co_guiding.py": "e4f4ba5fb06b59247de49b9ca8b21eb3d448c8a6475fe24b5c58a4c7b8225ae4",
+    "product_constraints.py": "5afc020e5bf4647c11d361e4b40ba87c22f967a77fc4095b762d2bba94ca10ca",
+    "conversation_state.py": "d56cd9f27ae0ef28eecd37e1a52eae4c40e1aaaa85f7a7f04f34644180779662",
+    "recsys_service.py": "39efabd0317f5c4b24b10455cfb35a422961310d94a75a4ab672768e9bbacffe",
+    "dense_search.py": "41706e376c0f2e4ab229cc364ccd4687231e6c4f5df0a27baa242c6e429399ff",
+    "bm25.py": "a322e1096eb62752717722f287e7735451664924a2f316c2787621645c801881"
+  },
+  "fixed_recommender": {
+    "method": "graph_multimodal_gcl",
+    "seed": 42
+  },
+  "arms": [
+    "unguarded/decoupled",
+    "unguarded/rag_to_rec",
+    "unguarded/rec_to_rag",
+    "unguarded/coupled",
+    "guarded/decoupled",
+    "guarded/rag_to_rec",
+    "guarded/rec_to_rag",
+    "guarded/coupled"
+  ],
+  "query_policy": "Original first user utterance in every arm; query rewrite disabled to reuse identical frozen query vectors.",
+  "retrieval": "Full-catalog BM25/text/CLIP rankings; RRF weights 1/1/0.5, constant 60; take 80 candidates.",
+  "feedback": "Fixed engine weights: preference RRF .2; evidence reward .03/rank; top20 evidence; feed100; extra40 preference candidates.",
+  "selection": "No parameter tuning or model selection; seed 42 fixed before reading test results.",
+  "development_disclosure": "Electronics extension of the fixed phone parser/feedback engine; no weights tuned on this cohort. Published first-query cohort previously used by a lexical baseline; not a wholly untouched benchmark. Generic Electronics parsing remains heuristic and unknown/violations are reported.",
+  "limitations": [
+    "LLM-simulated first queries, one goal per user and two personas; no human study.",
+    "Unjudged products are not verified irrelevant. P@K is single-target judged precision only.",
+    "Feed quality measures query-conditioned target recovery, not long-term independent recommendation quality.",
+    "Hard constraints use heuristic title/spec parsing; rejection can be parser error or incomplete catalog evidence.",
+    "No multi-turn or generated-answer quality is measured."
+  ]
+}

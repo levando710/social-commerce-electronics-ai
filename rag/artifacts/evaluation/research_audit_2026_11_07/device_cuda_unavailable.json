@@ -1,0 +1,21 @@
+{
+  "scope": "Exercise each real recommender for one optimizer step; not a benchmark or training run.",
+  "requested_device": "cuda",
+  "all_passed": false,
+  "api_calls": 0,
+  "checkpoint_files_written": 0,
+  "packages": {
+    "python": "3.10.11",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6"
+  },
+  "cuda_available": false,
+  "torch_cuda_build": null,
+  "source_sha256": {
+    "check_training_device.py": "0118af97b8445e0d2992145a08e40161ac68b6eca8ed75e5cffd0fa971c3dd6a",
+    "recsys_models.py": "1915b087109b2557f819e2011abe503a40212bd12a09cf3315c14d3661a90a4b",
+    "recsys_data.py": "8c84cf14044f91a44c5e37ed8ca1aad996ce3ae53ad09e4012d71e8d06dff318"
+  },
+  "models": [],
+  "error": "CUDA unavailable. Verify NVIDIA driver and a CUDA-enabled PyTorch installation. No CPU fallback was used."
+}

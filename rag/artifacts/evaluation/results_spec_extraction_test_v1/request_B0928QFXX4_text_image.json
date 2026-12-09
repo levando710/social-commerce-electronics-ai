@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\"value\": \"cyan\", \"source\": \"own_text\", \"quote\": \"We have 3 feet of cyan, 6 feet of purple and pink, and 10 feet of blue data cables.\"},\n  \"brand\": null,\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4232,
+    "candidatesTokenCount": 85,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4317
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.677,
+  "worst_case_usd": 0.002202
+}

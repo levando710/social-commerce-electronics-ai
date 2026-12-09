@@ -1,0 +1,44 @@
+{
+  "model": "gpt-4.1-mini",
+  "attributes": [
+    "color",
+    "brand",
+    "screen_inch",
+    "os",
+    "storage_gb",
+    "ram_gb"
+  ],
+  "quotas": {
+    "color": 100,
+    "brand": 60,
+    "screen_inch": 100,
+    "os": 80,
+    "storage_gb": 80,
+    "ram_gb": 60
+  },
+  "conditions": [
+    "text",
+    "text_neighbors",
+    "text_image",
+    "text_neighbors_image"
+  ],
+  "seed": 20261110,
+  "dev_fraction": 0.2,
+  "neighbors": 3,
+  "neighbor_chars": 700,
+  "own_text_chars": 3000,
+  "output_tokens": 400,
+  "temperature": 0,
+  "instruction_sha256": "82d7d73bcb69d59ba918d71f16967e60b04f316303684163497af8040488325b",
+  "items": {
+    "dev": 89,
+    "test": 346
+  },
+  "selection_sha256": "89eaa161a13f3072b51a2da078b707d094f181f540d241cbbbc36df1d518bddf",
+  "gold_policy": "seller-entered details fields; never shown to the model; leniency rules in matches()",
+  "pricing": {
+    "input_usd_per_million": 0.4,
+    "output_usd_per_million": 1.6,
+    "pricing_checked_date": "2026-11-10"
+  }
+}

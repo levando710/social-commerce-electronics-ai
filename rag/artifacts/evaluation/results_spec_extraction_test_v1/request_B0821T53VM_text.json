@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"RCA\",\n    \"source\": \"own_text\",\n    \"quote\": \"RCA 12.2 Inch 2-in-1 Notebook Tablet\"\n  },\n  \"screen_inch\": {\n    \"value\": 12.2,\n    \"source\": \"own_text\",\n    \"quote\": \"RCA 12.2 Inch 2-in-1 Notebook Tablet\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10 Home\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10 Home\"\n  },\n  \"storage_gb\": {\n    \"value\": 64,\n    \"source\": \"own_text\",\n    \"quote\": \"64GB Storage\"\n  },\n  \"ram_gb\": {\n    \"value\": 2,\n    \"source\": \"own_text\",\n    \"quote\": \"Intel Celeron N4000 with 2GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 443,
+    "candidatesTokenCount": 227,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 670
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.026,
+  "worst_case_usd": 0.001018
+}

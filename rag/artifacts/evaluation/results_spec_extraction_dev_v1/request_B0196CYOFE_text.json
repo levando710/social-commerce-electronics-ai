@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Ailun\",\n    \"source\": \"own_text\",\n    \"quote\": \"Ailun Screen Protector Compatible with iPad Pro 12.9 Inch 2015 and 2017 Model Premium Tempered Glass Apple Pencil Compatible Ultra Clear Anti Scratches Case Friendly Ailun Electronics Computers & Accessories Tablet Accessories Screen Protectors\"\n  },\n  \"screen_inch\": {\n    \"value\": 12.9,\n    \"source\": \"own_text\",\n    \"quote\": \"Ailun Screen Protector Compatible with iPad Pro 12.9 Inch 2015 and 2017 Model\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 239,
+    "candidatesTokenCount": 164,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 403
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.981,
+  "worst_case_usd": 0.000854
+}

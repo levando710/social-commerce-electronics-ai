@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy Note 5 has a silver/gray color and the rear camera is square-shaped, located at the top left corner of the back, slightly protruding.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B017JHA7UO\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Samsung Galaxy S6 has a black color and the rear camera is located at the top left corner of the back, with a slightly square shape and not very protruding.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B00U8KSILK\",\n      \"quote\": null,\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"OUKITEL F150 lacks clear image or textual description of color and camera position in the provided data, so it cannot be verified.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09963SWCY\",\n      \"quote\": \"Rugged Smartphone Unlocked OUKITEL F150, Octa-Core 6GB+64GB 8000mAh Battery Android 10 Cell Phones, 5.86\\\" HD+ Screen, IP68 Shockproof, Face, Fingerprint, GPS, NFC Dual SIM 4G, B2021 Phone memory storage capacity: 64 gb wireless carrier: unlocked for all carriers\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2024,
+    "candidatesTokenCount": 341,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2365
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.01,
+  "worst_case_usd": 0.008115
+}

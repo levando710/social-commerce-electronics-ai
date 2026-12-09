@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Samsung Galaxy Tab E 16GB 9.6-Inch Tablet SM-T560 - Black (Renewed)\"\n  },\n  \"brand\": {\n    \"value\": \"Samsung\",\n    \"source\": \"own_text\",\n    \"quote\": \"Samsung Galaxy Tab E 16GB 9.6-Inch Tablet SM-T560\"\n  },\n  \"screen_inch\": {\n    \"value\": 9.6,\n    \"source\": \"own_text\",\n    \"quote\": \"9.6 in display\"\n  },\n  \"os\": {\n    \"value\": \"Android 5.1 Lollipop\",\n    \"source\": \"own_text\",\n    \"quote\": \"Android 5.1 Lollipop\"\n  },\n  \"storage_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16GB internal storage\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2966,
+    "candidatesTokenCount": 217,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3183
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.442,
+  "worst_case_usd": 0.002495
+}

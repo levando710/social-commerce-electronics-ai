@@ -1,0 +1,39 @@
+{
+  "audit_date": "2026-11-07",
+  "unittest": {
+    "command": "rag/.venv/Scripts/python.exe -B -m unittest discover -s rag/tests -q",
+    "tests": 124,
+    "seconds": 32.65,
+    "passed": true
+  },
+  "new_device_probe": {
+    "cpu_models_passed": 6,
+    "extracted_bundle_cpu_models_passed": 6,
+    "cuda_executed": false,
+    "cuda_unavailable_exit_code_verified": 1
+  },
+  "selected_model_runs_hash_checked": 60,
+  "api_calls": 0,
+  "bundle": {
+    "path": "rag/.cache/transfer/gpu_device_check_2026_11_07.zip",
+    "bytes": 7443447,
+    "sha256": "4e9cd7a3ad956eb9a9fb28d2e16f01f65d3e4e5f4ac52d7805879e4fc61717ef",
+    "files": 23,
+    "extracted_hashes_verified": true
+  },
+  "sources": {
+    "audit_research_inventory.py": "c9c2404a3b3958db07ffa0867211d0e81f3ce9eb72fe723dea2d19495507474d",
+    "check_training_device.py": "0118af97b8445e0d2992145a08e40161ac68b6eca8ed75e5cffd0fa971c3dd6a",
+    "build_device_check_bundle.py": "c4832eeaf6f51589b18164ac148f1eb409e542e21ec3c01823bb13e94dbf596e"
+  },
+  "documents": {
+    "RESEARCH_AUDIT_2026_11_07.md": "c158ef7afde631fbfcb80d901c0ca0adb79fc6f8c0bae9116adf1bec35702c1f",
+    "GPU_TONIGHT_2026_11_07.md": "a137f87ab0964e4e076a85054789bdc6b0ab591389597031d9129ce4ce8c7faf"
+  },
+  "limitations": [
+    "No new main Electronics training",
+    "No real CUDA run",
+    "No new LLM calls or quality judgments",
+    "Artifact hashes do not replace numerical reconstruction of all checkpoints"
+  ]
+}

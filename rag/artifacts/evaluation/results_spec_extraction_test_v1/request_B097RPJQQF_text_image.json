@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"USBERG\",\n    \"source\": \"own_text\",\n    \"quote\": \"USBERG Wireless Headphones Bluetooth Earbuds with Mic\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3806,
+    "candidatesTokenCount": 99,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3905
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.926,
+  "worst_case_usd": 0.002314
+}

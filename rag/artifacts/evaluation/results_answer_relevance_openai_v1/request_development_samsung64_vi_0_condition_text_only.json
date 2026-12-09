@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung64_vi_0_condition_text_only",
+  "at": 1794382937.9537637,
+  "status": "returned",
+  "questions": [
+    "Chiếc máy nào còn 95% sức khỏe pin?",
+    "Có chiếc máy nào chưa từng thay màn hình không?",
+    "Thông tin về sức khỏe pin và lịch sử thay màn hình của các máy là gì?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 241,
+    "candidatesTokenCount": 65,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 306
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

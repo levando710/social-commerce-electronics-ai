@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Silver\",\n    \"source\": \"own_text\",\n    \"quote\": \"Silver Logitech Solar-powered keyboard\"\n  },\n  \"brand\": {\n    \"value\": \"Logitech\",\n    \"source\": \"own_text\",\n    \"quote\": \"Logitech K750 Wireless Solar Keyboard for Mac\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Mac OS X\",\n    \"source\": \"own_text\",\n    \"quote\": \"System Requirements - Mac OS X 10.5 or later\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2490,
+    "candidatesTokenCount": 139,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2629
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.927,
+  "worst_case_usd": 0.002052
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"MINISFORUM\",\n    \"source\": \"own_text\",\n    \"quote\": \"MINISFORUM U700 Mini PC Core i5-5257U Mini Computer\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Linux\",\n    \"source\": \"own_text\",\n    \"quote\": \"Support Chromium & Linux OS\"\n  },\n  \"storage_gb\": {\n    \"value\": 128,\n    \"source\": \"own_text\",\n    \"quote\": \"128GB SSD\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"Upgradeable 8GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 633,
+    "candidatesTokenCount": 165,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 798
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.725,
+  "worst_case_usd": 0.001125
+}

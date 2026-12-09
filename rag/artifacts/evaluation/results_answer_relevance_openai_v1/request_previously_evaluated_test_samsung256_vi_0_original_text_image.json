@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_image",
+  "at": 1794383090.940799,
+  "status": "returned",
+  "questions": [
+    "Samsung có những điện thoại nào với bộ nhớ 256GB?",
+    "Các mẫu điện thoại Samsung bộ nhớ 256GB có đặc điểm gì?",
+    "Danh sách điện thoại Samsung 256GB và thông số cơ bản của chúng là gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 387,
+    "candidatesTokenCount": 70,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 457
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

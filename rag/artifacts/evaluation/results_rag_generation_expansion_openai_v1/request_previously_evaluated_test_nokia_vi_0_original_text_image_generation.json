@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Điện thoại Nokia trong dữ liệu gồm các mẫu Nokia 7380, Nokia 6111 Limited Edition Pink và Nokia 5140, đều là điện thoại mở khóa (unlocked). Các máy này thuộc dòng điện thoại cơ bản, không có thông tin về RAM, bộ nhớ trong hay pin. Nokia 7380 có thiết kế trượt độc đáo, Nokia 6111 là dạng slider màu hồng, còn Nokia 5140 có cổng micro USB. Thông số kỹ thuật chi tiết như dung lượng pin, camera không được cung cấp trong dữ liệu.\n\nNhận xét thực tế: Đây là các mẫu điện thoại phổ thông, phù hợp với người cần máy cơ bản, không phải smartphone. Thiết kế có phần cổ điển, không có thông tin về cấu hình hiện đại.\n\nNguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Limited Edition Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1285,
+    "candidatesTokenCount": 206,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1491
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.214,
+  "worst_case_usd": 0.004418
+}

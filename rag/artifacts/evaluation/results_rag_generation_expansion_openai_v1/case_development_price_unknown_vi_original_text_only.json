@@ -1,0 +1,61 @@
+{
+  "case_id": "development_price_unknown_vi_original_text_only",
+  "pair_id": "development_price_unknown_vi_original",
+  "source_id": "price_unknown_vi",
+  "intent_id": "price_unknown",
+  "cohort": "development",
+  "question_type": "original",
+  "source_kind": "expected_abstention",
+  "arm": "text_only",
+  "question": "điện thoại Samsung dưới 5 triệu",
+  "contexts": [],
+  "images": [],
+  "answer": "Dữ liệu hiện tại không cung cấp thông tin về điện thoại Samsung có giá dưới 5 triệu. Vì vậy, chưa thể trả lời chính xác câu hỏi này.\n\nNguồn evidence: Không có sản phẩm Samsung dưới 5 triệu trong CONTEXT.",
+  "raw_answer": "Dữ liệu hiện tại không cung cấp thông tin về điện thoại Samsung có giá dưới 5 triệu. Vì vậy, chưa thể trả lời chính xác câu hỏi này.\n\nNguồn evidence: Không có sản phẩm Samsung dưới 5 triệu trong CONTEXT.",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 285,
+    "candidatesTokenCount": 51,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 336
+  },
+  "generation_latency_seconds": 0.982,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Không có thông tin về điện thoại Samsung dưới 5 triệu trong dữ liệu hiện tại.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về điện thoại Samsung có giá dưới 5 triệu. Vì vậy, chưa thể trả lời chính xác câu hỏi này.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 1,
+      "supported": 0,
+      "unsupported": 0,
+      "unknown": 1,
+      "judge_coverage": 0.0,
+      "faithfulness": null,
+      "context_unsupported_rate": null
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 274,
+      "candidatesTokenCount": 83,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 357
+    },
+    "latency_seconds": 1.192
+  }
+}

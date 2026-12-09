@@ -1,0 +1,388 @@
+{
+  "case_id": "development_battery4000_vi_0_original_text_only",
+  "pair_id": "development_battery4000_vi_0_original",
+  "source_id": "battery4000_vi_0",
+  "intent_id": "battery4000",
+  "cohort": "development",
+  "question_type": "original",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "điện thoại pin ít nhất 4000 mAh",
+  "contexts": [
+    {
+      "doc_id": "B08P891PCB",
+      "score": 0.016129032258064516,
+      "title": "OUKITEL C22 Unlocked Smartphone, Android 10 4GB+128GB Unlocked Cell Phone, Dual Sim 256GB Expandable 5.86'' 4000mAh Unlocked Phone, Face ID + Fingerprint GSM 4G LTE Smartphones (Green)",
+      "brand": "OUKITEL",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [],
+      "evidence": "🔋【4000 mAh High Capacity Battery & 10W Fast Charging】 Oukitel C22 Unlocked Android Smartphone is equipped with 4000 mAh high-capacity battery that can last for a whole day or longer, so you can enjoy the fun of your phone at any time without worrying about running out of battery too quickly. 🌐【4G Dual SIM & Fingerprint/Face】OUKITEL C22 Unlocked phone is compatiable with GSM (T-mobile, Metros PCS), please make sure your SIM carrier matches our mobile phone before purchasing. OUKITEL C22 Unlocked Smartphone, Android 10 4GB+128GB Unlocked Cell Phone, Dual Sim 256GB Expandable 5.86'' 4000mAh Unlocked Phone, Face ID + Fingerprint GSM 4G LTE Smartphones (Green)",
+      "catalog_facts": {
+        "brands": [],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": false,
+        "ram_gb": 4.0,
+        "battery_mah": 4000,
+        "price": null,
+        "price_currency": null,
+        "model_text": "oukitel c22 unlocked smartphone, android 10 4gb+128gb unlocked cell phone, dual sim 256gb expandable 5.86'' 4000mah unlocked phone, face id + fingerprint gsm 4g lte smartphones (green) ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "oukitel",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "4 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại pin ít nhất 4000 mAh",
+        "query_rewrite": "điện thoại pin ít nhất 4000 mAh phone",
+        "constraints": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "battery_good"
+        ],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08P891PCB",
+          "B0843HCT63",
+          "B0BGPFNML1",
+          "B098VY2V6V",
+          "B0129TQNQY",
+          "B082QSYT9G",
+          "B0BWHTZQY5",
+          "B0BC3GSJJG",
+          "B08CZJFV8F",
+          "B08MLBPK4D",
+          "B095S16FFL",
+          "B0129TQLPW",
+          "B07PY26MKK",
+          "B09NLW3TH6",
+          "B0BNVP59C2",
+          "B0B5NZBSL7",
+          "B07X35G4DY",
+          "B00N7EX2EW",
+          "B082WNRSPY",
+          "B08P7JG1Q5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0843HCT63",
+      "score": 0.015384615384615385,
+      "title": "BLU VIVO X6,unlocked -6.1” HD+ Display, 64GB+3GB RAM - Gradient Blue",
+      "brand": "BLU",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0843HCT63.img"
+      ],
+      "evidence": "4G LTE (1/2/3/4/5/7/12/17/28) 3G: (850/900/1700/1900/2100): US compatibility Nationwide on all GSM Networks including AT&T, T-Mobile, Cricket, Metro PCS, and others. I dual cameras, 64GB internal memory, and so much more.'] battery capacity: 4000 milliamp hours",
+      "catalog_facts": {
+        "brands": [
+          "blu"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 3.0,
+        "battery_mah": 4000.0,
+        "price": null,
+        "price_currency": null,
+        "model_text": "blu vivo x6,unlocked -6.1” hd+ display, 64gb+3gb ram - gradient blue vivo x6",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "blu",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "3 GB"
+            }
+          ],
+          "battery_mah": [
+            {
+              "field": "details.Battery Capacity",
+              "quote": "4000 Milliamp Hours"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại pin ít nhất 4000 mAh",
+        "query_rewrite": "điện thoại pin ít nhất 4000 mAh phone",
+        "constraints": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "battery_good"
+        ],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08P891PCB",
+          "B0843HCT63",
+          "B0BGPFNML1",
+          "B098VY2V6V",
+          "B0129TQNQY",
+          "B082QSYT9G",
+          "B0BWHTZQY5",
+          "B0BC3GSJJG",
+          "B08CZJFV8F",
+          "B08MLBPK4D",
+          "B095S16FFL",
+          "B0129TQLPW",
+          "B07PY26MKK",
+          "B09NLW3TH6",
+          "B0BNVP59C2",
+          "B0B5NZBSL7",
+          "B07X35G4DY",
+          "B00N7EX2EW",
+          "B082WNRSPY",
+          "B08P7JG1Q5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 5,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0BGPFNML1",
+      "score": 0.014925373134328358,
+      "title": "Ulefone Note 14 Unlocked Cell Phone 2023, Android 12 3GB+16GB, Triple Card Slots 6.52\" Waterdrop Screen, Dual SIM 4G, 8MP+5MP Dual Camera, 4500mAh Battery GSM Smartphone, Face Unlock, GPS, US Version",
+      "brand": "Ulefone",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0BGPFNML1.img"
+      ],
+      "evidence": "📶【Dual 4G Global Network International Mobile Phone + 1 Year US Local Warranty】Ulefone 14 global unlocked mobile phone can work with GSM WCDMA and LTE in most carriers such as T-mobile, Metro PCS &etc. Ulefone Note 14 Unlocked Cell Phone 2023, Android 12 3GB+16GB, Triple Card Slots 6.52\" Waterdrop Screen, Dual SIM 4G, 8MP+5MP Dual Camera, 4500mAh Battery GSM Smartphone, Face Unlock, GPS, US Version Meanwhile, note 14 support 128GB TF memory expansion, allows you to leave more ROM space to support the mobile phone running smoothly without freezing.",
+      "catalog_facts": {
+        "brands": [],
+        "storage_gb": 16.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": 4500,
+        "price": null,
+        "price_currency": null,
+        "model_text": "ulefone note 14 unlocked cell phone 2023, android 12 3gb+16gb, triple card slots 6.52\" waterdrop screen, dual sim 4g, 8mp+5mp dual camera, 4500mah battery gsm smartphone, face unlock, gps, us version ulefone note 14",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "ulefone",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "16 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại pin ít nhất 4000 mAh",
+        "query_rewrite": "điện thoại pin ít nhất 4000 mAh phone",
+        "constraints": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "battery_good"
+        ],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08P891PCB",
+          "B0843HCT63",
+          "B0BGPFNML1",
+          "B098VY2V6V",
+          "B0129TQNQY",
+          "B082QSYT9G",
+          "B0BWHTZQY5",
+          "B0BC3GSJJG",
+          "B08CZJFV8F",
+          "B08MLBPK4D",
+          "B095S16FFL",
+          "B0129TQLPW",
+          "B07PY26MKK",
+          "B09NLW3TH6",
+          "B0BNVP59C2",
+          "B0B5NZBSL7",
+          "B07X35G4DY",
+          "B00N7EX2EW",
+          "B082WNRSPY",
+          "B08P7JG1Q5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 7,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Các điện thoại có pin ít nhất 4000 mAh trong dữ liệu hiện tại gồm:\n\n1. OUKITEL C22 với pin 4000 mAh, RAM 4GB, bộ nhớ trong 128GB, Android 10, hỗ trợ Face ID và vân tay [B08P891PCB].\n2. BLU VIVO X6 với pin 4000 mAh, RAM 3GB, bộ nhớ trong 64GB, màn hình 6.1 inch HD+ [B0843HCT63].\n3. Ulefone Note 14 với pin 4500 mAh, RAM chưa xác định rõ, bộ nhớ trong 16GB, Android 12, màn hình 6.52 inch [B0BGPFNML1].\n\nNhận xét: Các máy này đều có pin đủ lớn để dùng lâu, phù hợp với nhu cầu sử dụng cơ bản đến trung bình. Tuy nhiên, dung lượng RAM và bộ nhớ trong khá khác nhau, cần cân nhắc thêm theo nhu cầu lưu trữ và hiệu năng.\n\nNguồn evidence:  \n- OUKITEL C22 [B08P891PCB]  \n- BLU VIVO X6 [B0843HCT63]  \n- Ulefone Note 14 [B0BGPFNML1]",
+  "raw_answer": "Các điện thoại có pin ít nhất 4000 mAh trong dữ liệu hiện tại gồm:\n\n1. OUKITEL C22 với pin 4000 mAh, RAM 4GB, bộ nhớ trong 128GB, Android 10, hỗ trợ Face ID và vân tay [B08P891PCB].\n2. BLU VIVO X6 với pin 4000 mAh, RAM 3GB, bộ nhớ trong 64GB, màn hình 6.1 inch HD+ [B0843HCT63].\n3. Ulefone Note 14 với pin 4500 mAh, RAM chưa xác định rõ, bộ nhớ trong 16GB, Android 12, màn hình 6.52 inch [B0BGPFNML1].\n\nNhận xét: Các máy này đều có pin đủ lớn để dùng lâu, phù hợp với nhu cầu sử dụng cơ bản đến trung bình. Tuy nhiên, dung lượng RAM và bộ nhớ trong khá khác nhau, cần cân nhắc thêm theo nhu cầu lưu trữ và hiệu năng.\n\nNguồn evidence:  \n- OUKITEL C22 [B08P891PCB]  \n- BLU VIVO X6 [B0843HCT63]  \n- Ulefone Note 14 [B0BGPFNML1]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1644,
+    "candidatesTokenCount": 270,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1914
+  },
+  "generation_latency_seconds": 2.706,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "OUKITEL C22 has a 4000 mAh battery.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B08P891PCB",
+        "quote": "OUKITEL C22 Unlocked Smartphone, Android 10 4GB+128GB Unlocked Cell Phone, Dual Sim 256GB Expandable 5.86'' 4000mAh Unlocked Phone, Face ID + Fingerprint GSM 4G LTE Smartphones (Green)\n🔋【4000 mAh High Capacity Battery & 10W Fast Charging】 Oukitel C22 Unlocked Android Smartphone is equipped with 4000 mAh high-capacity battery",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "BLU VIVO X6 has a 4000 mAh battery.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B0843HCT63",
+        "quote": "battery capacity: 4000 milliamp hours",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Ulefone Note 14 has a 4500 mAh battery.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B0BGPFNML1",
+        "quote": "Ulefone Note 14 Unlocked Cell Phone 2023, Android 12 3GB+16GB, Triple Card Slots 6.52\" Waterdrop Screen, Dual SIM 4G, 8MP+5MP Dual Camera, 4500mAh Battery GSM Smartphone",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 3,
+      "supported": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "judge_coverage": 1.0,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1820,
+      "candidatesTokenCount": 355,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 2175
+    },
+    "latency_seconds": 2.633
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Các điện thoại có pin ít nhất 4000 mAh trong dữ liệu hiện tại gồm:\n\n1. OUKITEL C22 với pin 4000 mAh, RAM 4GB, bộ nhớ trong 128GB, Android 10, hỗ trợ Face ID và vân tay [B08P891PCB].\n2. BLU VIVO X6 với pin 4000 mAh, RAM 3GB, bộ nhớ trong 64GB, màn hình 6.1 inch HD+ [B0843HCT63].\n3. Ulefone Note 14 với pin 4500 mAh, RAM chưa xác định rõ, bộ nhớ trong 16GB, Android 12, màn hình 6.52 inch [B0BGPFNML1].\n\nNhận xét: Các máy này đều có pin đủ lớn để dùng lâu, phù hợp với nhu cầu sử dụng cơ bản đến trung bình. Tuy nhiên, dung lượng RAM và bộ nhớ trong khá khác nhau, cần cân nhắc thêm theo nhu cầu lưu trữ và hiệu năng.\n\nNguồn evidence:  \n- OUKITEL C22 [B08P891PCB]  \n- BLU VIVO X6 [B0843HCT63]  \n- Ulefone Note 14 [B0BGPFNML1]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1644,
+    "candidatesTokenCount": 270,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1914
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.706,
+  "worst_case_usd": 0.002779
+}

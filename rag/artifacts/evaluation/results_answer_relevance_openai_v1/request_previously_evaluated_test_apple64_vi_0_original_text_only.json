@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_apple64_vi_0_original_text_only",
+  "at": 1794382982.7950766,
+  "status": "returned",
+  "questions": [
+    "iPhone 64GB có những mẫu nào?",
+    "Thông tin chi tiết về iPhone 11, iPhone X và iPhone SE 64GB là gì?",
+    "Các phiên bản màu sắc và mạng của iPhone 64GB gồm những gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 380,
+    "candidatesTokenCount": 65,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 445
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

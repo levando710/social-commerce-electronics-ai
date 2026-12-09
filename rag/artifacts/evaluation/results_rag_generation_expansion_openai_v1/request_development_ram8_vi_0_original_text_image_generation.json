@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Có 3 điện thoại trong CONTEXT có cấu hình 8GB RAM và 128GB bộ nhớ trong:\n\n1. ASUS ROG Phone 2 (ZS660KL) - RAM 8GB, ROM 128GB, chip Snapdragon 855 Plus, pin 6000 mAh, Android 9.0, phiên bản Trung Quốc, mở khóa GSM [B07X1WL39V].\n\n2. OnePlus 7T Dual-SIM - RAM 8GB, ROM 128GB, chip Snapdragon 855, mở khóa quốc tế, màu Glacier Blue [B0874FGXMB].\n\n3. Motorola Moto G200 Dual-SIM - RAM 8GB, ROM 128GB, chip Snapdragon 888, mở khóa 5G GSM, màu Glacier Green [B09Z4C3JZ9].\n\nNhư vậy, bạn có thể chọn các mẫu trên tùy theo nhu cầu về chip, mạng và thương hiệu. Dữ liệu không đủ để so sánh chi tiết về pin hay camera.\n\nNguồn evidence: [B07X1WL39V], [B0874FGXMB], [B09Z4C3JZ9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5732,
+    "candidatesTokenCount": 243,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5975
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.104,
+  "worst_case_usd": 0.004698
+}

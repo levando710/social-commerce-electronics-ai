@@ -1,0 +1,62 @@
+[
+  {
+    "fraction": 0.25,
+    "mask_seed": 20261108,
+    "reused": false,
+    "split": "external_datasets\\benchmarks\\electronics_keep25_mask20261108_v1",
+    "features": ".cache\\electronics_keep25_mask20261108_v1_features",
+    "experiment": "evaluation\\results_electronics_keep25_mask20261108_v1\\experiment.json",
+    "experiment_sha256": "101b3ea7bcf7cc59c1be9edf2e0528217d0fa6f550c14bd159a5cf7104717abe",
+    "verification_sha256": "02f24968d17fca1f96fb460001f19d97f797b8b68e4ca3927ba47d4410e322d7"
+  },
+  {
+    "fraction": 0.25,
+    "mask_seed": 20261109,
+    "reused": false,
+    "split": "external_datasets\\benchmarks\\electronics_keep25_mask20261109_v1",
+    "features": ".cache\\electronics_keep25_mask20261109_v1_features",
+    "experiment": "evaluation\\results_electronics_keep25_mask20261109_v1\\experiment.json",
+    "experiment_sha256": "b38992c6389e8ec3f2ce6b2632015b3de62217d5d5d67790ef42cf40cf8ac285",
+    "verification_sha256": "93a878e1e0209e51ea96a3f881beb8eb088e00d2e07a3ada9274b5c70bad5af3"
+  },
+  {
+    "fraction": 0.5,
+    "mask_seed": 20261108,
+    "reused": true,
+    "split": "external_datasets\\benchmarks\\electronics_sparse50_v1",
+    "features": ".cache\\electronics_sparse50_features_v1",
+    "experiment": "evaluation\\results_electronics_sparse50_v1\\experiment.json",
+    "experiment_sha256": "e6356eac87c465034621d9e4effe748c16daeba149839f3aafca1e7ff2589740",
+    "verification_sha256": "cd2929a68e9e3ae2f56d7b02b27dbe8efbf495da23593ad17acf9d63ca0e376a"
+  },
+  {
+    "fraction": 0.5,
+    "mask_seed": 20261109,
+    "reused": false,
+    "split": "external_datasets\\benchmarks\\electronics_keep50_mask20261109_v1",
+    "features": ".cache\\electronics_keep50_mask20261109_v1_features",
+    "experiment": "evaluation\\results_electronics_keep50_mask20261109_v1\\experiment.json",
+    "experiment_sha256": "056dbc88fe6cbebda190b74cef5852775644e4305b55283c55d7ad0ee76252b5",
+    "verification_sha256": "11e4144955ac180eab6362b7f25e086b3591577651d8e50f2795b97e1371c56b"
+  },
+  {
+    "fraction": 0.75,
+    "mask_seed": 20261108,
+    "reused": false,
+    "split": "external_datasets\\benchmarks\\electronics_keep75_mask20261108_v1",
+    "features": ".cache\\electronics_keep75_mask20261108_v1_features",
+    "experiment": "evaluation\\results_electronics_keep75_mask20261108_v1\\experiment.json",
+    "experiment_sha256": "e390cc9a28f7c4aa492202c5382493b7df311bf15bc5ff21bed820210e7ac50d",
+    "verification_sha256": "207d3e7f3496bf7abb7dfaefccaa3b7e76c81386b7d71377b0f72d31cf2161b7"
+  },
+  {
+    "fraction": 0.75,
+    "mask_seed": 20261109,
+    "reused": false,
+    "split": "external_datasets\\benchmarks\\electronics_keep75_mask20261109_v1",
+    "features": ".cache\\electronics_keep75_mask20261109_v1_features",
+    "experiment": "evaluation\\results_electronics_keep75_mask20261109_v1\\experiment.json",
+    "experiment_sha256": "05eabc0a2fa0dafc66eea90dbb900ca48181af199cad9db7ef923aa7bdf83865",
+    "verification_sha256": "8bb3301be305a7de76082474e985a06f2f33ce110f7ac6f4b9e6b3d9bdd9140d"
+  }
+]

@@ -1,0 +1,170 @@
+{
+  "source_sha256": "a0034fc619f90393bedbaba86a087dc7a98dea7d45987b2d5eff870dfc53e3e6",
+  "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+  "experiment_sha256": {
+    "handsets_lightgcn_v1": "0d766b6c8aca8244de425ccac726735738a2a781a4f3a55ef2bbedf3cb249fa1",
+    "handsets_multimodal_v1": "e35a35f3d46f58e8a223b26f8bf389fd50f55f7ea2751ca94dc7a9f8617f48ad"
+  },
+  "summary": {
+    "lightgcn": {
+      "hr@10": 0.11622807017543858,
+      "ndcg@10": 0.060389722899942086
+    },
+    "vbpr": {
+      "hr@10": 0.23026315789473684,
+      "ndcg@10": 0.12999661869879223
+    },
+    "bm3": {
+      "hr@10": 0.25438596491228066,
+      "ndcg@10": 0.13708239802301075
+    },
+    "graph_text_only": {
+      "hr@10": 0.11842105263157894,
+      "ndcg@10": 0.061283851908378484
+    },
+    "graph_multimodal": {
+      "hr@10": 0.12719298245614036,
+      "ndcg@10": 0.06614698404002442
+    },
+    "graph_multimodal_gcl": {
+      "hr@10": 0.15789473684210525,
+      "ndcg@10": 0.08327588317441732
+    },
+    "pop": {
+      "hr@10": 0.18421052631578946,
+      "ndcg@10": 0.0930660399184472
+    }
+  },
+  "paired_bootstrap": {
+    "lightgcn_minus_pop": {
+      "hr@10": {
+        "users": 152,
+        "mean_delta": -0.0679824561403509,
+        "percentile_ci95": [
+          -0.13815789473684212,
+          -0.004385964912280709
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 152,
+        "mean_delta": -0.03267631701850512,
+        "percentile_ci95": [
+          -0.06885963876209475,
+          -0.0002759305861074293
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "vbpr_minus_pop": {
+      "hr@10": {
+        "users": 152,
+        "mean_delta": 0.04605263157894736,
+        "percentile_ci95": [
+          -0.021929824561403518,
+          0.11622807017543858
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 152,
+        "mean_delta": 0.03693057878034502,
+        "percentile_ci95": [
+          -0.011070352077974225,
+          0.08351789676039095
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "bm3_minus_pop": {
+      "hr@10": {
+        "users": 152,
+        "mean_delta": 0.07017543859649121,
+        "percentile_ci95": [
+          0.006578947368421043,
+          0.13377192982456138
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 152,
+        "mean_delta": 0.04401635810456356,
+        "percentile_ci95": [
+          0.006141235181845417,
+          0.08078314298460323
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_multimodal_minus_graph_text_only": {
+      "hr@10": {
+        "users": 152,
+        "mean_delta": 0.008771929824561403,
+        "percentile_ci95": [
+          -0.008771929824561405,
+          0.02850877192982456
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 152,
+        "mean_delta": 0.00486313213164594,
+        "percentile_ci95": [
+          -0.002761980162159292,
+          0.012923610779599809
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_multimodal_gcl_minus_graph_multimodal": {
+      "hr@10": {
+        "users": 152,
+        "mean_delta": 0.030701754385964907,
+        "percentile_ci95": [
+          -1.460819769243627e-18,
+          0.061403508771929814
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 152,
+        "mean_delta": 0.01712889913439291,
+        "percentile_ci95": [
+          -0.0016381314496468037,
+          0.03553723103958992
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    }
+  },
+  "users": 10405,
+  "test_users": 152,
+  "catalog": 1002,
+  "limitations": [
+    "Automatically screened handset candidates; not a human-verified full catalog.",
+    "Review-based chronological user holdouts, static catalog and activity-conditioned evaluation users.",
+    "All test targets warm in v2; does not establish cold-item performance.",
+    "Intervals resample paired users after averaging the existing seeds; do not capture training-data uncertainty.",
+    "No dialogue, answer grounding or human preference-study claim; all methods kept even when worse than Pop."
+  ]
+}

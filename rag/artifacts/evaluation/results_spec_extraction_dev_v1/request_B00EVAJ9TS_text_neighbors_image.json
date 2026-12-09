@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"KOZMICC 12\\\" Inch Black Neoprene Sleeve Case Cover\"\n  },\n  \"brand\": {\n    \"value\": \"KOZMICC\",\n    \"source\": \"own_text\",\n    \"quote\": \"KOZMICC 11.6-12\\\" inch Laptop Portable Neoprene Carrying Sleeve Case Bag\"\n  },\n  \"screen_inch\": {\n    \"value\": 12,\n    \"source\": \"own_text\",\n    \"quote\": \"KOZMICC 12\\\" Inch Black Neoprene Sleeve Case Cover Offers complete protection ... Fits Most 11.6\\\" 12\\\" 12.1\\\" 12.5\\\" Laptops and Ultrabooks\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2837,
+    "candidatesTokenCount": 195,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3032
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.378,
+  "worst_case_usd": 0.002378
+}

@@ -1,0 +1,39 @@
+{
+  "config": {
+    "methods": [
+      "lightgcn",
+      "vbpr",
+      "bm3",
+      "graph_text_only",
+      "graph_multimodal",
+      "graph_multimodal_gcl"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 100,
+    "eval_every": 10,
+    "dim": 16,
+    "layers": 2,
+    "batch_size": 1024,
+    "learning_rate": 0.001,
+    "reg": 0.0001,
+    "ssl_weight": 0.05,
+    "threads": 2,
+    "device": "cpu"
+  },
+  "split_manifest_sha256": "e5908679ae2ba6e63723701fc8319a7eaafd4e1dce1da1ddacb4403fea55ae10",
+  "feature_manifest_sha256": "95ac0a1c3b0b3810c326c11def4abb2ae5a8c8f48ffe0bc8675974ffb35b3c38",
+  "source_sha256": {
+    "train_recsys_portable.py": "b235143a3c74f0eca090ae577c9d250ec76071e9ea3bbd9650bcc22b8a726c52",
+    "train_recsys.py": "1fd3357e92d7dc3d169b3fd0146ca3e334e9c5cae68f95780852616a1a87a204",
+    "recsys_models.py": "0ad1b767ab12068d6265f2600e362906a22b6c1961cba9f751ae3d4b9addd3a3",
+    "recsys_data.py": "8c84cf14044f91a44c5e37ed8ca1aad996ce3ae53ad09e4012d71e8d06dff318"
+  },
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6"
+  }
+}

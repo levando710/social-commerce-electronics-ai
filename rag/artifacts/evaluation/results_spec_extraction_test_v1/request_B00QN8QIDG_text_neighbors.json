@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"White\",\n    \"source\": \"own_text\",\n    \"quote\": \"White Inkjet Hub Printable\"\n  },\n  \"brand\": {\n    \"value\": \"Sony\",\n    \"source\": \"own_text\",\n    \"quote\": \"Sony\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": {\n    \"value\": 4.7,\n    \"source\": \"own_text\",\n    \"quote\": \"4.7GB\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 656,
+    "candidatesTokenCount": 122,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 778
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.461,
+  "worst_case_usd": 0.001174
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Sản phẩm Apple iPhone 11 64GB (màu trắng) có camera kép đặt ở góc trên bên trái mặt sau máy, cụm camera hình vuông với hai ống kính màu đen bên trong nền trắng của máy.\",\"supported\":true,\"evidence_type\":\"image\",\"doc_id\":\"B08126B44P\",\"image_id\":\"image_1\",\"quote\":null},{\"text\":\"Các sản phẩm Apple iPhone X màu Space Gray và Apple iPhone SE màu Rose Gold không có ảnh hoặc mô tả rõ vị trí camera trong CONTEXT để xác minh.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B075QJSXDW\",\"quote\":\"Apple iPhone X, US Version, 64GB, Space Gray - Fully Unlocked\\nApple iPhone X, US Version, 64GB, Space Gray - Fully Unlocked memory storage capacity: 64 gb Apple\"},{\"text\":\"Các sản phẩm Apple iPhone X màu Space Gray và Apple iPhone SE màu Rose Gold không có ảnh hoặc mô tả rõ vị trí camera trong CONTEXT để xác minh.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B01G7PGCNU\",\"quote\":\"Apple iPhone SE 64 GB Verizon, Rose Gold\\nApple iPhone SE 64 GB Verizon, Rose Gold iPhone SE is the most powerful 4‑inch phone ever. memory storage capacity: 64 gb\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3878,
+    "candidatesTokenCount": 307,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4185
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.177,
+  "worst_case_usd": 0.007887
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black Case Logic Padded Notebook Compartment Walls Provide Extra Protection\"\n  },\n  \"brand\": {\n    \"value\": \"Case Logic\",\n    \"source\": \"own_text\",\n    \"quote\": \"Case Logic 17.3-Inch Laptop Bag (VNCI-217)\"\n  },\n  \"screen_inch\": {\n    \"value\": 17.3,\n    \"source\": \"own_text\",\n    \"quote\": \"Tailored case compatible with most laptops with a 17.3-Inch screen\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3685,
+    "candidatesTokenCount": 156,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3841
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.437,
+  "worst_case_usd": 0.00215
+}

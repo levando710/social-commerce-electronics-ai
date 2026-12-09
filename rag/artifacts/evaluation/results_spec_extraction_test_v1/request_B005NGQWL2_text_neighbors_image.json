@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"white\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Anker\",\n    \"source\": \"own_text\",\n    \"quote\": \"Anker USB 3.0 SuperSpeed 10-Port Hub\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows XP / Vista / 7 / 8 / 10 or Mac OS X 10.2 and above\",\n    \"source\": \"own_text\",\n    \"quote\": \"No installation of drivers required for Windows XP / Vista / 7 / 8 / 10 or Mac OS X 10.2 and above.\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3287,
+    "candidatesTokenCount": 173,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3460
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.13,
+  "worst_case_usd": 0.0025
+}

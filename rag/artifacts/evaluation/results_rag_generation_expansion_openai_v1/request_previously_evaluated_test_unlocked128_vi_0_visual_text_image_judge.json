@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Sản phẩm Apple iPhone SE 128GB có màu vàng gold. Camera sau nằm ở góc trên bên trái mặt lưng, dạng tròn nhỏ, kèm đèn flash bên cạnh.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B072JBVXZW\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Sản phẩm Ulefone Armor 6 có màu đen. Camera kép đặt dọc ở mặt lưng, gần giữa thân máy, phía trên có cảm biến và đèn flash.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B07PY26MKK\",\n      \"quote\": null,\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"Sản phẩm Nokia 8 Sirocco có màu đen. Tuy có ảnh nhưng không có mô tả rõ vị trí camera trong dữ liệu văn bản, nên chưa xác minh được vị trí camera chính xác.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07B69SLMB\",\n      \"quote\": \"Nokia 8 Sirocco Single-SIM 128GB TA-1005 (GSM only, No CDMA) Factory Unlocked 4G Smartphone (Black) - International Version 128GB Unlocked Smartphone.\",\n      \"image_id\": null\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2872,
+    "candidatesTokenCount": 341,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3213
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.892,
+  "worst_case_usd": 0.008021
+}

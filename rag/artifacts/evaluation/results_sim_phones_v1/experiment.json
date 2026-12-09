@@ -1,0 +1,1509 @@
+{
+  "benchmark_manifest_sha256": "27e30a65deefe486af7c1102375b55a07fdc8d331204f4a4ee0c972a596b232e",
+  "source_sha256": {
+    "prepare_sim_benchmark.py": "13b0165b517b5fe3f97b97ebed2ffc2ac27d82b7a8c0a8e0c0e8a9eb37907ffc",
+    "evaluate_sim_benchmark.py": "59375b912f5938d512d50b27d3b08e61903866b3bfe405f782bfd29d25ad5ba7",
+    "bm25.py": "a322e1096eb62752717722f287e7735451664924a2f316c2787621645c801881",
+    "recsys_data.py": "8a3411e5ffbf48e5ad80fc2e2dcb12bf149adf27a2f59403364edf4b32a13ce7"
+  },
+  "selection": {
+    "weights": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "chosen_weight": 0.5,
+    "criterion": "validation user-macro NDCG@10, then HR@10, then smaller weight"
+  },
+  "validation": {
+    "bm25": {
+      "users": 35,
+      "queries": 70,
+      "hr@5": 0.1,
+      "ndcg@5": 0.07516942153061308,
+      "hr@10": 0.14285714285714285,
+      "ndcg@10": 0.0888942342479222,
+      "hr@20": 0.24285714285714285,
+      "ndcg@20": 0.11460425639203087
+    },
+    "history_tfidf": {
+      "users": 35,
+      "queries": 70,
+      "hr@5": 0.05714285714285714,
+      "ndcg@5": 0.04285714285714286,
+      "hr@10": 0.08571428571428572,
+      "ndcg@10": 0.05238095238095238,
+      "hr@20": 0.17142857142857143,
+      "ndcg@20": 0.07344770203722593
+    },
+    "fusion_0": {
+      "users": 35,
+      "queries": 70,
+      "hr@5": 0.1,
+      "ndcg@5": 0.07516942153061308,
+      "hr@10": 0.14285714285714285,
+      "ndcg@10": 0.0888942342479222,
+      "hr@20": 0.24285714285714285,
+      "ndcg@20": 0.11460425639203087
+    },
+    "fusion_0.1": {
+      "users": 35,
+      "queries": 70,
+      "hr@5": 0.1,
+      "ndcg@5": 0.07516942153061308,
+      "hr@10": 0.15714285714285714,
+      "ndcg@10": 0.09319466275740765,
+      "hr@20": 0.24285714285714285,
+      "ndcg@20": 0.11509110242923758
+    },
+    "fusion_0.25": {
+      "users": 35,
+      "queries": 70,
+      "hr@5": 0.1,
+      "ndcg@5": 0.07516942153061308,
+      "hr@10": 0.14285714285714285,
+      "ndcg@10": 0.08947626725252639,
+      "hr@20": 0.24285714285714285,
+      "ndcg@20": 0.11571261114030809
+    },
+    "fusion_0.5": {
+      "users": 35,
+      "queries": 70,
+      "hr@5": 0.11428571428571428,
+      "ndcg@5": 0.08069589020539225,
+      "hr@10": 0.15714285714285714,
+      "ndcg@10": 0.09467596658766714,
+      "hr@20": 0.24285714285714285,
+      "ndcg@20": 0.11694747448512932
+    },
+    "fusion_1": {
+      "users": 35,
+      "queries": 70,
+      "hr@5": 0.12857142857142856,
+      "ndcg@5": 0.08094992678833508,
+      "hr@10": 0.15714285714285714,
+      "ndcg@10": 0.09016809840870522,
+      "hr@20": 0.22857142857142856,
+      "ndcg@20": 0.10851975848945201
+    }
+  },
+  "test": {
+    "bm25": {
+      "all": {
+        "users": 36,
+        "queries": 72,
+        "hr@5": 0.1111111111111111,
+        "ndcg@5": 0.0739370252609412,
+        "hr@10": 0.1388888888888889,
+        "ndcg@10": 0.08326580392613218,
+        "hr@20": 0.18055555555555555,
+        "ndcg@20": 0.09436554142722176
+      },
+      "warm_item": {
+        "users": 1,
+        "queries": 2,
+        "hr@5": 1.0,
+        "ndcg@5": 0.5654648767857288,
+        "hr@10": 1.0,
+        "ndcg@10": 0.5654648767857288,
+        "hr@20": 1.0,
+        "ndcg@20": 0.5654648767857288
+      },
+      "cold_item": {
+        "users": 35,
+        "queries": 70,
+        "hr@5": 0.08571428571428572,
+        "ndcg@5": 0.059893372360232976,
+        "hr@10": 0.11428571428571428,
+        "ndcg@10": 0.06948868755871514,
+        "hr@20": 0.15714285714285714,
+        "ndcg@20": 0.08090556041697869
+      }
+    },
+    "history_tfidf": {
+      "all": {
+        "users": 36,
+        "queries": 72,
+        "hr@5": 0.05555555555555555,
+        "ndcg@5": 0.041666666666666664,
+        "hr@10": 0.05555555555555555,
+        "ndcg@10": 0.041666666666666664,
+        "hr@20": 0.08333333333333333,
+        "ndcg@20": 0.04877661180027265
+      },
+      "warm_item": {
+        "users": 1,
+        "queries": 2,
+        "hr@5": 0.0,
+        "ndcg@5": 0.0,
+        "hr@10": 0.0,
+        "ndcg@10": 0.0,
+        "hr@20": 0.0,
+        "ndcg@20": 0.0
+      },
+      "cold_item": {
+        "users": 35,
+        "queries": 70,
+        "hr@5": 0.05714285714285714,
+        "ndcg@5": 0.04285714285714286,
+        "hr@10": 0.05714285714285714,
+        "ndcg@10": 0.04285714285714286,
+        "hr@20": 0.08571428571428572,
+        "ndcg@20": 0.05017022928028044
+      }
+    },
+    "fusion_0.5": {
+      "all": {
+        "users": 36,
+        "queries": 72,
+        "hr@5": 0.125,
+        "ndcg@5": 0.08878873973214406,
+        "hr@10": 0.1388888888888889,
+        "ndcg@10": 0.09373606177531103,
+        "hr@20": 0.19444444444444445,
+        "ndcg@20": 0.10811878594196678
+      },
+      "warm_item": {
+        "users": 1,
+        "queries": 2,
+        "hr@5": 1.0,
+        "ndcg@5": 0.5654648767857288,
+        "hr@10": 1.0,
+        "ndcg@10": 0.5654648767857288,
+        "hr@20": 1.0,
+        "ndcg@20": 0.5654648767857288
+      },
+      "cold_item": {
+        "users": 35,
+        "queries": 70,
+        "hr@5": 0.1,
+        "ndcg@5": 0.07516942153061308,
+        "hr@10": 0.11428571428571428,
+        "ndcg@10": 0.08025809563215623,
+        "hr@20": 0.17142857142857143,
+        "ndcg@20": 0.09505175477500215
+      }
+    }
+  },
+  "test_ranks": {
+    "bm25": [
+      {
+        "user_id": "fac460c13e8400e683b941e2dcc9ae3470b42381ac3c62fe1de3f0a34b79825c",
+        "dialogue_id": "Cell_Phones_and_Accessories:43",
+        "rank": 3,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fac460c13e8400e683b941e2dcc9ae3470b42381ac3c62fe1de3f0a34b79825c",
+        "dialogue_id": "Cell_Phones_and_Accessories:49",
+        "rank": 25,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "efe2da654f95bdaa165043836d0c09f46f28ef0d355d46b190fe798cc6ee9a7b",
+        "dialogue_id": "Cell_Phones_and_Accessories:113",
+        "rank": 2,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff114515e14ab292535efc8e1f17db686256b0f3925093d90076a441ab55f110",
+        "dialogue_id": "Cell_Phones_and_Accessories:117",
+        "rank": 363,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff114515e14ab292535efc8e1f17db686256b0f3925093d90076a441ab55f110",
+        "dialogue_id": "Cell_Phones_and_Accessories:123",
+        "rank": 2372,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "efe2da654f95bdaa165043836d0c09f46f28ef0d355d46b190fe798cc6ee9a7b",
+        "dialogue_id": "Cell_Phones_and_Accessories:126",
+        "rank": 4,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef71bdb4834e24aeda188ec146b9a93fac91f0888f7a11362fc410dc174b028d",
+        "dialogue_id": "Cell_Phones_and_Accessories:135",
+        "rank": 23,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef71bdb4834e24aeda188ec146b9a93fac91f0888f7a11362fc410dc174b028d",
+        "dialogue_id": "Cell_Phones_and_Accessories:146",
+        "rank": 37,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee3d5553870883a2b25aafab594f96b9a3a2729889c427d780d1f4df4852d7c",
+        "dialogue_id": "Cell_Phones_and_Accessories:164",
+        "rank": 25,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef3a1f86862025601c6fe36aca31653a9106bdc814fb9a8645dd5196332b4e65",
+        "dialogue_id": "Cell_Phones_and_Accessories:165",
+        "rank": 2837,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee3d5553870883a2b25aafab594f96b9a3a2729889c427d780d1f4df4852d7c",
+        "dialogue_id": "Cell_Phones_and_Accessories:172",
+        "rank": 15,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef3a1f86862025601c6fe36aca31653a9106bdc814fb9a8645dd5196332b4e65",
+        "dialogue_id": "Cell_Phones_and_Accessories:176",
+        "rank": 2176,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee7ab69b5a59b7e3a312c51a421910ff5e97e506514089b36c053389f05a5b6",
+        "dialogue_id": "Cell_Phones_and_Accessories:209",
+        "rank": 145,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee7ab69b5a59b7e3a312c51a421910ff5e97e506514089b36c053389f05a5b6",
+        "dialogue_id": "Cell_Phones_and_Accessories:210",
+        "rank": 1184,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7478652e0e23be2c2477122bc43d400dfa823621d1730010db0f9d0990d5496",
+        "dialogue_id": "Cell_Phones_and_Accessories:258",
+        "rank": 3,
+        "group": "warm_item"
+      },
+      {
+        "user_id": "f7478652e0e23be2c2477122bc43d400dfa823621d1730010db0f9d0990d5496",
+        "dialogue_id": "Cell_Phones_and_Accessories:260",
+        "rank": 2,
+        "group": "warm_item"
+      },
+      {
+        "user_id": "f43da50f299d8d932cf35130aad4faff3ea2e39bca5ea985196f4075dbe4ebc3",
+        "dialogue_id": "Cell_Phones_and_Accessories:288",
+        "rank": 191,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f43da50f299d8d932cf35130aad4faff3ea2e39bca5ea985196f4075dbe4ebc3",
+        "dialogue_id": "Cell_Phones_and_Accessories:297",
+        "rank": 453,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f08d5d9d02c3bc07620402a7641152b7271137ab5545a68722481a12c7da8124",
+        "dialogue_id": "Cell_Phones_and_Accessories:347",
+        "rank": 1601,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f08d5d9d02c3bc07620402a7641152b7271137ab5545a68722481a12c7da8124",
+        "dialogue_id": "Cell_Phones_and_Accessories:348",
+        "rank": 1597,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff1dcd593d0e9d87f720d09b6d04c5d71b4970d4b7609ed09a9cb07172c51897",
+        "dialogue_id": "Cell_Phones_and_Accessories:377",
+        "rank": 1699,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff1dcd593d0e9d87f720d09b6d04c5d71b4970d4b7609ed09a9cb07172c51897",
+        "dialogue_id": "Cell_Phones_and_Accessories:378",
+        "rank": 1163,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7cf29a03beb38f5248729c65414c3168a39fe0cd97497bd894fd43db35ae765",
+        "dialogue_id": "Cell_Phones_and_Accessories:384",
+        "rank": 2772,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7cf29a03beb38f5248729c65414c3168a39fe0cd97497bd894fd43db35ae765",
+        "dialogue_id": "Cell_Phones_and_Accessories:394",
+        "rank": 3679,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f23d2bbcb2f25f973b02bdfedd2217b7c17b7359cae45f44125fa3b7d4586900",
+        "dialogue_id": "Cell_Phones_and_Accessories:426",
+        "rank": 122,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f23d2bbcb2f25f973b02bdfedd2217b7c17b7359cae45f44125fa3b7d4586900",
+        "dialogue_id": "Cell_Phones_and_Accessories:433",
+        "rank": 426,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa1d3e3c780bf5768d0940b574cff6297c953d76a004e1b393e2d70ade32b591",
+        "dialogue_id": "Cell_Phones_and_Accessories:438",
+        "rank": 576,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa1d3e3c780bf5768d0940b574cff6297c953d76a004e1b393e2d70ade32b591",
+        "dialogue_id": "Cell_Phones_and_Accessories:444",
+        "rank": 383,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f14795abf5bab6b7a239e0722e472f6e14e0eaf534da72e15ed75214958772cb",
+        "dialogue_id": "Cell_Phones_and_Accessories:466",
+        "rank": 616,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f14795abf5bab6b7a239e0722e472f6e14e0eaf534da72e15ed75214958772cb",
+        "dialogue_id": "Cell_Phones_and_Accessories:474",
+        "rank": 2044,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff864eb5355bd4af2b0dc926fd4bbd0b8ab9dc0811d95e8af36480c88bb90524",
+        "dialogue_id": "Cell_Phones_and_Accessories:495",
+        "rank": 2030,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec6badf4aa07588e6b3b594977a942c07f9875c0fdd8ac3d7211bbcce814f802",
+        "dialogue_id": "Cell_Phones_and_Accessories:499",
+        "rank": 1188,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec6badf4aa07588e6b3b594977a942c07f9875c0fdd8ac3d7211bbcce814f802",
+        "dialogue_id": "Cell_Phones_and_Accessories:502",
+        "rank": 619,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff864eb5355bd4af2b0dc926fd4bbd0b8ab9dc0811d95e8af36480c88bb90524",
+        "dialogue_id": "Cell_Phones_and_Accessories:503",
+        "rank": 1651,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe5a748618c51fbbaa2f104bde15bde030d8a016c961599a630eb8739c24c63d",
+        "dialogue_id": "Cell_Phones_and_Accessories:505",
+        "rank": 1320,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe5a748618c51fbbaa2f104bde15bde030d8a016c961599a630eb8739c24c63d",
+        "dialogue_id": "Cell_Phones_and_Accessories:507",
+        "rank": 1618,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa50d6ac6f8c0beaec3ad7e2e76712689354acd7082604ab3d654a2bb639609a",
+        "dialogue_id": "Cell_Phones_and_Accessories:515",
+        "rank": 2760,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa50d6ac6f8c0beaec3ad7e2e76712689354acd7082604ab3d654a2bb639609a",
+        "dialogue_id": "Cell_Phones_and_Accessories:522",
+        "rank": 2383,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ead00dc3b0770dda2d0b7444932d354100be44ad024448b51ddcd0eadc8adae9",
+        "dialogue_id": "Cell_Phones_and_Accessories:575",
+        "rank": 3477,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ead00dc3b0770dda2d0b7444932d354100be44ad024448b51ddcd0eadc8adae9",
+        "dialogue_id": "Cell_Phones_and_Accessories:581",
+        "rank": 3477,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbaf81ab3f62a59544c32c67e3929177188bd941707dc73d2aa3dc0806cc3b79",
+        "dialogue_id": "Cell_Phones_and_Accessories:610",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9f1d03dbceb6e66406d58346f2a58970bf404139c2ceb76861027aec373b5ff",
+        "dialogue_id": "Cell_Phones_and_Accessories:613",
+        "rank": 1196,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9f1d03dbceb6e66406d58346f2a58970bf404139c2ceb76861027aec373b5ff",
+        "dialogue_id": "Cell_Phones_and_Accessories:615",
+        "rank": 684,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbaf81ab3f62a59544c32c67e3929177188bd941707dc73d2aa3dc0806cc3b79",
+        "dialogue_id": "Cell_Phones_and_Accessories:619",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fd8ec8d0421e91c3f5d0aaddcc1d98bf6296e4e4a1461a75679e932ba1245904",
+        "dialogue_id": "Cell_Phones_and_Accessories:631",
+        "rank": 1021,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fd8ec8d0421e91c3f5d0aaddcc1d98bf6296e4e4a1461a75679e932ba1245904",
+        "dialogue_id": "Cell_Phones_and_Accessories:632",
+        "rank": 1943,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f674d1778b6989e21d42f6f585f6affcf9271da34b29d7afe1525d03b70b17ed",
+        "dialogue_id": "Cell_Phones_and_Accessories:639",
+        "rank": 845,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f674d1778b6989e21d42f6f585f6affcf9271da34b29d7afe1525d03b70b17ed",
+        "dialogue_id": "Cell_Phones_and_Accessories:647",
+        "rank": 1717,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe91288e5316fbc7561d107882385c2640a82914960cc402a302c585d8526482",
+        "dialogue_id": "Cell_Phones_and_Accessories:649",
+        "rank": 1837,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ecedde164bdef5d2f58b5f5a4b88fa6c13694bd7549d8b661f348bba02480603",
+        "dialogue_id": "Cell_Phones_and_Accessories:651",
+        "rank": 8,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7423c5bd20ac68c7da0fd94f2fd2d41cf33e8258018018739939458b1c75155",
+        "dialogue_id": "Cell_Phones_and_Accessories:652",
+        "rank": 1531,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe91288e5316fbc7561d107882385c2640a82914960cc402a302c585d8526482",
+        "dialogue_id": "Cell_Phones_and_Accessories:654",
+        "rank": 2425,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ecedde164bdef5d2f58b5f5a4b88fa6c13694bd7549d8b661f348bba02480603",
+        "dialogue_id": "Cell_Phones_and_Accessories:658",
+        "rank": 67,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7423c5bd20ac68c7da0fd94f2fd2d41cf33e8258018018739939458b1c75155",
+        "dialogue_id": "Cell_Phones_and_Accessories:662",
+        "rank": 767,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb3f063efb6e007b37103921e793e5b72ac94de362363515f4f7ac65240c4163",
+        "dialogue_id": "Cell_Phones_and_Accessories:685",
+        "rank": 44,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb3f063efb6e007b37103921e793e5b72ac94de362363515f4f7ac65240c4163",
+        "dialogue_id": "Cell_Phones_and_Accessories:691",
+        "rank": 61,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ed47c76fac7ede0b4a4e396fd5942a8a26ec2d6b1b9a243fe5cc791da8eb42d1",
+        "dialogue_id": "Cell_Phones_and_Accessories:695",
+        "rank": 11,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee71fccb6aaacacbf762d47a66b86a3181eb2a9e53545fe4817ae05f0fd1677e",
+        "dialogue_id": "Cell_Phones_and_Accessories:703",
+        "rank": 6,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee71fccb6aaacacbf762d47a66b86a3181eb2a9e53545fe4817ae05f0fd1677e",
+        "dialogue_id": "Cell_Phones_and_Accessories:707",
+        "rank": 2,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ed47c76fac7ede0b4a4e396fd5942a8a26ec2d6b1b9a243fe5cc791da8eb42d1",
+        "dialogue_id": "Cell_Phones_and_Accessories:709",
+        "rank": 12,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fc48a84e0389d30bcee970943360a4774e5e9cd5b033b35c9de29530e5de4fc5",
+        "dialogue_id": "Cell_Phones_and_Accessories:721",
+        "rank": 802,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fc48a84e0389d30bcee970943360a4774e5e9cd5b033b35c9de29530e5de4fc5",
+        "dialogue_id": "Cell_Phones_and_Accessories:724",
+        "rank": 956,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "febffe9e1257daa07d557c022f4f22db8a7d15a2987b72585a0e4227e663cf27",
+        "dialogue_id": "Cell_Phones_and_Accessories:759",
+        "rank": 490,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "febffe9e1257daa07d557c022f4f22db8a7d15a2987b72585a0e4227e663cf27",
+        "dialogue_id": "Cell_Phones_and_Accessories:761",
+        "rank": 635,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f0b7aa5909ea322e9b418ffc6118e9e4af2d1864e8bb79a7ff37ef85f9e83b8c",
+        "dialogue_id": "Cell_Phones_and_Accessories:769",
+        "rank": 2420,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f0b7aa5909ea322e9b418ffc6118e9e4af2d1864e8bb79a7ff37ef85f9e83b8c",
+        "dialogue_id": "Cell_Phones_and_Accessories:770",
+        "rank": 3146,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f64818210cc3e0463f3ee4fb316b2bbcd6e3caf28199eb1f1e59ae3ad404cdbd",
+        "dialogue_id": "Cell_Phones_and_Accessories:777",
+        "rank": 2066,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f64818210cc3e0463f3ee4fb316b2bbcd6e3caf28199eb1f1e59ae3ad404cdbd",
+        "dialogue_id": "Cell_Phones_and_Accessories:785",
+        "rank": 2812,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbcff345cc3dfca7cbbeb63a18be8fd277b2de8d9a03b8471838cb9f68a4a2df",
+        "dialogue_id": "Cell_Phones_and_Accessories:786",
+        "rank": 677,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbcff345cc3dfca7cbbeb63a18be8fd277b2de8d9a03b8471838cb9f68a4a2df",
+        "dialogue_id": "Cell_Phones_and_Accessories:789",
+        "rank": 236,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eca36c5b8688bc432a4c4b5479e4a84b053bab3d9fd33a40f364cd3464609167",
+        "dialogue_id": "Cell_Phones_and_Accessories:800",
+        "rank": 2324,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eca36c5b8688bc432a4c4b5479e4a84b053bab3d9fd33a40f364cd3464609167",
+        "dialogue_id": "Cell_Phones_and_Accessories:805",
+        "rank": 184,
+        "group": "cold_item"
+      }
+    ],
+    "history_tfidf": [
+      {
+        "user_id": "fac460c13e8400e683b941e2dcc9ae3470b42381ac3c62fe1de3f0a34b79825c",
+        "dialogue_id": "Cell_Phones_and_Accessories:43",
+        "rank": 2162,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fac460c13e8400e683b941e2dcc9ae3470b42381ac3c62fe1de3f0a34b79825c",
+        "dialogue_id": "Cell_Phones_and_Accessories:49",
+        "rank": 2162,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "efe2da654f95bdaa165043836d0c09f46f28ef0d355d46b190fe798cc6ee9a7b",
+        "dialogue_id": "Cell_Phones_and_Accessories:113",
+        "rank": 81,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff114515e14ab292535efc8e1f17db686256b0f3925093d90076a441ab55f110",
+        "dialogue_id": "Cell_Phones_and_Accessories:117",
+        "rank": 2130,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff114515e14ab292535efc8e1f17db686256b0f3925093d90076a441ab55f110",
+        "dialogue_id": "Cell_Phones_and_Accessories:123",
+        "rank": 2130,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "efe2da654f95bdaa165043836d0c09f46f28ef0d355d46b190fe798cc6ee9a7b",
+        "dialogue_id": "Cell_Phones_and_Accessories:126",
+        "rank": 81,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef71bdb4834e24aeda188ec146b9a93fac91f0888f7a11362fc410dc174b028d",
+        "dialogue_id": "Cell_Phones_and_Accessories:135",
+        "rank": 781,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef71bdb4834e24aeda188ec146b9a93fac91f0888f7a11362fc410dc174b028d",
+        "dialogue_id": "Cell_Phones_and_Accessories:146",
+        "rank": 781,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee3d5553870883a2b25aafab594f96b9a3a2729889c427d780d1f4df4852d7c",
+        "dialogue_id": "Cell_Phones_and_Accessories:164",
+        "rank": 1460,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef3a1f86862025601c6fe36aca31653a9106bdc814fb9a8645dd5196332b4e65",
+        "dialogue_id": "Cell_Phones_and_Accessories:165",
+        "rank": 259,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee3d5553870883a2b25aafab594f96b9a3a2729889c427d780d1f4df4852d7c",
+        "dialogue_id": "Cell_Phones_and_Accessories:172",
+        "rank": 1460,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef3a1f86862025601c6fe36aca31653a9106bdc814fb9a8645dd5196332b4e65",
+        "dialogue_id": "Cell_Phones_and_Accessories:176",
+        "rank": 259,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee7ab69b5a59b7e3a312c51a421910ff5e97e506514089b36c053389f05a5b6",
+        "dialogue_id": "Cell_Phones_and_Accessories:209",
+        "rank": 3293,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee7ab69b5a59b7e3a312c51a421910ff5e97e506514089b36c053389f05a5b6",
+        "dialogue_id": "Cell_Phones_and_Accessories:210",
+        "rank": 3293,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7478652e0e23be2c2477122bc43d400dfa823621d1730010db0f9d0990d5496",
+        "dialogue_id": "Cell_Phones_and_Accessories:258",
+        "rank": 1828,
+        "group": "warm_item"
+      },
+      {
+        "user_id": "f7478652e0e23be2c2477122bc43d400dfa823621d1730010db0f9d0990d5496",
+        "dialogue_id": "Cell_Phones_and_Accessories:260",
+        "rank": 1828,
+        "group": "warm_item"
+      },
+      {
+        "user_id": "f43da50f299d8d932cf35130aad4faff3ea2e39bca5ea985196f4075dbe4ebc3",
+        "dialogue_id": "Cell_Phones_and_Accessories:288",
+        "rank": 352,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f43da50f299d8d932cf35130aad4faff3ea2e39bca5ea985196f4075dbe4ebc3",
+        "dialogue_id": "Cell_Phones_and_Accessories:297",
+        "rank": 352,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f08d5d9d02c3bc07620402a7641152b7271137ab5545a68722481a12c7da8124",
+        "dialogue_id": "Cell_Phones_and_Accessories:347",
+        "rank": 1962,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f08d5d9d02c3bc07620402a7641152b7271137ab5545a68722481a12c7da8124",
+        "dialogue_id": "Cell_Phones_and_Accessories:348",
+        "rank": 1962,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff1dcd593d0e9d87f720d09b6d04c5d71b4970d4b7609ed09a9cb07172c51897",
+        "dialogue_id": "Cell_Phones_and_Accessories:377",
+        "rank": 3356,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff1dcd593d0e9d87f720d09b6d04c5d71b4970d4b7609ed09a9cb07172c51897",
+        "dialogue_id": "Cell_Phones_and_Accessories:378",
+        "rank": 3356,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7cf29a03beb38f5248729c65414c3168a39fe0cd97497bd894fd43db35ae765",
+        "dialogue_id": "Cell_Phones_and_Accessories:384",
+        "rank": 387,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7cf29a03beb38f5248729c65414c3168a39fe0cd97497bd894fd43db35ae765",
+        "dialogue_id": "Cell_Phones_and_Accessories:394",
+        "rank": 387,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f23d2bbcb2f25f973b02bdfedd2217b7c17b7359cae45f44125fa3b7d4586900",
+        "dialogue_id": "Cell_Phones_and_Accessories:426",
+        "rank": 1545,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f23d2bbcb2f25f973b02bdfedd2217b7c17b7359cae45f44125fa3b7d4586900",
+        "dialogue_id": "Cell_Phones_and_Accessories:433",
+        "rank": 1545,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa1d3e3c780bf5768d0940b574cff6297c953d76a004e1b393e2d70ade32b591",
+        "dialogue_id": "Cell_Phones_and_Accessories:438",
+        "rank": 14,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa1d3e3c780bf5768d0940b574cff6297c953d76a004e1b393e2d70ade32b591",
+        "dialogue_id": "Cell_Phones_and_Accessories:444",
+        "rank": 14,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f14795abf5bab6b7a239e0722e472f6e14e0eaf534da72e15ed75214958772cb",
+        "dialogue_id": "Cell_Phones_and_Accessories:466",
+        "rank": 244,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f14795abf5bab6b7a239e0722e472f6e14e0eaf534da72e15ed75214958772cb",
+        "dialogue_id": "Cell_Phones_and_Accessories:474",
+        "rank": 244,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff864eb5355bd4af2b0dc926fd4bbd0b8ab9dc0811d95e8af36480c88bb90524",
+        "dialogue_id": "Cell_Phones_and_Accessories:495",
+        "rank": 2030,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec6badf4aa07588e6b3b594977a942c07f9875c0fdd8ac3d7211bbcce814f802",
+        "dialogue_id": "Cell_Phones_and_Accessories:499",
+        "rank": 1087,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec6badf4aa07588e6b3b594977a942c07f9875c0fdd8ac3d7211bbcce814f802",
+        "dialogue_id": "Cell_Phones_and_Accessories:502",
+        "rank": 1087,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff864eb5355bd4af2b0dc926fd4bbd0b8ab9dc0811d95e8af36480c88bb90524",
+        "dialogue_id": "Cell_Phones_and_Accessories:503",
+        "rank": 2030,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe5a748618c51fbbaa2f104bde15bde030d8a016c961599a630eb8739c24c63d",
+        "dialogue_id": "Cell_Phones_and_Accessories:505",
+        "rank": 145,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe5a748618c51fbbaa2f104bde15bde030d8a016c961599a630eb8739c24c63d",
+        "dialogue_id": "Cell_Phones_and_Accessories:507",
+        "rank": 145,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa50d6ac6f8c0beaec3ad7e2e76712689354acd7082604ab3d654a2bb639609a",
+        "dialogue_id": "Cell_Phones_and_Accessories:515",
+        "rank": 71,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa50d6ac6f8c0beaec3ad7e2e76712689354acd7082604ab3d654a2bb639609a",
+        "dialogue_id": "Cell_Phones_and_Accessories:522",
+        "rank": 71,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ead00dc3b0770dda2d0b7444932d354100be44ad024448b51ddcd0eadc8adae9",
+        "dialogue_id": "Cell_Phones_and_Accessories:575",
+        "rank": 491,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ead00dc3b0770dda2d0b7444932d354100be44ad024448b51ddcd0eadc8adae9",
+        "dialogue_id": "Cell_Phones_and_Accessories:581",
+        "rank": 491,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbaf81ab3f62a59544c32c67e3929177188bd941707dc73d2aa3dc0806cc3b79",
+        "dialogue_id": "Cell_Phones_and_Accessories:610",
+        "rank": 874,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9f1d03dbceb6e66406d58346f2a58970bf404139c2ceb76861027aec373b5ff",
+        "dialogue_id": "Cell_Phones_and_Accessories:613",
+        "rank": 1474,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9f1d03dbceb6e66406d58346f2a58970bf404139c2ceb76861027aec373b5ff",
+        "dialogue_id": "Cell_Phones_and_Accessories:615",
+        "rank": 1474,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbaf81ab3f62a59544c32c67e3929177188bd941707dc73d2aa3dc0806cc3b79",
+        "dialogue_id": "Cell_Phones_and_Accessories:619",
+        "rank": 874,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fd8ec8d0421e91c3f5d0aaddcc1d98bf6296e4e4a1461a75679e932ba1245904",
+        "dialogue_id": "Cell_Phones_and_Accessories:631",
+        "rank": 865,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fd8ec8d0421e91c3f5d0aaddcc1d98bf6296e4e4a1461a75679e932ba1245904",
+        "dialogue_id": "Cell_Phones_and_Accessories:632",
+        "rank": 865,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f674d1778b6989e21d42f6f585f6affcf9271da34b29d7afe1525d03b70b17ed",
+        "dialogue_id": "Cell_Phones_and_Accessories:639",
+        "rank": 935,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f674d1778b6989e21d42f6f585f6affcf9271da34b29d7afe1525d03b70b17ed",
+        "dialogue_id": "Cell_Phones_and_Accessories:647",
+        "rank": 935,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe91288e5316fbc7561d107882385c2640a82914960cc402a302c585d8526482",
+        "dialogue_id": "Cell_Phones_and_Accessories:649",
+        "rank": 324,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ecedde164bdef5d2f58b5f5a4b88fa6c13694bd7549d8b661f348bba02480603",
+        "dialogue_id": "Cell_Phones_and_Accessories:651",
+        "rank": 70,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7423c5bd20ac68c7da0fd94f2fd2d41cf33e8258018018739939458b1c75155",
+        "dialogue_id": "Cell_Phones_and_Accessories:652",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe91288e5316fbc7561d107882385c2640a82914960cc402a302c585d8526482",
+        "dialogue_id": "Cell_Phones_and_Accessories:654",
+        "rank": 324,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ecedde164bdef5d2f58b5f5a4b88fa6c13694bd7549d8b661f348bba02480603",
+        "dialogue_id": "Cell_Phones_and_Accessories:658",
+        "rank": 70,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7423c5bd20ac68c7da0fd94f2fd2d41cf33e8258018018739939458b1c75155",
+        "dialogue_id": "Cell_Phones_and_Accessories:662",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb3f063efb6e007b37103921e793e5b72ac94de362363515f4f7ac65240c4163",
+        "dialogue_id": "Cell_Phones_and_Accessories:685",
+        "rank": 78,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb3f063efb6e007b37103921e793e5b72ac94de362363515f4f7ac65240c4163",
+        "dialogue_id": "Cell_Phones_and_Accessories:691",
+        "rank": 78,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ed47c76fac7ede0b4a4e396fd5942a8a26ec2d6b1b9a243fe5cc791da8eb42d1",
+        "dialogue_id": "Cell_Phones_and_Accessories:695",
+        "rank": 882,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee71fccb6aaacacbf762d47a66b86a3181eb2a9e53545fe4817ae05f0fd1677e",
+        "dialogue_id": "Cell_Phones_and_Accessories:703",
+        "rank": 3,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee71fccb6aaacacbf762d47a66b86a3181eb2a9e53545fe4817ae05f0fd1677e",
+        "dialogue_id": "Cell_Phones_and_Accessories:707",
+        "rank": 3,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ed47c76fac7ede0b4a4e396fd5942a8a26ec2d6b1b9a243fe5cc791da8eb42d1",
+        "dialogue_id": "Cell_Phones_and_Accessories:709",
+        "rank": 882,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fc48a84e0389d30bcee970943360a4774e5e9cd5b033b35c9de29530e5de4fc5",
+        "dialogue_id": "Cell_Phones_and_Accessories:721",
+        "rank": 2868,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fc48a84e0389d30bcee970943360a4774e5e9cd5b033b35c9de29530e5de4fc5",
+        "dialogue_id": "Cell_Phones_and_Accessories:724",
+        "rank": 2868,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "febffe9e1257daa07d557c022f4f22db8a7d15a2987b72585a0e4227e663cf27",
+        "dialogue_id": "Cell_Phones_and_Accessories:759",
+        "rank": 865,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "febffe9e1257daa07d557c022f4f22db8a7d15a2987b72585a0e4227e663cf27",
+        "dialogue_id": "Cell_Phones_and_Accessories:761",
+        "rank": 865,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f0b7aa5909ea322e9b418ffc6118e9e4af2d1864e8bb79a7ff37ef85f9e83b8c",
+        "dialogue_id": "Cell_Phones_and_Accessories:769",
+        "rank": 786,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f0b7aa5909ea322e9b418ffc6118e9e4af2d1864e8bb79a7ff37ef85f9e83b8c",
+        "dialogue_id": "Cell_Phones_and_Accessories:770",
+        "rank": 786,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f64818210cc3e0463f3ee4fb316b2bbcd6e3caf28199eb1f1e59ae3ad404cdbd",
+        "dialogue_id": "Cell_Phones_and_Accessories:777",
+        "rank": 411,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f64818210cc3e0463f3ee4fb316b2bbcd6e3caf28199eb1f1e59ae3ad404cdbd",
+        "dialogue_id": "Cell_Phones_and_Accessories:785",
+        "rank": 411,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbcff345cc3dfca7cbbeb63a18be8fd277b2de8d9a03b8471838cb9f68a4a2df",
+        "dialogue_id": "Cell_Phones_and_Accessories:786",
+        "rank": 248,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbcff345cc3dfca7cbbeb63a18be8fd277b2de8d9a03b8471838cb9f68a4a2df",
+        "dialogue_id": "Cell_Phones_and_Accessories:789",
+        "rank": 248,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eca36c5b8688bc432a4c4b5479e4a84b053bab3d9fd33a40f364cd3464609167",
+        "dialogue_id": "Cell_Phones_and_Accessories:800",
+        "rank": 1454,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eca36c5b8688bc432a4c4b5479e4a84b053bab3d9fd33a40f364cd3464609167",
+        "dialogue_id": "Cell_Phones_and_Accessories:805",
+        "rank": 1454,
+        "group": "cold_item"
+      }
+    ],
+    "fusion_0.5": [
+      {
+        "user_id": "fac460c13e8400e683b941e2dcc9ae3470b42381ac3c62fe1de3f0a34b79825c",
+        "dialogue_id": "Cell_Phones_and_Accessories:43",
+        "rank": 3,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fac460c13e8400e683b941e2dcc9ae3470b42381ac3c62fe1de3f0a34b79825c",
+        "dialogue_id": "Cell_Phones_and_Accessories:49",
+        "rank": 33,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "efe2da654f95bdaa165043836d0c09f46f28ef0d355d46b190fe798cc6ee9a7b",
+        "dialogue_id": "Cell_Phones_and_Accessories:113",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff114515e14ab292535efc8e1f17db686256b0f3925093d90076a441ab55f110",
+        "dialogue_id": "Cell_Phones_and_Accessories:117",
+        "rank": 403,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff114515e14ab292535efc8e1f17db686256b0f3925093d90076a441ab55f110",
+        "dialogue_id": "Cell_Phones_and_Accessories:123",
+        "rank": 2502,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "efe2da654f95bdaa165043836d0c09f46f28ef0d355d46b190fe798cc6ee9a7b",
+        "dialogue_id": "Cell_Phones_and_Accessories:126",
+        "rank": 3,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef71bdb4834e24aeda188ec146b9a93fac91f0888f7a11362fc410dc174b028d",
+        "dialogue_id": "Cell_Phones_and_Accessories:135",
+        "rank": 20,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef71bdb4834e24aeda188ec146b9a93fac91f0888f7a11362fc410dc174b028d",
+        "dialogue_id": "Cell_Phones_and_Accessories:146",
+        "rank": 37,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee3d5553870883a2b25aafab594f96b9a3a2729889c427d780d1f4df4852d7c",
+        "dialogue_id": "Cell_Phones_and_Accessories:164",
+        "rank": 23,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef3a1f86862025601c6fe36aca31653a9106bdc814fb9a8645dd5196332b4e65",
+        "dialogue_id": "Cell_Phones_and_Accessories:165",
+        "rank": 2488,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee3d5553870883a2b25aafab594f96b9a3a2729889c427d780d1f4df4852d7c",
+        "dialogue_id": "Cell_Phones_and_Accessories:172",
+        "rank": 15,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef3a1f86862025601c6fe36aca31653a9106bdc814fb9a8645dd5196332b4e65",
+        "dialogue_id": "Cell_Phones_and_Accessories:176",
+        "rank": 1857,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee7ab69b5a59b7e3a312c51a421910ff5e97e506514089b36c053389f05a5b6",
+        "dialogue_id": "Cell_Phones_and_Accessories:209",
+        "rank": 158,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eee7ab69b5a59b7e3a312c51a421910ff5e97e506514089b36c053389f05a5b6",
+        "dialogue_id": "Cell_Phones_and_Accessories:210",
+        "rank": 1471,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7478652e0e23be2c2477122bc43d400dfa823621d1730010db0f9d0990d5496",
+        "dialogue_id": "Cell_Phones_and_Accessories:258",
+        "rank": 3,
+        "group": "warm_item"
+      },
+      {
+        "user_id": "f7478652e0e23be2c2477122bc43d400dfa823621d1730010db0f9d0990d5496",
+        "dialogue_id": "Cell_Phones_and_Accessories:260",
+        "rank": 2,
+        "group": "warm_item"
+      },
+      {
+        "user_id": "f43da50f299d8d932cf35130aad4faff3ea2e39bca5ea985196f4075dbe4ebc3",
+        "dialogue_id": "Cell_Phones_and_Accessories:288",
+        "rank": 155,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f43da50f299d8d932cf35130aad4faff3ea2e39bca5ea985196f4075dbe4ebc3",
+        "dialogue_id": "Cell_Phones_and_Accessories:297",
+        "rank": 405,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f08d5d9d02c3bc07620402a7641152b7271137ab5545a68722481a12c7da8124",
+        "dialogue_id": "Cell_Phones_and_Accessories:347",
+        "rank": 1784,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f08d5d9d02c3bc07620402a7641152b7271137ab5545a68722481a12c7da8124",
+        "dialogue_id": "Cell_Phones_and_Accessories:348",
+        "rank": 1783,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff1dcd593d0e9d87f720d09b6d04c5d71b4970d4b7609ed09a9cb07172c51897",
+        "dialogue_id": "Cell_Phones_and_Accessories:377",
+        "rank": 2153,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff1dcd593d0e9d87f720d09b6d04c5d71b4970d4b7609ed09a9cb07172c51897",
+        "dialogue_id": "Cell_Phones_and_Accessories:378",
+        "rank": 1596,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7cf29a03beb38f5248729c65414c3168a39fe0cd97497bd894fd43db35ae765",
+        "dialogue_id": "Cell_Phones_and_Accessories:384",
+        "rank": 2167,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7cf29a03beb38f5248729c65414c3168a39fe0cd97497bd894fd43db35ae765",
+        "dialogue_id": "Cell_Phones_and_Accessories:394",
+        "rank": 2818,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f23d2bbcb2f25f973b02bdfedd2217b7c17b7359cae45f44125fa3b7d4586900",
+        "dialogue_id": "Cell_Phones_and_Accessories:426",
+        "rank": 127,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f23d2bbcb2f25f973b02bdfedd2217b7c17b7359cae45f44125fa3b7d4586900",
+        "dialogue_id": "Cell_Phones_and_Accessories:433",
+        "rank": 435,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa1d3e3c780bf5768d0940b574cff6297c953d76a004e1b393e2d70ade32b591",
+        "dialogue_id": "Cell_Phones_and_Accessories:438",
+        "rank": 145,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa1d3e3c780bf5768d0940b574cff6297c953d76a004e1b393e2d70ade32b591",
+        "dialogue_id": "Cell_Phones_and_Accessories:444",
+        "rank": 114,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f14795abf5bab6b7a239e0722e472f6e14e0eaf534da72e15ed75214958772cb",
+        "dialogue_id": "Cell_Phones_and_Accessories:466",
+        "rank": 366,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f14795abf5bab6b7a239e0722e472f6e14e0eaf534da72e15ed75214958772cb",
+        "dialogue_id": "Cell_Phones_and_Accessories:474",
+        "rank": 1504,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff864eb5355bd4af2b0dc926fd4bbd0b8ab9dc0811d95e8af36480c88bb90524",
+        "dialogue_id": "Cell_Phones_and_Accessories:495",
+        "rank": 2129,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec6badf4aa07588e6b3b594977a942c07f9875c0fdd8ac3d7211bbcce814f802",
+        "dialogue_id": "Cell_Phones_and_Accessories:499",
+        "rank": 1108,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec6badf4aa07588e6b3b594977a942c07f9875c0fdd8ac3d7211bbcce814f802",
+        "dialogue_id": "Cell_Phones_and_Accessories:502",
+        "rank": 595,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff864eb5355bd4af2b0dc926fd4bbd0b8ab9dc0811d95e8af36480c88bb90524",
+        "dialogue_id": "Cell_Phones_and_Accessories:503",
+        "rank": 1728,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe5a748618c51fbbaa2f104bde15bde030d8a016c961599a630eb8739c24c63d",
+        "dialogue_id": "Cell_Phones_and_Accessories:505",
+        "rank": 745,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe5a748618c51fbbaa2f104bde15bde030d8a016c961599a630eb8739c24c63d",
+        "dialogue_id": "Cell_Phones_and_Accessories:507",
+        "rank": 1178,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa50d6ac6f8c0beaec3ad7e2e76712689354acd7082604ab3d654a2bb639609a",
+        "dialogue_id": "Cell_Phones_and_Accessories:515",
+        "rank": 1723,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fa50d6ac6f8c0beaec3ad7e2e76712689354acd7082604ab3d654a2bb639609a",
+        "dialogue_id": "Cell_Phones_and_Accessories:522",
+        "rank": 1423,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ead00dc3b0770dda2d0b7444932d354100be44ad024448b51ddcd0eadc8adae9",
+        "dialogue_id": "Cell_Phones_and_Accessories:575",
+        "rank": 2599,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ead00dc3b0770dda2d0b7444932d354100be44ad024448b51ddcd0eadc8adae9",
+        "dialogue_id": "Cell_Phones_and_Accessories:581",
+        "rank": 2598,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbaf81ab3f62a59544c32c67e3929177188bd941707dc73d2aa3dc0806cc3b79",
+        "dialogue_id": "Cell_Phones_and_Accessories:610",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9f1d03dbceb6e66406d58346f2a58970bf404139c2ceb76861027aec373b5ff",
+        "dialogue_id": "Cell_Phones_and_Accessories:613",
+        "rank": 1229,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9f1d03dbceb6e66406d58346f2a58970bf404139c2ceb76861027aec373b5ff",
+        "dialogue_id": "Cell_Phones_and_Accessories:615",
+        "rank": 669,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbaf81ab3f62a59544c32c67e3929177188bd941707dc73d2aa3dc0806cc3b79",
+        "dialogue_id": "Cell_Phones_and_Accessories:619",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fd8ec8d0421e91c3f5d0aaddcc1d98bf6296e4e4a1461a75679e932ba1245904",
+        "dialogue_id": "Cell_Phones_and_Accessories:631",
+        "rank": 987,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fd8ec8d0421e91c3f5d0aaddcc1d98bf6296e4e4a1461a75679e932ba1245904",
+        "dialogue_id": "Cell_Phones_and_Accessories:632",
+        "rank": 1836,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f674d1778b6989e21d42f6f585f6affcf9271da34b29d7afe1525d03b70b17ed",
+        "dialogue_id": "Cell_Phones_and_Accessories:639",
+        "rank": 752,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f674d1778b6989e21d42f6f585f6affcf9271da34b29d7afe1525d03b70b17ed",
+        "dialogue_id": "Cell_Phones_and_Accessories:647",
+        "rank": 1540,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe91288e5316fbc7561d107882385c2640a82914960cc402a302c585d8526482",
+        "dialogue_id": "Cell_Phones_and_Accessories:649",
+        "rank": 1266,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ecedde164bdef5d2f58b5f5a4b88fa6c13694bd7549d8b661f348bba02480603",
+        "dialogue_id": "Cell_Phones_and_Accessories:651",
+        "rank": 6,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7423c5bd20ac68c7da0fd94f2fd2d41cf33e8258018018739939458b1c75155",
+        "dialogue_id": "Cell_Phones_and_Accessories:652",
+        "rank": 206,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe91288e5316fbc7561d107882385c2640a82914960cc402a302c585d8526482",
+        "dialogue_id": "Cell_Phones_and_Accessories:654",
+        "rank": 1557,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ecedde164bdef5d2f58b5f5a4b88fa6c13694bd7549d8b661f348bba02480603",
+        "dialogue_id": "Cell_Phones_and_Accessories:658",
+        "rank": 51,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f7423c5bd20ac68c7da0fd94f2fd2d41cf33e8258018018739939458b1c75155",
+        "dialogue_id": "Cell_Phones_and_Accessories:662",
+        "rank": 126,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb3f063efb6e007b37103921e793e5b72ac94de362363515f4f7ac65240c4163",
+        "dialogue_id": "Cell_Phones_and_Accessories:685",
+        "rank": 22,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb3f063efb6e007b37103921e793e5b72ac94de362363515f4f7ac65240c4163",
+        "dialogue_id": "Cell_Phones_and_Accessories:691",
+        "rank": 39,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ed47c76fac7ede0b4a4e396fd5942a8a26ec2d6b1b9a243fe5cc791da8eb42d1",
+        "dialogue_id": "Cell_Phones_and_Accessories:695",
+        "rank": 11,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee71fccb6aaacacbf762d47a66b86a3181eb2a9e53545fe4817ae05f0fd1677e",
+        "dialogue_id": "Cell_Phones_and_Accessories:703",
+        "rank": 2,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee71fccb6aaacacbf762d47a66b86a3181eb2a9e53545fe4817ae05f0fd1677e",
+        "dialogue_id": "Cell_Phones_and_Accessories:707",
+        "rank": 2,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ed47c76fac7ede0b4a4e396fd5942a8a26ec2d6b1b9a243fe5cc791da8eb42d1",
+        "dialogue_id": "Cell_Phones_and_Accessories:709",
+        "rank": 11,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fc48a84e0389d30bcee970943360a4774e5e9cd5b033b35c9de29530e5de4fc5",
+        "dialogue_id": "Cell_Phones_and_Accessories:721",
+        "rank": 1029,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fc48a84e0389d30bcee970943360a4774e5e9cd5b033b35c9de29530e5de4fc5",
+        "dialogue_id": "Cell_Phones_and_Accessories:724",
+        "rank": 1156,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "febffe9e1257daa07d557c022f4f22db8a7d15a2987b72585a0e4227e663cf27",
+        "dialogue_id": "Cell_Phones_and_Accessories:759",
+        "rank": 472,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "febffe9e1257daa07d557c022f4f22db8a7d15a2987b72585a0e4227e663cf27",
+        "dialogue_id": "Cell_Phones_and_Accessories:761",
+        "rank": 634,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f0b7aa5909ea322e9b418ffc6118e9e4af2d1864e8bb79a7ff37ef85f9e83b8c",
+        "dialogue_id": "Cell_Phones_and_Accessories:769",
+        "rank": 2388,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f0b7aa5909ea322e9b418ffc6118e9e4af2d1864e8bb79a7ff37ef85f9e83b8c",
+        "dialogue_id": "Cell_Phones_and_Accessories:770",
+        "rank": 3212,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f64818210cc3e0463f3ee4fb316b2bbcd6e3caf28199eb1f1e59ae3ad404cdbd",
+        "dialogue_id": "Cell_Phones_and_Accessories:777",
+        "rank": 1726,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f64818210cc3e0463f3ee4fb316b2bbcd6e3caf28199eb1f1e59ae3ad404cdbd",
+        "dialogue_id": "Cell_Phones_and_Accessories:785",
+        "rank": 2261,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbcff345cc3dfca7cbbeb63a18be8fd277b2de8d9a03b8471838cb9f68a4a2df",
+        "dialogue_id": "Cell_Phones_and_Accessories:786",
+        "rank": 468,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbcff345cc3dfca7cbbeb63a18be8fd277b2de8d9a03b8471838cb9f68a4a2df",
+        "dialogue_id": "Cell_Phones_and_Accessories:789",
+        "rank": 184,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eca36c5b8688bc432a4c4b5479e4a84b053bab3d9fd33a40f364cd3464609167",
+        "dialogue_id": "Cell_Phones_and_Accessories:800",
+        "rank": 2213,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eca36c5b8688bc432a4c4b5479e4a84b053bab3d9fd33a40f364cd3464609167",
+        "dialogue_id": "Cell_Phones_and_Accessories:805",
+        "rank": 186,
+        "group": "cold_item"
+      }
+    ]
+  },
+  "scoring_seconds_excluding_initialization_and_sorting": {
+    "validation": 1.678801100119017,
+    "test": 1.6779624007176608
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2"
+  },
+  "limitations": [
+    "First-query offline evaluation, not an interactive Co-Guiding experiment.",
+    "Single hidden target labels: HR/NDCG measure target recovery, not precision of all recommendations.",
+    "Two simulated personas per user are averaged within user, then across users.",
+    "Catalog includes accessories; metadata snapshot is not historically time-verified.",
+    "No GNN or LLM training in this experiment; no claim of human user benefit."
+  ]
+}

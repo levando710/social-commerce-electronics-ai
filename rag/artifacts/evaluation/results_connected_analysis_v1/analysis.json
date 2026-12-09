@@ -1,0 +1,249 @@
+{
+  "source_sha256": "494e857e44da6ae08ab709cb22d89288d89a0a4e47e25ff99968db4ce6918360",
+  "recsys_experiment_sha256": "934bb3754f6e340acc9987d56b4c6d61331b07c611e720e0523fb33cc07dd19a",
+  "ir_experiment_sha256": "0cf5675cc0d63b89601951802f6dc60bcb896c7ff29d694cd1404a605bf7fd57",
+  "recsys_paired_bootstrap": {
+    "vbpr_minus_lightgcn": {
+      "hr@10": {
+        "users": 1229,
+        "mean_delta": -0.029292107404393815,
+        "percentile_ci95": [
+          -0.04122592893951722,
+          -0.01762950908597776
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 1229,
+        "mean_delta": -0.027912611809307958,
+        "percentile_ci95": [
+          -0.03572812036273847,
+          -0.019557949935317093
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_multimodal_minus_graph_text_only": {
+      "hr@10": {
+        "users": 1229,
+        "mean_delta": -0.011120151885001357,
+        "percentile_ci95": [
+          -0.018178736099810147,
+          -0.0043395714673176026
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 1229,
+        "mean_delta": -0.008339054572011397,
+        "percentile_ci95": [
+          -0.012570092882353806,
+          -0.004245877805772502
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_multimodal_gcl_minus_graph_multimodal": {
+      "hr@10": {
+        "users": 1229,
+        "mean_delta": -0.026579875237320312,
+        "percentile_ci95": [
+          -0.03580146460537022,
+          -0.01708706265256306
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 1229,
+        "mean_delta": -0.013683036335164234,
+        "percentile_ci95": [
+          -0.019227959393644314,
+          -0.00822574191313185
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    }
+  },
+  "recsys_roles": {
+    "lightgcn": {
+      "additional_review_history": {
+        "users": 1193,
+        "hr@10": {
+          "mean": 0.1058955015367421,
+          "std": 0.002419741279084769
+        },
+        "ndcg@10": {
+          "mean": 0.07138293795260771,
+          "std": 0.002006620347399486
+        }
+      },
+      "conversation_benchmark": {
+        "users": 36,
+        "hr@10": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ndcg@10": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "vbpr": {
+      "additional_review_history": {
+        "users": 1193,
+        "hr@10": {
+          "mean": 0.07571947471360714,
+          "std": 0.00476633755496842
+        },
+        "ndcg@10": {
+          "mean": 0.04262803442063837,
+          "std": 0.0034692659016608684
+        }
+      },
+      "conversation_benchmark": {
+        "users": 36,
+        "hr@10": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ndcg@10": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "bm3": {
+      "additional_review_history": {
+        "users": 1193,
+        "hr@10": {
+          "mean": 0.08913104219055602,
+          "std": 0.008884109022399913
+        },
+        "ndcg@10": {
+          "mean": 0.06004003337738149,
+          "std": 0.0038108973726819614
+        }
+      },
+      "conversation_benchmark": {
+        "users": 36,
+        "hr@10": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ndcg@10": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "graph_text_only": {
+      "additional_review_history": {
+        "users": 1193,
+        "hr@10": {
+          "mean": 0.10421905560212351,
+          "std": 0.0004839482558169522
+        },
+        "ndcg@10": {
+          "mean": 0.068664159124699,
+          "std": 0.0017537709344248866
+        }
+      },
+      "conversation_benchmark": {
+        "users": 36,
+        "hr@10": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ndcg@10": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "graph_multimodal": {
+      "additional_review_history": {
+        "users": 1193,
+        "hr@10": {
+          "mean": 0.092763341715563,
+          "std": 0.0019357930232678168
+        },
+        "ndcg@10": {
+          "mean": 0.06007346501824301,
+          "std": 0.002848950907729183
+        }
+      },
+      "conversation_benchmark": {
+        "users": 36,
+        "hr@10": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ndcg@10": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "graph_multimodal_gcl": {
+      "additional_review_history": {
+        "users": 1193,
+        "hr@10": {
+          "mean": 0.06538139145012574,
+          "std": 0.0016764459346186103
+        },
+        "ndcg@10": {
+          "mean": 0.04597752901160695,
+          "std": 0.0013938786533153219
+        }
+      },
+      "conversation_benchmark": {
+        "users": 36,
+        "hr@10": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "ndcg@10": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "ir_paired_bootstrap": {
+    "hybrid_minus_bm25_ndcg@10": {
+      "users": 36,
+      "mean_delta": 0.024021852543684538,
+      "percentile_ci95": [
+        -0.04400961663739768,
+        0.10284877556586335
+      ],
+      "repetitions": 2000,
+      "seed": 20261028,
+      "unit": "paired user; average over existing training seeds/personas before resampling"
+    }
+  },
+  "ir_hybrid_rank_changes": {
+    "improved": 43,
+    "worse": 29,
+    "same": 0
+  },
+  "limitations": [
+    "Exploratory paired-user bootstrap conditional on the trained seeds, not a new model-selection criterion.",
+    "Does not model uncertainty from resampling training data or source-dataset selection.",
+    "Conversational targets are simulated; offline first-query ranking is not a user study.",
+    "IR qrels contain one target, not complete relevance judgments."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black\"\n  },\n  \"brand\": {\n    \"value\": \"vuru Electronics\",\n    \"source\": \"own_text\",\n    \"quote\": \"vuru Electronics\"\n  },\n  \"screen_inch\": {\n    \"value\": 7,\n    \"source\": \"own_text\",\n    \"quote\": \"7\\\"\"\n  },\n  \"os\": {\n    \"value\": \"Android JellyBean\",\n    \"source\": \"own_text\",\n    \"quote\": \"Android JellyBean\"\n  },\n  \"storage_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8GB Flash Local Memory\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 669,
+    "candidatesTokenCount": 172,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 841
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.678,
+  "worst_case_usd": 0.001205
+}

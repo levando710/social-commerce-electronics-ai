@@ -1,0 +1,26 @@
+{
+  "plan_sha256": "0b13d85d7531febcbc7401845af6dc37198cdf7085f39599add02738c9dde0f8",
+  "runner_sha256": "490e802ca479fd011b6852ba17fa0c6e9acd5f0751d2ea9dc6f9cfca2504c57e",
+  "fractions": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "mask_seeds": [
+    20261108,
+    20261109
+  ],
+  "model_seeds": [
+    42,
+    43,
+    44
+  ],
+  "methods": [
+    "graph_multimodal",
+    "graph_multimodal_gcl"
+  ],
+  "epochs": 100,
+  "dimension": 16,
+  "batch_size": 1024,
+  "source_manifest_sha256": "3be9871575998e8d4ac998072c8dac60f6c14b1a38b55260d941c1ab674512b4"
+}

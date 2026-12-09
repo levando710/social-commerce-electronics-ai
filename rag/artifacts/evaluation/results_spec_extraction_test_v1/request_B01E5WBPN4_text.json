@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Canon\",\n    \"source\": \"own_text\",\n    \"quote\": \"Canon EOS 80D 24.2 MP CMOS Digital SLR Camera w/ CS100 1TB Connect Station Storage Hub Bundle Canon Canon EOS 80D Camera Body Canon Connect Station CS100 1TB Photo and Video Storage Hub with NFC and Wi-Fi\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"Canon Connect Station CS100 1TB Photo and Video Storage Hub\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 574,
+    "candidatesTokenCount": 235,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 809
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.352,
+  "worst_case_usd": 0.001158
+}

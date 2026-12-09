@@ -1,0 +1,27 @@
+{
+  "protocol_manifest_sha256": "0ded79f0f0f0ab39221b2a78524020c87de0fabb71d31701d18bbb5499686b73",
+  "cases_sha256": "5bd3de2b9a156d10353bd785ceb14f50f576f81339fdb06970c6f5f5fe383bf5",
+  "provider": "openai",
+  "model": "gpt-4.1-mini",
+  "planned_answers": 104,
+  "arms": [
+    "text_only",
+    "text_image"
+  ],
+  "generation_token_limit": 1024,
+  "judgment_token_limit": 3072,
+  "temperature": 0,
+  "thinking_budget": 0,
+  "request_timeout_seconds": 60,
+  "order_seed": "generation_expansion_v1",
+  "pricing": {
+    "input_usd_per_million": 0.4,
+    "output_usd_per_million": 1.6,
+    "pricing_checked_date": "2026-11-10"
+  },
+  "cost_bounds": {
+    "chars_per_token_lower_bound": 2,
+    "tokens_per_image_upper_bound": 2600
+  },
+  "scope": "Designed generation evaluation on already-inspected phone contexts; judge shares the provider; no human labels are produced or filled."
+}

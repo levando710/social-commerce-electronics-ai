@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Apple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A is a phone model with 32GB storage, LTE network, originally locked to Straight Talk but can be unlocked.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B074VCY8P5\",\n      \"quote\": \"Apple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A\\nApple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A Straight Talk iPhone SE, the most powerful 4-inch phone ever. Sealed in iPhone box with Apple support.\"\n    },\n    {\n      \"text\": \"Apple iPhone 4S 16GB White is a factory unlocked phone with Apple A5 dual-core processor, 512MB RAM, and 16GB storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0062ICRGE\",\n      \"quote\": \"Apple iPhone 4S 16Gb White - Factory Unlocked This follow-up to the very popular iPhone 4 features a faster Apple A5 dual-core processor and better 8 megapixel camera ... storage_gb: 16.0 ... ram_gb: 0.5 ... processor_claims: Apple A5\"\n    },\n    {\n      \"text\": \"Apple iPhone 11 64GB White is a factory unlocked phone with 64GB storage and 6.1-inch screen.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08126B44P\",\n      \"quote\": \"Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)\\nApple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) ... storage_gb: 64.0 ... network: unlocked\"\n    },\n    {\n      \"text\": \"Information about battery capacity, RAM (except iPhone 4S), and detailed camera specs is not available in the supplied data.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B074VCY8P5\",\n      \"quote\": \"ram_gb: null, battery_mah: null\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1315,
+    "candidatesTokenCount": 515,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1830
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.492,
+  "worst_case_usd": 0.005869
+}

@@ -1,0 +1,42 @@
+{
+  "split_manifest_sha256": "e5908679ae2ba6e63723701fc8319a7eaafd4e1dce1da1ddacb4403fea55ae10",
+  "feature_manifest_sha256": "95ac0a1c3b0b3810c326c11def4abb2ae5a8c8f48ffe0bc8675974ffb35b3c38",
+  "runtime_manifest_sha256": "757f087ff58b923e524caf01623d7d80316d275a38cd3d194f98f667517daebc",
+  "recommender_experiment_sha256": "97050e0e4ea16620230ea3c93082e5731f26ed650817f8b4175211aabb15ff1a",
+  "source_sha256": {
+    "evaluate_connected_coupling.py": "8cce016b25a5fe3b9483599f2aef1089fb242845289a265fcb0e258e8e1f1d97",
+    "co_guiding.py": "e4f4ba5fb06b59247de49b9ca8b21eb3d448c8a6475fe24b5c58a4c7b8225ae4",
+    "product_constraints.py": "5afc020e5bf4647c11d361e4b40ba87c22f967a77fc4095b762d2bba94ca10ca",
+    "conversation_state.py": "d56cd9f27ae0ef28eecd37e1a52eae4c40e1aaaa85f7a7f04f34644180779662",
+    "connected_serving.py": "f23afb0c03878e1c83b229eaa8938cce56a14ae1f17d865e28d569a6c25998fe",
+    "recsys_service.py": "39efabd0317f5c4b24b10455cfb35a422961310d94a75a4ab672768e9bbacffe",
+    "dense_search.py": "41706e376c0f2e4ab229cc364ccd4687231e6c4f5df0a27baa242c6e429399ff",
+    "bm25.py": "a322e1096eb62752717722f287e7735451664924a2f316c2787621645c801881"
+  },
+  "fixed_recommender": {
+    "method": "graph_multimodal_gcl",
+    "seed": 42
+  },
+  "arms": [
+    "unguarded/decoupled",
+    "unguarded/rag_to_rec",
+    "unguarded/rec_to_rag",
+    "unguarded/coupled",
+    "guarded/decoupled",
+    "guarded/rag_to_rec",
+    "guarded/rec_to_rag",
+    "guarded/coupled"
+  ],
+  "query_policy": "Original first user utterance in every arm; query rewrite disabled to reuse identical frozen query vectors.",
+  "retrieval": "Full-catalog BM25/text/CLIP rankings; RRF weights 1/1/0.5, constant 60; take 80 candidates.",
+  "feedback": "Fixed engine weights: preference RRF .2; evidence reward .03/rank; top20 evidence; feed100; extra40 preference candidates.",
+  "selection": "No parameter tuning or model selection; seed 42 fixed before reading test results.",
+  "development_disclosure": "Parser corrections followed inspection of v1 test failures (existing-phone references and comma-separated battery ranges). This is an exploratory re-evaluation on the same test cohort, not a new unseen test. No coupling weights or model parameters changed.",
+  "limitations": [
+    "LLM-simulated first queries, one goal per user and two personas; no human study.",
+    "Unjudged products are not verified irrelevant. P@K is single-target judged precision only.",
+    "Feed quality measures query-conditioned target recovery, not long-term independent recommendation quality.",
+    "Hard constraints use heuristic title/spec parsing; rejection can be parser error or incomplete catalog evidence.",
+    "No multi-turn or generated-answer quality is measured."
+  ]
+}

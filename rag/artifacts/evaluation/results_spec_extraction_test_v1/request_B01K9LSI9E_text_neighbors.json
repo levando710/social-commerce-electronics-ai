@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Neewer\",\n    \"source\": \"own_text\",\n    \"quote\": \"Neewer Portable EVA Monitor Carrying Case for NW759 NW760 NW74k Feelworld FW759 FW760 F7 FW759P FW74K A737 FH7 Lilliput A7S Aputure VS-1 VS-2 FineHD and other 7 Inch DSLR Video Monitors Neewer EVA Monitor Storage Carrying Case\"\n  },\n  \"screen_inch\": {\n    \"value\": 7,\n    \"source\": \"own_text\",\n    \"quote\": \"and other 7 Inch DSLR Video Monitors\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 872,
+    "candidatesTokenCount": 167,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1039
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.645,
+  "worst_case_usd": 0.001408
+}

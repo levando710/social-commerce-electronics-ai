@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_only",
+  "at": 1794383107.0691712,
+  "status": "returned",
+  "questions": [
+    "Chiếc máy nào còn 95% sức khỏe pin và chưa từng thay màn hình?",
+    "Có dữ liệu nào về sức khỏe pin và lịch sử thay màn hình của các thiết bị không?",
+    "Có bằng chứng kiểm định hay bảo hành liên quan đến màn hình trong tài liệu không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 278,
+    "candidatesTokenCount": 80,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 358
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

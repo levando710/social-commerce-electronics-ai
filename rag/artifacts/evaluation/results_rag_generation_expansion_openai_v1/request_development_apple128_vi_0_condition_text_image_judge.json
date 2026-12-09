@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có thông tin xác nhận sức khỏe pin còn 95% của bất kỳ chiếc máy nào trong bằng chứng được cung cấp.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B01M9AWZMG\",\"quote\":\"không có dữ liệu kỹ thuật hay kiểm định pin\"},{\"text\":\"Không có thông tin xác nhận chiếc máy chưa từng thay màn hình trong bằng chứng được cung cấp.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B01M9AWZMG\",\"quote\":\"không có ghi chú về thay thế linh kiện màn hình\"},{\"text\":\"Các dữ liệu chỉ cung cấp thông tin về model, màu sắc, dung lượng lưu trữ, mạng khóa/mở khóa, và hình ảnh mặt trước máy.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B01M9AWZMG\",\"quote\":\"Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T This Apple iPhone 7 128GB Jet Black (AT&T) [A1778] is in acceptable condition with medium to heavy scratches or scuffs from use. memory storage capacity: 128 gb\"},{\"text\":\"Ảnh catalog không thể xác nhận tình trạng pin hay lịch sử thay màn hình của chiếc máy đang bán.\",\"supported\":true,\"evidence_type\":\"image\",\"doc_id\":\"B01M9AWZMG\",\"image_id\":\"image_1\",\"quote\":\"Ảnh catalog mặt trước máy iPhone 7 Jet Black 128GB không có thông tin kỹ thuật về pin hay thay màn hình.\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4887,
+    "candidatesTokenCount": 333,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5220
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.478,
+  "worst_case_usd": 0.007939
+}

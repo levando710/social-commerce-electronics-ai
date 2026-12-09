@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_tablet_outside_vi_original_text_image",
+  "at": 1794383100.5180733,
+  "status": "returned",
+  "questions": [
+    "Bạn có thông tin gì về máy tính bảng iPad không?",
+    "Máy tính bảng iPad là gì?",
+    "Bạn có thể cho biết chi tiết về iPad không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 157,
+    "candidatesTokenCount": 49,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 206
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

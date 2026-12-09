@@ -1,0 +1,45 @@
+{
+  "created_at_utc": "2026-11-08T03:19:34.184466+00:00",
+  "selected_beta": 0.0,
+  "validation_scores": {
+    "0.0": {
+      "frozen_text": 0.2813178217811096,
+      "residual_detached": 0.27049881180660823,
+      "residual_joint": 0.21946293991176805,
+      "residual_bidirectional": 0.21938456948831364
+    },
+    "0.1": {
+      "frozen_text": 0.27855313900315254,
+      "residual_detached": 0.26283247114711966,
+      "residual_joint": 0.21287082222273512,
+      "residual_bidirectional": 0.2152706969180119
+    },
+    "0.3": {
+      "frozen_text": 0.24982263675025887,
+      "residual_detached": 0.2254927057312872,
+      "residual_joint": 0.18612312792473942,
+      "residual_bidirectional": 0.1882636315679583
+    }
+  },
+  "validation_means": {
+    "0.0": 0.24766603574694987,
+    "0.1": 0.2423817823227548,
+    "0.3": 0.21242552549356095
+  },
+  "anchored_selection_sha256": "4d63fad367268298ea7fc3d962fddf53669e3420899ba7b201da924577a61f61",
+  "plan_sha256": "2f654e588f7b61cb23f503d7c00162d54ce6b92b4fa560538077ce04c183335e",
+  "source_sha256": "9c0db334065a246ba1fc00e7d29d2e000d2af59116f3566a85be8c1238bd4c00",
+  "embeddings_sha256": {
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_detached\\seed_42\\embeddings.npz": "01854162b8f47ffa14b1d78efa0b3c6656246d8dcbac5919fc2d410e6789981a",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_detached\\seed_43\\embeddings.npz": "835f394c3e7f1f188ee3ca95053e0ecb039f131cee53109e08226ce6ea93367c",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_detached\\seed_44\\embeddings.npz": "2923470ced3c166de9cf52bd7ee7ba951380d69dfe30c2660741f1c602bdaebb",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_joint\\seed_42\\embeddings.npz": "12726158b40ba16298c6a9175982500b2a8a088c29af35da860fdc2184e4bb32",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_joint\\seed_43\\embeddings.npz": "85eeffcffe2a97a97c4bc73ac175eff4f74631e14a57ee7cdcf61001aee87aad",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_joint\\seed_44\\embeddings.npz": "c58336218b6d209845a3c4481dcf97cc80b296a6c73130779243d099d1972a5c",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_bidirectional\\seed_42\\embeddings.npz": "6a82a2abeb5316d39022a70a186acbe6206ef15c67ae9306f6ce22cd283512b7",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_bidirectional\\seed_43\\embeddings.npz": "5163efc5343e629d111150fbc8b04ee522ccede41883aceeb6b4c5d6c9899ce9",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_bidirectional\\seed_44\\embeddings.npz": "ce28a5235f927960793dc43f05b1cf6d764d744f2fc367b6712e4bcb24707574"
+  },
+  "split_manifest_sha256": "3be9871575998e8d4ac998072c8dac60f6c14b1a38b55260d941c1ab674512b4",
+  "test_evaluated_before_selection": false
+}

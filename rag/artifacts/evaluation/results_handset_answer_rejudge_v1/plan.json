@@ -1,0 +1,9 @@
+{
+  "saved_records_sha256": "c700cbb0b3b72d46597924aa3cfe4b9a9c12ab3a55b2adb1012911a1d26e6847",
+  "query_id": "apple128_vi_0",
+  "original_calls": 4,
+  "max_additional_calls": 2,
+  "selection": "First failed judgment only; unchanged original answer and contexts; stop at first valid judgment regardless of score.",
+  "source_sha256": "6f980705e1e10cc2c2199488a7d6457c50a997e2acd7ed439c7bfee89f443a8d",
+  "judge_source_sha256": "3238e4c707934cd08a12eb7285e03a3c3bf304841aecefd39077504933685a5c"
+}

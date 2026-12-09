@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "iPhone 128GB trong CONTEXT là các mẫu iPhone 7 và iPhone 7 Plus với bộ nhớ trong 128GB. Có phiên bản khóa mạng AT&T và bản mở khóa (unlocked). Màu sắc có Jet Black và Red. Thông số RAM không được xác nhận rõ, có cảnh báo cần kiểm tra lại dung lượng RAM. Không có dữ liệu về pin, camera hay các thông số kỹ thuật khác.\n\nNhận xét thực tế: iPhone 7/7 Plus 128GB vẫn là lựa chọn phổ biến cho người dùng cần bộ nhớ lớn, nhưng cần lưu ý phiên bản khóa mạng hoặc mở khóa khi mua.\n\nNguồn evidence:  \n- Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T [B01M9AWZMG]  \n- Apple iPhone 7 128 GB Unlocked, Jet Black US Version [B01LYT97PP]  \n- Apple iPhone 7 Plus 128 GB Unlocked, Red [B06XTKMWV9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1095,
+    "candidatesTokenCount": 217,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1312
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.854,
+  "worst_case_usd": 0.00243
+}

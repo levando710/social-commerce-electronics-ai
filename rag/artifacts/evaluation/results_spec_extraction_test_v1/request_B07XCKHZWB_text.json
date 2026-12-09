@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": null,\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Android, iOS\",\n    \"source\": \"own_text\",\n    \"quote\": \"Smart Watch, Waterproof Smartwatch for Android Phones, Sport Fitness Watch with Heart Rate Sleep Monitor Activity Fitness Tracker Watch with Pedometer Calorie Compatiable for Samsung iOS Women Men\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 240,
+    "candidatesTokenCount": 106,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 346
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.357,
+  "worst_case_usd": 0.000856
+}

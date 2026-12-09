@@ -1,0 +1,18 @@
+{
+  "case_id": "development_ram8_vi_0_visual_text_image",
+  "at": 1794382916.1295068,
+  "status": "returned",
+  "questions": [
+    "Màu sắc và thiết kế cụm camera của ASUS ROG Phone 2 là gì?",
+    "Mô tả màu sắc và vị trí cụm camera của OnePlus 7T như thế nào?",
+    "Có thể xác định vị trí cụm camera của Motorola Moto G200 không?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 349,
+    "candidatesTokenCount": 73,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 422
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

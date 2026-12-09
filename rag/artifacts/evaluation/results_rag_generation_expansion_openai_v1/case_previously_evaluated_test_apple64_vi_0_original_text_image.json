@@ -1,0 +1,467 @@
+{
+  "case_id": "previously_evaluated_test_apple64_vi_0_original_text_image",
+  "pair_id": "previously_evaluated_test_apple64_vi_0_original",
+  "source_id": "apple64_vi_0",
+  "intent_id": "apple64",
+  "cohort": "previously_evaluated_test",
+  "question_type": "original",
+  "source_kind": "retrieval",
+  "arm": "text_image",
+  "question": "iPhone 64GB",
+  "contexts": [
+    {
+      "doc_id": "B08126B44P",
+      "score": 0.01639344262295082,
+      "title": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B08126B44P.img"
+      ],
+      "evidence": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone 11 64gb - unlocked - 6.1-inch - white (renewed) iphone 11",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "iPhone 64GB",
+        "query_rewrite": "iPhone 64GB phone apple 64 GB",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08126B44P",
+          "B075QJSXDW",
+          "B01G7PGCNU",
+          "B0097BYH4S",
+          "B07HCTBVGD",
+          "B01FOPSDLS",
+          "B06XWNR8DB",
+          "B07ZZKXLKV",
+          "B08L97BW9J",
+          "B07QW3X5QL",
+          "B01G7PGCN0",
+          "B0097BZ0XU",
+          "B07HCTCLGB",
+          "B08BFMH5GZ",
+          "B0097CZJF8",
+          "B097M74GSR",
+          "B097M71WR1",
+          "B0097BEDEM"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B075QJSXDW",
+      "score": 0.015625,
+      "title": "Apple iPhone X, US Version, 64GB, Space Gray - Fully Unlocked",
+      "brand": null,
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B075QJSXDW.img"
+      ],
+      "evidence": "Apple iPhone X, US Version, 64GB, Space Gray - Fully Unlocked memory storage capacity: 64 gb Apple",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone x, us version, 64gb, space gray - fully unlocked ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "iPhone 64GB",
+        "query_rewrite": "iPhone 64GB phone apple 64 GB",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08126B44P",
+          "B075QJSXDW",
+          "B01G7PGCNU",
+          "B0097BYH4S",
+          "B07HCTBVGD",
+          "B01FOPSDLS",
+          "B06XWNR8DB",
+          "B07ZZKXLKV",
+          "B08L97BW9J",
+          "B07QW3X5QL",
+          "B01G7PGCN0",
+          "B0097BZ0XU",
+          "B07HCTCLGB",
+          "B08BFMH5GZ",
+          "B0097CZJF8",
+          "B097M74GSR",
+          "B097M71WR1",
+          "B0097BEDEM"
+        ]
+      },
+      "feedback": {
+        "query_rank": 4,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B01G7PGCNU",
+      "score": 0.015384615384615385,
+      "title": "Apple iPhone SE 64 GB Verizon, Rose Gold",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B01G7PGCNU.img"
+      ],
+      "evidence": "Apple iPhone SE 64 GB Verizon, Rose Gold iPhone SE is the most powerful 4‑inch phone ever. memory storage capacity: 64 gb",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 2.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone se 64 gb verizon, rose gold se",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "2 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "iPhone 64GB",
+        "query_rewrite": "iPhone 64GB phone apple 64 GB",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08126B44P",
+          "B075QJSXDW",
+          "B01G7PGCNU",
+          "B0097BYH4S",
+          "B07HCTBVGD",
+          "B01FOPSDLS",
+          "B06XWNR8DB",
+          "B07ZZKXLKV",
+          "B08L97BW9J",
+          "B07QW3X5QL",
+          "B01G7PGCN0",
+          "B0097BZ0XU",
+          "B07HCTCLGB",
+          "B08BFMH5GZ",
+          "B0097CZJF8",
+          "B097M74GSR",
+          "B097M71WR1",
+          "B0097BEDEM"
+        ]
+      },
+      "feedback": {
+        "query_rank": 5,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [
+    {
+      "image_id": "image_1",
+      "doc_id": "B08126B44P",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B08126B44P.img",
+      "sha256": "a8db2c9f01b385f3c39f6551a1b24016b64240637fecfd767718902538e5c356",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "image_id": "image_2",
+      "doc_id": "B075QJSXDW",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B075QJSXDW.img",
+      "sha256": "a570ad12114ffb3a42d88675cb4be452ff3fa8572546b8e983a8ba9fe1bd419f",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "answer": "iPhone 64GB có các mẫu như iPhone 11 64GB (màu trắng, 6.1 inch, bản unlocked), iPhone X 64GB (màu xám, bản unlocked), và iPhone SE 64GB (màu hồng, bản Verizon). Các máy đều có bộ nhớ trong 64GB, tuy nhiên thông số RAM chỉ được xác nhận ở iPhone SE là 2GB. Các thông tin khác như pin, camera, hay giá không có trong dữ liệu hiện tại nên chưa thể cung cấp.\n\nNhận xét thực tế: iPhone 11 64GB là bản nâng cấp so với iPhone X và SE về thiết kế và màn hình, phù hợp với người dùng cần máy mới hơn nhưng vẫn giữ dung lượng 64GB phổ biến.\n\nNguồn evidence: [B08126B44P], [B075QJSXDW], [B01G7PGCNU]",
+  "raw_answer": "iPhone 64GB có các mẫu như iPhone 11 64GB (màu trắng, 6.1 inch, bản unlocked), iPhone X 64GB (màu xám, bản unlocked), và iPhone SE 64GB (màu hồng, bản Verizon). Các máy đều có bộ nhớ trong 64GB, tuy nhiên thông số RAM chỉ được xác nhận ở iPhone SE là 2GB. Các thông tin khác như pin, camera, hay giá không có trong dữ liệu hiện tại nên chưa thể cung cấp.\n\nNhận xét thực tế: iPhone 11 64GB là bản nâng cấp so với iPhone X và SE về thiết kế và màn hình, phù hợp với người dùng cần máy mới hơn nhưng vẫn giữ dung lượng 64GB phổ biến.\n\nNguồn evidence: [B08126B44P], [B075QJSXDW], [B01G7PGCNU]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 3780,
+    "candidatesTokenCount": 197,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3977
+  },
+  "generation_latency_seconds": 2.375,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "iPhone 11 64GB is available in white color, unlocked, with a 6.1-inch screen.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "iPhone X 64GB is available in space gray color, fully unlocked.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B075QJSXDW",
+        "quote": "Apple iPhone X, US Version, 64GB, Space Gray - Fully Unlocked",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "iPhone SE 64GB is available in rose gold color, Verizon version, with 2GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01G7PGCNU",
+        "quote": "Apple iPhone SE 64 GB Verizon, Rose Gold ... ram_gb\": 2.0",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "All three models have 64GB internal storage.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "64 GB",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "All three models have 64GB internal storage.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B075QJSXDW",
+        "quote": "64 GB",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "All three models have 64GB internal storage.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01G7PGCNU",
+        "quote": "64 GB",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "RAM information is only confirmed for iPhone SE as 2GB.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01G7PGCNU",
+        "quote": "\"ram_gb\": 2.0",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Information about battery, camera, or price is not available in the supplied data.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "ram_gb\": null, \"battery_mah\": null, \"price\": null",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Information about battery, camera, or price is not available in the supplied data.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B075QJSXDW",
+        "quote": "ram_gb\": null, \"battery_mah\": null, \"price\": null",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Information about battery, camera, or price is not available in the supplied data.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01G7PGCNU",
+        "quote": "battery_mah\": null, \"price\": null",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 10,
+      "supported": 9,
+      "unsupported": 0,
+      "unknown": 1,
+      "judge_coverage": 0.9,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 3876,
+      "candidatesTokenCount": 723,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 4599
+    },
+    "latency_seconds": 5.239
+  }
+}

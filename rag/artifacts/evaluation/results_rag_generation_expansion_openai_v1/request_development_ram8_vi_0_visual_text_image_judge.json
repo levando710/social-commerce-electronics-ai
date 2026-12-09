@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"ASUS ROG Phone 2 (ZS660KL) có màu đen, cụm camera kép màu đen nằm ở góc trên bên trái mặt sau máy, thiết kế cụm camera hơi lồi và có viền bao quanh màu đồng ánh kim loại.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B07X1WL39V\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"OnePlus 7T có màu xanh dương (Glacier Blue), cụm camera ba ống kính được đặt trong một vòng tròn màu đen ở chính giữa phía trên mặt sau máy.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B0874FGXMB\",\n      \"quote\": null,\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"Motorola Moto G200 có màu xanh lá nhạt (Glacier Green), tuy nhiên không có ảnh hoặc mô tả rõ ràng về vị trí camera trong dữ liệu hiện tại, nên chưa xác minh được vị trí camera.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09Z4C3JZ9\",\n      \"quote\": \"Motorola Moto G200 Dual-SIM 128GB ROM + 8GB RAM (GSM Only | No CDMA) Factory Unlocked 5G Smart Phone (Glacier Green) - International Version\",\n      \"image_id\": null\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5962,
+    "candidatesTokenCount": 362,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 6324
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.458,
+  "worst_case_usd": 0.008149
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_google_vi_0_original_text_only",
+  "at": 1794383002.843194,
+  "status": "returned",
+  "questions": [
+    "Các mẫu điện thoại Google Pixel phổ biến là gì?",
+    "Thông số kỹ thuật của Google Pixel 3 XL và Pixel 4 XL như thế nào?",
+    "Có những phiên bản màu sắc và dung lượng nào của Google Pixel 3 XL và Pixel 4 XL?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 361,
+    "candidatesTokenCount": 76,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 437
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

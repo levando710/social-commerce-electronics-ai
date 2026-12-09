@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Inateck\",\n    \"source\": \"own_text\",\n    \"quote\": \"Inateck Superspeed 7 Ports PCI-E to USB 3.0 Expansion Card\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"Operating System Compatibility: Windows XP, Vista, Windows 7,Windows 8 and Window 10(32/64-bit)\"\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 464,
+    "candidatesTokenCount": 213,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 677
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.054,
+  "worst_case_usd": 0.001025
+}

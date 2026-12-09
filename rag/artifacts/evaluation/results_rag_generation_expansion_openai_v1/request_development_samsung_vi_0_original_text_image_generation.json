@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Samsung có một số điện thoại trong dữ liệu hiện tại:\n\n1. Samsung Galaxy S6 G920T 32GB T-Mobile màu Black Sapphire, thiết kế kim loại và kính, bộ nhớ trong 32GB, hỗ trợ Samsung Pay để thanh toán nhanh và bảo mật. Không có thông tin RAM hay pin cụ thể [B011AC4U7A].\n\n2. Samsung Korea I8200 S3 Mini VE màu đỏ, RAM 1GB, bộ nhớ trong 8GB, hỗ trợ Wi-Fi 802.11 a/b/g/n, Bluetooth 4.0, microUSB 2.0 và GPS có A-GPS. Máy mở khóa (unlocked) [B00JEITJ6A].\n\n3. Samsung Galaxy Note 5 N920 64GB, phiên bản quốc tế mở khóa GSM, bộ nhớ trong 64GB, không có thông tin RAM hay pin [B017JHA7UO].\n\nNhận xét thực tế: Các mẫu này thuộc các thế hệ khác nhau, Galaxy S6 và Note 5 là dòng cao cấp hơn với bộ nhớ lớn, còn S3 Mini là dòng phổ thông với cấu hình thấp hơn. Thông tin về pin, camera, RAM chi tiết chưa đủ để đánh giá sâu hơn.\n\nNguồn evidence: [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4752,
+    "candidatesTokenCount": 289,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5041
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.148,
+  "worst_case_usd": 0.004586
+}

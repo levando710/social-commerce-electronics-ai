@@ -1,0 +1,392 @@
+{
+  "case_id": "previously_evaluated_test_motorola_vi_0_visual_text_only",
+  "pair_id": "previously_evaluated_test_motorola_vi_0_visual",
+  "source_id": "motorola_vi_0",
+  "intent_id": "motorola",
+  "cohort": "previously_evaluated_test",
+  "question_type": "visual",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.",
+  "contexts": [
+    {
+      "doc_id": "B003W2BRB4",
+      "score": 0.01639344262295082,
+      "title": "Motorola W450 Unlocked Phone with Camera, and Video Player US Version with No Wa",
+      "brand": "Motorola",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B003W2BRB4.img"
+      ],
+      "evidence": "Motorola W450 Unlocked Phone with Camera, and Video Player US Version with No Wa Motorola W450 Unlocked Phone. Motorola",
+      "catalog_facts": {
+        "brands": [
+          "motorola"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "motorola w450 unlocked phone with camera, and video player us version with no wa ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "motorola",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Motorola",
+        "query_rewrite": "điện thoại Motorola phone motorola",
+        "constraints": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B003W2BRB4",
+          "B001B1APM0",
+          "B07GX3T3D9",
+          "B003DQD5CS",
+          "B07V4FWGBH",
+          "B004ZSGAMU",
+          "B009HLVD7C",
+          "B0033WSDVK",
+          "B0080YHB96",
+          "B017I1RND0",
+          "B000JUX8M8",
+          "B001COKAT4",
+          "B00WXU7B1Q",
+          "B07NXVVSQZ",
+          "B0BL9TKSBL",
+          "B01A5Z5GF8",
+          "B01LEL8ABY",
+          "B000E8FDVY",
+          "B00MR9ZUMA",
+          "B01J88GV0C"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B001B1APM0",
+      "score": 0.016129032258064516,
+      "title": "Motorola W260g Prepaid Phone (Tracfone)",
+      "brand": "Motorola",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B001B1APM0.img"
+      ],
+      "evidence": "Motorola W260g Prepaid Phone (Tracfone) Motorola Prepaid flip phone with unique external light-up icons that signal new messages",
+      "catalog_facts": {
+        "brands": [
+          "motorola"
+        ],
+        "storage_gb": null,
+        "network": null,
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "motorola w260g prepaid phone (tracfone) ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "motorola",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [
+          "micro_usb"
+        ],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Motorola",
+        "query_rewrite": "điện thoại Motorola phone motorola",
+        "constraints": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B003W2BRB4",
+          "B001B1APM0",
+          "B07GX3T3D9",
+          "B003DQD5CS",
+          "B07V4FWGBH",
+          "B004ZSGAMU",
+          "B009HLVD7C",
+          "B0033WSDVK",
+          "B0080YHB96",
+          "B017I1RND0",
+          "B000JUX8M8",
+          "B001COKAT4",
+          "B00WXU7B1Q",
+          "B07NXVVSQZ",
+          "B0BL9TKSBL",
+          "B01A5Z5GF8",
+          "B01LEL8ABY",
+          "B000E8FDVY",
+          "B00MR9ZUMA",
+          "B01J88GV0C"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B07GX3T3D9",
+      "score": 0.015873015873015872,
+      "title": "Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\" LTE Factory Unlocked Smartphone - International Version (Gold)",
+      "brand": "Motorola",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07GX3T3D9.img"
+      ],
+      "evidence": "Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\" LTE Factory Unlocked Smartphone - International Version (Gold) Motorola International model phone, will not have US warranty.",
+      "catalog_facts": {
+        "brands": [
+          "motorola"
+        ],
+        "storage_gb": 16.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "motorola moto e5 play 16gb xt1920 dual sim 5.3\" lte factory unlocked smartphone - international version (gold) moto e5 play",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "motorola",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "16 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "16 GB"
+            }
+          ]
+        },
+        "fact_warnings": [
+          "ram_capacity_requires_review"
+        ]
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Motorola",
+        "query_rewrite": "điện thoại Motorola phone motorola",
+        "constraints": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B003W2BRB4",
+          "B001B1APM0",
+          "B07GX3T3D9",
+          "B003DQD5CS",
+          "B07V4FWGBH",
+          "B004ZSGAMU",
+          "B009HLVD7C",
+          "B0033WSDVK",
+          "B0080YHB96",
+          "B017I1RND0",
+          "B000JUX8M8",
+          "B001COKAT4",
+          "B00WXU7B1Q",
+          "B07NXVVSQZ",
+          "B0BL9TKSBL",
+          "B01A5Z5GF8",
+          "B01LEL8ABY",
+          "B000E8FDVY",
+          "B00MR9ZUMA",
+          "B01J88GV0C"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Trong các sản phẩm được cung cấp, chỉ có Motorola W450 (doc_id [B003W2BRB4]) được ghi nhận có camera. Tuy nhiên, trong dữ liệu không có mô tả cụ thể về màu sắc hay vị trí camera trên sản phẩm này. Các sản phẩm khác như Motorola W260g và Motorola Moto E5 Play không có thông tin rõ ràng về màu sắc hoặc vị trí camera trong CONTEXT.\n\nNhư vậy, dữ liệu chưa đủ để mô tả màu sắc và vị trí camera của bất kỳ sản phẩm nào một cách rõ ràng.\n\nNguồn evidence:  \n- Motorola W450 [B003W2BRB4]  \n- Motorola W260g [B001B1APM0]  \n- Motorola Moto E5 Play [B07GX3T3D9]",
+  "raw_answer": "Trong các sản phẩm được cung cấp, chỉ có Motorola W450 (doc_id [B003W2BRB4]) được ghi nhận có camera. Tuy nhiên, trong dữ liệu không có mô tả cụ thể về màu sắc hay vị trí camera trên sản phẩm này. Các sản phẩm khác như Motorola W260g và Motorola Moto E5 Play không có thông tin rõ ràng về màu sắc hoặc vị trí camera trong CONTEXT.\n\nNhư vậy, dữ liệu chưa đủ để mô tả màu sắc và vị trí camera của bất kỳ sản phẩm nào một cách rõ ràng.\n\nNguồn evidence:  \n- Motorola W450 [B003W2BRB4]  \n- Motorola W260g [B001B1APM0]  \n- Motorola Moto E5 Play [B07GX3T3D9]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1109,
+    "candidatesTokenCount": 169,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1278
+  },
+  "generation_latency_seconds": 1.561,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Motorola W450 is a phone product that has a camera.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B003W2BRB4",
+        "quote": "Motorola W450 Unlocked Phone with Camera, and Video Player US Version with No Wa Motorola W450 Unlocked Phone.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "There is no specific description of the color or camera position for the Motorola W450 in the provided data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B003W2BRB4",
+        "quote": "No description of color or camera position is given in the text.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Motorola W260g is a prepaid flip phone with unique external light-up icons but no mention of camera or its color or position.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B001B1APM0",
+        "quote": "Motorola W260g Prepaid Phone (Tracfone) Motorola Prepaid flip phone with unique external light-up icons that signal new messages",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Motorola Moto E5 Play is described as a gold-colored international version smartphone but no camera position is described.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B07GX3T3D9",
+        "quote": "Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\" LTE Factory Unlocked Smartphone - International Version (Gold)",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "No images or text provide explicit details on camera position or color for any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B003W2BRB4",
+        "quote": "No description of camera position or color in any product data or images.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 5,
+      "supported": 3,
+      "unsupported": 0,
+      "unknown": 2,
+      "judge_coverage": 0.6,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1189,
+      "candidatesTokenCount": 350,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 1539
+    },
+    "latency_seconds": 2.537
+  }
+}

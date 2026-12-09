@@ -1,0 +1,106 @@
+{
+  "source_sha256": "7af50336da9f959c27f36b7ef83f0ab94cb71e5c056c5d19a27e666273909c43",
+  "experiment_sha256": "e35a35f3d46f58e8a223b26f8bf389fd50f55f7ea2751ca94dc7a9f8617f48ad",
+  "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+  "test_train_history_histogram": {
+    "1": 119,
+    "2": 27,
+    "3": 3,
+    "4": 3
+  },
+  "strata": {
+    "history": {
+      "one_train_item": {
+        "users": 119,
+        "methods": {
+          "bm3": {
+            "hr@10": 0.24649859943977587,
+            "ndcg@10": 0.131958684024882
+          },
+          "graph_multimodal": {
+            "hr@10": 0.12044817927170869,
+            "ndcg@10": 0.06071046098600034
+          },
+          "graph_multimodal_gcl": {
+            "hr@10": 0.14005602240896364,
+            "ndcg@10": 0.0716858544056456
+          },
+          "pop": {
+            "hr@10": 0.17647058823529413,
+            "ndcg@10": 0.08237557932618883
+          }
+        }
+      },
+      "two_or_more_train_items": {
+        "users": 33,
+        "methods": {
+          "bm3": {
+            "hr@10": 0.2828282828282828,
+            "ndcg@10": 0.15555882122838413
+          },
+          "graph_multimodal": {
+            "hr@10": 0.15151515151515152,
+            "ndcg@10": 0.08575141565908094
+          },
+          "graph_multimodal_gcl": {
+            "hr@10": 0.22222222222222218,
+            "ndcg@10": 0.1250702293405943
+          },
+          "pop": {
+            "hr@10": 0.21212121212121213,
+            "ndcg@10": 0.13161648872083337
+          }
+        }
+      }
+    },
+    "target_popularity": {
+      "train_degree_above_10": {
+        "users": 143,
+        "methods": {
+          "bm3": {
+            "hr@10": 0.27039627039627046,
+            "ndcg@10": 0.1457099615349485
+          },
+          "graph_multimodal": {
+            "hr@10": 0.1351981351981352,
+            "ndcg@10": 0.07031008093764834
+          },
+          "graph_multimodal_gcl": {
+            "hr@10": 0.1678321678321678,
+            "ndcg@10": 0.08851702267490513
+          },
+          "pop": {
+            "hr@10": 0.1958041958041958,
+            "ndcg@10": 0.09892334313009772
+          }
+        }
+      },
+      "train_degree_at_most_10": {
+        "users": 9,
+        "methods": {
+          "bm3": {
+            "hr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "graph_multimodal": {
+            "hr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "graph_multimodal_gcl": {
+            "hr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "pop": {
+            "hr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Exploratory descriptive strata on the observed test cohort, not an independent validation or causal explanation.",
+    "Groups have different users/target distributions; scores cannot isolate the effect of adding history.",
+    "No threshold/config/model changes are selected from these groups. Warm targets only; no cold-start conclusion."
+  ]
+}

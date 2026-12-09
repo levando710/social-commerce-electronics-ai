@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung_vi_0_condition_text_only",
+  "at": 1794382951.313366,
+  "status": "returned",
+  "questions": [
+    "Có thông tin nào về sức khỏe pin của các điện thoại này không?",
+    "Lịch sử thay màn hình của các điện thoại trong danh sách là gì?",
+    "Dữ liệu cung cấp những thông tin gì về các mẫu điện thoại đã cho?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 320,
+    "candidatesTokenCount": 72,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 392
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

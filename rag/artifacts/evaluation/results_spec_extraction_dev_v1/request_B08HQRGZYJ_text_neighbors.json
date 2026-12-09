@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black CHOKOVIE Smartwatch for Men Women\"\n  },\n  \"brand\": {\n    \"value\": \"CHOKOVIE\",\n    \"source\": \"own_text\",\n    \"quote\": \"CHOKOVIE Smart Watch\"\n  },\n  \"screen_inch\": {\n    \"value\": 1.54,\n    \"source\": \"own_text\",\n    \"quote\": \"Smartwatch is equipped with 1.54 inch HD clear color touch screen\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 989,
+    "candidatesTokenCount": 203,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1192
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.043,
+  "worst_case_usd": 0.001552
+}

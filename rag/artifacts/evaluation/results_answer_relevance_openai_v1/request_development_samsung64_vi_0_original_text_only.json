@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung64_vi_0_original_text_only",
+  "at": 1794382942.0176902,
+  "status": "returned",
+  "questions": [
+    "Samsung có những điện thoại nào với bộ nhớ 64GB?",
+    "Danh sách điện thoại Samsung bộ nhớ 64GB hiện có là gì?",
+    "Có những mẫu điện thoại Samsung nào có bộ nhớ trong 64GB?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 353,
+    "candidatesTokenCount": 67,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 420
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

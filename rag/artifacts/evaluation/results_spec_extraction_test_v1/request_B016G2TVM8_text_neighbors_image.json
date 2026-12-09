@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"clear\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"JETech\",\n    \"source\": \"own_text\",\n    \"quote\": \"JETech Soft Clear Case for Apple iPad Pro 12.9-Inch JETech Electronics\"\n  },\n  \"screen_inch\": {\n    \"value\": 12.9,\n    \"source\": \"own_text\",\n    \"quote\": \"Apple iPad Pro 12.9-Inch\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1192,
+    "candidatesTokenCount": 141,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1333
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.184,
+  "worst_case_usd": 0.002328
+}

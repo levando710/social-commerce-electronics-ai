@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Alcatel\",\n    \"source\": \"own_text\",\n    \"quote\": \"Alcatel LINKZONE Mobile 4G LTE WiFi Hotspot\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": {\n    \"value\": 0.256,\n    \"source\": \"own_text\",\n    \"quote\": \"MEMORY: 256MB NANO Flash\"\n  },\n  \"ram_gb\": {\n    \"value\": 0.128,\n    \"source\": \"own_text\",\n    \"quote\": \"128MB LPDDR2\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 897,
+    "candidatesTokenCount": 164,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1061
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.88,
+  "worst_case_usd": 0.002161
+}

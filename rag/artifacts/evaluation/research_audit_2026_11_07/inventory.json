@@ -1,0 +1,884 @@
+{
+  "audit_date": "2026-11-07",
+  "api_calls": 0,
+  "training_runs": 0,
+  "scope": "Validate existing evidence; not a new relevance benchmark, acceptance percentage, or proof of CUDA compatibility.",
+  "phone_handoff": {
+    "all_passed": true,
+    "api_calls": 0,
+    "training_runs": 0,
+    "device": "cpu",
+    "catalog_items": 1002,
+    "users": 10405,
+    "model_runs_hash_checked": 33,
+    "checks": [
+      {
+        "feature_store": "handset_features_v1",
+        "manifest_sha256": "b31f92dad58aef20da05565350e9842cb585e3fce0d67ce0eaea088c0e01d137"
+      },
+      {
+        "feature_store": "handset_features_ram_quarantine_v2",
+        "manifest_sha256": "cd74dfd37f234fce9df0f10a4640a56619383884ba11688d40e9246bac607cba"
+      },
+      {
+        "experiment": "results_handsets_lightgcn_v1",
+        "runs": 3,
+        "artifact_hashes_match": true
+      },
+      {
+        "experiment": "results_handsets_multimodal_v1",
+        "runs": 15,
+        "artifact_hashes_match": true
+      },
+      {
+        "experiment": "results_handsets_ram_quarantine_v1",
+        "runs": 6,
+        "artifact_hashes_match": true
+      },
+      {
+        "experiment": "results_rule_joint_v1",
+        "runs": 9,
+        "artifact_hashes_match": true
+      },
+      {
+        "train_only_review_opinions": 516
+      }
+    ],
+    "human_review": {
+      "retrieval": {
+        "total": 137,
+        "decided": 0,
+        "uncertain": 0,
+        "blank": 137,
+        "partial": 0
+      },
+      "answers": {
+        "total": 3,
+        "decided": 0,
+        "uncertain": 0,
+        "blank": 3,
+        "partial": 0
+      },
+      "ram": {
+        "total": 118,
+        "decided": 0,
+        "uncertain": 0,
+        "blank": 118,
+        "partial": 0
+      },
+      "catalog": {
+        "total": 1002,
+        "decided": 0,
+        "uncertain": 0,
+        "blank": 1002,
+        "partial": 0
+      }
+    },
+    "scope": "Artifact hashes and data invariants only; numerical checkpoint reconstruction is recorded in experiment verification reports, not rerun here.",
+    "remaining_evidence": [
+      "Human labels",
+      "Observed conversations/user study",
+      "LLM generation/faithfulness evaluation",
+      "Advisor confirmation of phone-only scope"
+    ],
+    "runtime_manifest_sha256": "94fa7b3c1d608cbac53fbd981cc971049413e219d5b001cd015ad695d5d01d52"
+  },
+  "datasets": {
+    "handsets_only_v2": {
+      "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+      "passed": true,
+      "users": 10405,
+      "items": 1002,
+      "events": {
+        "train": 11403,
+        "validation": 152,
+        "test": 152
+      },
+      "train_user_degree": {
+        "min": 1,
+        "max": 4,
+        "mean": 1.0959154252763095
+      },
+      "items_with_image_urls": 1002,
+      "metadata_covered": 1002,
+      "protected_base_verified": false,
+      "lightgcn_ready": true,
+      "multimodal_features_ready": true,
+      "checks": [
+        "all frozen artifact hashes",
+        "disjoint unique user-item split pairs",
+        "strict per-user train < validation < test where present",
+        "metadata coverage",
+        "no base supplied"
+      ],
+      "limitations": [
+        "Chronology checks are per user, not global.",
+        "Image URLs do not imply downloaded/decoded images or CLIP feature readiness.",
+        "No peak memory or training duration guarantee from this audit."
+      ],
+      "feature_manifest_sha256": "b31f92dad58aef20da05565350e9842cb585e3fce0d67ce0eaea088c0e01d137",
+      "items_with_clip_images": 927
+    },
+    "connected_phones_v1": {
+      "split_manifest_sha256": "e5908679ae2ba6e63723701fc8319a7eaafd4e1dce1da1ddacb4403fea55ae10",
+      "passed": true,
+      "users": 1546,
+      "items": 4435,
+      "events": {
+        "train": 6259,
+        "validation": 1228,
+        "test": 1229
+      },
+      "train_user_degree": {
+        "min": 2,
+        "max": 50,
+        "mean": 4.048512289780078
+      },
+      "items_with_image_urls": 4435,
+      "metadata_covered": 4435,
+      "protected_base_verified": false,
+      "lightgcn_ready": true,
+      "multimodal_features_ready": true,
+      "checks": [
+        "all frozen artifact hashes",
+        "disjoint unique user-item split pairs",
+        "strict per-user train < validation < test where present",
+        "metadata coverage",
+        "no base supplied"
+      ],
+      "limitations": [
+        "Chronology checks are per user, not global.",
+        "Image URLs do not imply downloaded/decoded images or CLIP feature readiness.",
+        "No peak memory or training duration guarantee from this audit."
+      ],
+      "feature_manifest_sha256": "95ac0a1c3b0b3810c326c11def4abb2ae5a8c8f48ffe0bc8675974ffb35b3c38",
+      "items_with_clip_images": 4435
+    },
+    "electronics_v1": {
+      "split_manifest_sha256": "5ef3d9bfa763dfb0be71d9852638ffb78bd9697e085b57ba9034c395199db524",
+      "passed": true,
+      "users": 380,
+      "items": 4781,
+      "events": {
+        "train": 2032,
+        "validation": 38,
+        "test": 38
+      },
+      "train_user_degree": {
+        "min": 2,
+        "max": 23,
+        "mean": 5.347368421052631
+      },
+      "items_with_image_urls": 4781,
+      "metadata_covered": 4781,
+      "protected_base_verified": false,
+      "lightgcn_ready": true,
+      "multimodal_features_ready": false,
+      "checks": [
+        "all frozen artifact hashes",
+        "disjoint unique user-item split pairs",
+        "strict per-user train < validation < test where present",
+        "metadata coverage",
+        "no base supplied"
+      ],
+      "limitations": [
+        "Chronology checks are per user, not global.",
+        "Image URLs do not imply downloaded/decoded images or CLIP feature readiness.",
+        "No peak memory or training duration guarantee from this audit."
+      ]
+    }
+  },
+  "selected_additional_experiments": {
+    "connected_multimodal_v2": {
+      "runs": 18,
+      "artifact_hashes_match": true,
+      "experiment_sha256": "97050e0e4ea16620230ea3c93082e5731f26ed650817f8b4175211aabb15ff1a",
+      "summary": {
+        "bm3": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "test": {
+            "all": {
+              "users": 1229,
+              "hr@5": {
+                "mean": 0.06644968809330078,
+                "std": 0.006576813481411521
+              },
+              "ndcg@5": {
+                "mean": 0.05147778974080578,
+                "std": 0.0029443257747633566
+              },
+              "hr@10": {
+                "mean": 0.0870626525630594,
+                "std": 0.008801182934411692
+              },
+              "ndcg@10": {
+                "mean": 0.058125322823412644,
+                "std": 0.0035710017910818687
+              },
+              "hr@20": {
+                "mean": 0.12340656360184432,
+                "std": 0.010173582497158142
+              },
+              "ndcg@20": {
+                "mean": 0.06735828632847897,
+                "std": 0.0034198409573244484
+              }
+            },
+            "warm_item": {
+              "users": 1009,
+              "hr@5": {
+                "mean": 0.08093822266270236,
+                "std": 0.008010806510064182
+              },
+              "ndcg@5": {
+                "mean": 0.06270188661194281,
+                "std": 0.0035862996800635886
+              },
+              "hr@10": {
+                "mean": 0.10604558969276512,
+                "std": 0.010720172275908785
+              },
+              "ndcg@10": {
+                "mean": 0.0707988322596374,
+                "std": 0.004349614669216664
+              },
+              "hr@20": {
+                "mean": 0.1503138420878758,
+                "std": 0.01239180662934328
+              },
+              "ndcg@20": {
+                "mean": 0.08204492953191343,
+                "std": 0.004165495080824327
+              }
+            },
+            "cold_item": {
+              "users": 220,
+              "hr@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@20": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@20": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "mean_train_seconds": 43.19368526665494
+        },
+        "graph_multimodal": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "test": {
+            "all": {
+              "users": 1229,
+              "hr@5": {
+                "mean": 0.07404393816110659,
+                "std": 0.003254678600488198
+              },
+              "ndcg@5": {
+                "mean": 0.05845136842361365,
+                "std": 0.001865257675038156
+              },
+              "hr@10": {
+                "mean": 0.1044209384323298,
+                "std": 0.00523116396039759
+              },
+              "ndcg@10": {
+                "mean": 0.06814885490181559,
+                "std": 0.0029038037246904213
+              },
+              "hr@20": {
+                "mean": 0.14564686737184704,
+                "std": 0.003728702762372527
+              },
+              "ndcg@20": {
+                "mean": 0.07851887260560785,
+                "std": 0.002534976246459513
+              }
+            },
+            "warm_item": {
+              "users": 1009,
+              "hr@5": {
+                "mean": 0.09018830525272548,
+                "std": 0.003964321110009911
+              },
+              "ndcg@5": {
+                "mean": 0.07119596807990206,
+                "std": 0.0022719540957600527
+              },
+              "hr@10": {
+                "mean": 0.12718863561281799,
+                "std": 0.0063717547148945805
+              },
+              "ndcg@10": {
+                "mean": 0.08300787182788043,
+                "std": 0.003536942296971778
+              },
+              "hr@20": {
+                "mean": 0.17740336967294348,
+                "std": 0.004541700391432938
+              },
+              "ndcg@20": {
+                "mean": 0.0956389439368603,
+                "std": 0.0030876965380562385
+              }
+            },
+            "cold_item": {
+              "users": 220,
+              "hr@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@20": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@20": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "mean_train_seconds": 35.10969756663932
+        },
+        "graph_multimodal_gcl": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "test": {
+            "all": {
+              "users": 1229,
+              "hr@5": {
+                "mean": 0.06211011662598318,
+                "std": 0.007733429579269459
+              },
+              "ndcg@5": {
+                "mean": 0.04927026033803203,
+                "std": 0.005202407856435092
+              },
+              "hr@10": {
+                "mean": 0.0821806346623271,
+                "std": 0.008455903047529105
+              },
+              "ndcg@10": {
+                "mean": 0.05573097453661122,
+                "std": 0.005047705373210984
+              },
+              "hr@20": {
+                "mean": 0.10523460808245187,
+                "std": 0.008311122021179583
+              },
+              "ndcg@20": {
+                "mean": 0.061501862686062586,
+                "std": 0.004837182050325071
+              }
+            },
+            "warm_item": {
+              "users": 1009,
+              "hr@5": {
+                "mean": 0.07565246118268913,
+                "std": 0.009419608476632473
+              },
+              "ndcg@5": {
+                "mean": 0.060013032661487976,
+                "std": 0.0063367286972831815
+              },
+              "hr@10": {
+                "mean": 0.10009910802775024,
+                "std": 0.01029960837008252
+              },
+              "ndcg@10": {
+                "mean": 0.06788242587264141,
+                "std": 0.0061482952464581775
+              },
+              "hr@20": {
+                "mean": 0.12817971589032043,
+                "std": 0.010123259627383254
+              },
+              "ndcg@20": {
+                "mean": 0.07491158497638346,
+                "std": 0.005891869910653627
+              }
+            },
+            "cold_item": {
+              "users": 220,
+              "hr@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@20": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@20": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "mean_train_seconds": 114.79222610003005
+        },
+        "graph_text_only": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "test": {
+            "all": {
+              "users": 1229,
+              "hr@5": {
+                "mean": 0.07133170599403309,
+                "std": 0.002485801841581684
+              },
+              "ndcg@5": {
+                "mean": 0.055522086757268774,
+                "std": 0.0028828425557888577
+              },
+              "hr@10": {
+                "mean": 0.09547057228098725,
+                "std": 0.00571502780192717
+              },
+              "ndcg@10": {
+                "mean": 0.06320155726840702,
+                "std": 0.0026726190437846567
+              },
+              "hr@20": {
+                "mean": 0.13723894765391917,
+                "std": 0.00870030644553591
+              },
+              "ndcg@20": {
+                "mean": 0.07365287794308778,
+                "std": 0.002918920796184558
+              }
+            },
+            "warm_item": {
+              "users": 1009,
+              "hr@5": {
+                "mean": 0.08688470432771722,
+                "std": 0.0030278002609552953
+              },
+              "ndcg@5": {
+                "mean": 0.06762799269046911,
+                "std": 0.003511410803830033
+              },
+              "hr@10": {
+                "mean": 0.11628675256029071,
+                "std": 0.0069611190966982085
+              },
+              "ndcg@10": {
+                "mean": 0.07698187698996256,
+                "std": 0.0032553506489706027
+              },
+              "hr@20": {
+                "mean": 0.1671622068054179,
+                "std": 0.010597300913343545
+              },
+              "ndcg@20": {
+                "mean": 0.08971197917943992,
+                "std": 0.0035553554593764345
+              }
+            },
+            "cold_item": {
+              "users": 220,
+              "hr@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@20": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@20": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "mean_train_seconds": 38.75766426666329
+        },
+        "lightgcn": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "test": {
+            "all": {
+              "users": 1229,
+              "hr@5": {
+                "mean": 0.07594250067805804,
+                "std": 0.0038452527471542776
+              },
+              "ndcg@5": {
+                "mean": 0.06064848249643549,
+                "std": 0.0025248109436203058
+              },
+              "hr@10": {
+                "mean": 0.1027935991320857,
+                "std": 0.0023488619576469733
+              },
+              "ndcg@10": {
+                "mean": 0.06929198126725876,
+                "std": 0.0019478422086636215
+              },
+              "hr@20": {
+                "mean": 0.13751017087062653,
+                "std": 0.007046585872940919
+              },
+              "ndcg@20": {
+                "mean": 0.07799792293128947,
+                "std": 0.003159089459507836
+              }
+            },
+            "warm_item": {
+              "users": 1009,
+              "hr@5": {
+                "mean": 0.09250082590023125,
+                "std": 0.004683662662291984
+              },
+              "ndcg@5": {
+                "mean": 0.07387213576622322,
+                "std": 0.0030753148163621025
+              },
+              "hr@10": {
+                "mean": 0.12520647505781302,
+                "std": 0.002861002325022919
+              },
+              "ndcg@10": {
+                "mean": 0.08440024279233004,
+                "std": 0.0023725451679361656
+              },
+              "hr@20": {
+                "mean": 0.16749256689791872,
+                "std": 0.008583006975068771
+              },
+              "ndcg@20": {
+                "mean": 0.09500440761402851,
+                "std": 0.0038478899363083552
+              }
+            },
+            "cold_item": {
+              "users": 220,
+              "hr@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@20": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@20": {
+                "mean": 0.0,
+                "std": 0.0
+              }
+            }
+          },
+          "mean_train_seconds": 11.066725333337672
+        },
+        "vbpr": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "test": {
+            "all": {
+              "users": 1229,
+              "hr@5": {
+                "mean": 0.04800650935720097,
+                "std": 0.0014093171745881857
+              },
+              "ndcg@5": {
+                "mean": 0.033193364822425166,
+                "std": 0.0023216956750335515
+              },
+              "hr@10": {
+                "mean": 0.07350149172769188,
+                "std": 0.00462672148338269
+              },
+              "ndcg@10": {
+                "mean": 0.041379369457950836,
+                "std": 0.003367643792255015
+              },
+              "hr@20": {
+                "mean": 0.10333604556550041,
+                "std": 0.0065093572009764025
+              },
+              "ndcg@20": {
+                "mean": 0.048859352935412936,
+                "std": 0.003638570329156181
+              }
+            },
+            "warm_item": {
+              "users": 1009,
+              "hr@5": {
+                "mean": 0.05847373637264618,
+                "std": 0.0017166013950137536
+              },
+              "ndcg@5": {
+                "mean": 0.040430768450704195,
+                "std": 0.0028279127696890383
+              },
+              "hr@10": {
+                "mean": 0.0895275850677238,
+                "std": 0.005635521013951764
+              },
+              "ndcg@10": {
+                "mean": 0.050401630390308795,
+                "std": 0.0041019169679696885
+              },
+              "hr@20": {
+                "mean": 0.12520647505781302,
+                "std": 0.008429039195357172
+              },
+              "ndcg@20": {
+                "mean": 0.0593386977514471,
+                "std": 0.004537857934516784
+              }
+            },
+            "cold_item": {
+              "users": 220,
+              "hr@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@5": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "ndcg@10": {
+                "mean": 0.0,
+                "std": 0.0
+              },
+              "hr@20": {
+                "mean": 0.0030303030303030303,
+                "std": 0.00262431940540739
+              },
+              "ndcg@20": {
+                "mean": 0.0007972669382380837,
+                "std": 0.000691215772930316
+              }
+            }
+          },
+          "mean_train_seconds": 10.351483533314118
+        }
+      }
+    },
+    "conversational_joint_v1": {
+      "runs": 9,
+      "artifact_hashes_match": true,
+      "experiment_sha256": "a2e01c1d299729dd218fd8d24da01335c399811485b034af6adec7e0160ffbae",
+      "summary": {
+        "gradient_decoupled": {
+          "test": {
+            "hr@10": {
+              "mean": 0.0821806346623271,
+              "std": 0.008455903047529105
+            },
+            "ndcg@10": {
+              "mean": 0.05573097453661122,
+              "std": 0.005047705373210984
+            }
+          },
+          "query_test": {
+            "hr@10": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "ndcg@10": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "joint_retrieval": {
+          "test": {
+            "hr@10": {
+              "mean": 0.061025223759153785,
+              "std": 0.005081365336369731
+            },
+            "ndcg@10": {
+              "mean": 0.042598119476165465,
+              "std": 0.0023517464738029735
+            }
+          },
+          "query_test": {
+            "hr@10": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "ndcg@10": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "joint_bidirectional": {
+          "test": {
+            "hr@10": {
+              "mean": 0.060211554109031735,
+              "std": 0.004530320881065926
+            },
+            "ndcg@10": {
+              "mean": 0.0421848096151732,
+              "std": 0.0018684596551340167
+            }
+          },
+          "query_test": {
+            "hr@10": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "ndcg@10": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "downloaded_sources": {
+    "ecommerce_user_sim": {
+      "repo": "swap-uniba/ecommerce-user-sim",
+      "revision": "0a6b4d65370916b9e70b4590eb39c897376e0d83",
+      "verified_files": 14,
+      "manifest_sha256": "dd5205920b936e396d1406b69d6d1841c85b5ac332f7927bf6f9f80867796b1d"
+    },
+    "vogue": {
+      "repo": "D3Mlab/vogue",
+      "revision": "68edb8e1ac43f3718844e00a0f40f4f10173b24b",
+      "verified_files": 179,
+      "manifest_sha256": "dd5205920b936e396d1406b69d6d1841c85b5ac332f7927bf6f9f80867796b1d"
+    }
+  },
+  "rating_only_archive": {
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Cell_Phones_and_Accessories.csv.gz",
+    "sha256": "63cfedbddeed0bf2c37a619f6712c4e3a330801933868fdd23128aabca9f8ce0",
+    "bytes": 48365502,
+    "rows": 2752785,
+    "users": 380999,
+    "items": 111480
+  },
+  "original_electronics_archive_present": false,
+  "vogue_previous_schema_audit": {
+    "conversations": 60,
+    "utterances": 899,
+    "profile_participants": 20,
+    "trial_item_metadata": 36,
+    "target_mentions": 63,
+    "targets_with_metadata": 63,
+    "seeker_rating_rows": 60,
+    "rating_rows_joining_conversation": 60,
+    "downloaded_images_decodable": 76,
+    "nature": "60 human-human fashion dialogues with grounded item selections, participant profiles and ratings",
+    "limitations": [
+      "Different domain from electronics.",
+      "Profile survey item IDs 37..76 differ from dialogue catalog item IDs 1..36; do not assume the same ratings matrix.",
+      "Small human benchmark, not a large-scale collaborative-filtering training corpus.",
+      "Transcripts/annotations and product images/metadata have different license terms."
+    ]
+  },
+  "historical_llm_diagnostic": {
+    "requested_answers": 3,
+    "generated": 1,
+    "judged": 0,
+    "claim_metrics": {
+      "claims": 0,
+      "supported": 0,
+      "unsupported": 0,
+      "unknown": 0,
+      "judge_coverage": null,
+      "faithfulness": null,
+      "context_unsupported_rate": null
+    }
+  },
+  "thesis_chapters": [
+    "## Chương 1. Bài toán và phạm vi nghiên cứu",
+    "## Chương 2. Cơ sở và khảo sát",
+    "## Chương 3. Phương pháp và hệ thống",
+    "## Chương 4. Thiết lập và kết quả",
+    "## Chương 5. Thảo luận và công việc cần bằng chứng bổ sung",
+    "## Phụ lục. Cài đặt và tái lập"
+  ],
+  "total_selected_model_runs_hash_checked": 60,
+  "source_sha256": "c9c2404a3b3958db07ffa0867211d0e81f3ce9eb72fe723dea2d19495507474d"
+}

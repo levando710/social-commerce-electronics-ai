@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_nokia_vi_0_condition_text_only",
+  "at": 1794383039.7047112,
+  "status": "returned",
+  "questions": [
+    "Chiếc điện thoại này còn bao nhiêu phần trăm sức khỏe pin?",
+    "Máy đã từng thay màn hình chưa?",
+    "Có thể xác nhận tình trạng pin và lịch sử sửa chữa màn hình của máy không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 217,
+    "candidatesTokenCount": 67,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 284
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

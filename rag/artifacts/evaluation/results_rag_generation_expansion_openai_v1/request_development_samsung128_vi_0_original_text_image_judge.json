@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy S20+ 5G has 128GB internal storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08FRT6G9W\",\n      \"quote\": \"memory storage capacity: 128 gb\"\n    },\n    {\n      \"text\": \"Samsung Galaxy S20+ 5G uses Snapdragon 865 processor.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08FRT6G9W\",\n      \"quote\": \"Snapdragon 865\"\n    },\n    {\n      \"text\": \"Samsung Galaxy S20+ 5G is fully unlocked.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08FRT6G9W\",\n      \"quote\": \"Fully Unlocked Smartphone\"\n    },\n    {\n      \"text\": \"Samsung Galaxy M51 has 128GB internal storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"memory storage capacity: 128 gb\"\n    },\n    {\n      \"text\": \"Samsung Galaxy M51 has 6GB RAM.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"6 GB\"\n    },\n    {\n      \"text\": \"Samsung Galaxy M51 uses Snapdragon 730G processor.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"Snapdragon 730G\"\n    },\n    {\n      \"text\": \"Samsung Galaxy M51 is GSM unlocked.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"GSM Unlocked Android Smartphone\"\n    },\n    {\n      \"text\": \"Samsung Galaxy A51 5G has 128GB internal storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09SZRGR28\",\n      \"quote\": \"memory storage capacity: 128 gb\"\n    },\n    {\n      \"text\": \"Samsung Galaxy A51 5G uses Exynos 980 processor.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09SZRGR28\",\n      \"quote\": \"Exynos 980\"\n    },\n    {\n      \"text\": \"Samsung Galaxy A51 5G is Verizon locked.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09SZRGR28\",\n      \"quote\": \"Verizon Locked\"\n    },\n    {\n      \"text\": \"Samsung Galaxy S20+ 5G has a large rectangular rear camera cluster.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B08FRT6G9W\",\n      \"image_id\": \"image_1\",\n      \"quote\": null,\n      \"visual_observation\": \"The phone back shows a large rectangular camera cluster with multiple lenses.\"\n    },\n    {\n      \"text\": \"Samsung Galaxy M51 has a front camera centered in a punch-hole display.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"image_id\": \"image_2\",\n      \"quote\": null,\n      \"visual_observation\": \"The phone front shows a centered punch-hole front camera.\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4288,
+    "candidatesTokenCount": 799,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5087
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 6.259,
+  "worst_case_usd": 0.0081
+}

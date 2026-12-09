@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Điện thoại Apple iPhone SE 32GB màu Rose Gold hỗ trợ LTE, mạng mở khóa, dung lượng lưu trữ 32GB, là mẫu iPhone 4-inch được quảng cáo là mạnh nhất trong dòng này.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B074VCY8P5\",\n      \"quote\": \"Apple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A Straight Talk iPhone SE, the most powerful 4-inch phone ever.\"\n    },\n    {\n      \"text\": \"Điện thoại Apple iPhone 4S 16GB màu trắng, mạng mở khóa, RAM 512MB, dùng chip Apple A5, hỗ trợ GSM, CDMA, WCDMA cho dùng quốc tế.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0062ICRGE\",\n      \"quote\": \"Apple iPhone 4S 16Gb White - Factory Unlocked This follow-up to the very popular iPhone 4 features a faster Apple A5 dual-core processor and better 8 megapixel camera The Apple iPhone 4S also comes equipped with GSM, CDMA, and WCDMA modes for international use\"\n    },\n    {\n      \"text\": \"Điện thoại Apple iPhone 11 64GB màu trắng, mạng mở khóa, màn hình 6.1-inch, dung lượng lưu trữ 64GB, không có thông tin RAM hay pin cụ thể.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08126B44P\",\n      \"quote\": \"Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)\"\n    },\n    {\n      \"text\": \"Màu sắc và dung lượng lưu trữ của các mẫu iPhone được xác nhận rõ trong dữ liệu.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B074VCY8P5\",\n      \"quote\": \"32 GB\"\n    },\n    {\n      \"text\": \"Màu sắc và dung lượng lưu trữ của các mẫu iPhone được xác nhận rõ trong dữ liệu.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0062ICRGE\",\n      \"quote\": \"16 GB\"\n    },\n    {\n      \"text\": \"Màu sắc và dung lượng lưu trữ của các mẫu iPhone được xác nhận rõ trong dữ liệu.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08126B44P\",\n      \"quote\": \"64 GB\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5459,
+    "candidatesTokenCount": 607,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 6066
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 5.169,
+  "worst_case_usd": 0.007995
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Kingston\",\n    \"source\": \"own_text\",\n    \"quote\": \"Kingston Technology\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8GB Kit (2x4 GB Modules)\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8 GB kit including 2 4 GB modules\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 781,
+    "candidatesTokenCount": 133,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 914
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.504,
+  "worst_case_usd": 0.001241
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black HP\"\n  },\n  \"brand\": {\n    \"value\": \"HP\",\n    \"source\": \"own_text\",\n    \"quote\": \"HP 2022 Newest Notebook 15 Laptop\"\n  },\n  \"screen_inch\": {\n    \"value\": 15.6,\n    \"source\": \"own_text\",\n    \"quote\": \"15.6-inch Full HD (1920 x 1080) IPS Anti-Glare Non-touch Display\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10 Home\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10 Home 64 bit\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"1TB M.2 Solid State Drive\"\n  },\n  \"ram_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16GB DDR4 Memory\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1272,
+    "candidatesTokenCount": 236,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1508
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.958,
+  "worst_case_usd": 0.001465
+}

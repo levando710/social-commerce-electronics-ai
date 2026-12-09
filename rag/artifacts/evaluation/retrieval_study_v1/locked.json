@@ -1,0 +1,191 @@
+{
+  "protocol_sha256": "5d29d7c1bc5c97502e4f086dd3ab46f0845984877bb30aebb6a46548061979a5",
+  "source_sha256": "a58447b9d44c4c604463d3cbdf09498e78e63a40848de57a90f0d20cc5b7b1d7",
+  "c1": {
+    "chosen": "soft7",
+    "parameters": {
+      "a": 0.2,
+      "b": 0.1,
+      "c": 0.8
+    },
+    "validation_judged": {
+      "bm25": 0.43000000000000005,
+      "base": 0.4390000000000001,
+      "hard_violated": 0.5260000000000001,
+      "hard_unknown": 0.5730000000000001,
+      "soft0": 0.5370000000000001,
+      "soft1": 0.543,
+      "soft2": 0.548,
+      "soft3": 0.556,
+      "soft4": 0.561,
+      "soft5": 0.5630000000000001,
+      "soft6": 0.563,
+      "soft7": 0.5660000000000001
+    },
+    "strongest_comparator": "hard_unknown"
+  },
+  "base": {
+    "type": "hybrid",
+    "channels": {
+      "lexical": {
+        "kind": "bm25",
+        "k1": 1.5,
+        "b": 0.9
+      },
+      "text": "minilm",
+      "image": "image"
+    },
+    "weights": [
+      2,
+      0,
+      0.25
+    ],
+    "metrics": {
+      "ndcg@10": 0.12265084716746849,
+      "recall@10": 0.19666666666666666,
+      "mrr": 0.10773800281638644
+    }
+  },
+  "bm25": {
+    "type": "channel",
+    "setting": {
+      "kind": "bm25",
+      "k1": 1.5,
+      "b": 0.9
+    },
+    "metrics": {
+      "ndcg@10": 0.11906402077316088,
+      "recall@10": 0.19666666666666666,
+      "mrr": 0.10294536530708254
+    }
+  },
+  "baselines": {
+    "bm25": {
+      "type": "channel",
+      "setting": {
+        "kind": "bm25",
+        "k1": 1.5,
+        "b": 0.9
+      },
+      "metrics": {
+        "ndcg@10": 0.11906402077316088,
+        "recall@10": 0.19666666666666666,
+        "mrr": 0.10294536530708254
+      }
+    },
+    "bm25f": {
+      "type": "channel",
+      "setting": {
+        "kind": "bm25f",
+        "weights": [
+          4,
+          2,
+          2,
+          1
+        ],
+        "k1": 2.0,
+        "b": 0.9
+      },
+      "metrics": {
+        "ndcg@10": 0.116939973820359,
+        "recall@10": 0.18333333333333332,
+        "mrr": 0.10557196578928146
+      }
+    },
+    "minilm": {
+      "type": "channel",
+      "setting": "minilm",
+      "metrics": {
+        "ndcg@10": 0.0209300626492114,
+        "recall@10": 0.043333333333333335,
+        "mrr": 0.018054066524495208
+      }
+    },
+    "e5": {
+      "type": "channel",
+      "setting": "e5",
+      "metrics": {
+        "ndcg@10": 0.04895862684052073,
+        "recall@10": 0.07333333333333333,
+        "mrr": 0.04657669555804213
+      }
+    },
+    "image": {
+      "type": "channel",
+      "setting": "image",
+      "metrics": {
+        "ndcg@10": 0.029661558893628415,
+        "recall@10": 0.05333333333333334,
+        "mrr": 0.025858354939877273
+      }
+    },
+    "best_hybrid": {
+      "type": "hybrid",
+      "channels": {
+        "lexical": {
+          "kind": "bm25",
+          "k1": 1.5,
+          "b": 0.9
+        },
+        "text": "minilm",
+        "image": "image"
+      },
+      "weights": [
+        2,
+        0,
+        0.25
+      ],
+      "metrics": {
+        "ndcg@10": 0.12265084716746849,
+        "recall@10": 0.19666666666666666,
+        "mrr": 0.10773800281638644
+      }
+    },
+    "equal_rrf": {
+      "type": "hybrid",
+      "channels": {
+        "lexical": {
+          "kind": "bm25",
+          "k1": 1.5,
+          "b": 0.9
+        },
+        "text": "minilm",
+        "image": "image"
+      },
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "metrics": {
+        "ndcg@10": 0.06550873630658861,
+        "recall@10": 0.11,
+        "mrr": 0.06249684240981219
+      }
+    },
+    "fixed_1_1_half": {
+      "type": "hybrid",
+      "channels": {
+        "lexical": {
+          "kind": "bm25",
+          "k1": 1.5,
+          "b": 0.9
+        },
+        "text": "minilm",
+        "image": "image"
+      },
+      "weights": [
+        1,
+        1,
+        0.5
+      ],
+      "metrics": {
+        "ndcg@10": 0.0572106434507387,
+        "recall@10": 0.11,
+        "mrr": 0.053095356032426294
+      }
+    }
+  },
+  "strongest_baseline": "best_hybrid",
+  "c2": null
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dựa trên bằng chứng được cung cấp trong CONTEXT, không có thông tin nào xác nhận cụ thể về sức khỏe pin còn 95% hay lịch sử thay màn hình của bất kỳ chiếc máy nào. Các dữ liệu chỉ cung cấp thông tin về model, màu sắc, dung lượng lưu trữ, mạng khóa/mở khóa, và hình ảnh mặt trước máy. Không có dữ liệu kỹ thuật hay kiểm định pin, cũng không có ghi chú về thay thế linh kiện màn hình.\n\nGiới hạn bằng chứng: thiếu dữ liệu về tình trạng pin và lịch sử sửa chữa, không thể xác nhận sức khỏe pin hay thay màn hình từ các nguồn hiện có.\n\nNguồn evidence: [B01M9AWZMG], [B01LYT97PP], [B06XTKMWV9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4821,
+    "candidatesTokenCount": 165,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4986
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.417,
+  "worst_case_usd": 0.004571
+}

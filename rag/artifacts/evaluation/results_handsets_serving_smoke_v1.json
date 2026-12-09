@@ -1,0 +1,44 @@
+{
+  "runtime_manifest_sha256": "94fa7b3c1d608cbac53fbd981cc971049413e219d5b001cd015ad695d5d01d52",
+  "source_sha256": {
+    "smoke_handset_serving.py": "70e00271e5aceb8223ab94b8dcd9a3ccfa57a4b69f65ea516cdae39e907298a5",
+    "handset_serving.py": "ff04d8a0538589216a07d082c55fa65bc071bc00266fa185ae1aea8fd43f861a",
+    "connected_serving.py": "f23afb0c03878e1c83b229eaa8938cce56a14ae1f17d865e28d569a6c25998fe",
+    "phone_scope.py": "613de7e6b8d839fab11d0fcb004a2d994ba7cf587f2e32e25e18995815ff7995",
+    "co_guiding.py": "e4f4ba5fb06b59247de49b9ca8b21eb3d448c8a6475fe24b5c58a4c7b8225ae4"
+  },
+  "query": "Samsung phone",
+  "loaded_encoders": [
+    "text",
+    "clip"
+  ],
+  "catalog": 1002,
+  "retrieved_ids": [
+    "B009EQJ77I",
+    "B00812YWXU",
+    "B06ZZD12BC",
+    "B011AC4U7A",
+    "B003UXA1GW"
+  ],
+  "feed_ids": [
+    "B009EQJ77I",
+    "B00812YWXU",
+    "B06ZZD12BC",
+    "B09JJCXC2M",
+    "B09PPWVQSB"
+  ],
+  "feedback": {
+    "rec_to_rag": true,
+    "rag_to_rec": true,
+    "personalized": false,
+    "base_candidates": 80,
+    "joint_ranking": false,
+    "eligible_candidates": 74,
+    "rejected_unknown": 18,
+    "rejected_violations": 38
+  },
+  "llm_calls": 0,
+  "seconds_including_encoder_load": 10.995442899991758,
+  "peak_process_rss_mib": 1751.05078125,
+  "scope": "One real query smoke; not a relevance benchmark, concurrency test or answer-quality evaluation."
+}

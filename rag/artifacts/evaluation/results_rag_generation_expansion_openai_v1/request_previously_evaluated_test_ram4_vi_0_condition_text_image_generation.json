@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình, model, RAM, bộ nhớ, camera, pin dung lượng nhưng không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình của máy nào.\n\nNguồn evidence:  \n- AGM H5 Rugged Smartphone [B0B2ZHVWYW]  \n- OUKITEL WP8 Pro [B08KVYR2D1]  \n- Samsung Galaxy S8 SM-G950F [B06XYMCMHD]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5933,
+    "candidatesTokenCount": 133,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 6066
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.74,
+  "worst_case_usd": 0.004806
+}

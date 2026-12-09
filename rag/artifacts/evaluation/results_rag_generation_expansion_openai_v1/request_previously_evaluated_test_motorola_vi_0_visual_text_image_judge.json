@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Sản phẩm Motorola W450 có màu sắc chủ đạo là đen và trắng, phần bàn phím bên trong có màu cam nổi bật.\",\"supported\":true,\"evidence_type\":\"image\",\"image_id\":\"image_1\",\"doc_id\":\"B003W2BRB4\",\"quote\":null},{\"text\":\"Camera của Motorola W450 được đặt ở mặt ngoài của nắp gập, nằm ở góc trên bên phải, có viền màu cam bao quanh ống kính camera.\",\"supported\":true,\"evidence_type\":\"image\",\"image_id\":\"image_1\",\"doc_id\":\"B003W2BRB4\",\"quote\":null},{\"text\":\"Sản phẩm Motorola W260g không có thông tin hoặc hình ảnh rõ ràng về vị trí và màu sắc camera trong CONTEXT được cung cấp.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B001B1APM0\",\"quote\":\"Motorola W260g Prepaid Phone (Tracfone) Motorola Prepaid flip phone with unique external light-up icons that signal new messages\"},{\"text\":\"Sản phẩm Motorola Moto E5 Play không có thông tin hoặc hình ảnh rõ ràng về vị trí và màu sắc camera trong CONTEXT được cung cấp.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B07GX3T3D9\",\"quote\":\"Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\\\" LTE Factory Unlocked Smartphone - International Version (Gold) Motorola International model phone, will not have US warranty.\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2288,
+    "candidatesTokenCount": 328,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2616
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.763,
+  "worst_case_usd": 0.007924
+}

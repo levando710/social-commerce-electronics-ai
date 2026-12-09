@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_nokia_vi_0_visual_text_image",
+  "at": 1794383046.5016708,
+  "status": "returned",
+  "questions": [
+    "Vị trí camera trên các mẫu điện thoại Nokia này là gì?",
+    "Có thể mô tả vị trí camera trên Nokia 7380, Nokia 6111 Limited Edition Pink và Nokia 5140 không?",
+    "Ảnh catalog có cho thấy vị trí camera trên các điện thoại Nokia này không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 353,
+    "candidatesTokenCount": 83,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 436
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

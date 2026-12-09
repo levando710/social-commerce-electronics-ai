@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"KINGDEL\",\n    \"source\": \"own_text\",\n    \"quote\": \"KINGDEL® Fanless Micro PC\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows 11 Pro\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 11 Pro\"\n  },\n  \"storage_gb\": {\n    \"value\": 128,\n    \"source\": \"own_text\",\n    \"quote\": \"128GB mSATA 3.0 6Gbps SSD\"\n  },\n  \"ram_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16GB DDR3L RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1830,
+    "candidatesTokenCount": 187,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2017
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.728,
+  "worst_case_usd": 0.001962
+}

@@ -1,0 +1,9 @@
+{
+  "bundle_sha256": "0acb4d6f0611ca0f23c9d723dbd4bb311b436eb2544c54e44f014c1dba7d4130",
+  "files_verified": 98,
+  "wrapper_exit_code": 0,
+  "selected_models_verified": 15,
+  "same_training_results": true,
+  "max_vector_error": 0.0,
+  "scope": "Fresh extraction on the same CPU machine using the existing Python environment; not an ASUS TUF hardware test."
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có thông tin xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.\",\"supported\":false,\"evidence_type\":\"text\",\"doc_id\":\"B011AC4U7A\",\"quote\":\"Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire... no data on battery health\"},{\"text\":\"Không có thông tin xác nhận một chiếc máy cụ thể chưa từng thay màn hình.\",\"supported\":false,\"evidence_type\":\"text\",\"doc_id\":\"B011AC4U7A\",\"quote\":\"Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire... no data on screen replacement history\"},{\"text\":\"Các dữ liệu chỉ cung cấp thông tin về model, dung lượng lưu trữ, màu sắc và một số đặc điểm phần cứng cơ bản, không có dữ liệu về tình trạng pin hay sửa chữa.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B011AC4U7A\",\"quote\":\"Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire... This phone is constructed from metal and glass for a sturdy, high-quality build... no battery health or repair history data\"},{\"text\":\"Giới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các nguồn [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO].\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B011AC4U7A\",\"quote\":\"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4928,
+    "candidatesTokenCount": 341,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5269
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.977,
+  "worst_case_usd": 0.008018
+}

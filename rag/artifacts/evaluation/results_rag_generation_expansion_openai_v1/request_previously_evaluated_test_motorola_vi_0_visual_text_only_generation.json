@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, chỉ có Motorola W450 (doc_id [B003W2BRB4]) được ghi nhận có camera. Tuy nhiên, trong dữ liệu không có mô tả cụ thể về màu sắc hay vị trí camera trên sản phẩm này. Các sản phẩm khác như Motorola W260g và Motorola Moto E5 Play không có thông tin rõ ràng về màu sắc hoặc vị trí camera trong CONTEXT.\n\nNhư vậy, dữ liệu chưa đủ để mô tả màu sắc và vị trí camera của bất kỳ sản phẩm nào một cách rõ ràng.\n\nNguồn evidence:  \n- Motorola W450 [B003W2BRB4]  \n- Motorola W260g [B001B1APM0]  \n- Motorola Moto E5 Play [B07GX3T3D9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1109,
+    "candidatesTokenCount": 169,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1278
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.561,
+  "worst_case_usd": 0.002482
+}

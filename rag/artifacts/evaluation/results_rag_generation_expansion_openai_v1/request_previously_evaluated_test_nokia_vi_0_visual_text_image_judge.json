@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Nokia 7380 has a metallic silver color and a slider design.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B000XA8428\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"The camera position on Nokia 7380 is not clearly visible or identifiable from the catalog image.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B000XA8428\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Nokia 6111 Limited Edition Pink has a light pink color and a slider phone design.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B000HKZ6BG\",\n      \"quote\": null,\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"The camera position on Nokia 6111 Limited Edition Pink is not clearly visible or identifiable from the catalog image.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B000HKZ6BG\",\n      \"quote\": null,\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"Nokia 5140 has a metallic silver color and a basic phone design.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0002RQHKS\",\n      \"quote\": \"Nokia 5140 Phone (Unlocked) Nokia 5140 Phone Nokia 5140 Phone\"\n    },\n    {\n      \"text\": \"The camera position on Nokia 5140 is not clearly visible or identifiable from the catalog image or text.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0002RQHKS\",\n      \"quote\": \"Nokia 5140 Phone (Unlocked) Nokia 5140 Phone Nokia 5140 Phone\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1510,
+    "candidatesTokenCount": 463,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1973
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.735,
+  "worst_case_usd": 0.007875
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_nokia_vi_0_original_text_only",
+  "at": 1794383044.176102,
+  "status": "returned",
+  "questions": [
+    "Có những mẫu điện thoại Nokia nào trong dữ liệu?",
+    "Thông tin kỹ thuật và kết nối của các mẫu điện thoại Nokia này như thế nào?",
+    "Các mẫu điện thoại Nokia này thuộc dòng nào và có đặc điểm gì nổi bật?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 329,
+    "candidatesTokenCount": 70,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 399
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

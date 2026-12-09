@@ -1,0 +1,61 @@
+{
+  "case_id": "previously_evaluated_test_tablet_outside_vi_original_text_only",
+  "pair_id": "previously_evaluated_test_tablet_outside_vi_original",
+  "source_id": "tablet_outside_vi",
+  "intent_id": "tablet_outside",
+  "cohort": "previously_evaluated_test",
+  "question_type": "original",
+  "source_kind": "expected_abstention",
+  "arm": "text_only",
+  "question": "tìm máy tính bảng iPad",
+  "contexts": [],
+  "images": [],
+  "answer": "Dữ liệu hiện tại không có thông tin về máy tính bảng iPad. Vui lòng cung cấp thêm CONTEXT liên quan để hỗ trợ tốt hơn.\n\nNguồn evidence: Không có sản phẩm iPad trong CONTEXT.",
+  "raw_answer": "Dữ liệu hiện tại không có thông tin về máy tính bảng iPad. Vui lòng cung cấp thêm CONTEXT liên quan để hỗ trợ tốt hơn.\n\nNguồn evidence: Không có sản phẩm iPad trong CONTEXT.",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 284,
+    "candidatesTokenCount": 46,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 330
+  },
+  "generation_latency_seconds": 1.067,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Không có thông tin về máy tính bảng iPad trong dữ liệu hiện tại.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Nguồn evidence: Không có sản phẩm iPad trong CONTEXT.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 1,
+      "supported": 0,
+      "unsupported": 0,
+      "unknown": 1,
+      "judge_coverage": 0.0,
+      "faithfulness": null,
+      "context_unsupported_rate": null
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 267,
+      "candidatesTokenCount": 61,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 328
+    },
+    "latency_seconds": 0.999
+  }
+}

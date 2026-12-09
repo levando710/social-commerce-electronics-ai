@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"TechMagnet\",\n    \"source\": \"own_text\",\n    \"quote\": \"TechMagnet Siwa 6\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows 10 Professional\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10 Professional (Renewed)\"\n  },\n  \"storage_gb\": {\n    \"value\": 1240,\n    \"source\": \"own_text\",\n    \"quote\": \"240GB SSD (Fast Boot), 1TB HDD\"\n  },\n  \"ram_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4340,
+    "candidatesTokenCount": 186,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4526
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.424,
+  "worst_case_usd": 0.002904
+}

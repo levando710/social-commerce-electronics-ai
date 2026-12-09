@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy S20+ 5G (Renewed) [B08FRT6G9W] c\u00f3 m\u00e0u \u0111en.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B08FRT6G9W\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"C\u1ee5m camera sau c\u1ee7a Samsung Galaxy S20+ 5G (Renewed) [B08FRT6G9W] \u0111\u01b0\u1ee3c \u0111\u1eb7t \u1edf g\u00f3c tr\u00ean b\u00ean tr\u00e1i c\u1ee7a m\u1eb7t l\u01b0ng \u0111i\u1ec7n tho\u1ea1i, v\u1edbi c\u00e1c \u1ed1ng k\u00ednh \u0111\u01b0\u1ee3c s\u1eafp x\u1ebfp theo chi\u1ec1u d\u1ecdc trong m\u1ed9t m\u00f4-\u0111un h\u00ecnh ch\u1eef nh\u1eadt.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B08FRT6G9W\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Samsung Galaxy M51 M515F [B08WCTYSDF] c\u00f3 m\u00e0u \\\"Celestial Black\\\".\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Camera tr\u01b0\u1edbc c\u1ee7a Samsung Galaxy M51 M515F [B08WCTYSDF] \u0111\u01b0\u1ee3c \u0111\u1eb7t \u1edf v\u1ecb tr\u00ed ch\u00ednh gi\u1eefa ph\u00eda tr\u00ean m\u00e0n h\u00ecnh, d\u1ea1ng \u0111\u1ee5c l\u1ed7.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": null,\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"Samsung Galaxy A51 5G [B09SZRGR28] c\u00f3 m\u00e0u \\\"Prism Crush Blue\\\".\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09SZRGR28\",\n      \"quote\": \"Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed)\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"V\u1ecb tr\u00ed camera c\u1ee7a Samsung Galaxy A51 5G [B09SZRGR28] kh\u00f4ng \u0111\u01b0\u1ee3c m\u00f4 t\u1ea3 r\u00f5 r\u00e0ng trong v\u0103n b\u1ea3n v\u00e0 kh\u00f4ng c\u00f3 h\u00ecnh \u1ea3nh m\u1eb7t l\u01b0ng \u0111\u01b0\u1ee3c cung c\u1ea5p \u0111\u1ec3 x\u00e1c \u0111\u1ecbnh.\",\n      \"supported\": false,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09SZRGR28\",\n      \"quote\": \"Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed) memory storage capacity: 128 gb Super Steady OIS/Mode: Take remarkably smooth video of fast-moving action in crisp, UHD quality; Its top-notch stability makes cell phone photos and videos look super smooth with minimal blur\",\n      \"image_id\": null\n    }\n  ]\n}",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 2351,
+    "candidatesTokenCount": 776,
+    "totalTokenCount": 3127,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1835
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 516
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

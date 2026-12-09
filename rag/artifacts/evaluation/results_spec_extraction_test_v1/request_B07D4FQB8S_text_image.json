@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Toshiba\",\n    \"source\": \"own_text\",\n    \"quote\": \"Toshiba 50LF621U19 50-inch Smart 4K UHD TV - Fire TV Edition Toshiba Toshiba 4K UHD Smart TV\"\n  },\n  \"screen_inch\": {\n    \"value\": 50,\n    \"source\": \"own_text\",\n    \"quote\": \"50-inch\"\n  },\n  \"os\": {\n    \"value\": \"Fire TV Edition\",\n    \"source\": \"own_text\",\n    \"quote\": \"Fire TV Edition\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2827,
+    "candidatesTokenCount": 149,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2976
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.122,
+  "worst_case_usd": 0.002062
+}

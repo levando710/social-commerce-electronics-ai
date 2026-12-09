@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin về pin chỉ có dung lượng tổng thể (ví dụ 5000mAh của Ulefone Armor 6) mà không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình. Ngoài ra, không có bằng chứng nào về kiểm định hay bảo hành liên quan đến màn hình trong các tài liệu được cung cấp.\n\nNguồn evidence:  \n- Apple iPhone SE 128GB [B072JBVXZW]  \n- Ulefone Armor 6 128GB 5000mAh [B07PY26MKK]  \n- Nokia 8 Sirocco 128GB 6GB RAM [B07B69SLMB]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1321,
+    "candidatesTokenCount": 167,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1488
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.966,
+  "worst_case_usd": 0.002572
+}

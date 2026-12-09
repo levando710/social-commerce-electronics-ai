@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Aiworth\",\n    \"source\": \"own_text\",\n    \"quote\": \"Aiworth Portable Digital Lossless Music MP3 MP4 Player for Kids\"\n  },\n  \"screen_inch\": {\n    \"value\": 2.4,\n    \"source\": \"own_text\",\n    \"quote\": \"This mp3 player have 2.4 inch screen\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": null\n  },\n  \"storage_gb\": {\n    \"value\": 32,\n    \"source\": \"own_text\",\n    \"quote\": \"Built-in 32GB large memory\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": null\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2115,
+    "candidatesTokenCount": 209,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2324
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.391,
+  "worst_case_usd": 0.002168
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"gray\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Garmin\",\n    \"source\": \"own_text\",\n    \"quote\": \"Garmin nüvi 260W\"\n  },\n  \"screen_inch\": {\n    \"value\": 4.3,\n    \"source\": \"own_text\",\n    \"quote\": \"4.3-inch touchscreen display\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 987,
+    "candidatesTokenCount": 181,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1168
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.9,
+  "worst_case_usd": 0.002342
+}

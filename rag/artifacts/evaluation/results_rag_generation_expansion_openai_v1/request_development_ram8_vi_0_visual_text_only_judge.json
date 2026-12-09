@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"OnePlus 7T has the color Glacier Blue.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B0874FGXMB\",\"quote\":\"OnePlus 7T Dual-SIM 128GB/8GB RAM (GSM, CDMA) Factory Unlocked 4G/LTE Android Smartphone - International Version (Glacier Blue) (Renewed)\"},{\"text\":\"Motorola Moto G200 has the color Glacier Green.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B09Z4C3JZ9\",\"quote\":\"Motorola Moto G200 Dual-SIM 128GB ROM + 8GB RAM (GSM Only | No CDMA) Factory Unlocked 5G Smart Phone (Glacier Green) - International Version\"},{\"text\":\"No direct textual or visual evidence describes the camera position or shape for any product.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B0874FGXMB\",\"quote\":\"No data or direct description about camera position or shape in the provided contexts.\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1584,
+    "candidatesTokenCount": 227,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1811
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.951,
+  "worst_case_usd": 0.006027
+}

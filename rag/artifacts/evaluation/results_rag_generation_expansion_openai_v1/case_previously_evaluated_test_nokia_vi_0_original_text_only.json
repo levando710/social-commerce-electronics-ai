@@ -1,0 +1,419 @@
+{
+  "case_id": "previously_evaluated_test_nokia_vi_0_original_text_only",
+  "pair_id": "previously_evaluated_test_nokia_vi_0_original",
+  "source_id": "nokia_vi_0",
+  "intent_id": "nokia",
+  "cohort": "previously_evaluated_test",
+  "question_type": "original",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "điện thoại Nokia",
+  "contexts": [
+    {
+      "doc_id": "B000XA8428",
+      "score": 0.01639344262295082,
+      "title": "Nokia 7380 Unlocked Cell Phone",
+      "brand": "Nokia",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B000XA8428.img"
+      ],
+      "evidence": "Nokia 7380 Unlocked Cell Phone Nokia Nokia 7380 is the top one in L'Amore collection and maintains the same idea as its predecessor.",
+      "catalog_facts": {
+        "brands": [
+          "nokia"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "nokia 7380 unlocked cell phone ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "nokia",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [
+          "micro_usb"
+        ],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Nokia",
+        "query_rewrite": "điện thoại Nokia phone nokia",
+        "constraints": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B000XA8428",
+          "B000HKZ6BG",
+          "B0002RQHKS",
+          "B0063CK0YK",
+          "B079NNTZBG",
+          "B002UBWI0C",
+          "B09GRMTR6T",
+          "B009I28TUE",
+          "B000BYEUXI",
+          "B005OUV2IU",
+          "B089N3PTKQ",
+          "B000IEBSXG",
+          "B0046RE9DM",
+          "B099FJ6Y9J",
+          "B01MSFMDKN",
+          "B0019BK1JE",
+          "B00PIM3T26",
+          "B07NS6V758",
+          "B00LIWB34Q",
+          "B07KWHK4R6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B000HKZ6BG",
+      "score": 0.016129032258064516,
+      "title": "Nokia 6111 - Limited Edition Pink\" Slider Cellular Mobile Phone (Unlocked)\"",
+      "brand": null,
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B000HKZ6BG.img"
+      ],
+      "evidence": "Nokia 6111 - Limited Edition Pink\" Slider Cellular Mobile Phone (Unlocked)\" Nokia Nokia",
+      "catalog_facts": {
+        "brands": [
+          "nokia"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "nokia 6111 - limited edition pink\" slider cellular mobile phone (unlocked)\" ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "nokia",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Nokia",
+        "query_rewrite": "điện thoại Nokia phone nokia",
+        "constraints": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B000XA8428",
+          "B000HKZ6BG",
+          "B0002RQHKS",
+          "B0063CK0YK",
+          "B079NNTZBG",
+          "B002UBWI0C",
+          "B09GRMTR6T",
+          "B009I28TUE",
+          "B000BYEUXI",
+          "B005OUV2IU",
+          "B089N3PTKQ",
+          "B000IEBSXG",
+          "B0046RE9DM",
+          "B099FJ6Y9J",
+          "B01MSFMDKN",
+          "B0019BK1JE",
+          "B00PIM3T26",
+          "B07NS6V758",
+          "B00LIWB34Q",
+          "B07KWHK4R6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0002RQHKS",
+      "score": 0.015873015873015872,
+      "title": "Nokia 5140 Phone (Unlocked)",
+      "brand": "Nokia",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0002RQHKS.img"
+      ],
+      "evidence": "Nokia 5140 Phone (Unlocked) Nokia 5140 Phone Nokia 5140 Phone",
+      "catalog_facts": {
+        "brands": [
+          "nokia"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "nokia 5140 phone (unlocked) 5140",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "nokia",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [
+          "micro_usb"
+        ],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Nokia",
+        "query_rewrite": "điện thoại Nokia phone nokia",
+        "constraints": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B000XA8428",
+          "B000HKZ6BG",
+          "B0002RQHKS",
+          "B0063CK0YK",
+          "B079NNTZBG",
+          "B002UBWI0C",
+          "B09GRMTR6T",
+          "B009I28TUE",
+          "B000BYEUXI",
+          "B005OUV2IU",
+          "B089N3PTKQ",
+          "B000IEBSXG",
+          "B0046RE9DM",
+          "B099FJ6Y9J",
+          "B01MSFMDKN",
+          "B0019BK1JE",
+          "B00PIM3T26",
+          "B07NS6V758",
+          "B00LIWB34Q",
+          "B07KWHK4R6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Điện thoại Nokia trong dữ liệu gồm các mẫu như Nokia 7380, Nokia 6111 Limited Edition Pink và Nokia 5140. Tất cả đều là điện thoại mở khóa (unlocked) và thuộc các dòng khác nhau: Nokia 7380 thuộc bộ sưu tập L'Amore, Nokia 6111 là điện thoại dạng slider màu hồng giới hạn, còn Nokia 5140 là mẫu điện thoại phổ thông. Các thông số về RAM, bộ nhớ, pin không được cung cấp trong dữ liệu. Kết nối phổ biến là micro USB cho Nokia 7380 và 5140, còn Nokia 6111 không ghi rõ.\n\nNhận xét thực tế: Đây đều là các mẫu điện thoại cơ bản hoặc thiết kế đặc biệt, không phải smartphone hiện đại. Thông tin kỹ thuật chi tiết chưa đủ để đánh giá sâu hơn.\n\nNguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Limited Edition Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",
+  "raw_answer": "Điện thoại Nokia trong dữ liệu gồm các mẫu như Nokia 7380, Nokia 6111 Limited Edition Pink và Nokia 5140. Tất cả đều là điện thoại mở khóa (unlocked) và thuộc các dòng khác nhau: Nokia 7380 thuộc bộ sưu tập L'Amore, Nokia 6111 là điện thoại dạng slider màu hồng giới hạn, còn Nokia 5140 là mẫu điện thoại phổ thông. Các thông số về RAM, bộ nhớ, pin không được cung cấp trong dữ liệu. Kết nối phổ biến là micro USB cho Nokia 7380 và 5140, còn Nokia 6111 không ghi rõ.\n\nNhận xét thực tế: Đây đều là các mẫu điện thoại cơ bản hoặc thiết kế đặc biệt, không phải smartphone hiện đại. Thông tin kỹ thuật chi tiết chưa đủ để đánh giá sâu hơn.\n\nNguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Limited Edition Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 911,
+    "candidatesTokenCount": 218,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1129
+  },
+  "generation_latency_seconds": 2.129,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Nokia 7380 is an unlocked phone and part of the L'Amore collection.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "Nokia 7380 Unlocked Cell Phone Nokia Nokia 7380 is the top one in L'Amore collection and maintains the same idea as its predecessor.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Nokia 7380 uses micro USB connector.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "\"connectors\": [\"micro_usb\"]",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Nokia 6111 Limited Edition Pink is an unlocked slider phone.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B000HKZ6BG",
+        "quote": "Nokia 6111 - Limited Edition Pink\" Slider Cellular Mobile Phone (Unlocked)\"",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Nokia 6111 Limited Edition Pink does not have specified connector information.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B000HKZ6BG",
+        "quote": "\"connectors\": []",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Nokia 5140 is an unlocked phone.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B0002RQHKS",
+        "quote": "Nokia 5140 Phone (Unlocked)",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Nokia 5140 uses micro USB connector.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B0002RQHKS",
+        "quote": "\"connectors\": [\"micro_usb\"]",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "RAM, storage, and battery specifications are not provided for Nokia 7380, Nokia 6111 Limited Edition Pink, and Nokia 5140.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "\"ram_gb\": null, \"storage_gb\": null, \"battery_mah\": null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "RAM, storage, and battery specifications are not provided for Nokia 6111 Limited Edition Pink.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B000HKZ6BG",
+        "quote": "\"ram_gb\": null, \"storage_gb\": null, \"battery_mah\": null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "RAM, storage, and battery specifications are not provided for Nokia 5140.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0002RQHKS",
+        "quote": "\"ram_gb\": null, \"storage_gb\": null, \"battery_mah\": null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 9,
+      "supported": 6,
+      "unsupported": 0,
+      "unknown": 3,
+      "judge_coverage": 0.6666666666666666,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1036,
+      "candidatesTokenCount": 677,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 1713
+    },
+    "latency_seconds": 4.736
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung_vi_0_visual_text_image",
+  "at": 1794382958.119782,
+  "status": "returned",
+  "questions": [
+    "Màu sắc và vị trí camera trước của các mẫu điện thoại Samsung Galaxy S6, S3 Mini và Note 5 như thế nào?",
+    "Camera trước của Samsung Galaxy S6 và S3 Mini được đặt ở đâu trên thiết bị?",
+    "Có thể mô tả màu sắc và vị trí camera trước của Samsung Galaxy Note 5 không?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 418,
+    "candidatesTokenCount": 93,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 511
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

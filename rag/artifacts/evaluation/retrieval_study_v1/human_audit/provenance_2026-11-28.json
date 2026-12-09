@@ -1,0 +1,22 @@
+{
+  "received_on": "2026-11-28",
+  "received_folder": "received_2026-11-28",
+  "files": {
+    "labels_Le_Tra_My.json": {
+      "from": "received_2026-11-28/labels_Le_Van_Do.json",
+      "sha256_received": "0b3ff9f0a21317e9c58229478ff99a5afc52a5c89f76fa26a80bfbf177a1194f",
+      "sha256_used": "80d75e312afc0aa4e04c5a943b351405e9aaf10f4ffc264b994a2c1640e818e7",
+      "change": "only the labeler field: 'Le Van Do' -> 'Le Tra My'; every label is unchanged",
+      "reason": "Le Van Do stated that Le Tra My did the grading and had typed Le Van Do's name"
+    },
+    "labels_Truong_Nam_Khanh.json": {
+      "from": "received_2026-11-28/labels_Truong_Nam_Khanh.json",
+      "sha256_received": "9c8930f4f97f00b744f76fbafb61223636e76e6fe504a8c5a51aaa4da7fad705",
+      "sha256_used": "9c8930f4f97f00b744f76fbafb61223636e76e6fe504a8c5a51aaa4da7fad705",
+      "change": "none"
+    }
+  },
+  "statement_by_le_van_do": "both raters graded without AI; this cannot be verified from the files",
+  "raters_are_project_team_members": true,
+  "layout_note": "both files were re-saved with line breaks after export; the page writes a single line"
+}

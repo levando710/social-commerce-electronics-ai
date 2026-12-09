@@ -1,0 +1,60 @@
+{
+  "status": "awaiting_human_labels",
+  "source_sha256": "29e6ebe0c2615d7cce17b47903d1142ed380c3f246a79b23c829ff7a766f7c6d",
+  "labels_sha256": "27a24b9a7cba07ea2c6c29b36de64b58a9215d281847b3bff7940d5cd9b02d6f",
+  "answers_sha256": "22009dd07174cc40d248086ee87af8801432b1cbe98e44d59828faf4575401c3",
+  "retrieval_experiment_sha256": "8c9ab3b0adf417614fa8763e17aa5fc1345794c3b2beb58057e8ec5f469b6397",
+  "pool_pairs": 137,
+  "rows_present": 137,
+  "rows_missing": 0,
+  "rated_pairs": 0,
+  "uncertain_or_blank_rows": 137,
+  "grade_counts": {},
+  "comparable_queries": [],
+  "methods": {
+    "bm25": {
+      "fully_rated_top5_queries": 0,
+      "common_queries": 0,
+      "metrics_on_common_queries": {
+        "precision_strict@5": null,
+        "precision_including_partial@5": null,
+        "pooled_ndcg@5": null
+      }
+    },
+    "rewrite_guard": {
+      "fully_rated_top5_queries": 0,
+      "common_queries": 0,
+      "metrics_on_common_queries": {
+        "precision_strict@5": null,
+        "precision_including_partial@5": null,
+        "pooled_ndcg@5": null
+      }
+    }
+  },
+  "answers_source_sha256": "c700cbb0b3b72d46597924aa3cfe4b9a9c12ab3a55b2adb1012911a1d26e6847",
+  "answers": {
+    "requested_rows": 3,
+    "generated_rows": 1,
+    "ratings": {
+      "manual_faithfulness": {
+        "rated": 0,
+        "mean_0_to_2": null
+      },
+      "manual_relevance": {
+        "rated": 0,
+        "mean_0_to_2": null
+      },
+      "manual_citation_correctness": {
+        "rated": 0,
+        "mean_0_to_2": null
+      }
+    }
+  },
+  "limitations": [
+    "Provided manual labels, not independently verified reviewer identities.",
+    "Only common fully reviewed top5 queries enter method comparisons; coverage is reported.",
+    "NDCG ideal is the judged two-method candidate pool, not the full catalog. No full-catalog recall claim.",
+    "Metrics macro-average over available intent groups. Unreviewed/uncertain labels are not negative votes.",
+    "No quality scores for missing generated answers; offline catalog summaries are not evaluated as LLM outputs."
+  ]
+}

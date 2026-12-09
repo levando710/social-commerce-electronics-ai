@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Samsung\",\n    \"source\": \"own_text\",\n    \"quote\": \"Samsung 850 EVO 1TB 2.5-Inch SATA III Internal SSD (MZ-75E1T0B/AM) SAMSUNG Powered by Samsung V-NAND Technology\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows 10/8/7/Vista SP1 and above, Windows Server 2008, Linux Compatible\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10/8/7/Vista SP1 and above (32/64 bit), Windows Server 2008 (32/64 bit), Linux Compatible\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"Samsung 850 EVO 1TB 2.5-Inch SATA III Internal SSD\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2055,
+    "candidatesTokenCount": 241,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2296
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.087,
+  "worst_case_usd": 0.002092
+}

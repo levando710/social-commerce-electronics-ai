@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_unlocked128_vi_0_original_text_only",
+  "at": 1794383111.4050117,
+  "status": "returned",
+  "questions": [
+    "Có những điện thoại nào 128GB không khóa mạng trong dữ liệu?",
+    "Danh sách điện thoại 128GB unlocked gồm những mẫu nào?",
+    "Có bao nhiêu điện thoại 128GB không khóa mạng và tên các mẫu đó là gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 304,
+    "candidatesTokenCount": 63,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 367
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

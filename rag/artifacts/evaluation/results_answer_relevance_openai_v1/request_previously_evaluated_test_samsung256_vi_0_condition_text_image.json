@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_samsung256_vi_0_condition_text_image",
+  "at": 1794383086.013999,
+  "status": "returned",
+  "questions": [
+    "Có thông tin nào về sức khỏe pin của các mẫu điện thoại này không?",
+    "Lịch sử thay màn hình của các điện thoại được đề cập là gì?",
+    "Dữ liệu có cung cấp chi tiết kiểm định pin hoặc sửa chữa không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 303,
+    "candidatesTokenCount": 72,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 375
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

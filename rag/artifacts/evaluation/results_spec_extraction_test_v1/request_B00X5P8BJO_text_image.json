@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black\"\n  },\n  \"brand\": {\n    \"value\": \"Arteck\",\n    \"source\": \"own_text\",\n    \"quote\": \"Arteck\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"iOS, Android, Mac OS, Windows\",\n    \"source\": \"own_text\",\n    \"quote\": \"Use with all four major operating systems supporting Bluetooth (iOS, Android, Mac OS and Windows)\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2423,
+    "candidatesTokenCount": 141,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2564
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.036,
+  "worst_case_usd": 0.002069
+}

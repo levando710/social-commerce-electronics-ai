@@ -1,0 +1,13 @@
+{
+  "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+  "source_sha256": "079c8c49b7f8fb6f2eef5b56d76118b72cd38bd7b3bf28f2e22816ab87dc34b0",
+  "rows": 1002,
+  "human_labels_filled": 0,
+  "instructions": [
+    "human_product_type: handset / accessory / other / uncertain; leave blank until reviewed.",
+    "metadata_issue: optional short description; do not infer specs or condition from a catalog photograph.",
+    "Automatic screening is not a human label. Do not use blanks as correct/irrelevant judgments.",
+    "Keep frozen v2 unchanged. Corrections require a new catalog/split/features experiment version.",
+    "Review catalog type independently of model outcomes; do not remove only failed test cases."
+  ]
+}

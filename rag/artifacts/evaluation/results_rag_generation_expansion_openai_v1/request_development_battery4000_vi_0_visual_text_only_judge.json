@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"BLU VIVO X6 has the color Gradient Blue.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0843HCT63\",\n      \"quote\": \"BLU VIVO X6,unlocked -6.1” HD+ Display, 64GB+3GB RAM - Gradient Blue\"\n    },\n    {\n      \"text\": \"BLU VIVO X6 camera position is not described in the provided evidence.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0843HCT63\",\n      \"quote\": \"I dual cameras, 64GB internal memory, and so much more.'] battery capacity: 4000 milliamp hours\"\n    },\n    {\n      \"text\": \"Ulefone Note 14 has dual cameras (8MP+5MP) but no direct description of camera position or color.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0BGPFNML1\",\n      \"quote\": \"Ulefone Note 14 Unlocked Cell Phone 2023, Android 12 3GB+16GB, Triple Card Slots 6.52\\\" Waterdrop Screen, Dual SIM 4G, 8MP+5MP Dual Camera, 4500mAh Battery GSM Smartphone, Face Unlock, GPS, US Version\"\n    },\n    {\n      \"text\": \"OUKITEL C22 is described as Green color but no camera position or shape description is provided.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08P891PCB\",\n      \"quote\": \"OUKITEL C22 Unlocked Smartphone, Android 10 4GB+128GB Unlocked Cell Phone, Dual Sim 256GB Expandable 5.86'' 4000mAh Unlocked Phone, Face ID + Fingerprint GSM 4G LTE Smartphones (Green)\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1870,
+    "candidatesTokenCount": 440,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2310
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.173,
+  "worst_case_usd": 0.006235
+}

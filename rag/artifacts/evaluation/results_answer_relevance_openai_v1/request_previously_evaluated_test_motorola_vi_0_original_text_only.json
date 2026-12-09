@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_motorola_vi_0_original_text_only",
+  "at": 1794383030.8277044,
+  "status": "returned",
+  "questions": [
+    "Có những mẫu điện thoại Motorola nào trong dữ liệu hiện tại?",
+    "Thông tin cơ bản về các mẫu điện thoại Motorola là gì?",
+    "Các mẫu điện thoại Motorola có đặc điểm gì nổi bật?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 342,
+    "candidatesTokenCount": 53,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 395
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

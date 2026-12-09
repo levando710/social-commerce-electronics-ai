@@ -1,0 +1,436 @@
+{
+  "case_id": "development_samsung128_vi_0_visual_text_only",
+  "pair_id": "development_samsung128_vi_0_visual",
+  "source_id": "samsung128_vi_0",
+  "intent_id": "samsung128",
+  "cohort": "development",
+  "question_type": "visual",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.",
+  "contexts": [
+    {
+      "doc_id": "B08FRT6G9W",
+      "score": 0.015625,
+      "title": "Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed)",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B08FRT6G9W.img"
+      ],
+      "evidence": "Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) This Samsung Galaxy S20+ 5G cell phone can perform more daily routines efficiently and is packed with power while equipped with an intelligent battery that's big enough to share. memory storage capacity: 128 gb",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy s20+ 5g 128gb fully unlocked smartphone (renewed) samsung galaxy s20+ plus 5g",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Snapdragon 865"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[2]",
+              "quote": "Snapdragon 865"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 128GB",
+        "query_rewrite": "điện thoại Samsung 128GB phone samsung 128 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08FRT6G9W",
+          "B08WCTYSDF",
+          "B09SZRGR28",
+          "B079ZCYXF6",
+          "B00U8KSFI6",
+          "B07VZNDZY6",
+          "B09X6ZQ724",
+          "B07FZH9BGV",
+          "B09HGHDV9L",
+          "B07KQN45MB",
+          "B08FF3XMXR",
+          "B08G5CJJJX",
+          "B094WXLVG5",
+          "B098BK2SJ5",
+          "B07H8PXT7K",
+          "B09Q1NDYPN",
+          "B09V1M7KTM",
+          "B0BZZWDX5V",
+          "B0B97Z7H3P",
+          "B08FBNXB32"
+        ]
+      },
+      "feedback": {
+        "query_rank": 4,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B08WCTYSDF",
+      "score": 0.015384615384615385,
+      "title": "Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B08WCTYSDF.img"
+      ],
+      "evidence": "Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black Samsung has launched two variants, one with 6GB of RAM and 64GB of storage and the other with 8GB RAM and 128GB of storage. memory storage capacity: 128 gb",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 6.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy m51 m515f 128gb dual sim gsm unlocked android smartphone - celestial black m515f",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Snapdragon 730G"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "6 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[3]",
+              "quote": "Snapdragon 730G"
+            },
+            {
+              "field": "description[0]",
+              "quote": "Snapdragon 730G"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 128GB",
+        "query_rewrite": "điện thoại Samsung 128GB phone samsung 128 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08FRT6G9W",
+          "B08WCTYSDF",
+          "B09SZRGR28",
+          "B079ZCYXF6",
+          "B00U8KSFI6",
+          "B07VZNDZY6",
+          "B09X6ZQ724",
+          "B07FZH9BGV",
+          "B09HGHDV9L",
+          "B07KQN45MB",
+          "B08FF3XMXR",
+          "B08G5CJJJX",
+          "B094WXLVG5",
+          "B098BK2SJ5",
+          "B07H8PXT7K",
+          "B09Q1NDYPN",
+          "B09V1M7KTM",
+          "B0BZZWDX5V",
+          "B0B97Z7H3P",
+          "B08FBNXB32"
+        ]
+      },
+      "feedback": {
+        "query_rank": 5,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B09SZRGR28",
+      "score": 0.014705882352941176,
+      "title": "Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed)",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B09SZRGR28.img"
+      ],
+      "evidence": "Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed) memory storage capacity: 128 gb Super Steady OIS/Mode: Take remarkably smooth video of fast-moving action in crisp, UHD quality; Its top-notch stability makes cell phone photos and videos look super smooth with minimal blur",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 128.0,
+        "network": "locked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy a51 5g | a516u | 128gb | single sim | android smartphone | prism crush blue - verizon locked - (renewed) a51 5g",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Exynos 980"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "description[0]",
+              "quote": "Exynos 980"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 128GB",
+        "query_rewrite": "điện thoại Samsung 128GB phone samsung 128 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08FRT6G9W",
+          "B08WCTYSDF",
+          "B09SZRGR28",
+          "B079ZCYXF6",
+          "B00U8KSFI6",
+          "B07VZNDZY6",
+          "B09X6ZQ724",
+          "B07FZH9BGV",
+          "B09HGHDV9L",
+          "B07KQN45MB",
+          "B08FF3XMXR",
+          "B08G5CJJJX",
+          "B094WXLVG5",
+          "B098BK2SJ5",
+          "B07H8PXT7K",
+          "B09Q1NDYPN",
+          "B09V1M7KTM",
+          "B0BZZWDX5V",
+          "B0B97Z7H3P",
+          "B08FBNXB32"
+        ]
+      },
+      "feedback": {
+        "query_rank": 8,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy M51 M515F được mô tả rõ màu sắc là \"Celestial Black\" (đen thiên thể). Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được nêu trong CONTEXT. Các sản phẩm khác chỉ ghi tên màu hoặc model mà không mô tả trực tiếp vị trí hay hình dáng camera.\n\nTóm lại:  \n- Samsung Galaxy M51 M515F có màu đen (Celestial Black).  \n- Vị trí và hình dáng camera chưa xác minh được từ dữ liệu hiện có.\n\nNguồn evidence:  \n- Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black [B08WCTYSDF]  \n- Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) [B08FRT6G9W]  \n- Samsung Galaxy A51 5G Prism Crush Blue (màu xanh) [B09SZRGR28]",
+  "raw_answer": "Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy M51 M515F được mô tả rõ màu sắc là \"Celestial Black\" (đen thiên thể). Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được nêu trong CONTEXT. Các sản phẩm khác chỉ ghi tên màu hoặc model mà không mô tả trực tiếp vị trí hay hình dáng camera.\n\nTóm lại:  \n- Samsung Galaxy M51 M515F có màu đen (Celestial Black).  \n- Vị trí và hình dáng camera chưa xác minh được từ dữ liệu hiện có.\n\nNguồn evidence:  \n- Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black [B08WCTYSDF]  \n- Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) [B08FRT6G9W]  \n- Samsung Galaxy A51 5G Prism Crush Blue (màu xanh) [B09SZRGR28]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1413,
+    "candidatesTokenCount": 217,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1630
+  },
+  "generation_latency_seconds": 1.908,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Samsung Galaxy M51 M515F is described with the color 'Celestial Black'.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B08WCTYSDF",
+        "quote": "Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "No information or image explicitly describes the camera position or shape for Samsung Galaxy M51 M515F.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08WCTYSDF",
+        "quote": "No mention or description of camera position or shape in the provided text.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Samsung Galaxy S20+ 5G 128GB and Samsung Galaxy A51 5G Prism Crush Blue have no explicit description or image evidence of camera position or shape.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08FRT6G9W",
+        "quote": "Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) ... no camera position or shape described.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Samsung Galaxy A51 5G is described with the color 'Prism Crush Blue' but no camera position or shape is described.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B09SZRGR28",
+        "quote": "Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed)",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "No product image or text explicitly shows or describes camera position or shape for any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08WCTYSDF",
+        "quote": "No camera position or shape description or depiction found in any product text or image metadata.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 5,
+      "supported": 2,
+      "unsupported": 0,
+      "unknown": 3,
+      "judge_coverage": 0.4,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1547,
+      "candidatesTokenCount": 459,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 2006
+    },
+    "latency_seconds": 3.334
+  }
+}

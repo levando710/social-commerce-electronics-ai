@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Lenovo\",\n    \"source\": \"own_text\",\n    \"quote\": \"Lenovo IdeaTab K3 Lynx 11.6-Inch 64 GB Tablet Lenovo Windows 8, 11.6 inches IPS Display 64 GB Flash Memory, 2 GB RAM Memory 8-hour battery life, 802_11_BGN wireless Intel Atom Z2760 1.8 GHz\"\n  },\n  \"screen_inch\": {\n    \"value\": 11.6,\n    \"source\": \"own_text\",\n    \"quote\": \"Lenovo IdeaTab K3 Lynx 11.6-Inch 64 GB Tablet Lenovo Windows 8, 11.6 inches IPS Display\"\n  },\n  \"os\": {\n    \"value\": \"Windows 8\",\n    \"source\": \"own_text\",\n    \"quote\": \"Lenovo IdeaTab K3 Lynx 11.6-Inch 64 GB Tablet Lenovo Windows 8, 11.6 inches IPS Display\"\n  },\n  \"storage_gb\": {\n    \"value\": 64,\n    \"source\": \"own_text\",\n    \"quote\": \"64 GB Flash Memory\"\n  },\n  \"ram_gb\": {\n    \"value\": 2,\n    \"source\": \"own_text\",\n    \"quote\": \"2 GB RAM Memory\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 584,
+    "candidatesTokenCount": 311,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 895
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.92,
+  "worst_case_usd": 0.001112
+}

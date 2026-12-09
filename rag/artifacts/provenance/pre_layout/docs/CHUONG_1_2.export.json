@@ -1,0 +1,14 @@
+{
+  "display_equations": 21,
+  "inline_equations": 25,
+  "tables": 15,
+  "figures": 4,
+  "native_omml_equations": 46,
+  "source_markdown_sha256": "e32a5d216965b4ddb0b5e8f5142e8b7788e2bcdd01a438aa5caadb608f8f1c7d",
+  "export_source_sha256": "4fdedcfb2a5084d02ddec6a2ea1cd9cfea1f78968edf9ff1eb4362ac23f63996",
+  "math_xsl_sha256": "5558e69d8bd6534927c4176bd5d5032d0d4bdc17bdaab7de580ca41e996a609b",
+  "bibliography_sha256": "00d5eb2220bb18a42eca42e9913aa3faf8f1a080bee49aced513ab11ace444a7",
+  "latex2mathml_version": "3.81.1",
+  "output_sha256": "d8c86e99f33db69158f6caf684b6c32a3a1812624f221e07ed0caedf55d7444d",
+  "scope": "Editable review draft; not institution-approved formatting or completed research evidence."
+}

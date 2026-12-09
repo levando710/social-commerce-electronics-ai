@@ -1,0 +1,399 @@
+{
+  "case_id": "development_samsung_vi_0_visual_text_image",
+  "pair_id": "development_samsung_vi_0_visual",
+  "source_id": "samsung_vi_0",
+  "intent_id": "samsung",
+  "cohort": "development",
+  "question_type": "visual",
+  "source_kind": "retrieval",
+  "arm": "text_image",
+  "question": "Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.",
+  "contexts": [
+    {
+      "doc_id": "B011AC4U7A",
+      "score": 0.01639344262295082,
+      "title": "Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B011AC4U7A.img"
+      ],
+      "evidence": "Samsung Galaxy S6 Cell Phone for T-Mobile: This phone is constructed from metal and glass for a sturdy, high-quality build, while its ultra-fast processer makes for exceptional multitasking. Plus, Samsung Pay allows you to swipe this phone as if it were a credit card to process fast, secure payments without pulling out your wallet.*SIM Card not included Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 32.0,
+        "network": null,
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy s6 g920t 32gb t-mobile - black sapphire galaxy s6",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "32 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung",
+        "query_rewrite": "điện thoại Samsung phone samsung",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B011AC4U7A",
+          "B00JEITJ6A",
+          "B017JHA7UO",
+          "B00F5NG4FC",
+          "B01G31W4IK",
+          "B01D53GIPY",
+          "B00ATH2110",
+          "B07JML1XPT",
+          "B01NBPHBJO",
+          "B088FJF1CJ",
+          "B01DDFJYQ4",
+          "B006V5L6HY",
+          "B009EQJ77I",
+          "B00D2S3P6I",
+          "B0106RD8LO",
+          "B00UPCKMNI",
+          "B00FZJDPLC",
+          "B005BTUG2M",
+          "B08PDJ1K88",
+          "B09C2NWPDX"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B00JEITJ6A",
+      "score": 0.016129032258064516,
+      "title": "Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red)",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B00JEITJ6A.img"
+      ],
+      "evidence": "Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) SAMSUNG Wi-Fi 802.11 a/b/g/n, Bluetooth: v4.0, microUSB v2.0, GPS: with A-GPS support",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 1.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung korea i8200 s3 mini ve unlocked cell phone (red) galaxy s3 mini",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "8"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "1024 MB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung",
+        "query_rewrite": "điện thoại Samsung phone samsung",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B011AC4U7A",
+          "B00JEITJ6A",
+          "B017JHA7UO",
+          "B00F5NG4FC",
+          "B01G31W4IK",
+          "B01D53GIPY",
+          "B00ATH2110",
+          "B07JML1XPT",
+          "B01NBPHBJO",
+          "B088FJF1CJ",
+          "B01DDFJYQ4",
+          "B006V5L6HY",
+          "B009EQJ77I",
+          "B00D2S3P6I",
+          "B0106RD8LO",
+          "B00UPCKMNI",
+          "B00FZJDPLC",
+          "B005BTUG2M",
+          "B08PDJ1K88",
+          "B09C2NWPDX"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B017JHA7UO",
+      "score": 0.015873015873015872,
+      "title": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B017JHA7UO.img"
+      ],
+      "evidence": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty SAMSUNG The Phone is AT&T locked.",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy note 5 n920 64gb factory unlocked gsm - international version no warranty galaxy note 5",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung",
+        "query_rewrite": "điện thoại Samsung phone samsung",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B011AC4U7A",
+          "B00JEITJ6A",
+          "B017JHA7UO",
+          "B00F5NG4FC",
+          "B01G31W4IK",
+          "B01D53GIPY",
+          "B00ATH2110",
+          "B07JML1XPT",
+          "B01NBPHBJO",
+          "B088FJF1CJ",
+          "B01DDFJYQ4",
+          "B006V5L6HY",
+          "B009EQJ77I",
+          "B00D2S3P6I",
+          "B0106RD8LO",
+          "B00UPCKMNI",
+          "B00FZJDPLC",
+          "B005BTUG2M",
+          "B08PDJ1K88",
+          "B09C2NWPDX"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [
+    {
+      "image_id": "image_1",
+      "doc_id": "B011AC4U7A",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B011AC4U7A.img",
+      "sha256": "e28bd108a0179c9431d12e358bdb7ac8c3b3bf40d790f5b44cfa11a9bb7b595d",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "image_id": "image_2",
+      "doc_id": "B00JEITJ6A",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B00JEITJ6A.img",
+      "sha256": "97fc40f68869292515a44325495b693a18b01eae595c6ebfa86db00421222476",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "answer": "Trong các sản phẩm được cung cấp, có thể mô tả như sau về màu sắc và vị trí camera:\n\n- Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire: Màu sắc là đen xanh (Black Sapphire). Camera trước nằm ở cạnh trên mặt trước, bên phải loa thoại, có hình tròn nhỏ màu đen. Vị trí camera là phía trên màn hình, bên phải logo Samsung. [B011AC4U7A]\n\n- Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red): Màu sắc là đỏ. Camera trước cũng nằm ở cạnh trên mặt trước, bên trái loa thoại, có hình tròn nhỏ màu đen. Vị trí camera là phía trên màn hình, bên trái logo Samsung. [B00JEITJ6A]\n\n- Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM: Không có ảnh hoặc mô tả rõ về màu sắc và vị trí camera trong dữ liệu hiện tại, nên chưa xác minh được. [B017JHA7UO]\n\nNhận xét thực tế: Hai mẫu S6 và S3 Mini có thiết kế camera trước đặt ở vị trí tương tự trên cạnh trên màn hình, màu sắc khác biệt rõ ràng. Note 5 chưa có dữ liệu hình ảnh để mô tả.\n\nNguồn evidence: [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO]",
+  "raw_answer": "Trong các sản phẩm được cung cấp, có thể mô tả như sau về màu sắc và vị trí camera:\n\n- Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire: Màu sắc là đen xanh (Black Sapphire). Camera trước nằm ở cạnh trên mặt trước, bên phải loa thoại, có hình tròn nhỏ màu đen. Vị trí camera là phía trên màn hình, bên phải logo Samsung. [B011AC4U7A]\n\n- Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red): Màu sắc là đỏ. Camera trước cũng nằm ở cạnh trên mặt trước, bên trái loa thoại, có hình tròn nhỏ màu đen. Vị trí camera là phía trên màn hình, bên trái logo Samsung. [B00JEITJ6A]\n\n- Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM: Không có ảnh hoặc mô tả rõ về màu sắc và vị trí camera trong dữ liệu hiện tại, nên chưa xác minh được. [B017JHA7UO]\n\nNhận xét thực tế: Hai mẫu S6 và S3 Mini có thiết kế camera trước đặt ở vị trí tương tự trên cạnh trên màn hình, màu sắc khác biệt rõ ràng. Note 5 chưa có dữ liệu hình ảnh để mô tả.\n\nNguồn evidence: [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 4826,
+    "candidatesTokenCount": 307,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5133
+  },
+  "generation_latency_seconds": 3.158,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire has a Black Sapphire color and the front camera is located at the top front, to the right of the Samsung logo and speaker.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B011AC4U7A",
+        "image_id": "image_1",
+        "quote": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) has a red color and the front camera is located at the top front, to the left of the Samsung logo and speaker.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B00JEITJ6A",
+        "image_id": "image_2",
+        "quote": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM does not have clear image or text evidence describing color or front camera position.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty SAMSUNG The Phone is AT&T locked.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 3,
+      "supported": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "judge_coverage": 1.0,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 5031,
+      "candidatesTokenCount": 244,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 5275
+    },
+    "latency_seconds": 2.94
+  }
+}

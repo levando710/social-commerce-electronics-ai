@@ -1,0 +1,13 @@
+{
+  "planned_answers": 104,
+  "case_records": 104,
+  "complete": true,
+  "requests_started": 208,
+  "max_requests": 208,
+  "estimated_spend_usd": 0.301711,
+  "budget_usd": 3.0,
+  "stopped": false,
+  "records_sha256": "fd9c3e35168de7e9c0890f8d26d05fe0bf6f59fe0933725965f29773cd17d680",
+  "human_labels_filled": 0,
+  "updated_at_utc": "2026-11-10T03:58:33.259826+00:00"
+}

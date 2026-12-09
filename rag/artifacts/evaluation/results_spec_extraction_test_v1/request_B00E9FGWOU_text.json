@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Purple\",\n    \"source\": \"own_text\",\n    \"quote\": \"Protective Case with Bonus Stylus Pen - Flip Stand Leather Cover Case Exclusive for 2013 Version ASUS MeMO Pad HD 7 Inch Tablet ME173X (Purple)\"\n  },\n  \"brand\": {\n    \"value\": \"ASUS\",\n    \"source\": \"own_text\",\n    \"quote\": \"2013 Version ASUS MeMO Pad HD 7 ME173X Protective Case\"\n  },\n  \"screen_inch\": {\n    \"value\": 7,\n    \"source\": \"own_text\",\n    \"quote\": \"2013 Version ASUS MeMO Pad HD 7 Inch Tablet ME173X\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 462,
+    "candidatesTokenCount": 175,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 637
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.8,
+  "worst_case_usd": 0.001033
+}

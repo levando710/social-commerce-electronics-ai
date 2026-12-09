@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin cụ thể (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm Nokia 7380, Nokia 6111 Limited Edition Pink, hay Nokia 5140. Các bằng chứng chỉ là catalog sản phẩm, không có dữ liệu kiểm định hay bảo hành liên quan đến pin hoặc màn hình.\n\nGiới hạn bằng chứng: không có dữ liệu về tình trạng pin hay thay thế linh kiện trong CONTEXT.\n\nNguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Limited Edition Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS].",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1346,
+    "candidatesTokenCount": 149,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1495
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.786,
+  "worst_case_usd": 0.004465
+}

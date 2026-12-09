@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "text": "D\u01b0\u1edbi \u0111\u00e2y l\u00e0 c\u00e1c \u0111i\u1ec7n tho\u1ea1i c\u00f3 pin \u00edt nh\u1ea5t 4000 mAh:\n\n*   **OUKITEL C22** [1]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4000 mAh v\u00e0 h\u1ed7 tr\u1ee3 s\u1ea1c nhanh 10W. N\u00f3 ch\u1ea1y Android 10, c\u00f3 RAM 4GB v\u00e0 b\u1ed9 nh\u1edb trong 128GB, c\u00f3 th\u1ec3 m\u1edf r\u1ed9ng l\u00ean 256GB. M\u00e0n h\u00ecnh 5.86 inch, h\u1ed7 tr\u1ee3 4G LTE, Dual SIM, m\u1edf kh\u00f3a b\u1eb1ng khu\u00f4n m\u1eb7t v\u00e0 v\u00e2n tay.\n*   **BLU VIVO X6** [2]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4000 mAh. N\u00f3 c\u00f3 m\u00e0n h\u00ecnh HD+ 6.1 inch, RAM 3GB v\u00e0 b\u1ed9 nh\u1edb trong 64GB. H\u1ed7 tr\u1ee3 4G LTE v\u00e0 t\u01b0\u01a1ng th\u00edch v\u1edbi c\u00e1c m\u1ea1ng GSM \u1edf M\u1ef9.\n*   **Ulefone Note 14** [3]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4500 mAh. N\u00f3 ch\u1ea1y Android 12, c\u00f3 b\u1ed9 nh\u1edb trong 16GB v\u00e0 h\u1ed7 tr\u1ee3 m\u1edf r\u1ed9ng th\u1ebb nh\u1edb TF l\u00ean 128GB. M\u00e0n h\u00ecnh gi\u1ecdt n\u01b0\u1edbc 6.52 inch, camera k\u00e9p 8MP+5MP, h\u1ed7 tr\u1ee3 Dual SIM 4G v\u00e0 m\u1edf kh\u00f3a b\u1eb1ng khu\u00f4n m\u1eb7t.\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:**\nC\u00e1c \u0111i\u1ec7n tho\u1ea1i n\u00e0y \u0111\u1ec1u c\u00f3 dung l\u01b0\u1ee3ng pin t\u1ed1t, \u0111\u00e1p \u1ee9ng y\u00eau c\u1ea7u t\u1ed1i thi\u1ec3u 4000 mAh. Tuy nhi\u00ean, dung l\u01b0\u1ee3ng RAM v\u00e0 b\u1ed9 nh\u1edb trong c\u1ee7a m\u1ed9t s\u1ed1 m\u1eabu nh\u01b0 Ulefone Note 14 (RAM ch\u01b0a x\u00e1c \u0111\u1ecbnh, b\u1ed9 nh\u1edb 16GB) c\u00f3 th\u1ec3 h\u01a1i th\u1ea5p so v\u1edbi nhu c\u1ea7u s\u1eed d\u1ee5ng hi\u1ec7n t\u1ea1i, \u0111\u1eb7c bi\u1ec7t n\u1ebfu ng\u01b0\u1eddi d\u00f9ng c\u1ea7n ch\u1ea1y nhi\u1ec1u \u1ee9ng d\u1ee5ng ho\u1eb7c l\u01b0u tr\u1eef nhi\u1ec1u d\u1eef li\u1ec7u. OUKITEL C22 c\u00f3 c\u1ea5u h\u00ecnh kh\u00e1 c\u00e2n b\u1eb1ng v\u1edbi 4GB RAM v\u00e0 128GB b\u1ed9 nh\u1edb.\n\n**Ngu\u1ed3n evidence:**\n*   OUKITEL C22 Unlocked Smartphone [1]\n*   BLU VIVO X6,unlocked [2]\n*   Ulefone Note 14 Unlocked Cell Phone 2023 [3]",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 1749,
+    "candidatesTokenCount": 460,
+    "totalTokenCount": 2209,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1749
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

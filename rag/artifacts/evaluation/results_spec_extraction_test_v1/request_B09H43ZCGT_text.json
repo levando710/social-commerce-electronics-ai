@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"null\",\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": \"multiple operating systems\",\n    \"source\": \"own_text\",\n    \"quote\": \"compatible with multiple operating systems\"\n  },\n  \"storage_gb\": {\n    \"value\": 2000,\n    \"source\": \"own_text\",\n    \"quote\": \"Supports 2.5-inch 7-9.5mm 2TB large capacity IDE portable hard disk box\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 312,
+    "candidatesTokenCount": 200,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 512
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.031,
+  "worst_case_usd": 0.000906
+}

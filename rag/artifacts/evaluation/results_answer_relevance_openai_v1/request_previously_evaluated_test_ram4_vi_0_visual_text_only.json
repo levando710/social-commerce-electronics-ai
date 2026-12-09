@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_ram4_vi_0_visual_text_only",
+  "at": 1794383083.6450105,
+  "status": "returned",
+  "questions": [
+    "Màu sắc của Samsung Galaxy S8 SM-G950F là gì?",
+    "Có thông tin nào về vị trí camera của các sản phẩm không?",
+    "Các sản phẩm AGM H5 và OUKITEL WP8 Pro có mô tả màu sắc hay vị trí camera không?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 302,
+    "candidatesTokenCount": 80,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 382
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

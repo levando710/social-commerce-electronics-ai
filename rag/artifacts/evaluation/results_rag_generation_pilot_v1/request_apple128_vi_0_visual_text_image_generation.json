@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "text": "D\u1ef1a tr\u00ean c\u00e1c b\u1eb1ng ch\u1ee9ng \u0111\u01b0\u1ee3c cung c\u1ea5p:\n\n*   **Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T** [1] c\u00f3 m\u00e0u Jet Black (\u0111en b\u00f3ng) [1]. H\u00ecnh \u1ea3nh [image_1] cho th\u1ea5y m\u1eb7t tr\u01b0\u1edbc c\u1ee7a \u0111i\u1ec7n tho\u1ea1i m\u00e0u \u0111en, v\u1edbi camera tr\u01b0\u1edbc n\u1eb1m \u1edf ph\u00eda tr\u00ean c\u00f9ng, b\u00ean c\u1ea1nh loa tho\u1ea1i.\n*   **Apple iPhone 7 128 GB Unlocked, Jet Black US Version** [2] c\u00f3 m\u00e0u Jet Black (\u0111en b\u00f3ng) [2]. H\u00ecnh \u1ea3nh [image_2] cho th\u1ea5y m\u1eb7t tr\u01b0\u1edbc c\u1ee7a \u0111i\u1ec7n tho\u1ea1i m\u00e0u \u0111en, v\u1edbi camera tr\u01b0\u1edbc n\u1eb1m \u1edf ph\u00eda tr\u00ean c\u00f9ng, b\u00ean c\u1ea1nh loa tho\u1ea1i.\n*   **Apple iPhone 7 Plus 128 GB Unlocked, Red** [3] c\u00f3 m\u00e0u \u0110\u1ecf [3]. Tuy nhi\u00ean, kh\u00f4ng c\u00f3 h\u00ecnh \u1ea3nh \u0111\u01b0\u1ee3c cung c\u1ea5p \u0111\u1ec3 x\u00e1c \u0111\u1ecbnh v\u1ecb tr\u00ed camera.\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:** C\u00e1c m\u00f4 t\u1ea3 m\u00e0u s\u1eafc t\u1eeb v\u0103n b\u1ea3n kh\u00e1 r\u00f5 r\u00e0ng. V\u1ecb tr\u00ed camera tr\u01b0\u1edbc c\u00f3 th\u1ec3 \u0111\u01b0\u1ee3c x\u00e1c \u0111\u1ecbnh t\u1eeb h\u00ecnh \u1ea3nh, nh\u01b0ng kh\u00f4ng c\u00f3 th\u00f4ng tin v\u1ec1 camera sau.\n\n**Ngu\u1ed3n evidence:**\n*   [1] Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T\n*   [2] Apple iPhone 7 128 GB Unlocked, Jet Black US Version\n*   [3] Apple iPhone 7 Plus 128 GB Unlocked, Red",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 1745,
+    "candidatesTokenCount": 311,
+    "totalTokenCount": 2056,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1229
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 516
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

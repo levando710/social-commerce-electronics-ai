@@ -1,0 +1,139 @@
+{
+  "experiment_sha256": "7ac1f72f89493c86e62e34dc00763fe78203d130eab77d23dd7ee6951f9ecbbf",
+  "source_sha256": "2d6bddc27dd9a36b3325e1dcfbac0ec007dda8b36b75c87fa5b8cfe59587f4f8",
+  "paired_bootstrap": {
+    "vbpr_minus_lightgcn": {
+      "hr@10": {
+        "users": 8203,
+        "mean_delta": -0.022633995692632775,
+        "percentile_ci95": [
+          -0.02694237880450242,
+          -0.018082815230200333
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 8203,
+        "mean_delta": -0.011147178699932788,
+        "percentile_ci95": [
+          -0.013566510396783145,
+          -0.00872947702932319
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_multimodal_minus_graph_text_only": {
+      "hr@10": {
+        "users": 8203,
+        "mean_delta": -0.0004876264781177617,
+        "percentile_ci95": [
+          -0.002194319151529928,
+          0.0010971595757649642
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 8203,
+        "mean_delta": 0.0002345536641806533,
+        "percentile_ci95": [
+          -0.000594524840681881,
+          0.0010162289815495993
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_multimodal_gcl_minus_graph_multimodal": {
+      "hr@10": {
+        "users": 8203,
+        "mean_delta": -0.009021089845178593,
+        "percentile_ci95": [
+          -0.012598033239871595,
+          -0.005485797878824821
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 8203,
+        "mean_delta": -0.004330453986363768,
+        "percentile_ci95": [
+          -0.006322102541730046,
+          -0.00246287713443255
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_text_only_minus_lightgcn": {
+      "hr@10": {
+        "users": 8203,
+        "mean_delta": 0.0015035149741964321,
+        "percentile_ci95": [
+          -0.0008939818765492301,
+          0.003860376285098947
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 8203,
+        "mean_delta": 0.0005290624224839378,
+        "percentile_ci95": [
+          -0.000647432909095539,
+          0.0017057838026590408
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    }
+  },
+  "cold_target_hr@10": {
+    "bm3": {
+      "users": 62,
+      "hr@10_mean": 0.0
+    },
+    "graph_multimodal": {
+      "users": 62,
+      "hr@10_mean": 0.0
+    },
+    "graph_multimodal_gcl": {
+      "users": 62,
+      "hr@10_mean": 0.0
+    },
+    "graph_text_only": {
+      "users": 62,
+      "hr@10_mean": 0.0
+    },
+    "lightgcn": {
+      "users": 62,
+      "hr@10_mean": 0.0
+    },
+    "vbpr": {
+      "users": 62,
+      "hr@10_mean": 0.0
+    }
+  },
+  "popularity": {
+    "all": 0.04742167499695234,
+    "warm_item": 0.04778282766244933,
+    "cold_item": 0.0
+  },
+  "limitations": [
+    "Item-sampled 5-core subset of one category; one held-out target per user.",
+    "Seeds are averaged per user before resampling; the interval describes users, not training randomness.",
+    "A delta whose interval contains 0 is not evidence of a difference.",
+    "RecSys-only: no queries, so retrieval and Co-Guiding are not evaluated on this benchmark."
+  ]
+}

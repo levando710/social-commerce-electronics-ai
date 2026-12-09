@@ -1,0 +1,47 @@
+{
+  "answers_scored": 104,
+  "answers_expected": 104,
+  "by_arm": {
+    "text_image": {
+      "answers": 52,
+      "relevance_mean": 0.6129662067844317,
+      "noncommittal_answers": 21,
+      "relevance_mean_committal_only": 0.6384431431370396
+    },
+    "text_only": {
+      "answers": 52,
+      "relevance_mean": 0.6179660942692023,
+      "noncommittal_answers": 24,
+      "relevance_mean_committal_only": 0.648638126041208
+    }
+  },
+  "by_question_type": {
+    "condition": {
+      "text_image": 0.5146813355386257,
+      "text_only": 0.5179182533174753
+    },
+    "original": {
+      "text_image": 0.8301816940307617,
+      "text_only": 0.8105470716953278
+    },
+    "visual": {
+      "text_image": 0.4397317189723253,
+      "text_only": 0.4772877134382725
+    }
+  },
+  "paired_text_image_minus_text_only": {
+    "pairs": 52,
+    "mean_delta": -0.004999887484770555,
+    "percentile_ci95": [
+      -0.032343313097953796,
+      0.018816612087763272
+    ],
+    "seed": 20261111,
+    "repetitions": 2000
+  },
+  "scope": "Reverse-question relevance with a same-provider language model and a frozen multilingual MiniLM; custom method, not the official Ragas implementation and not a human rating. Refusals are reported separately (noncommittal) and are not set to zero.",
+  "inputs_sha256": {
+    "cases": "9fd4f128fa7703bc41d2c54e0fcde160f955dfa667dc6295dfb470c8b813004e",
+    "prompt": "bc57496769fdf2e26895deb6e5969348c20d68cf5a4e8818b651a37019649c49"
+  }
+}

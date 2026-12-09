@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Sản phẩm LG G2 VS980 màu trắng có camera trước màu đen, đặt ở góc trên bên trái mặt trước điện thoại.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B01DV2B750\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Sản phẩm LG G3 D850 (Metallic Black) không có ảnh hoặc mô tả vị trí camera rõ ràng trong CONTEXT để xác minh.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00NEF9SYW\",\n      \"quote\": \"LG G3 D850 32GB Carrier Unlocked GSM Smartphone w/ 5.5-inch Quad-HD Display (Metallic Black)\",\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"Sản phẩm LG G5 H860 (Pink) không có ảnh hoặc mô tả vị trí camera rõ ràng trong CONTEXT để xác minh.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DZOC2SA\",\n      \"quote\": \"LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK)\",\n      \"image_id\": null\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5035,
+    "candidatesTokenCount": 332,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5367
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.228,
+  "worst_case_usd": 0.007998
+}

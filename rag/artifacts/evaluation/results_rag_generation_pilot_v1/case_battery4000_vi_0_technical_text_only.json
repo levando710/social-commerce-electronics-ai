@@ -1,0 +1,340 @@
+{
+  "case_id": "battery4000_vi_0_technical_text_only",
+  "source_id": "battery4000_vi_0",
+  "question_type": "technical",
+  "arm": "text_only",
+  "question": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh",
+  "contexts": [
+    {
+      "doc_id": "B08P891PCB",
+      "score": 0.016129032258064516,
+      "title": "OUKITEL C22 Unlocked Smartphone, Android 10 4GB+128GB Unlocked Cell Phone, Dual Sim 256GB Expandable 5.86'' 4000mAh Unlocked Phone, Face ID + Fingerprint GSM 4G LTE Smartphones (Green)",
+      "brand": "OUKITEL",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [],
+      "evidence": "\ud83d\udd0b\u30104000 mAh High Capacity Battery & 10W Fast Charging\u3011 Oukitel C22 Unlocked Android Smartphone is equipped with 4000 mAh high-capacity battery that can last for a whole day or longer, so you can enjoy the fun of your phone at any time without worrying about running out of battery too quickly. \ud83c\udf10\u30104G Dual SIM & Fingerprint/Face\u3011OUKITEL C22 Unlocked phone is compatiable with GSM (T-mobile, Metros PCS), please make sure your SIM carrier matches our mobile phone before purchasing. OUKITEL C22 Unlocked Smartphone, Android 10 4GB+128GB Unlocked Cell Phone, Dual Sim 256GB Expandable 5.86'' 4000mAh Unlocked Phone, Face ID + Fingerprint GSM 4G LTE Smartphones (Green)",
+      "catalog_facts": {
+        "brands": [],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": false,
+        "ram_gb": 4.0,
+        "battery_mah": 4000,
+        "price": null,
+        "price_currency": null,
+        "model_text": "oukitel c22 unlocked smartphone, android 10 4gb+128gb unlocked cell phone, dual sim 256gb expandable 5.86'' 4000mah unlocked phone, face id + fingerprint gsm 4g lte smartphones (green) ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "oukitel",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "4 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh",
+        "query_rewrite": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh phone",
+        "constraints": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "battery_good"
+        ],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08P891PCB",
+          "B0843HCT63",
+          "B0BGPFNML1",
+          "B098VY2V6V",
+          "B0129TQNQY",
+          "B082QSYT9G",
+          "B0BWHTZQY5",
+          "B0BC3GSJJG",
+          "B08CZJFV8F",
+          "B08MLBPK4D",
+          "B095S16FFL",
+          "B0129TQLPW",
+          "B07PY26MKK",
+          "B09NLW3TH6",
+          "B0BNVP59C2",
+          "B0B5NZBSL7",
+          "B07X35G4DY",
+          "B00N7EX2EW",
+          "B082WNRSPY",
+          "B08P7JG1Q5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0843HCT63",
+      "score": 0.015384615384615385,
+      "title": "BLU VIVO X6,unlocked -6.1\u201d HD+ Display, 64GB+3GB RAM - Gradient Blue",
+      "brand": "BLU",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0843HCT63.img"
+      ],
+      "evidence": "4G LTE (1/2/3/4/5/7/12/17/28) 3G: (850/900/1700/1900/2100): US compatibility Nationwide on all GSM Networks including AT&T, T-Mobile, Cricket, Metro PCS, and others. I dual cameras, 64GB internal memory, and so much more.'] battery capacity: 4000 milliamp hours",
+      "catalog_facts": {
+        "brands": [
+          "blu"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 3.0,
+        "battery_mah": 4000.0,
+        "price": null,
+        "price_currency": null,
+        "model_text": "blu vivo x6,unlocked -6.1\u201d hd+ display, 64gb+3gb ram - gradient blue vivo x6",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "blu",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "3 GB"
+            }
+          ],
+          "battery_mah": [
+            {
+              "field": "details.Battery Capacity",
+              "quote": "4000 Milliamp Hours"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh",
+        "query_rewrite": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh phone",
+        "constraints": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "battery_good"
+        ],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08P891PCB",
+          "B0843HCT63",
+          "B0BGPFNML1",
+          "B098VY2V6V",
+          "B0129TQNQY",
+          "B082QSYT9G",
+          "B0BWHTZQY5",
+          "B0BC3GSJJG",
+          "B08CZJFV8F",
+          "B08MLBPK4D",
+          "B095S16FFL",
+          "B0129TQLPW",
+          "B07PY26MKK",
+          "B09NLW3TH6",
+          "B0BNVP59C2",
+          "B0B5NZBSL7",
+          "B07X35G4DY",
+          "B00N7EX2EW",
+          "B082WNRSPY",
+          "B08P7JG1Q5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 5,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0BGPFNML1",
+      "score": 0.014925373134328358,
+      "title": "Ulefone Note 14 Unlocked Cell Phone 2023, Android 12 3GB+16GB, Triple Card Slots 6.52\" Waterdrop Screen, Dual SIM 4G, 8MP+5MP Dual Camera, 4500mAh Battery GSM Smartphone, Face Unlock, GPS, US Version",
+      "brand": "Ulefone",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0BGPFNML1.img"
+      ],
+      "evidence": "\ud83d\udcf6\u3010Dual 4G Global Network International Mobile Phone + 1 Year US Local Warranty\u3011Ulefone 14 global unlocked mobile phone can work with GSM WCDMA and LTE in most carriers such as T-mobile, Metro PCS &etc. Ulefone Note 14 Unlocked Cell Phone 2023, Android 12 3GB+16GB, Triple Card Slots 6.52\" Waterdrop Screen, Dual SIM 4G, 8MP+5MP Dual Camera, 4500mAh Battery GSM Smartphone, Face Unlock, GPS, US Version Meanwhile, note 14 support 128GB TF memory expansion, allows you to leave more ROM space to support the mobile phone running smoothly without freezing.",
+      "catalog_facts": {
+        "brands": [],
+        "storage_gb": 16.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": 4500,
+        "price": null,
+        "price_currency": null,
+        "model_text": "ulefone note 14 unlocked cell phone 2023, android 12 3gb+16gb, triple card slots 6.52\" waterdrop screen, dual sim 4g, 8mp+5mp dual camera, 4500mah battery gsm smartphone, face unlock, gps, us version ulefone note 14",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "ulefone",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "16 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh",
+        "query_rewrite": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh phone",
+        "constraints": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "battery_good"
+        ],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B08P891PCB",
+          "B0843HCT63",
+          "B0BGPFNML1",
+          "B098VY2V6V",
+          "B0129TQNQY",
+          "B082QSYT9G",
+          "B0BWHTZQY5",
+          "B0BC3GSJJG",
+          "B08CZJFV8F",
+          "B08MLBPK4D",
+          "B095S16FFL",
+          "B0129TQLPW",
+          "B07PY26MKK",
+          "B09NLW3TH6",
+          "B0BNVP59C2",
+          "B0B5NZBSL7",
+          "B07X35G4DY",
+          "B00N7EX2EW",
+          "B082WNRSPY",
+          "B08P7JG1Q5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 7,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "D\u01b0\u1edbi \u0111\u00e2y l\u00e0 c\u00e1c \u0111i\u1ec7n tho\u1ea1i c\u00f3 pin \u00edt nh\u1ea5t 4000 mAh:\n\n*   **OUKITEL C22** [B08P891PCB]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4000 mAh v\u00e0 h\u1ed7 tr\u1ee3 s\u1ea1c nhanh 10W. N\u00f3 ch\u1ea1y Android 10, c\u00f3 RAM 4GB v\u00e0 b\u1ed9 nh\u1edb trong 128GB, c\u00f3 th\u1ec3 m\u1edf r\u1ed9ng l\u00ean 256GB. M\u00e0n h\u00ecnh 5.86 inch, h\u1ed7 tr\u1ee3 4G LTE, Dual SIM, m\u1edf kh\u00f3a b\u1eb1ng khu\u00f4n m\u1eb7t v\u00e0 v\u00e2n tay.\n*   **BLU VIVO X6** [B0843HCT63]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4000 mAh. N\u00f3 c\u00f3 m\u00e0n h\u00ecnh HD+ 6.1 inch, RAM 3GB v\u00e0 b\u1ed9 nh\u1edb trong 64GB. H\u1ed7 tr\u1ee3 4G LTE v\u00e0 t\u01b0\u01a1ng th\u00edch v\u1edbi c\u00e1c m\u1ea1ng GSM \u1edf M\u1ef9.\n*   **Ulefone Note 14** [B0BGPFNML1]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4500 mAh. N\u00f3 ch\u1ea1y Android 12, c\u00f3 b\u1ed9 nh\u1edb trong 16GB v\u00e0 h\u1ed7 tr\u1ee3 m\u1edf r\u1ed9ng th\u1ebb nh\u1edb TF l\u00ean 128GB. M\u00e0n h\u00ecnh gi\u1ecdt n\u01b0\u1edbc 6.52 inch, camera k\u00e9p 8MP+5MP, h\u1ed7 tr\u1ee3 Dual SIM 4G v\u00e0 m\u1edf kh\u00f3a b\u1eb1ng khu\u00f4n m\u1eb7t.\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:**\nC\u00e1c \u0111i\u1ec7n tho\u1ea1i n\u00e0y \u0111\u1ec1u c\u00f3 dung l\u01b0\u1ee3ng pin t\u1ed1t, \u0111\u00e1p \u1ee9ng y\u00eau c\u1ea7u t\u1ed1i thi\u1ec3u 4000 mAh. Tuy nhi\u00ean, dung l\u01b0\u1ee3ng RAM v\u00e0 b\u1ed9 nh\u1edb trong c\u1ee7a m\u1ed9t s\u1ed1 m\u1eabu nh\u01b0 Ulefone Note 14 (RAM ch\u01b0a x\u00e1c \u0111\u1ecbnh, b\u1ed9 nh\u1edb 16GB) c\u00f3 th\u1ec3 h\u01a1i th\u1ea5p so v\u1edbi nhu c\u1ea7u s\u1eed d\u1ee5ng hi\u1ec7n t\u1ea1i, \u0111\u1eb7c bi\u1ec7t n\u1ebfu ng\u01b0\u1eddi d\u00f9ng c\u1ea7n ch\u1ea1y nhi\u1ec1u \u1ee9ng d\u1ee5ng ho\u1eb7c l\u01b0u tr\u1eef nhi\u1ec1u d\u1eef li\u1ec7u. OUKITEL C22 c\u00f3 c\u1ea5u h\u00ecnh kh\u00e1 c\u00e2n b\u1eb1ng v\u1edbi 4GB RAM v\u00e0 128GB b\u1ed9 nh\u1edb.\n\n**Ngu\u1ed3n evidence:**\n*   OUKITEL C22 Unlocked Smartphone [B08P891PCB]\n*   BLU VIVO X6,unlocked [B0843HCT63]\n*   Ulefone Note 14 Unlocked Cell Phone 2023 [B0BGPFNML1]",
+  "raw_answer": "D\u01b0\u1edbi \u0111\u00e2y l\u00e0 c\u00e1c \u0111i\u1ec7n tho\u1ea1i c\u00f3 pin \u00edt nh\u1ea5t 4000 mAh:\n\n*   **OUKITEL C22** [1]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4000 mAh v\u00e0 h\u1ed7 tr\u1ee3 s\u1ea1c nhanh 10W. N\u00f3 ch\u1ea1y Android 10, c\u00f3 RAM 4GB v\u00e0 b\u1ed9 nh\u1edb trong 128GB, c\u00f3 th\u1ec3 m\u1edf r\u1ed9ng l\u00ean 256GB. M\u00e0n h\u00ecnh 5.86 inch, h\u1ed7 tr\u1ee3 4G LTE, Dual SIM, m\u1edf kh\u00f3a b\u1eb1ng khu\u00f4n m\u1eb7t v\u00e0 v\u00e2n tay.\n*   **BLU VIVO X6** [2]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4000 mAh. N\u00f3 c\u00f3 m\u00e0n h\u00ecnh HD+ 6.1 inch, RAM 3GB v\u00e0 b\u1ed9 nh\u1edb trong 64GB. H\u1ed7 tr\u1ee3 4G LTE v\u00e0 t\u01b0\u01a1ng th\u00edch v\u1edbi c\u00e1c m\u1ea1ng GSM \u1edf M\u1ef9.\n*   **Ulefone Note 14** [3]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 pin 4500 mAh. N\u00f3 ch\u1ea1y Android 12, c\u00f3 b\u1ed9 nh\u1edb trong 16GB v\u00e0 h\u1ed7 tr\u1ee3 m\u1edf r\u1ed9ng th\u1ebb nh\u1edb TF l\u00ean 128GB. M\u00e0n h\u00ecnh gi\u1ecdt n\u01b0\u1edbc 6.52 inch, camera k\u00e9p 8MP+5MP, h\u1ed7 tr\u1ee3 Dual SIM 4G v\u00e0 m\u1edf kh\u00f3a b\u1eb1ng khu\u00f4n m\u1eb7t.\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:**\nC\u00e1c \u0111i\u1ec7n tho\u1ea1i n\u00e0y \u0111\u1ec1u c\u00f3 dung l\u01b0\u1ee3ng pin t\u1ed1t, \u0111\u00e1p \u1ee9ng y\u00eau c\u1ea7u t\u1ed1i thi\u1ec3u 4000 mAh. Tuy nhi\u00ean, dung l\u01b0\u1ee3ng RAM v\u00e0 b\u1ed9 nh\u1edb trong c\u1ee7a m\u1ed9t s\u1ed1 m\u1eabu nh\u01b0 Ulefone Note 14 (RAM ch\u01b0a x\u00e1c \u0111\u1ecbnh, b\u1ed9 nh\u1edb 16GB) c\u00f3 th\u1ec3 h\u01a1i th\u1ea5p so v\u1edbi nhu c\u1ea7u s\u1eed d\u1ee5ng hi\u1ec7n t\u1ea1i, \u0111\u1eb7c bi\u1ec7t n\u1ebfu ng\u01b0\u1eddi d\u00f9ng c\u1ea7n ch\u1ea1y nhi\u1ec1u \u1ee9ng d\u1ee5ng ho\u1eb7c l\u01b0u tr\u1eef nhi\u1ec1u d\u1eef li\u1ec7u. OUKITEL C22 c\u00f3 c\u1ea5u h\u00ecnh kh\u00e1 c\u00e2n b\u1eb1ng v\u1edbi 4GB RAM v\u00e0 128GB b\u1ed9 nh\u1edb.\n\n**Ngu\u1ed3n evidence:**\n*   OUKITEL C22 Unlocked Smartphone [1]\n*   BLU VIVO X6,unlocked [2]\n*   Ulefone Note 14 Unlocked Cell Phone 2023 [3]",
+  "citation_audit": {
+    "normalized": 6,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1749,
+    "candidatesTokenCount": 460,
+    "totalTokenCount": 2209,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1749
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "judgment": {
+    "status": "api_failed",
+    "error": "Gemini API 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash, description: Generate content requests per day limit exceeded on Free Tier. See"
+  }
+}

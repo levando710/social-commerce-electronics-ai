@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, chỉ có thông tin màu sắc rõ ràng là:\n\n- Apple iPhone SE 32GB màu Rose Gold [B074VCY8P5]\n- Apple iPhone 4S 16GB màu White [B0062ICRGE]\n- Apple iPhone 11 64GB màu White [B08126B44P]\n\nTuy nhiên, trong CONTEXT không có mô tả hoặc hình ảnh chi tiết về vị trí hoặc hình dáng camera của bất kỳ sản phẩm nào. Vì vậy, chưa xác minh được vị trí và hình dáng camera dựa trên dữ liệu hiện có.\n\nNguồn evidence:  \n- Apple iPhone SE 32GB Rose Gold [B074VCY8P5]  \n- Apple iPhone 4S 16GB White [B0062ICRGE]  \n- Apple iPhone 11 64GB White [B08126B44P]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1262,
+    "candidatesTokenCount": 195,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1457
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.756,
+  "worst_case_usd": 0.002544
+}

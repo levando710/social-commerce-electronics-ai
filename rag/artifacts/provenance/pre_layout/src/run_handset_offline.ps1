@@ -1,0 +1,10 @@
+param(
+    [string]$Python = "$PSScriptRoot\..\.venv\Scripts\python.exe",
+    [int]$Port = 7860,
+    [switch]$Neural
+)
+$ErrorActionPreference = "Stop"
+$ragRoot = (Resolve-Path -LiteralPath "$PSScriptRoot\..").Path
+$retrievalMethod = if ($Neural) { "multimodal" } else { "legacy" }
+& $Python -B "$PSScriptRoot\chat_app.py" --handsets --offline --method $retrievalMethod --port $Port --interaction-db "$ragRoot\.cache\handset_browser.sqlite"
+if ($LASTEXITCODE -ne 0) { throw "Offline handset chat stopped with an error; inspect its output." }

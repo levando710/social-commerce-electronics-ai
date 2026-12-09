@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black tempered glass gives an added touch to your home theater system\"\n  },\n  \"brand\": {\n    \"value\": \"Hemudu\",\n    \"source\": \"own_text\",\n    \"quote\": \"HT04B-002U Hemudu UNIVERSAL SWIVEL TV STAND\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1130,
+    "candidatesTokenCount": 117,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1247
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.302,
+  "worst_case_usd": 0.001587
+}

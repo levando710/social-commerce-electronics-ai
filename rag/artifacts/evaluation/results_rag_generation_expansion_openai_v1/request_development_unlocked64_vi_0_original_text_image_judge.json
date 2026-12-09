@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy Note 5 N920 64GB is described as Factory Unlocked GSM - International Version but the description also states 'The Phone is AT&T locked', indicating ambiguity about network lock status.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B017JHA7UO\",\n      \"quote\": \"Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty memory storage capacity: 64 gb The Phone is AT&T locked.\"\n    },\n    {\n      \"text\": \"Samsung Galaxy S6 SM-G920i 64GB is an unlocked international version phone, not locked to any network.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00U8KSILK\",\n      \"quote\": \"Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black\"\n    },\n    {\n      \"text\": \"Rugged Smartphone OUKITEL F150 64GB is unlocked and supports multiple carriers (not network locked).\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09963SWCY\",\n      \"quote\": \"Rugged Smartphone Unlocked OUKITEL F150... memory storage capacity: 64 gb wireless carrier: unlocked for all carriers\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1920,
+    "candidatesTokenCount": 316,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2236
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.79,
+  "worst_case_usd": 0.008042
+}

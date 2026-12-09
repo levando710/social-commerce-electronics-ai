@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy S6 SM-G920i is an international unlocked version with 64GB storage and Exynos 7420 processor.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00U8KSILK\",\n      \"quote\": \"Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black Internal Memory: 64GB, 3 GB RAM ... Exynos 7420\"\n    },\n    {\n      \"text\": \"Samsung Galaxy Note 5 N920 is an international unlocked version with 64GB storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B017JHA7UO\",\n      \"quote\": \"Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty memory storage capacity: 64 gb SAMSUNG\"\n    },\n    {\n      \"text\": \"Samsung Galaxy Note 8 N950U is a T-Mobile version with 64GB storage, GSM unlocked.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07JML1XPT\",\n      \"quote\": \"Samsung Galaxy Note 8 N950U 64GB - T-Mobile (Orchid Gray) Samsung Galaxy Note 8 N950U 64GB - GSM Unlocked (Orchid Gray) memory storage capacity: 64 gb\"\n    },\n    {\n      \"text\": \"RAM, battery, and camera specifications are not confirmed in the supplied data for these Samsung 64GB phones.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00U8KSILK\",\n      \"quote\": \"RAM not clearly specified; battery and camera info not confirmed\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1300,
+    "candidatesTokenCount": 405,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1705
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.894,
+  "worst_case_usd": 0.005865
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Hitachi\",\n    \"source\": \"own_text\",\n    \"quote\": \"Hitachi 160GB 5400RPM 8MB Cache SATA 3.0Gb/s 2.5\\\" Laptop Hard Drive\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 160,\n    \"source\": \"own_text\",\n    \"quote\": \"Hitachi 160GB 5400RPM 8MB Cache SATA 3.0Gb/s 2.5\\\" Laptop Hard Drive\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 345,
+    "candidatesTokenCount": 225,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 570
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.114,
+  "worst_case_usd": 0.000904
+}

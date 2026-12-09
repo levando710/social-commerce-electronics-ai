@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Điện thoại Apple iPhone trong dữ liệu có các mẫu sau:\n\n1. iPhone SE 32GB màu Rose Gold, hỗ trợ LTE, mạng mở khóa, dung lượng lưu trữ 32GB. Đây là mẫu iPhone 4-inch được quảng cáo là mạnh nhất trong dòng này [B074VCY8P5].\n\n2. iPhone 4S 16GB màu trắng, mạng mở khóa, RAM 512MB, dùng chip Apple A5, hỗ trợ GSM, CDMA, WCDMA cho dùng quốc tế [B0062ICRGE].\n\n3. iPhone 11 64GB màu trắng, mạng mở khóa, màn hình 6.1-inch, dung lượng lưu trữ 64GB. Không có thông tin RAM hay pin cụ thể [B08126B44P].\n\nNhận xét: Các mẫu iPhone này thuộc nhiều thế hệ khác nhau, từ iPhone 4S cũ đến iPhone 11 mới hơn. Thông số về RAM và pin chưa đầy đủ, không thể so sánh chi tiết hiệu năng hay thời lượng pin. Màu sắc và dung lượng lưu trữ được xác nhận rõ.\n\nNguồn evidence: [B074VCY8P5], [B0062ICRGE], [B08126B44P]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5272,
+    "candidatesTokenCount": 270,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5542
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.679,
+  "worst_case_usd": 0.004584
+}

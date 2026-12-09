@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black (Renewed)\"\n  },\n  \"brand\": {\n    \"value\": \"Dell\",\n    \"source\": \"own_text\",\n    \"quote\": \"Amazon Renewed Dell Optiplex Desktop/SFF PC Computer package\"\n  },\n  \"screen_inch\": {\n    \"value\": 20,\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10 Professional\",\n    \"source\": \"own_text\",\n    \"quote\": \"Runs: Windows 10 Professional x64\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"1TB HDD\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4574,
+    "candidatesTokenCount": 209,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4783
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.43,
+  "worst_case_usd": 0.002425
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không cung cấp thông tin về củ sạc cho điện thoại Samsung. Vì vậy, chưa thể trả lời cụ thể về củ sạc phù hợp.\n\nNguồn evidence: Không có trong CONTEXT.",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 284,
+    "candidatesTokenCount": 45,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 329
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.15,
+  "worst_case_usd": 0.001855
+}

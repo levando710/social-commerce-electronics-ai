@@ -1,0 +1,411 @@
+{
+  "case_id": "development_apple_vi_0_visual_text_image",
+  "pair_id": "development_apple_vi_0_visual",
+  "source_id": "apple_vi_0",
+  "intent_id": "apple",
+  "cohort": "development",
+  "question_type": "visual",
+  "source_kind": "retrieval",
+  "arm": "text_image",
+  "question": "Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.",
+  "contexts": [
+    {
+      "doc_id": "B074VCY8P5",
+      "score": 0.01639344262295082,
+      "title": "Apple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B074VCY8P5.img"
+      ],
+      "evidence": "Apple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A Straight Talk iPhone SE, the most powerful 4-inch phone ever. Sealed in iPhone box with Apple support.",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 32.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone se 32gb rose gold lte cellular straight talk mq502ll/a iphone se",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "32 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Apple iPhone",
+        "query_rewrite": "điện thoại Apple iPhone phone apple",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B074VCY8P5",
+          "B0062ICRGE",
+          "B08126B44P",
+          "B099RCQZ8Z",
+          "B08L97BW9J",
+          "B004ZLV4JG",
+          "B0BY5V8P24",
+          "B0097CZJF8",
+          "B01DCIDN0A",
+          "B00NK6JCA0",
+          "B015DRL5LW",
+          "B0BY5V82W4",
+          "B072JBVXZW",
+          "B082MTXNT1",
+          "B08ZWJXK1Q",
+          "B075QJSXDW",
+          "B07HCTBVGD",
+          "B08D969C67",
+          "B00F2LBS30",
+          "B07ZZKXLKV"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0062ICRGE",
+      "score": 0.016129032258064516,
+      "title": "Apple iPhone 4S 16Gb White - Factory Unlocked",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0062ICRGE.img"
+      ],
+      "evidence": "Apple iPhone 4S 16Gb White - Factory Unlocked This follow-up to the very popular iPhone 4 features a faster Apple A5 dual-core processor and better 8 megapixel camera The Apple iPhone 4S also comes equipped with GSM, CDMA, and WCDMA modes for international use",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 16.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 0.5,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone 4s 16gb white - factory unlocked 4s",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Apple A5"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "16 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "512 MB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[0]",
+              "quote": "Apple A5"
+            },
+            {
+              "field": "description[0]",
+              "quote": "Apple A5"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Apple iPhone",
+        "query_rewrite": "điện thoại Apple iPhone phone apple",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B074VCY8P5",
+          "B0062ICRGE",
+          "B08126B44P",
+          "B099RCQZ8Z",
+          "B08L97BW9J",
+          "B004ZLV4JG",
+          "B0BY5V8P24",
+          "B0097CZJF8",
+          "B01DCIDN0A",
+          "B00NK6JCA0",
+          "B015DRL5LW",
+          "B0BY5V82W4",
+          "B072JBVXZW",
+          "B082MTXNT1",
+          "B08ZWJXK1Q",
+          "B075QJSXDW",
+          "B07HCTBVGD",
+          "B08D969C67",
+          "B00F2LBS30",
+          "B07ZZKXLKV"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B08126B44P",
+      "score": 0.015873015873015872,
+      "title": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B08126B44P.img"
+      ],
+      "evidence": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone 11 64gb - unlocked - 6.1-inch - white (renewed) iphone 11",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Apple iPhone",
+        "query_rewrite": "điện thoại Apple iPhone phone apple",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B074VCY8P5",
+          "B0062ICRGE",
+          "B08126B44P",
+          "B099RCQZ8Z",
+          "B08L97BW9J",
+          "B004ZLV4JG",
+          "B0BY5V8P24",
+          "B0097CZJF8",
+          "B01DCIDN0A",
+          "B00NK6JCA0",
+          "B015DRL5LW",
+          "B0BY5V82W4",
+          "B072JBVXZW",
+          "B082MTXNT1",
+          "B08ZWJXK1Q",
+          "B075QJSXDW",
+          "B07HCTBVGD",
+          "B08D969C67",
+          "B00F2LBS30",
+          "B07ZZKXLKV"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [
+    {
+      "image_id": "image_1",
+      "doc_id": "B074VCY8P5",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B074VCY8P5.img",
+      "sha256": "91793c17bbfd53b8e8bd124382fe9d5e9b2525910ec1509bf2cfbac4e8dceb39",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "image_id": "image_2",
+      "doc_id": "B0062ICRGE",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0062ICRGE.img",
+      "sha256": "b97475ede01415562edc004b17dca90278bb1c746f05cf0826a2c38f0be3c0b6",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "answer": "Trong các sản phẩm được cung cấp, có thể mô tả như sau:\n\n- Apple iPhone SE 32GB Rose Gold (doc_id: B074VCY8P5): Màu sắc của máy là vàng hồng (Rose Gold). Ảnh chỉ rõ mặt trước của máy, có camera trước nằm ở cạnh trên giữa màn hình. Không có hình ảnh mặt sau để mô tả vị trí camera chính.\n\n- Apple iPhone 4S 16GB White (doc_id: B0062ICRGE): Màu sắc là trắng. Ảnh mặt trước cho thấy camera trước nằm ở cạnh trên bên trái màn hình (kế bên loa thoại).\n\n- Apple iPhone 11 64GB White (doc_id: B08126B44P): Màu trắng được ghi trong tiêu đề, nhưng không có ảnh hoặc mô tả vị trí camera rõ ràng trong dữ liệu.\n\nTóm lại, chỉ có iPhone SE và iPhone 4S có ảnh mặt trước thể hiện camera trước, vị trí đều ở cạnh trên màn hình, màu sắc tương ứng Rose Gold và trắng. Vị trí camera chính phía sau chưa xác minh được do thiếu ảnh mặt sau.\n\nNguồn evidence: [B074VCY8P5], [B0062ICRGE], [B08126B44P]",
+  "raw_answer": "Trong các sản phẩm được cung cấp, có thể mô tả như sau:\n\n- Apple iPhone SE 32GB Rose Gold (doc_id: B074VCY8P5): Màu sắc của máy là vàng hồng (Rose Gold). Ảnh chỉ rõ mặt trước của máy, có camera trước nằm ở cạnh trên giữa màn hình. Không có hình ảnh mặt sau để mô tả vị trí camera chính.\n\n- Apple iPhone 4S 16GB White (doc_id: B0062ICRGE): Màu sắc là trắng. Ảnh mặt trước cho thấy camera trước nằm ở cạnh trên bên trái màn hình (kế bên loa thoại).\n\n- Apple iPhone 11 64GB White (doc_id: B08126B44P): Màu trắng được ghi trong tiêu đề, nhưng không có ảnh hoặc mô tả vị trí camera rõ ràng trong dữ liệu.\n\nTóm lại, chỉ có iPhone SE và iPhone 4S có ảnh mặt trước thể hiện camera trước, vị trí đều ở cạnh trên màn hình, màu sắc tương ứng Rose Gold và trắng. Vị trí camera chính phía sau chưa xác minh được do thiếu ảnh mặt sau.\n\nNguồn evidence: [B074VCY8P5], [B0062ICRGE], [B08126B44P]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 5344,
+    "candidatesTokenCount": 278,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5622
+  },
+  "generation_latency_seconds": 2.816,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Apple iPhone SE 32GB Rose Gold has a Rose Gold color and the front image shows a front camera located at the top center of the screen.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B074VCY8P5",
+        "quote": null,
+        "image_id": "image_1",
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Apple iPhone 4S 16GB White has a white color and the front image shows a front camera located at the top left of the screen next to the earpiece.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B0062ICRGE",
+        "quote": null,
+        "image_id": "image_2",
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Apple iPhone 11 64GB White is described as white in the title but there is no image or description clearly showing the camera position.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 3,
+      "supported": 3,
+      "unsupported": 0,
+      "unknown": 0,
+      "judge_coverage": 1.0,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 5534,
+      "candidatesTokenCount": 268,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 5802
+    },
+    "latency_seconds": 2.876
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung_vi_0_visual_text_only",
+  "at": 1794382960.2864466,
+  "status": "returned",
+  "questions": [
+    "Màu sắc của các điện thoại Samsung được cung cấp là gì?",
+    "Có thông tin gì về vị trí hoặc hình dáng camera của các điện thoại Samsung không?",
+    "Thông tin màu sắc và camera của Samsung Galaxy Note 5 N920 là gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 375,
+    "candidatesTokenCount": 66,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 441
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

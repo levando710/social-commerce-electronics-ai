@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung_vi_0_original_text_image",
+  "at": 1794382953.4415803,
+  "status": "returned",
+  "questions": [
+    "Samsung có những mẫu điện thoại nào trong dữ liệu hiện tại?",
+    "Thông tin cơ bản về một số điện thoại Samsung là gì?",
+    "Samsung Galaxy S6, S3 Mini và Note 5 có đặc điểm gì nổi bật?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 400,
+    "candidatesTokenCount": 69,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 469
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

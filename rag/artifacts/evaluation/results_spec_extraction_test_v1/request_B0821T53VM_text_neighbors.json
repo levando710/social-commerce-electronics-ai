@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"RCA\",\n    \"source\": \"own_text\",\n    \"quote\": \"RCA 12.2 Inch 2-in-1 Notebook Tablet with 64GB Storage, Intel Celeron N4000 Processor, 1920x1200 IPS Touchscreen Windows 10, Includes Keyboard (Renewed)\"\n  },\n  \"screen_inch\": {\n    \"value\": 12.2,\n    \"source\": \"own_text\",\n    \"quote\": \"RCA 12.2 Inch 2-in-1 Notebook Tablet\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10 Home\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10 Home\"\n  },\n  \"storage_gb\": {\n    \"value\": 64,\n    \"source\": \"own_text\",\n    \"quote\": \"64GB Flash Memory\"\n  },\n  \"ram_gb\": {\n    \"value\": 2,\n    \"source\": \"own_text\",\n    \"quote\": \"Intel Celeron N4000 with 2GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 957,
+    "candidatesTokenCount": 261,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1218
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.341,
+  "worst_case_usd": 0.001373
+}

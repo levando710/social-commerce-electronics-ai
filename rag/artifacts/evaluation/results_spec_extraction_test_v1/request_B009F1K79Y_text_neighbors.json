@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"ViewSonic\",\n    \"source\": \"own_text\",\n    \"quote\": \"ViewSonic VA2406M-LED 24-Inch Screen LED-Lit Monitor ViewSonic 24\\\" (23.6 Vis) Full HD 1080p LED\"\n  },\n  \"screen_inch\": {\n    \"value\": 24,\n    \"source\": \"own_text\",\n    \"quote\": \"ViewSonic VA2406M-LED 24-Inch Screen LED-Lit Monitor\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 936,
+    "candidatesTokenCount": 225,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1161
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.06,
+  "worst_case_usd": 0.001299
+}

@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "text": "D\u1ef1a tr\u00ean th\u00f4ng tin \u0111\u01b0\u1ee3c cung c\u1ea5p:\n\n*   **Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T** [1] c\u00f3 m\u00e0u \"Jet Black\".\n*   **Apple iPhone 7 128 GB Unlocked, Jet Black US Version** [2] c\u00f3 m\u00e0u \"Jet Black\".\n*   **Apple iPhone 7 Plus 128 GB Unlocked, Red** [3] c\u00f3 m\u00e0u \"Red\".\n\nV\u1ec1 v\u1ecb tr\u00ed camera, d\u1eef li\u1ec7u hi\u1ec7n t\u1ea1i kh\u00f4ng cung c\u1ea5p th\u00f4ng tin m\u00f4 t\u1ea3 v\u1ecb tr\u00ed camera tr\u00ean b\u1ea5t k\u1ef3 s\u1ea3n ph\u1ea9m n\u00e0o.\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:** C\u00e1c m\u00f4 t\u1ea3 m\u00e0u s\u1eafc \u0111\u01b0\u1ee3c cung c\u1ea5p r\u00f5 r\u00e0ng t\u1eeb t\u00ean s\u1ea3n ph\u1ea9m. Tuy nhi\u00ean, kh\u00f4ng c\u00f3 th\u00f4ng tin chi ti\u1ebft v\u1ec1 v\u1ecb tr\u00ed camera ho\u1eb7c c\u00e1c \u0111\u1eb7c \u0111i\u1ec3m h\u00ecnh \u1ea3nh kh\u00e1c ngo\u00e0i m\u00e0u s\u1eafc.\n\n**Ngu\u1ed3n evidence:**\n*   [1] Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T\n*   [2] Apple iPhone 7 128 GB Unlocked, Jet Black US Version\n*   [3] Apple iPhone 7 Plus 128 GB Unlocked, Red",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 1199,
+    "candidatesTokenCount": 251,
+    "totalTokenCount": 1450,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1199
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có thông tin về củ sạc cho điện thoại Samsung trong dữ liệu hiện tại.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"N/A\",\"quote\":\"Dữ liệu hiện tại không cung cấp thông tin về củ sạc cho điện thoại Samsung. Vì vậy, chưa thể xác định củ sạc phù hợp từ CONTEXT này.\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 271,
+    "candidatesTokenCount": 85,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 356
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.095,
+  "worst_case_usd": 0.005153
+}

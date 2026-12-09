@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không cung cấp thông tin về ốp lưng cho iPhone 13. Bạn vui lòng cung cấp thêm catalog hoặc chi tiết sản phẩm liên quan để mình hỗ trợ chính xác hơn.\n\nNguồn evidence: Không có sản phẩm liên quan trong CONTEXT.",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 288,
+    "candidatesTokenCount": 58,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 346
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.099,
+  "worst_case_usd": 0.001855
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"PRUVEEO\",\n    \"source\": \"own_text\",\n    \"quote\": \"PRUVEEO Dash Cam\"\n  },\n  \"screen_inch\": {\n    \"value\": 2.0,\n    \"source\": \"own_text\",\n    \"quote\": \"The 2.0-inch LCD's size enables for a wider, clearer vision.\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"storage_gb\": {\n    \"value\": 512,\n    \"source\": \"own_text\",\n    \"quote\": \"Supports class 10 or above micro-SD cards up to 512GB\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3739,
+    "candidatesTokenCount": 210,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3949
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.389,
+  "worst_case_usd": 0.002774
+}

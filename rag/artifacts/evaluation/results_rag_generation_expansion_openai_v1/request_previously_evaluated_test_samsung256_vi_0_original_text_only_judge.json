@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy S21 5G G991B Dual has 256GB internal storage and 8GB RAM.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B091NDMP7K\",\n      \"quote\": \"Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM Factory Unlocked ... Storage: 256GB 8GB RAM ... memory storage capacity: 256 gb\"\n    },\n    {\n      \"text\": \"Samsung Galaxy S21 5G G991B Dual uses Snapdragon 888 processor.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B091NDMP7K\",\n      \"quote\": \"Platform:  Android 11, Qualcomm SM8350, Snapdragon 888, Octa-core, Adreno 660 ... Snapdragon 888\"\n    },\n    {\n      \"text\": \"Samsung Galaxy Note 10 has 256GB internal storage and 8GB RAM.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B088FJF1CJ\",\n      \"quote\": \"Samsung Galaxy Note 10, 256GB, Aura Black ... memory storage capacity: 256 gb RAM: 8GB\"\n    },\n    {\n      \"text\": \"Samsung Galaxy Note 10 uses Snapdragon 855 processor.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B088FJF1CJ\",\n      \"quote\": \"Qualcomm SDM855 Snapdragon 855 (7 nm), Octa-core, Adreno 640\"\n    },\n    {\n      \"text\": \"Samsung Galaxy A73 5G Dual A736B has 256GB internal storage and 8GB RAM.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0B783YH4L\",\n      \"quote\": \"SAMSUNG Galaxy A73 5G Dual A736B 256GB 8GB RAM Factory Unlocked ... memory storage capacity: 256 gb ... RAM: 8 GB\"\n    },\n    {\n      \"text\": \"Samsung Galaxy A73 5G Dual A736B uses Snapdragon 778G processor.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0B783YH4L\",\n      \"quote\": \"Snapdragon 778G\"\n    },\n    {\n      \"text\": \"The three Samsung phones differ in processor and design but all have 256GB storage and 8GB RAM.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B091NDMP7K\",\n      \"quote\": \"Samsung có nhiều điện thoại bộ nhớ 256GB như sau: ... Các máy đều có bộ nhớ trong 256GB và RAM 8GB, khác nhau về chip xử lý và thiết kế.\"\n    },\n    {\n      \"text\": \"Detailed information about battery and camera is not available in the supplied evidence.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B091NDMP7K\",\n      \"quote\": \"Thông tin pin, camera chi tiết không đủ dữ liệu trong context.\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1645,
+    "candidatesTokenCount": 716,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2361
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 4.561,
+  "worst_case_usd": 0.006092
+}

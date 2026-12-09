@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Sản phẩm Samsung Galaxy S21 5G có màu sắc là Phantom Violet (tím nhạt). Camera sau gồm 3 ống kính được đặt dọc ở góc trên bên trái mặt lưng máy, cụm camera có màu đồng nhạt bao quanh các ống kính.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B091NDMP7K\",\n      \"quote\": \"Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) International Version - Phantom Violet\"\n    },\n    {\n      \"text\": \"Sản phẩm Samsung Galaxy S21 5G có camera sau gồm 3 ống kính đặt dọc góc trên bên trái mặt lưng, cụm camera màu đồng nhạt bao quanh các ống kính.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B091NDMP7K\",\n      \"image_id\": \"image_1\",\n      \"quote\": null\n    },\n    {\n      \"text\": \"Sản phẩm Samsung Galaxy Note 10 có màu Aura Black (đen). Camera sau gồm 3 ống kính đặt dọc ở góc trên bên trái mặt lưng, kèm theo đèn flash và cảm biến nhỏ khác.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B088FJF1CJ\",\n      \"quote\": \"Samsung Galaxy Note 10, 256GB, Aura Black - for AT&T (Renewed)\"\n    },\n    {\n      \"text\": \"Sản phẩm Samsung Galaxy Note 10 có camera sau gồm 3 ống kính đặt dọc góc trên bên trái mặt lưng, kèm theo đèn flash và cảm biến nhỏ khác.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B088FJF1CJ\",\n      \"image_id\": \"image_2\",\n      \"quote\": null\n    },\n    {\n      \"text\": \"Sản phẩm Samsung Galaxy A73 5G không có ảnh hoặc mô tả màu sắc, vị trí camera rõ ràng trong dữ liệu hiện tại, nên chưa xác minh được.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0B783YH4L\",\n      \"quote\": \"SAMSUNG Galaxy A73 5G Dual A736B 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) – Awesome Mint\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3431,
+    "candidatesTokenCount": 589,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4020
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 4.321,
+  "worst_case_usd": 0.00824
+}

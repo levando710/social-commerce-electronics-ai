@@ -1,0 +1,14 @@
+{
+  "model": "gemini-2.5-flash",
+  "planned_answers": 104,
+  "maximum_requests_no_retries": 208,
+  "assumed_input_tokens_per_request_including_images": 6000,
+  "scenario_input_tokens": 1248000,
+  "capped_output_tokens": 425984,
+  "input_usd_per_million": 0.3,
+  "output_usd_per_million": 2.5,
+  "scenario_usd": 1.43936,
+  "scope": "Planning scenario, not a price guarantee or enforced spend cap. Input tokens are assumed, not measured; no API countTokens call. Excludes taxes, retries, extra experiments and other services.",
+  "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "pricing_checked_date": "2026-11-08"
+}

@@ -1,0 +1,2457 @@
+{
+  "audit_id": "20261127-3924036083dd",
+  "mode": "simulation",
+  "labeler": "simulated_rater_1",
+  "provenance": {
+    "kind": "model_simulation",
+    "human_annotation": false,
+    "independent_human_raters": false,
+    "description": "Two separately prompted passes of one model, not two people or two independent models.",
+    "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  "model": "gemini-2.5-flash",
+  "complete": false,
+  "labels": [
+    {
+      "key": [
+        "test-phone-brand-020",
+        "B088N774B2"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing clearly states it is a 'Tracfone TCL A1 4G LTE Prepaid Smartphone' with a '5\" HD Screen'."
+    },
+    {
+      "key": [
+        "test-laptop-need-003",
+        "B0B3JFNRYQ"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Bluetooth Earbuds' and does not mention any laptop or DVD burning capability."
+    },
+    {
+      "key": [
+        "test-phone-brand-028",
+        "B08H5HYZ1K"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The title and details confirm 'Xiaomi Poco X3 NFC M2007J20CG - Smartphone' with 'RAM: 6 GB'."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-046",
+        "B001GIPSA2"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an 'ASUS Eee PC 1000HA 10-Inch Netbook' in 'Pearl White' but has '160 GB Hard Drive, 10 GB Eee Storage', not 1000 GB."
+    },
+    {
+      "key": [
+        "test-phone-need-003",
+        "B075QWLV3J"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'LG X charge' phone and states 'The latest version of the app disables lockscreen offers and ads'."
+    },
+    {
+      "key": [
+        "test-laptop-brand-025",
+        "B00F0RC5O2"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'Lenovo IdeaPad Y510p 15.6-Inch Laptop' but the brand is Lenovo, not Htools."
+    },
+    {
+      "key": [
+        "test-headphones-brand-016",
+        "B0BLG1T9CY"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Soundcore by Anker Space Q45 Adaptive Active Noise Cancelling Headphones' but the brand is Soundcore, not Inphic."
+    },
+    {
+      "key": [
+        "test-headphones-brand-052",
+        "B00YYTW7YU"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for '3.5mm Premium Sound/ Stereo Earbud Headphones' with 'Wired' connectivity and 'SAMSUNG' brand."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-046",
+        "B071P3Z6G5"
+      ],
+      "states": [
+        "violated",
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for an 'LG Fiesta 4G LTE Prepaid Smartphone' in 'Black' with '2 GB' storage, not a white laptop with 1000 GB."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-019",
+        "B08QYZ28WD"
+      ],
+      "states": [
+        "violated",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Avantree Black Replacement Earpads for Aria Series Headphones', not wireless headphones."
+    },
+    {
+      "key": [
+        "test-headphones-brand-023",
+        "B015R7ADNO"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'V-MODA Crossfade Wireless Over-Ear Headphone' but the brand is Roland and the form factor is over-ear, not in-ear."
+    },
+    {
+      "key": [
+        "test-phone-specification-030",
+        "B07VB5HWV2"
+      ],
+      "states": [
+        "violated",
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Mid 2019 Apple MacBook Pro' with a '13.3 inch' screen and '8GB RAM', not a phone with a 2.4-inch screen and 4 GB RAM."
+    },
+    {
+      "key": [
+        "test-phone-appearance-059",
+        "B07N9CZ6PD"
+      ],
+      "states": [
+        "violated",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Avantree Superb Sound Wired On Ear Headphones' in 'Black', not a phone with a 5.2-inch screen."
+    },
+    {
+      "key": [
+        "test-headphones-specification-058",
+        "B09C1GQ3KL"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "unknown"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Tapela E7 Wireless Active Noise Cancelling Headphones' and mentions 'wireless via Bluetooth technology' but does not explicitly state wired "
+    },
+    {
+      "key": [
+        "test-laptop-brand-038",
+        "B018A60A28"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell XPS9250-1827WLAN Touchscreen Laptop' and the brand is 'Dell'."
+    },
+    {
+      "key": [
+        "test-phone-need-034",
+        "B077Y2YPDJ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'TracFone LG Fiesta 2 4G LTE Prepaid Smartphone' with 'Free $40 airtime bundle included' and 'pay as-you-go' plans."
+    },
+    {
+      "key": [
+        "test-phone-need-046",
+        "B07HKRCFXR"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Pixel Phone 3 XL by Google... (Renewed)' and states 'professionally inspected and tested to work and look like new'."
+    },
+    {
+      "key": [
+        "test-phone-need-054",
+        "B08TMSTNVK"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Moto G Play | 2021 | ... Unlocked | Made for US by Motorola' and states 'Compatible with AT&T, Sprint, T-Mobile, and Verizon networks'."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-005",
+        "B07BWR832T"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an 'MSI GP73 Leopard-209 17.3\" Thin and Light Gaming Laptop' with '1TB' storage, but the color is 'Black', not red."
+    },
+    {
+      "key": [
+        "test-phone-specification-021",
+        "B07XRK35M7"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Blackview Unlocked Rugged Smartphones, BV5900' with a '5.7\" Screen'."
+    },
+    {
+      "key": [
+        "test-headphones-brand-008",
+        "B09KVHV2MF"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Cabor Over Ear Wireless Headphones' for '$29.99', not Hamgeen brand or $20 or less."
+    },
+    {
+      "key": [
+        "test-phone-appearance-007",
+        "B00H0CV9VU"
+      ],
+      "states": [
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Motorola Whisper HZ850 Bluetooth Headset' in 'Silver', not a phone."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-010",
+        "B09GYN91J9"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell Inspiron 15 3511 15.6 Inch Laptop' in 'Carbon Black'."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-052",
+        "B09DSXQZ37"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Earbuds Headphones with Microphone Pack of 5' and the colors are 'Black+White+Blue+Pink+Green', not a gray laptop."
+    },
+    {
+      "key": [
+        "test-phone-brand-028",
+        "B07YDLZTXD"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The title and features explicitly state 'Xiaomi Redmi Note 8 PRO Smartphone' and '6 GB + 128 GB'."
+    },
+    {
+      "key": [
+        "test-phone-need-048",
+        "B07GBRB55Z"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'TracFone Carrier-Locked' phone and states 'Sim Card Included', implying it's not for the shopper's own SIM."
+    },
+    {
+      "key": [
+        "test-laptop-specification-003",
+        "B00KE7ZBLC"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'Dell Inspiron 14 5000... Laptop' in 'Black', but has 'RAM: 8 GB', not 4 GB."
+    },
+    {
+      "key": [
+        "test-headphones-brand-001",
+        "B08968V1LS"
+      ],
+      "states": [
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'SAMSUNG Galaxy Note 9 N960U ... Smartphone', not headphones."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-005",
+        "B00OBQ6BMK"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'MSI GS Series GS70 Stealth Pro-097 17.3-Inch Laptop (Crimson Red)' with '1TB 7200RPM Hard Drive'."
+    },
+    {
+      "key": [
+        "test-laptop-brand-034",
+        "B00318CGFK"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'HP Mini 210-1030NR 10.1-Inch Black Netbook' and the brand is 'HEWLETT PACKARD'."
+    },
+    {
+      "key": [
+        "test-headphones-specification-040",
+        "B07VD8SLM4"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'OverEar' headphones, not on-ear. It supports 'Wireless, Wired' connectivity."
+    },
+    {
+      "key": [
+        "test-headphones-need-031",
+        "B00D6Y2OP6"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Bose QuietComfort 20i Acoustic Noise Cancelling Headphones' with 'In Ear' form factor. It is 'Wired' only."
+    },
+    {
+      "key": [
+        "test-phone-need-054",
+        "B07MC98SJZ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Plum Ram 8 - Rugged Flip Phone Unlocked' and states 'will work with any GSM service provider'."
+    },
+    {
+      "key": [
+        "test-laptop-need-022",
+        "B01JHHFGFA"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "unknown",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'Toshiba Satellite Radius P25W-C2300-4K 2-in-1 Laptop' and is 'Certified Refurbished' to 'look and work like new'. It does not state 'by th"
+    },
+    {
+      "key": [
+        "test-laptop-brand-038",
+        "B004VC3NM0"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell Latitude D630 + Windows 7 notebook laptop computer' and the brand is 'Dell'."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-046",
+        "B01NCOS5ZG"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an 'ASUS ROG Strix GL553VD 15.6\" Gaming Laptop' with '1TB 7200RPM HDD', but no color is specified as white."
+    },
+    {
+      "key": [
+        "test-headphones-specification-056",
+        "B01HUTTHIE"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Coloud No 8 On-Ear Headphones, Black/Grey' but the 'Connectivity Technology' is 'Wired'."
+    },
+    {
+      "key": [
+        "test-headphones-brand-004",
+        "B00WU38N6I"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Bose AE2 Around-Ear Audio Headphones', not Cowon brand."
+    },
+    {
+      "key": [
+        "test-laptop-brand-025",
+        "B09P3LSLZC"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'HTOOLS Windows 11 Laptop' and the brand is 'HTOOLS'."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-009",
+        "B00LORT4E6"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell Inspiron i7737T-4994sLV ... Laptop' in 'Silver' with '16GB RAM'."
+    },
+    {
+      "key": [
+        "test-phone-specification-002",
+        "B08T1WZFN7"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'Samsung Galaxy A12 ... Phone' with a '6.5-inch Infinity-V Display', but has '4 GB' RAM, not 12 GB."
+    },
+    {
+      "key": [
+        "test-laptop-specification-045",
+        "B00XQXZM7O"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell Inspiron 17 5000 Series HD 17.3 Inch Laptop' with '4 GB RAM'."
+    },
+    {
+      "key": [
+        "test-phone-brand-020",
+        "B07SBRNG35"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Simple Mobile LG Rebel 4 ... Prepaid Smartphone' with 'TracFone' brand and '5\" HD Screen'."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-055",
+        "B00JB31OUW"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Bose SoundTrue Headphones Around-Ear Style', but the color is 'Mint', not black."
+    },
+    {
+      "key": [
+        "test-laptop-specification-000",
+        "B09FDX7SWW"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Razer Book 13 Laptop' with '13.4\" FHD+Touch (1920x1200)', '512GB PCIe M.2', and '16GB RAM'."
+    },
+    {
+      "key": [
+        "test-phone-need-043",
+        "B095JMQVCZ"
+      ],
+      "states": [
+        "violated",
+        "unknown"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Sakar Kids Safe Over The Ear Headphones', not a phone. It does not mention carrier compatibility."
+    },
+    {
+      "key": [
+        "test-headphones-specification-036",
+        "B0BD45JY86"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'HURKEYE Bluetooth Headphones Neckband' in 'Black' with 'Wireless' connectivity."
+    },
+    {
+      "key": [
+        "test-laptop-specification-056",
+        "B00K4PAOZC"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell Inspiron i5748-8571sLV 17.3-Inch Touchscreen Laptop' with '1 TB Hard Drive'."
+    },
+    {
+      "key": [
+        "test-phone-appearance-015",
+        "B07BHGD33F"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a \"phone\" but the color is \"Halo Gray\", not black."
+    },
+    {
+      "key": [
+        "test-phone-specification-038",
+        "B08GCW1C9N"
+      ],
+      "states": [
+        "violated",
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a Chromebook, not a phone. The price is $445.00, which is more than $260."
+    },
+    {
+      "key": [
+        "test-phone-brand-027",
+        "B00H0CV9VU"
+      ],
+      "states": [
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a Motorola Bluetooth Headset, not a phone."
+    },
+    {
+      "key": [
+        "test-phone-appearance-050",
+        "B001E5BFOA"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a \"Samsung AAEP435SBEBSTD Stereo hands free Ear-bud Style Headset in Black\" which is a cell phone accessory, but the description mentions \"Co"
+    },
+    {
+      "key": [
+        "test-phone-need-043",
+        "B08TMSTNVK"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a \"Moto G Play | 2021 | 3-Day battery | Unlocked | Made for US by Motorola\" and states it is \"Unlocked for the freedom to choose your carrier"
+    },
+    {
+      "key": [
+        "test-headphones-brand-023",
+        "B07JG95C6D"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for \"Razer Hammerhead USB-C Active Noise Cancellation (ANC) Earbuds\" which are in-ear headphones, but the brand is Razer, not Atune Analog."
+    },
+    {
+      "key": [
+        "test-phone-specification-046",
+        "B00FX7703A"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an \"HTC Desire Black (Virgin Mobile)\" phone with \"1GB RAM\" and a \"4.5\" qHD Touchscreen Display\"."
+    },
+    {
+      "key": [
+        "test-laptop-need-061",
+        "B00BY5GY2S"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a \"Jabra TAG Wireless Bluetooth Stereo Headset\", not a laptop. It only supports wireless connectivity."
+    },
+    {
+      "key": [
+        "test-phone-specification-032",
+        "B08P278JG3"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a \"Samsung Galaxy A51 5G\" phone with \"128GB\" storage, \"6.5” Super AMOLED Infinity Display\", and \"6GB of RAM\"."
+    },
+    {
+      "key": [
+        "test-phone-need-043",
+        "B07BHGD33F"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an \"Essential Phone in Halo Gray – 128 GB Unlocked Titanium and Ceramic phone\" and the \"Wireless Carrier\" is \"Unlocked\"."
+    },
+    {
+      "key": [
+        "test-phone-appearance-040",
+        "B07HKRCFXR"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a \"Pixel Phone 3 XL by Google\" but the color is explicitly stated as \"Not Pink\"."
+    },
+    {
+      "key": [
+        "test-headphones-specification-056",
+        "B0026650XS"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an \"SRS Labs iWOW-3D Audio Enhancement Adaptor for iPhone, iPod and iPad (Black)\" which is black, but it is an adaptor, not headphones, and i"
+    },
+    {
+      "key": [
+        "test-headphones-appearance-052",
+        "B00JV0NSU4"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for \"SMS Audio STREET by 50 First Edition Star Wars On Ear Headphones Stormtrooper\" which are on-ear headphones."
+    },
+    {
+      "key": [
+        "test-phone-specification-046",
+        "B00HIRXU9Q"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a \"BLU Advance 4.5 Unlocked Dual SIM Phone\" with \"4 GB RAM\" and a \"4.5\" High Resolution FWVGA Display\"."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-019",
+        "B0BTBTBVQD"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for \"FIIL CC2 True Wireless Earbuds\" which are black and wireless headphones."
+    },
+    {
+      "key": [
+        "test-headphones-specification-026",
+        "B0B887QY83"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for \"Bluetooth Headphones Wireless Earbuds\" which are headphones and wireless, but there is no mention of a wired connection option."
+    },
+    {
+      "key": [
+        "test-phone-need-034",
+        "B071FBVPD4"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a \"TracFone Samsung Galaxy J3 Sky 4G LTE Prepaid Smartphone with Amazon Exclusive Free $40 Airtime Bundle\" which includes airtime upon activa"
+    },
+    {
+      "key": [
+        "test-phone-specification-002",
+        "B0889VV6QD"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a \"Samsung Galaxy A51 Factory Unlocked Cell Phone\" with a \"6.5” Super AMOLED Infinity Display\" but it has \"128 GB\" of RAM, not 12 GB."
+    },
+    {
+      "key": [
+        "test-phone-appearance-018",
+        "B00WURQ51O"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for \"Sony MDR-E10LP/GRN Lightweight Earbuds (Green)\", which are earbuds, not a phone. The color is green, but the item is not a phone."
+    },
+    {
+      "key": [
+        "test-laptop-brand-025",
+        "B09NBKHZDJ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an \"HTOOLS Windows Laptop Computer\" and the brand is \"HTOOLS\"."
+    },
+    {
+      "key": [
+        "test-headphones-need-038",
+        "B0BW8Y9656"
+      ],
+      "states": [
+        "satisfied",
+        "unknown",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for \"RORSOU B10 Bluetooth Headphones Over Ear\" which are wireless and wired, and can be used for travel, which implies workouts. "
+    },
+    {
+      "key": [
+        "test-laptop-specification-000",
+        "B0BL5WBRNS"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an \"MSI Summit E13 Flip Evo 13.4\" FHD+ 120hz Touch 2 in 1 Business Laptop\" with a \"13.4\" FHD+ 120hz Touch\" screen, \"512GB NVMe SSD\" storage, "
+    },
+    {
+      "key": [
+        "test-laptop-brand-052",
+        "B00XQXZM7O"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a \"Dell Inspiron 17 5000 Series HD 17.3 Inch Laptop\" with a \"500 GB HDD\" and the brand is \"Dell\"."
+    },
+    {
+      "key": [
+        "test-headphones-need-031",
+        "B0B3JS29Y8"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for \"AIWA ARC Noise Cancelling Over Ear Wireless Headphones\" which are headphones and have \"Fast Charging\" for on-the-go use, but they are over-e"
+    },
+    {
+      "key": [
+        "test-phone-specification-038",
+        "B08VLMQ3KS"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a Samsung Galaxy S21 5G phone with 8GB RAM, 128GB ROM, and a price of US$249.99."
+    },
+    {
+      "key": [
+        "test-phone-appearance-040",
+        "B00BEJOPNO"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'RETRO PHONE Wired 3.5mm Handset' and the color is 'Pink'."
+    },
+    {
+      "key": [
+        "test-phone-appearance-050",
+        "B00F0RC5O2"
+      ],
+      "states": [
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Lenovo IdeaPad Y510p 15.6-Inch Laptop' not a cell phone. The color is 'Dusk Black'."
+    },
+    {
+      "key": [
+        "test-headphones-need-058",
+        "B004K30FDA"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "This is a single earbud, which means it cannot provide distraction-free listening as the other ear is open. It does allow hearing surroundings."
+    },
+    {
+      "key": [
+        "test-phone-need-003",
+        "B07PHTYGY7"
+      ],
+      "states": [
+        "satisfied",
+        "unknown"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an Alcatel QUICKFLIP 4044C phone. There is no information about turning off lock screen ads."
+    },
+    {
+      "key": [
+        "test-phone-specification-040",
+        "B0938CHG8W"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Moto G 5G Plus' phone with a '6.7\" FHD+ CinemaVision Display'."
+    },
+    {
+      "key": [
+        "test-headphones-brand-001",
+        "B018SA6F3E"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'EFOSHM Battery Active Noise Canceling Headphones'. The brand is EFOSHM, not Samsung."
+    },
+    {
+      "key": [
+        "test-laptop-brand-044",
+        "B00CRXZUCG"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'Lenovo G500s 15.6-Inch Touchscreen Laptop' with '6 GB DDR3' RAM, not 8 GB."
+    },
+    {
+      "key": [
+        "test-phone-brand-027",
+        "B008XAVNNM"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Motorola EX223 Unlocked GSM Phone'."
+    },
+    {
+      "key": [
+        "test-phone-need-043",
+        "B005INJ4ZG"
+      ],
+      "states": [
+        "violated",
+        "unknown"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'My Zone Wireless Headphones', not a phone. There is no information about carrier compatibility."
+    },
+    {
+      "key": [
+        "test-headphones-need-058",
+        "B0BGSJDK2N"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "This is a single ear headphone, which means it cannot provide distraction-free listening as the other ear is open. It does allow hearing surroundings."
+    },
+    {
+      "key": [
+        "test-phone-specification-032",
+        "B0889WPW8P"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'Samsung Galaxy A51 Factory Unlocked Cell Phone' with '128GB of Storage' and a '6.5” Super AMOLED Infinity Display'. The RAM is listed as '"
+    },
+    {
+      "key": [
+        "test-phone-brand-046",
+        "B00313JXN8"
+      ],
+      "states": [
+        "violated",
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Toshiba Satellite A505-S6040 TruBrite 16.0-Inch Laptop', not a Jethro Trading phone with a 2.8-inch screen."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-046",
+        "B09YDFRZ74"
+      ],
+      "states": [
+        "violated",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Earbuds Bulk 100 Packs White Student Headphones', not a laptop. The color is white, but it is not a laptop and does not have 1000 GB of stor"
+    },
+    {
+      "key": [
+        "test-phone-appearance-007",
+        "B00N43BPPO"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Kinivo BTH240 Bluetooth Headphones', not a phone. The color is 'White', not silver."
+    },
+    {
+      "key": [
+        "test-headphones-need-058",
+        "B06XYPJN4G"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The headphones offer 'Always on active noise reduction' and 'directional microphones' to focus on voices while reducing noise, and 'world volume setting' to fil"
+    },
+    {
+      "key": [
+        "test-headphones-appearance-052",
+        "B00LT4G2TY"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'JBL E40BT Red High-Performance Wireless On-Ear Bluetooth Stereo Headphone'. The form factor is 'On Ear'."
+    },
+    {
+      "key": [
+        "test-headphones-specification-036",
+        "B07XSL4F4C"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Samsung Galaxy Buds+ True Wireless Earbud Headphones - Black'. They are wireless and black."
+    },
+    {
+      "key": [
+        "test-phone-specification-030",
+        "B010DOD23Y"
+      ],
+      "states": [
+        "violated",
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Dell Inspiron 15 5000 Series FHD 15.6 Inch Laptop', not a phone. It has a 15.6-inch screen and 16 GB RAM, not 2.4-inch screen and 4 GB RAM"
+    },
+    {
+      "key": [
+        "test-headphones-appearance-051",
+        "B07P2FZ38X"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'MASTER & DYNAMIC ME05PD High Performance Precision Brass in-Ear Earphones'. The connectivity technology is 'Wired', not wireless."
+    },
+    {
+      "key": [
+        "test-laptop-specification-045",
+        "B01MRJFFFW"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a '2016 HP 17.3 Inch Flagship Notebook Laptop' with a '17.3 Inches' screen. It has '8GB RAM', not 4 GB."
+    },
+    {
+      "key": [
+        "test-headphones-brand-012",
+        "B07WJ1CGL1"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Bowers & Wilkins PI3 in Ear Wireless Headphones'. They are wired, but the brand is Bowers & Wilkins, not SMS Audio."
+    },
+    {
+      "key": [
+        "test-headphones-specification-058",
+        "B00ZFCTVM6"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for '808 Audio SHOX On-The-Ear Bluetooth Headphones'. It states 'Enjoy quality sound wirelessly with Bluetooth or go wired'."
+    },
+    {
+      "key": [
+        "test-phone-need-064",
+        "B00NOANHNU"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Protective Cases for iPhone 6 -Anti Slip and Drop Protection Dual Layer Case'. It states 'PROTECTS YOUR iPHONE 6 (4.7) WHEN DROPPED'."
+    },
+    {
+      "key": [
+        "test-phone-specification-002",
+        "B07PW7FWNS"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is a phone and has a 6.5-inch screen, but it only has 8GB of RAM, not 12GB."
+    },
+    {
+      "key": [
+        "test-phone-need-046",
+        "B08SHQF55R"
+      ],
+      "states": [
+        "violated",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a laptop, not a phone. It is renewed and professionally inspected to work and look like new."
+    },
+    {
+      "key": [
+        "test-phone-need-064",
+        "B09MTFMYFX"
+      ],
+      "states": [
+        "violated",
+        "unknown"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a phone, not a case. There is no information about protecting a phone."
+    },
+    {
+      "key": [
+        "test-headphones-brand-018",
+        "B00CKIDDZ4"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for headphones, but the brand is SMS Audio, not Xiaomi."
+    },
+    {
+      "key": [
+        "test-phone-need-048",
+        "B06XCZVLYX"
+      ],
+      "states": [
+        "violated",
+        "unknown",
+        "unknown"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for headphones, not a phone. There is no information about carrier compatibility or SIM cards."
+    },
+    {
+      "key": [
+        "test-laptop-brand-034",
+        "B000W49DJS"
+      ],
+      "states": [
+        "satisfied",
+        "unknown",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an HP laptop. The color is not specified as black."
+    },
+    {
+      "key": [
+        "test-phone-specification-027",
+        "B06XPW55Y2"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a phone with a 5-inch screen, 16 GB of internal memory, and costs $59.99."
+    },
+    {
+      "key": [
+        "test-phone-need-058",
+        "B08H89NT8R"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a phone and mentions a 'pro-grade camera' and 'ultrawide photos'."
+    },
+    {
+      "key": [
+        "test-phone-brand-026",
+        "B09YDFRZ74"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for earbuds, not a phone. The brand is SZBPHS, not Easyfone."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-046",
+        "B07K8JJWJV"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a laptop with 1 TB (1000 GB) HDD storage, but the color is Onyx Black, not white."
+    },
+    {
+      "key": [
+        "test-laptop-brand-044",
+        "B00ATANWKG"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a Lenovo laptop, but it has 6 GB DDR3 RAM, not 8 GB."
+    },
+    {
+      "key": [
+        "test-laptop-specification-000",
+        "B00IAUJF6W"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a laptop with 512 GB SSD and 16 GB RAM, but the screen size is 15.6-inch, not 13.4-inch."
+    },
+    {
+      "key": [
+        "test-phone-specification-047",
+        "B00HIRZIXW"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a phone with a 4.5\" display and 4GB of internal memory."
+    },
+    {
+      "key": [
+        "test-laptop-brand-000",
+        "B09PQDG725"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for headphones, not a laptop. The brand is KKstorm, not Dell."
+    },
+    {
+      "key": [
+        "test-phone-need-034",
+        "B071FBVP5J"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a phone that includes a free $40 airtime bundle upon activation and can be used with various TracFone rate plans."
+    },
+    {
+      "key": [
+        "test-headphones-need-018",
+        "B076149ZB4"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for headphones with 'comfort foam' ear cups and a mic for calls."
+    },
+    {
+      "key": [
+        "test-headphones-specification-014",
+        "B06XCZVLYX"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for headphones, but the connectivity technology is Bluetooth (wireless), not wired."
+    },
+    {
+      "key": [
+        "test-headphones-specification-056",
+        "B082KRMRRC"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for black, wireless, over-ear headphones."
+    },
+    {
+      "key": [
+        "test-laptop-specification-048",
+        "B0CDH6CY63"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a laptop with 512GB storage, but the screen size is 15.6 inches, not 23.8 inches."
+    },
+    {
+      "key": [
+        "test-laptop-specification-000",
+        "B08XBF1269"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a laptop with 512GB SSD and 16GB RAM, but the screen size is 13.3 inches, not 13.4 inches."
+    },
+    {
+      "key": [
+        "test-laptop-brand-025",
+        "B09GYN91J9"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a Dell laptop, not an Htools brand laptop."
+    },
+    {
+      "key": [
+        "test-phone-specification-038",
+        "B08R61G69Q"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a phone with 128GB storage and costs $144.99, but it has 6GB RAM, not 8GB."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-052",
+        "B08QYZ28WD"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for replacement earpads, not headphones. It mentions 'Over Ear Headphones' but not 'on-ear'."
+    },
+    {
+      "key": [
+        "test-phone-brand-028",
+        "B07YJNYRTJ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a Xiaomi Redmi Note 8 Pro Smartphone with 6 GB RAM."
+    },
+    {
+      "key": [
+        "test-headphones-brand-001",
+        "B005BH3QOY"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'HDE Wireless Headphone Receiver' and includes headphones, but the brand is HDE, not Samsung."
+    },
+    {
+      "key": [
+        "test-laptop-specification-000",
+        "B07PBPW2MC"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a laptop with 512GB SSD and 16GB RAM, but the screen size is 17.3 inches, not 13.4 inches."
+    },
+    {
+      "key": [
+        "test-phone-appearance-059",
+        "B0BKTNNCFN"
+      ],
+      "states": [
+        "violated",
+        "unknown",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a laptop, not a phone. The screen size is 17.3 inches, not 5.2 inches. The color is 'Lunar Light', not black."
+    },
+    {
+      "key": [
+        "test-laptop-need-022",
+        "B01446UHF8"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "unknown",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'HP Stream 11.6 inch Laptop, ... (Certified Refurbished model # 11-D010WM.' and states 'tested and certified to look and work like new'."
+    },
+    {
+      "key": [
+        "test-headphones-need-042",
+        "B07H7DQN9W"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Jaybird Tarah Bluetooth Wireless Sport Headphones' with 'In Ear' form factor, and explicitly states 'for Gym Training, Workouts, Fitness and"
+    },
+    {
+      "key": [
+        "test-headphones-appearance-040",
+        "B09BZ64R7S"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Wireless Earbud, Bluetooth 5.3 Headphones' with 'In Ear' form factor and mentions 'Noise Cancelling Wireless Headphones'."
+    },
+    {
+      "key": [
+        "test-headphones-specification-058",
+        "B00NWXPCPA"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Sentey Flow Pro LS-4221 Foldable Headphone with Detachable 3.5mm Audio Cable'. It has a wired connection but no wireless."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-052",
+        "B00OD2I562"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'ROCK JAW ME-PA-F-003 V2 ARCANA v2 In-Ear Headphones', which are in-ear, not on-ear."
+    },
+    {
+      "key": [
+        "test-laptop-brand-038",
+        "B07RGJ4PRJ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Dell G5 15 5590 15.6 inch FHD Gaming Laptops' with 'Dell' as the brand."
+    },
+    {
+      "key": [
+        "test-phone-brand-055",
+        "B09CCQRYXJ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'TCL 10L, Unlocked Android Smartphone' with 'TCL' brand, but the price is $299.99, which is not US$170 or less."
+    },
+    {
+      "key": [
+        "test-phone-specification-040",
+        "B08Q9K17YJ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Samsung Galaxy S20+ 5G' phone with a '6.7 Inches' screen size."
+    },
+    {
+      "key": [
+        "test-headphones-need-018",
+        "B00BM82SWM"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Klipsch Image S4i Rugged - BLUE All Weather In-Ear Headphones' with 'patented oval ear tips to keep you comfortable' and 'Directional mic fo"
+    },
+    {
+      "key": [
+        "test-phone-appearance-059",
+        "B077VWZ8TP"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'LG Nexus 5X Unlocked Smartphone' in 'Carbon Black' with a '5.2 inch touch screen LCD display'."
+    },
+    {
+      "key": [
+        "test-laptop-need-003",
+        "B00022HXOW"
+      ],
+      "states": [
+        "satisfied",
+        "unknown"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an 'Apple PowerBook Laptop' and mentions 'SuperDrive', which typically can burn DVDs, but it's not explicitly stated."
+    },
+    {
+      "key": [
+        "test-laptop-brand-037",
+        "B00F0RC5O2"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Lenovo IdeaPad Y510p 59390909 15.6-Inch Laptop' with 'Lenovo' as the brand."
+    },
+    {
+      "key": [
+        "test-laptop-brand-010",
+        "B07ZMBSZ42"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'Acer Chromebook 14' with 'Acer' brand and a price of $234.99, which is less than US$2,420."
+    },
+    {
+      "key": [
+        "test-headphones-specification-026",
+        "B07P2FZ38X"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'MASTER & DYNAMIC ME05PD High Performance Precision Brass in-Ear Earphones' with 'high quality tangle resistant Heavy duty cords', indicating"
+    },
+    {
+      "key": [
+        "test-laptop-appearance-009",
+        "B07HZDWQXV"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell i5770-7330SLV-PUS Inspiron 17\" LED Display' in 'Platinum Silver' with '16GB Memory'."
+    },
+    {
+      "key": [
+        "test-phone-specification-021",
+        "B079MBRDNN"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'NUU Mobile G3' phone with a '5.7-inch, HD Plus display'."
+    },
+    {
+      "key": [
+        "test-headphones-need-031",
+        "B07G2XGVQJ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Plantronics BackBeat GO 410 Wireless Headphones, Active Noise Canceling Earbuds' with 'In Ear' form factor and 'IN-FLIGHT CABLE: ... for cor"
+    },
+    {
+      "key": [
+        "test-headphones-need-061",
+        "B005INJ4ZG"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'My Zone Wireless Headphones' with 'Cushioned Earpiece for extra comfort' (over-ear), but it is wireless, not wired."
+    },
+    {
+      "key": [
+        "test-headphones-brand-001",
+        "B09KMGP16P"
+      ],
+      "states": [
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Samsung Galaxy A42 5G' phone, not headphones, although the brand is Samsung."
+    },
+    {
+      "key": [
+        "test-phone-appearance-007",
+        "B0B8PD3H1W"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'SAMSUNG Galaxy S21+ Plus 5G Factory Unlocked Android Cell Phone' in 'Phantom Silver'."
+    },
+    {
+      "key": [
+        "test-laptop-specification-015",
+        "B096X5YYZM"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'HP 14 Laptop' with a '14-inch Full HD Display'."
+    },
+    {
+      "key": [
+        "test-phone-appearance-059",
+        "B07MJR32X5"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a smartphone. It is blue, not black. The screen size is 6.21 inches, but it fits within a 5.2-inch body."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-051",
+        "B0BTBTBVQD"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'True Wireless Earbuds' and the form factor is 'In Ear'."
+    },
+    {
+      "key": [
+        "test-phone-brand-055",
+        "B07NSQMPHT"
+      ],
+      "states": [
+        "violated",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for headphones, not a phone. The brand is TCL and the price is $19.99, which is less than $170."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-055",
+        "B09DYT1PJV"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Earbuds with Microphone' and states 'Available in 4 different colors – black, blue, green, purple, pink, red, white and yellow'."
+    },
+    {
+      "key": [
+        "test-laptop-brand-000",
+        "B015PYYBW8"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell Inspiron 15 3552 i3552-8040BLK Laptop' and the brand is Dell."
+    },
+    {
+      "key": [
+        "test-phone-specification-030",
+        "B0BNM89BY3"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an 'AGM M7 Rugged Phone'. It has a '2.4\" Touch Screen' but only '1GB' of RAM."
+    },
+    {
+      "key": [
+        "test-headphones-need-039",
+        "B00NWXPCPA"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Foldable Headphone' with 'On Ear' form factor. However, it uses a 'Detachable 3.5mm Audio Cable', indicating a wired connection."
+    },
+    {
+      "key": [
+        "test-phone-brand-020",
+        "B077Y2YPDJ"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'TracFone LG Fiesta 2 4G LTE Prepaid Smartphone'. The brand is TracFone. The screen size is '5.5\"'."
+    },
+    {
+      "key": [
+        "test-phone-brand-025",
+        "B077RM9WJB"
+      ],
+      "states": [
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Tracfone Prepaid Sim Card Kit', not a phone. The brand is TracFone."
+    },
+    {
+      "key": [
+        "test-laptop-specification-021",
+        "B076V3FM6L"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Dell Inspiron 13 2-in-1 Laptop'. It has '8GB RAM' and a '13.3inch Full HD Touch Display'."
+    },
+    {
+      "key": [
+        "test-headphones-specification-008",
+        "B09HDYLNRW"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'JBL Tune 710BT Wireless Over-Ear Bluetooth Headphones'. The form factor is 'Over Ear' and connectivity is 'Wireless'."
+    },
+    {
+      "key": [
+        "test-laptop-brand-010",
+        "B0BWV4MXQG"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'Acer Nitro 5 AN515-55-53E5 Gaming Laptop'. The brand is Acer and the price is $730.01, which is less than $2,420."
+    },
+    {
+      "key": [
+        "test-laptop-need-025",
+        "B09B782V81"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'CHUWI LarkBook X 14\" Touchscreen Laptop'. It has a 'backlit keyboard' for 'comfortable typing on dim condition'."
+    },
+    {
+      "key": [
+        "test-phone-brand-046",
+        "B00SB7HYU8"
+      ],
+      "states": [
+        "violated",
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for an 'MSI GT80 TITAN SLI-009 18.4-Inch Gaming Laptop', not a Jethro Trading phone. The screen size is 18.4 inches."
+    },
+    {
+      "key": [
+        "test-phone-specification-002",
+        "B0889WPW8P"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'Samsung Galaxy A51 Factory Unlocked Cell Phone'. It has a '6.5” Super AMOLED Infinity Display'. The RAM is listed as '128 GB', which is st"
+    },
+    {
+      "key": [
+        "test-headphones-specification-052",
+        "B00WUPPBZW"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Skullcandy Ink'd' earbuds. It specifies a '1.3-meter nylon braided cable with gold-plated 3.5mm plug'."
+    },
+    {
+      "key": [
+        "test-phone-need-064",
+        "B0043O06ZS"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Samsung WEP475 Bluetooth Headset', not a phone case."
+    },
+    {
+      "key": [
+        "test-phone-brand-055",
+        "B09B79YT3S"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'TCL A30 Unlocked Smartphone'. The brand is TCL and the price is $93.0, which is less than $170."
+    },
+    {
+      "key": [
+        "test-phone-specification-002",
+        "B09C42FF4G"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'SAMSUNG Galaxy A52'. It has a '6.5” Factory Unlocked GSM' screen. The RAM is '6GB', not 12GB."
+    },
+    {
+      "key": [
+        "test-laptop-brand-010",
+        "B0C7NG34M3"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'SAMSUNG Galaxy Chromebook Go 14\" Laptop Computer'. The brand is SAMSUNG, not Acer. The price is $299.99, which is less than $2,420."
+    },
+    {
+      "key": [
+        "test-phone-appearance-007",
+        "B00RBFRY9C"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Polaroid Foldable Headphones', not a phone. The color is green, not silver."
+    },
+    {
+      "key": [
+        "test-phone-need-024",
+        "B09B32118W"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Tracfone Motorola Moto e 4G LTE Prepaid Smartphone (Locked)'. It explicitly states 'This phone is locked to Tracfone'."
+    },
+    {
+      "key": [
+        "test-phone-appearance-018",
+        "B088G6RQ6S"
+      ],
+      "states": [
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'JBL LIVE 100 - In-Ear Headphones', not a phone. The color is 'Green'."
+    },
+    {
+      "key": [
+        "test-phone-need-054",
+        "B07MJHLH72"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Plum Rugged Flip Phone GSM Unlocked'. It is 'compatible with any service provider in the world EXCEPT USA'."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-051",
+        "B08GG2SFG9"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'Kids Headphones, Cat Ear Wired Headphones with Led, Foldable On Ear Headsets'. It is wired and on-ear, not wireless and in-ear."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-052",
+        "B00O15EGPA"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'LG Tribute Black - No Contract (Sprint Prepaid)' phone, not headphones."
+    },
+    {
+      "key": [
+        "test-phone-need-003",
+        "B06XCZVLYX"
+      ],
+      "states": [
+        "violated",
+        "unknown"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'FIIL Diva Pro Wireless Noise Canceling Panoramic Intelligent Headphones', not a phone. There is no mention of lock screen ads."
+    },
+    {
+      "key": [
+        "test-laptop-appearance-005",
+        "B017TAWAVA"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an 'ASUS ROG GL551 Series' laptop with '1 TB HDD+128GB SSD Storage'. The color is 'Black/Red', but the primary color listed is black."
+    },
+    {
+      "key": [
+        "test-laptop-specification-062",
+        "B00SIJGGGC"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for an 'Alienware 15' laptop with a '15.6Inch Screen' and '16 GB DDR3 RAM'."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-051",
+        "B01GVDRH1O"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'LG Tone Pro HBS-770 Wireless Stero Headset' with 'Bluetooth' connectivity and 'In Ear' form factor."
+    },
+    {
+      "key": [
+        "test-headphones-brand-042",
+        "B07VP5GR58"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for 'barsone Kids Headphones', not Velodyne brand headphones."
+    },
+    {
+      "key": [
+        "test-phone-brand-027",
+        "B07PHTYGY7"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an 'Alcatel QUICKFLIP 4044C' phone, not a Motorola phone."
+    },
+    {
+      "key": [
+        "test-phone-specification-047",
+        "B00KR0VGAG"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'Kyocera Hydro Icon' phone with a '4.5\" qHD IPS Impact-Resistant Touchscreen' but only '2 GB' of memory storage capacity."
+    },
+    {
+      "key": [
+        "test-headphones-specification-052",
+        "B0026650XS"
+      ],
+      "states": [
+        "violated",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for an 'SRS Labs iWOW-3D Audio Enhancement Adaptor', not headphones. It has a '30-Pin Connector' for iPod/iPhone/iPad."
+    },
+    {
+      "key": [
+        "test-phone-specification-027",
+        "B07B4K42RP"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied",
+        "unknown"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for an 'LG Google Nexus 5X' phone with a '5.2-inch IPS LCD Capacitive Touchscreen' and '16GB' internal memory. The price is 'not stated'."
+    },
+    {
+      "key": [
+        "test-headphones-need-049",
+        "B07QBY16VR"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Jabra Evolve 65e Wireless Neckband Headset' with 'snug fitting earbuds' and 'around-the-neck design' for all-day comfort."
+    },
+    {
+      "key": [
+        "test-headphones-brand-052",
+        "B009381N2E"
+      ],
+      "states": [
+        "violated",
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for an 'Onite Samsung Galaxy S4 i9500 Charger', not Samsung headphones."
+    },
+    {
+      "key": [
+        "test-phone-appearance-007",
+        "B00LUZ8WE0"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'BLU Dash JR 4.0K Android 4.2' phone in 'Silver'."
+    },
+    {
+      "key": [
+        "test-headphones-specification-036",
+        "B0BG8RMC6H"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'GOALSEN J-Series J05 HiFi Stereo Bluetooth Earbuds' in 'J05-Black' color with 'Wireless' connectivity."
+    },
+    {
+      "key": [
+        "test-headphones-specification-036",
+        "B004LLI09M"
+      ],
+      "states": [
+        "violated",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Sony VAIO VPC-F215FX/BI 16-Inch 3D Laptop' in 'Black', not headphones."
+    },
+    {
+      "key": [
+        "test-laptop-specification-030",
+        "B0BLGTMM81"
+      ],
+      "states": [
+        "satisfied",
+        "violated"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for a 'SAMSUNG Galaxy Book Pro' laptop with '512 GB of storage', not 40 GB."
+    },
+    {
+      "key": [
+        "test-headphones-appearance-019",
+        "B07HJGG1SY"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'AKG N60NC N60 NC Wireless Bluetooth Headphones' in 'Black' color."
+    },
+    {
+      "key": [
+        "test-laptop-specification-061",
+        "B00XK1SHGK"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Lenovo Flex 3' laptop with '8 GB DDR3 RAM' and a '15.6-Inch Screen'."
+    },
+    {
+      "key": [
+        "test-headphones-need-042",
+        "B0C7ZQKMX7"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Bone Conduction Headphones, Waterproof Swimming Headphones, Open-Ear Bluetooth 5.3 Sports Headphones' which are 'IP68 professional deep wate"
+    },
+    {
+      "key": [
+        "test-headphones-appearance-055",
+        "B0018Z7EIM"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for 'Sennheiser IE 4 Earphones' in 'Black' color."
+    },
+    {
+      "key": [
+        "test-laptop-brand-037",
+        "B0BYZ8N57S"
+      ],
+      "states": [
+        "satisfied",
+        "satisfied"
+      ],
+      "relevance": 2,
+      "evidence": "The listing is for a 'Lenovo ThinkPad T480s Laptop'."
+    },
+    {
+      "key": [
+        "test-headphones-brand-018",
+        "B07YDZB5GR"
+      ],
+      "states": [
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 0,
+      "evidence": "The listing is for a 'Xiaomi Mi 9 Lite' smartphone, not headphones."
+    },
+    {
+      "key": [
+        "test-headphones-brand-023",
+        "B007136DU0"
+      ],
+      "states": [
+        "satisfied",
+        "violated",
+        "satisfied"
+      ],
+      "relevance": 1,
+      "evidence": "The listing is for 'Skullcandy Titan' in-ear headphones. The brand is Skullcandy, not Atune Analog."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "source_sha256": {
+    "train_anchored_joint.py": "cf7d987df5e43f29baf4991f48234c43e02feaf09817d7575e79f5d2ec9d5011",
+    "anchored_joint.py": "4f88236a4a6f1987e2cfae089b0f8f42aadcd3e307434cb035710846ec045fe8",
+    "conversational_joint.py": "8f75a6e253f353c102bc7a31d54ccf1432c408fc229cc591ddbab70f89701c8d",
+    "recsys_models.py": "1915b087109b2557f819e2011abe503a40212bd12a09cf3315c14d3661a90a4b",
+    "recsys_data.py": "8c84cf14044f91a44c5e37ed8ca1aad996ce3ae53ad09e4012d71e8d06dff318",
+    "train_recsys.py": "1fd3357e92d7dc3d169b3fd0146ca3e334e9c5cae68f95780852616a1a87a204",
+    "train_recsys_portable.py": "1c49e85a2fafbcf0184915c029857f5e10b91b9a3ef48ec2d50e5630f6ef682e",
+    "evaluate_connected_retrieval.py": "6762449a54931da5f61e0fb99eda5d4958984847d6c9f752190579eb8fd094c4"
+  },
+  "split_manifest_sha256": "3be9871575998e8d4ac998072c8dac60f6c14b1a38b55260d941c1ab674512b4",
+  "feature_manifest_sha256": "be8820760ba0e86a95736c4833bbe4fc5e1bdb2bb33d99634eb4d9ad67c018ce",
+  "query_manifest_sha256": "db9790885036dccab46e03ac2fa226b652b3a488b7242e95b55a6fe98f0a3533",
+  "research_plan_sha256": "0b13d85d7531febcbc7401845af6dc37198cdf7085f39599add02738c9dde0f8",
+  "config": {
+    "alphas": [
+      0.1,
+      0.3
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "variants": {
+      "residual_detached": {
+        "detach_items": true,
+        "alignment_weight": 0.0
+      },
+      "residual_joint": {
+        "detach_items": false,
+        "alignment_weight": 0.0
+      },
+      "residual_bidirectional": {
+        "detach_items": false,
+        "alignment_weight": 0.02
+      }
+    },
+    "epochs": 100,
+    "dim": 16,
+    "layers": 2,
+    "batch_size": 1024,
+    "query_batch_size": 32,
+    "learning_rate": 0.001,
+    "evaluation_interval": 10,
+    "cpu_threads": 2
+  },
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6"
+  }
+}

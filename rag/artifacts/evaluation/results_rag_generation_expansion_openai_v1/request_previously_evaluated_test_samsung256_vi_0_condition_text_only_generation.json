@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc máy nào trong các sản phẩm đã cho. Các thông tin chỉ bao gồm cấu hình, bộ nhớ, chip xử lý, màu sắc và một số tính năng cơ bản, không có dữ liệu kiểm định pin hay sửa chữa.\n\nGiới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các catalog sản phẩm [B091NDMP7K], [B088FJF1CJ], [B0B783YH4L].\n\nNguồn evidence:  \n- Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM [B091NDMP7K]  \n- Samsung Galaxy Note 10 256GB Aura Black (Renewed) [B088FJF1CJ]  \n- Samsung Galaxy A73 5G Dual A736B 256GB 8GB RAM [B0B783YH4L]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1572,
+    "candidatesTokenCount": 213,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1785
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.055,
+  "worst_case_usd": 0.002759
+}

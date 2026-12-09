@@ -1,0 +1,119 @@
+[{"stream_name":"stderr","time":7.345215682,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.345269383,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.345276049,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.345280139,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.945477308,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.945505109,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.945510326,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.945514629,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":109.94099367,"data":"GPUs: 2 Tesla T4 | torch 2.11.0+cu130 | earlier runs: True\n"}
+,{"stream_name":"stdout","time":143.748274043,"data":"reference done\n"}
+,{"stream_name":"stdout","time":143.952106351,"data":"reference done\n"}
+,{"stream_name":"stdout","time":146.402805563,"data":"reference exit codes: [0] OK\n"}
+,{"stream_name":"stderr","time":157.089808594,"data":"/kaggle/temp/project/rag/src/phone_assistant/recommendation/recsys_models.py:24: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)\n"}
+,{"stream_name":"stderr","time":157.089849361,"data":"  return torch.sparse_coo_tensor(directed, values, (n_nodes, n_nodes), check_invariants=True).coalesce()\n"}
+,{"stream_name":"stderr","time":157.09984923,"data":"/kaggle/temp/project/rag/src/phone_assistant/recommendation/recsys_models.py:24: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)\n"}
+,{"stream_name":"stderr","time":157.099890089,"data":"  return torch.sparse_coo_tensor(directed, values, (n_nodes, n_nodes), check_invariants=True).coalesce()\n"}
+,{"stream_name":"stderr","time":157.292583301,"data":"/kaggle/temp/project/rag/src/phone_assistant/recommendation/recsys_models.py:24: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)\n"}
+,{"stream_name":"stderr","time":157.292635917,"data":"  return torch.sparse_coo_tensor(directed, values, (n_nodes, n_nodes), check_invariants=True).coalesce()\n"}
+,{"stream_name":"stderr","time":157.29264234,"data":"/kaggle/temp/project/rag/src/phone_assistant/recommendation/recsys_models.py:24: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)\n"}
+,{"stream_name":"stderr","time":157.292662004,"data":"  return torch.sparse_coo_tensor(directed, values, (n_nodes, n_nodes), check_invariants=True).coalesce()\n"}
+,{"stream_name":"stderr","time":157.292665753,"data":"\n"}
+,{"stream_name":"stderr","time":157.292669088,"data":"/kaggle/temp/project/rag/src/phone_assistant/recommendation/recsys_models.py:24: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)\n"}
+,{"stream_name":"stderr","time":157.292673536,"data":"  return torch.sparse_coo_tensor(directed, values, (n_nodes, n_nodes), check_invariants=True).coalesce()\n"}
+,{"stream_name":"stderr","time":157.292678094,"data":"/kaggle/temp/project/rag/src/phone_assistant/recommendation/recsys_models.py:24: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)\n"}
+,{"stream_name":"stderr","time":157.292682828,"data":"  return torch.sparse_coo_tensor(directed, values, (n_nodes, n_nodes), check_invariants=True).coalesce()\n"}
+,{"stream_name":"stdout","time":452.021369108,"data":"[1/20] lightgcn g03 seed=42: validation NDCG@10 0.00499, best epoch 125/150, 4.8 min\n"}
+,{"stream_name":"stdout","time":452.229719849,"data":"[1/20] lightgcn g03 seed=42: validation NDCG@10 0.00499, best epoch 125/150, 4.8 min\n"}
+,{"stream_name":"stdout","time":469.884580859,"data":"[1/20] lightgcn g03 seed=43: validation NDCG@10 0.00504, best epoch 135/160, 5.1 min\n"}
+,{"stream_name":"stdout","time":470.087696692,"data":"[1/20] lightgcn g03 seed=43: validation NDCG@10 0.00504, best epoch 135/160, 5.1 min\n"}
+,{"stream_name":"stdout","time":682.738252917,"data":"[2/20] lightgcn g03 seed=45: validation NDCG@10 0.00488, best epoch 85/110, 3.5 min\n"}
+,{"stream_name":"stdout","time":682.942633238,"data":"[2/20] lightgcn g03 seed=45: validation NDCG@10 0.00488, best epoch 85/110, 3.5 min\n"}
+,{"stream_name":"stdout","time":716.819221067,"data":"[3/20] vbpr g02 seed=42: validation NDCG@10 0.00261, best epoch 50/75, 0.5 min\n"}
+,{"stream_name":"stdout","time":717.023159122,"data":"[3/20] vbpr g02 seed=42: validation NDCG@10 0.00261, best epoch 50/75, 0.5 min\n"}
+,{"stream_name":"stdout","time":757.4888355,"data":"[4/20] vbpr g02 seed=44: validation NDCG@10 0.00256, best epoch 65/90, 0.7 min\n"}
+,{"stream_name":"stdout","time":757.69293728,"data":"[4/20] vbpr g02 seed=44: validation NDCG@10 0.00256, best epoch 65/90, 0.7 min\n"}
+,{"stream_name":"stdout","time":790.567496186,"data":"[2/20] lightgcn g03 seed=44: validation NDCG@10 0.00474, best epoch 150/175, 5.6 min\n"}
+,{"stream_name":"stdout","time":790.771790185,"data":"[2/20] lightgcn g03 seed=44: validation NDCG@10 0.00474, best epoch 150/175, 5.6 min\n"}
+,{"stream_name":"stdout","time":791.535090888,"data":"[5/20] vbpr g02 seed=46: validation NDCG@10 0.00198, best epoch 50/75, 0.5 min\n"}
+,{"stream_name":"stdout","time":791.737818795,"data":"[5/20] vbpr g02 seed=46: validation NDCG@10 0.00198, best epoch 50/75, 0.5 min\n"}
+,{"stream_name":"stdout","time":974.975483249,"data":"[3/20] lightgcn g03 seed=46: validation NDCG@10 0.00443, best epoch 70/95, 3.0 min\n"}
+,{"stream_name":"stdout","time":975.180251233,"data":"[3/20] lightgcn g03 seed=46: validation NDCG@10 0.00443, best epoch 70/95, 3.0 min\n"}
+,{"stream_name":"stdout","time":996.252657024,"data":"[4/20] vbpr g02 seed=43: validation NDCG@10 0.00247, best epoch 20/45, 0.3 min\n"}
+,{"stream_name":"stdout","time":996.455459211,"data":"[4/20] vbpr g02 seed=43: validation NDCG@10 0.00247, best epoch 20/45, 0.3 min\n"}
+,{"stream_name":"stdout","time":1001.43087484,"data":"[6/20] bm3 g08 seed=43: validation NDCG@10 0.00502, best epoch 95/120, 3.5 min\n"}
+,{"stream_name":"stdout","time":1001.63430931,"data":"[6/20] bm3 g08 seed=43: validation NDCG@10 0.00502, best epoch 95/120, 3.5 min\n"}
+,{"stream_name":"stdout","time":1021.727771025,"data":"[5/20] vbpr g02 seed=45: validation NDCG@10 0.00276, best epoch 30/55, 0.4 min\n"}
+,{"stream_name":"stdout","time":1021.93269867,"data":"[5/20] vbpr g02 seed=45: validation NDCG@10 0.00276, best epoch 30/55, 0.4 min\n"}
+,{"stream_name":"stdout","time":1141.706819538,"data":"[7/20] bm3 g08 seed=45: validation NDCG@10 0.00532, best epoch 55/80, 2.3 min\n"}
+,{"stream_name":"stdout","time":1141.911627404,"data":"[7/20] bm3 g08 seed=45: validation NDCG@10 0.00532, best epoch 55/80, 2.3 min\n"}
+,{"stream_name":"stdout","time":1266.073604742,"data":"[6/20] bm3 g08 seed=42: validation NDCG@10 0.00555, best epoch 115/140, 4.0 min\n"}
+,{"stream_name":"stdout","time":1266.280760224,"data":"[6/20] bm3 g08 seed=42: validation NDCG@10 0.00555, best epoch 115/140, 4.0 min\n"}
+,{"stream_name":"stdout","time":1319.66920837,"data":"[7/20] bm3 g08 seed=44: validation NDCG@10 0.00440, best epoch 5/30, 0.9 min\n"}
+,{"stream_name":"stdout","time":1319.875779575,"data":"[7/20] bm3 g08 seed=44: validation NDCG@10 0.00440, best epoch 5/30, 0.9 min\n"}
+,{"stream_name":"stdout","time":1581.315587467,"data":"[8/20] bm3 g08 seed=46: validation NDCG@10 0.00457, best epoch 125/150, 4.3 min\n"}
+,{"stream_name":"stdout","time":1581.5208546,"data":"[8/20] bm3 g08 seed=46: validation NDCG@10 0.00457, best epoch 125/150, 4.3 min\n"}
+,{"stream_name":"stdout","time":1625.627071786,"data":"[8/20] graph_text_only g10 seed=42: validation NDCG@10 0.00552, best epoch 65/90, 8.0 min\n"}
+,{"stream_name":"stdout","time":1625.831598603,"data":"[8/20] graph_text_only g10 seed=42: validation NDCG@10 0.00552, best epoch 65/90, 8.0 min\n"}
+,{"stream_name":"stdout","time":1906.423706367,"data":"[9/20] graph_text_only g10 seed=43: validation NDCG@10 0.00529, best epoch 35/60, 5.4 min\n"}
+,{"stream_name":"stdout","time":1906.628453973,"data":"[9/20] graph_text_only g10 seed=43: validation NDCG@10 0.00529, best epoch 35/60, 5.4 min\n"}
+,{"stream_name":"stdout","time":2164.165503849,"data":"[9/20] graph_text_only g10 seed=44: validation NDCG@10 0.00515, best epoch 75/100, 8.9 min\n"}
+,{"stream_name":"stdout","time":2164.370591012,"data":"[9/20] graph_text_only g10 seed=44: validation NDCG@10 0.00515, best epoch 75/100, 8.9 min\n"}
+,{"stream_name":"stdout","time":2311.874144199,"data":"[10/20] graph_text_only g10 seed=45: validation NDCG@10 0.00478, best epoch 50/75, 6.7 min\n"}
+,{"stream_name":"stdout","time":2312.079417886,"data":"[10/20] graph_text_only g10 seed=45: validation NDCG@10 0.00478, best epoch 50/75, 6.7 min\n"}
+,{"stream_name":"stdout","time":2488.5786313,"data":"[10/20] graph_text_only g10 seed=46: validation NDCG@10 0.00484, best epoch 35/60, 5.4 min\n"}
+,{"stream_name":"stdout","time":2488.783631134,"data":"[10/20] graph_text_only g10 seed=46: validation NDCG@10 0.00484, best epoch 35/60, 5.4 min\n"}
+,{"stream_name":"stdout","time":2898.59011413,"data":"[11/20] graph_multimodal g10 seed=43: validation NDCG@10 0.00520, best epoch 35/60, 6.8 min\n"}
+,{"stream_name":"stdout","time":2898.795065141,"data":"[11/20] graph_multimodal g10 seed=43: validation NDCG@10 0.00520, best epoch 35/60, 6.8 min\n"}
+,{"stream_name":"stdout","time":3334.642345672,"data":"[11/20] graph_multimodal g10 seed=42: validation NDCG@10 0.00568, best epoch 125/150, 17.0 min\n"}
+,{"stream_name":"stdout","time":3334.847346897,"data":"[11/20] graph_multimodal g10 seed=42: validation NDCG@10 0.00568, best epoch 125/150, 17.0 min\n"}
+,{"stream_name":"stdout","time":3376.587019702,"data":"[12/20] graph_multimodal g10 seed=45: validation NDCG@10 0.00511, best epoch 45/70, 7.9 min\n"}
+,{"stream_name":"stdout","time":3376.790554673,"data":"[12/20] graph_multimodal g10 seed=45: validation NDCG@10 0.00511, best epoch 45/70, 7.9 min\n"}
+,{"stream_name":"stdout","time":3882.234757782,"data":"[12/20] graph_multimodal g10 seed=44: validation NDCG@10 0.00520, best epoch 55/80, 9.1 min\n"}
+,{"stream_name":"stdout","time":3882.439779106,"data":"[12/20] graph_multimodal g10 seed=44: validation NDCG@10 0.00520, best epoch 55/80, 9.1 min\n"}
+,{"stream_name":"stdout","time":4565.39487239,"data":"[13/20] graph_multimodal g10 seed=46: validation NDCG@10 0.00517, best epoch 75/100, 11.3 min\n"}
+,{"stream_name":"stdout","time":4565.601101901,"data":"[13/20] graph_multimodal g10 seed=46: validation NDCG@10 0.00517, best epoch 75/100, 11.3 min\n"}
+,{"stream_name":"stdout","time":5778.339714236,"data":"[13/20] graph_multimodal_gcl g03 seed=42: validation NDCG@10 0.00647, best epoch 100/125, 40.0 min\n"}
+,{"stream_name":"stdout","time":5778.544935061,"data":"[13/20] graph_multimodal_gcl g03 seed=42: validation NDCG@10 0.00647, best epoch 100/125, 40.0 min\n"}
+,{"stream_name":"stdout","time":6591.200776724,"data":"[14/20] graph_multimodal_gcl g03 seed=43: validation NDCG@10 0.00542, best epoch 80/105, 33.7 min\n"}
+,{"stream_name":"stdout","time":6591.407814639,"data":"[14/20] graph_multimodal_gcl g03 seed=43: validation NDCG@10 0.00542, best epoch 80/105, 33.7 min\n"}
+,{"stream_name":"stdout","time":7605.914660813,"data":"[14/20] graph_multimodal_gcl g03 seed=44: validation NDCG@10 0.00601, best epoch 70/95, 30.4 min\n"}
+,{"stream_name":"stdout","time":7606.12012303,"data":"[14/20] graph_multimodal_gcl g03 seed=44: validation NDCG@10 0.00601, best epoch 70/95, 30.4 min\n"}
+,{"stream_name":"stdout","time":8421.75435509,"data":"[15/20] graph_multimodal_gcl g03 seed=45: validation NDCG@10 0.00640, best epoch 70/95, 30.5 min\n"}
+,{"stream_name":"stdout","time":8421.959553456,"data":"[15/20] graph_multimodal_gcl g03 seed=45: validation NDCG@10 0.00640, best epoch 70/95, 30.5 min\n"}
+,{"stream_name":"stdout","time":9134.714681945,"data":"[16/20] graph_gated g10 seed=42: validation NDCG@10 0.00499, best epoch 70/95, 11.8 min\n"}
+,{"stream_name":"stdout","time":9134.919783339,"data":"[16/20] graph_gated g10 seed=42: validation NDCG@10 0.00499, best epoch 70/95, 11.8 min\n"}
+,{"stream_name":"stdout","time":9340.938506949,"data":"[15/20] graph_multimodal_gcl g03 seed=46: validation NDCG@10 0.00587, best epoch 65/90, 28.9 min\n"}
+,{"stream_name":"stdout","time":9341.143828509,"data":"[15/20] graph_multimodal_gcl g03 seed=46: validation NDCG@10 0.00587, best epoch 65/90, 28.9 min\n"}
+,{"stream_name":"stdout","time":9848.226013014,"data":"[17/20] graph_gated g10 seed=44: validation NDCG@10 0.00487, best epoch 70/95, 11.8 min\n"}
+,{"stream_name":"stdout","time":9848.433022967,"data":"[17/20] graph_gated g10 seed=44: validation NDCG@10 0.00487, best epoch 70/95, 11.8 min\n"}
+,{"stream_name":"stdout","time":9903.351918647,"data":"[16/20] graph_gated g10 seed=43: validation NDCG@10 0.00502, best epoch 50/75, 9.3 min\n"}
+,{"stream_name":"stdout","time":9903.557226377,"data":"[16/20] graph_gated g10 seed=43: validation NDCG@10 0.00502, best epoch 50/75, 9.3 min\n"}
+,{"stream_name":"stdout","time":10279.756604846,"data":"[17/20] graph_gated g10 seed=45: validation NDCG@10 0.00472, best epoch 25/50, 6.2 min\n"}
+,{"stream_name":"stdout","time":10279.96299494,"data":"[17/20] graph_gated g10 seed=45: validation NDCG@10 0.00472, best epoch 25/50, 6.2 min\n"}
+,{"stream_name":"stdout","time":10300.257277161,"data":"[18/20] graph_gated g10 seed=46: validation NDCG@10 0.00482, best epoch 35/60, 7.5 min\n"}
+,{"stream_name":"stdout","time":10300.4600827,"data":"[18/20] graph_gated g10 seed=46: validation NDCG@10 0.00482, best epoch 35/60, 7.5 min\n"}
+,{"stream_name":"stdout","time":10868.431830643,"data":"[19/20] graph_shared_gate g10 seed=43: validation NDCG@10 0.00498, best epoch 50/75, 9.4 min\n"}
+,{"stream_name":"stdout","time":10868.63785789,"data":"[19/20] graph_shared_gate g10 seed=43: validation NDCG@10 0.00498, best epoch 50/75, 9.4 min\n"}
+,{"stream_name":"stdout","time":11035.983948939,"data":"[18/20] graph_shared_gate g10 seed=42: validation NDCG@10 0.00507, best epoch 75/100, 12.5 min\n"}
+,{"stream_name":"stdout","time":11036.190401094,"data":"[18/20] graph_shared_gate g10 seed=42: validation NDCG@10 0.00507, best epoch 75/100, 12.5 min\n"}
+,{"stream_name":"stdout","time":11587.094768454,"data":"[20/20] graph_shared_gate g10 seed=45: validation NDCG@10 0.00492, best epoch 70/95, 11.9 min\n"}
+,{"stream_name":"stdout","time":11587.100259727,"data":"final done\n"}
+,{"stream_name":"stdout","time":11587.300640726,"data":"[20/20] graph_shared_gate g10 seed=45: validation NDCG@10 0.00492, best epoch 70/95, 11.9 min\n"}
+,{"stream_name":"stdout","time":11587.300665341,"data":"final done\n"}
+,{"stream_name":"stdout","time":11756.332485667,"data":"[19/20] graph_shared_gate g10 seed=44: validation NDCG@10 0.00496, best epoch 70/95, 11.9 min\n"}
+,{"stream_name":"stdout","time":11756.537064885,"data":"[19/20] graph_shared_gate g10 seed=44: validation NDCG@10 0.00496, best epoch 70/95, 11.9 min\n"}
+,{"stream_name":"stdout","time":12214.519449575,"data":"[20/20] graph_shared_gate g10 seed=46: validation NDCG@10 0.00483, best epoch 35/60, 7.6 min\n"}
+,{"stream_name":"stdout","time":12214.525498729,"data":"final done\n"}
+,{"stream_name":"stdout","time":12214.724572366,"data":"[20/20] graph_shared_gate g10 seed=46: validation NDCG@10 0.00483, best epoch 35/60, 7.6 min\n"}
+,{"stream_name":"stdout","time":12214.724598412,"data":"final done\n"}
+,{"stream_name":"stdout","time":12215.343302652,"data":"final exit codes: [0, 0] OK\n"}
+,{"stream_name":"stderr","time":12218.215072073,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12218.215102594,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12218.351242224,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12218.351264166,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12219.066798259,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12219.142677894,"data":"[NbConvertApp] Writing 10185 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":12221.59903748,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12222.09445322,"data":"[NbConvertApp] Writing 290091 bytes to __results__.html\n"}
+]

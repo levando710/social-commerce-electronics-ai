@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"BLU VIVO X6 có màu gradient xanh dương (gradient blue). Camera kép được đặt ở góc trên bên trái mặt sau, xếp dọc, bên dưới có đèn flash.\",\"supported\":true,\"evidence_type\":\"image\",\"doc_id\":\"B0843HCT63\",\"quote\":null,\"image_id\":\"image_1\"},{\"text\":\"Ulefone Note 14 có màu xanh ngọc (xanh nhạt). Camera kép cũng đặt ở góc trên bên trái mặt sau, xếp dọc, bên cạnh có đèn flash.\",\"supported\":true,\"evidence_type\":\"image\",\"doc_id\":\"B0BGPFNML1\",\"quote\":null,\"image_id\":\"image_2\"},{\"text\":\"Sản phẩm OUKITEL C22 chỉ có thông tin màu xanh lá (green) trong tiêu đề, không có ảnh hoặc mô tả vị trí camera rõ ràng nên chưa xác minh được vị trí camera.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B08P891PCB\",\"quote\":\"OUKITEL C22 Unlocked Smartphone, Android 10 4GB+128GB Unlocked Cell Phone, Dual Sim 256GB Expandable 5.86'' 4000mAh Unlocked Phone, Face ID + Fingerprint GSM 4G LTE Smartphones (Green)\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5977,
+    "candidatesTokenCount": 287,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 6264
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.765,
+  "worst_case_usd": 0.008301
+}

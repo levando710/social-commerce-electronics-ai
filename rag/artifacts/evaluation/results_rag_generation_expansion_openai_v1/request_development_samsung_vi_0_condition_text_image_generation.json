@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dựa trên bằng chứng được cung cấp trong CONTEXT, không có thông tin nào xác nhận cụ thể về sức khỏe pin còn 95% hay lịch sử thay màn hình của bất kỳ chiếc máy nào. Các dữ liệu chỉ cung cấp thông tin về model, dung lượng lưu trữ, màu sắc và một số đặc điểm phần cứng cơ bản, không có dữ liệu về tình trạng pin hay sửa chữa.\n\nGiới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các nguồn [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO].\n\nNguồn evidence:  \n- Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire [B011AC4U7A]  \n- Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) [B00JEITJ6A]  \n- Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM [B017JHA7UO]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4813,
+    "candidatesTokenCount": 216,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5029
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 8.765,
+  "worst_case_usd": 0.004632
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Sản phẩm AGM H5 Rugged Smartphone có màu đen chủ đạo với các chi tiết màu vàng cam. Camera sau gồm 4 ống kính được bố trí đối xứng quanh một vòng tròn phát sáng nhiều màu ở mặt lưng, cụm camera nằm ở phía trên mặt lưng điện thoại [B0B2ZHVWYW].\n\nSản phẩm OUKITEL WP8 Pro có màu đen với các điểm nhấn màu cam. Camera sau gồm 3 ống kính được đặt trong một cụm hình tròn ở phía trên mặt lưng, giữa cụm camera có đèn flash [B08KVYR2D1].\n\nSản phẩm Samsung Galaxy S8 có màu Midnight Black (đen đậm). Tuy nhiên, trong dữ liệu không có ảnh hoặc mô tả trực tiếp về vị trí camera nên chưa xác minh được chi tiết camera [B06XYMCMHD].\n\nNguồn evidence: AGM H5 Rugged Smartphone [B0B2ZHVWYW], OUKITEL WP8 Pro [B08KVYR2D1], Samsung Galaxy S8 [B06XYMCMHD].",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5946,
+    "candidatesTokenCount": 235,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 6181
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.847,
+  "worst_case_usd": 0.004814
+}

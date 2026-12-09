@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Blue\",\n    \"source\": \"own_text\",\n    \"quote\": \"Blue (THZ61102GL)\"\n  },\n  \"brand\": {\n    \"value\": \"Targus\",\n    \"source\": \"own_text\",\n    \"quote\": \"Targus Safefit Apple iPad (2017)\"\n  },\n  \"screen_inch\": {\n    \"value\": 9.7,\n    \"source\": \"own_text\",\n    \"quote\": \"9.7 Inch iPad Pro/Air/Air 2 Protective Tablet Cover\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1673,
+    "candidatesTokenCount": 149,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1822
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.799,
+  "worst_case_usd": 0.002137
+}

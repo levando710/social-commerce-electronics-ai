@@ -1,0 +1,711 @@
+{
+  "experiment_sha256": "6f9963a739f317e19795606c7fac2bccccbe438519176198e25b23b227a4c7c2",
+  "source_sha256": "b98a09ce3f6c44bf975e07236f7415f7208544e81ca1f8ac3466dfe96e044537",
+  "verified_checkpoints": [
+    {
+      "method": "gradient_decoupled",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    },
+    {
+      "method": "gradient_decoupled",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    },
+    {
+      "method": "gradient_decoupled",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    },
+    {
+      "method": "joint_retrieval",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    },
+    {
+      "method": "joint_retrieval",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    },
+    {
+      "method": "joint_retrieval",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    },
+    {
+      "method": "joint_bidirectional",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    },
+    {
+      "method": "joint_bidirectional",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    },
+    {
+      "method": "joint_bidirectional",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0,
+        "query_weight": 0.0,
+        "query_bias": 0.0
+      },
+      "query_test_reproduced": true,
+      "best_epoch": 30
+    }
+  ],
+  "paired_bootstrap": {
+    "joint_retrieval_minus_gradient_decoupled": {
+      "recsys": {
+        "hr@10": {
+          "users": 152,
+          "mean_delta": -0.004385964912280696,
+          "percentile_ci95": [
+            -0.05263157894736842,
+            0.046052631578947366
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 152,
+          "mean_delta": -0.008809375113912244,
+          "percentile_ci95": [
+            -0.03537517735496627,
+            0.019137465247471713
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      },
+      "query": {
+        "hr@10": {
+          "users": 76,
+          "mean_delta": 0.4078947368421053,
+          "percentile_ci95": [
+            0.3048245614035088,
+            0.5153508771929824
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 76,
+          "mean_delta": 0.3106362399098329,
+          "percentile_ci95": [
+            0.23507680868410077,
+            0.3933266154927349
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    "joint_bidirectional_minus_joint_retrieval": {
+      "recsys": {
+        "hr@10": {
+          "users": 152,
+          "mean_delta": 0.004385964912280702,
+          "percentile_ci95": [
+            0.0,
+            0.010964912280701756
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 152,
+          "mean_delta": 0.0016672395714672319,
+          "percentile_ci95": [
+            5.413709988867595e-05,
+            0.0038573102082852732
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      },
+      "query": {
+        "hr@10": {
+          "users": 76,
+          "mean_delta": 0.0,
+          "percentile_ci95": [
+            0.0,
+            0.0
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 76,
+          "mean_delta": -0.00012208302229171322,
+          "percentile_ci95": [
+            -0.0019877544843036597,
+            0.0011823536729152222
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    "joint_bidirectional_minus_gradient_decoupled": {
+      "recsys": {
+        "hr@10": {
+          "users": 152,
+          "mean_delta": 2.921639538487254e-18,
+          "percentile_ci95": [
+            -0.04824561403508772,
+            0.05263157894736842
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 152,
+          "mean_delta": -0.00714213554244501,
+          "percentile_ci95": [
+            -0.033612798267528825,
+            0.020762931743016615
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      },
+      "query": {
+        "hr@10": {
+          "users": 76,
+          "mean_delta": 0.4078947368421053,
+          "percentile_ci95": [
+            0.3048245614035088,
+            0.5153508771929824
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 76,
+          "mean_delta": 0.31051415688754125,
+          "percentile_ci95": [
+            0.2352898850226015,
+            0.3922698644835967
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    }
+  },
+  "conversation_recsys_test": {
+    "gradient_decoupled": {
+      "users": 76,
+      "hr@10": 0.15789473684210523
+    },
+    "joint_retrieval": {
+      "users": 76,
+      "hr@10": 0.17982456140350878
+    },
+    "joint_bidirectional": {
+      "users": 76,
+      "hr@10": 0.18859649122807018
+    }
+  },
+  "query_diagnostics": [
+    {
+      "method": "gradient_decoupled",
+      "seed": 42,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.4605263157894737,
+          "ndcg@5": 0.3944760404627271,
+          "hr@10": 0.47368421052631576,
+          "ndcg@10": 0.3984369614583058,
+          "hr@20": 0.5197368421052632,
+          "ndcg@20": 0.41072848653955263
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.4524058577405858,
+          "ndcg@5": 0.3782629568812712,
+          "hr@10": 0.5036610878661087,
+          "ndcg@10": 0.39491247215728026,
+          "hr@20": 0.5836820083682008,
+          "ndcg@20": 0.41508425507958085
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.3881578947368421,
+          "ndcg@5": 0.3293647362669456,
+          "hr@10": 0.42105263157894735,
+          "ndcg@10": 0.33947261015557567,
+          "hr@20": 0.4934210526315789,
+          "ndcg@20": 0.3571970560194817
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.47368421052631576
+        }
+      }
+    },
+    {
+      "method": "gradient_decoupled",
+      "seed": 43,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.4473684210526316,
+          "ndcg@5": 0.42975964354465634,
+          "hr@10": 0.4605263157894737,
+          "ndcg@10": 0.4337368126440223,
+          "hr@20": 0.5263157894736842,
+          "ndcg@20": 0.45049944831828614
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.42416317991631797,
+          "ndcg@5": 0.38179823110083166,
+          "hr@10": 0.47123430962343094,
+          "ndcg@10": 0.3976341716491621,
+          "hr@20": 0.5601464435146444,
+          "ndcg@20": 0.41960196211109874
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.3618421052631579,
+          "ndcg@5": 0.3496625810156411,
+          "hr@10": 0.4144736842105263,
+          "ndcg@10": 0.36657921572261376,
+          "hr@20": 0.5,
+          "ndcg@20": 0.3881879100839348
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.4605263157894737
+        }
+      }
+    },
+    {
+      "method": "gradient_decoupled",
+      "seed": 44,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.4342105263157895,
+          "ndcg@5": 0.4172138702302645,
+          "hr@10": 0.4605263157894737,
+          "ndcg@10": 0.42578300967893495,
+          "hr@20": 0.5,
+          "ndcg@20": 0.43492975920475124
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.4884937238493724,
+          "ndcg@5": 0.4509761821043481,
+          "hr@10": 0.5099372384937239,
+          "ndcg@10": 0.45812670785223714,
+          "hr@20": 0.555439330543933,
+          "ndcg@20": 0.4689940709710163
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.4407894736842105,
+          "ndcg@5": 0.3978279997198566,
+          "hr@10": 0.45394736842105265,
+          "ndcg@10": 0.4020732103345008,
+          "hr@20": 0.47368421052631576,
+          "ndcg@20": 0.40664658509740886
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.4605263157894737
+        }
+      }
+    },
+    {
+      "method": "joint_retrieval",
+      "seed": 42,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8355263157894737,
+          "ndcg@5": 0.7215174340573903,
+          "hr@10": 0.868421052631579,
+          "ndcg@10": 0.7328162483432004,
+          "hr@20": 0.8947368421052632,
+          "ndcg@20": 0.7397667824039496
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.9089958158995816,
+          "ndcg@5": 0.7531081069575335,
+          "hr@10": 0.952928870292887,
+          "ndcg@10": 0.7677982888720674,
+          "hr@20": 0.975418410041841,
+          "ndcg@20": 0.773533063978486
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8092105263157895,
+          "ndcg@5": 0.6500224561264847,
+          "hr@10": 0.8289473684210527,
+          "ndcg@10": 0.6570528611351957,
+          "hr@20": 0.9144736842105263,
+          "ndcg@20": 0.678879577024449
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.868421052631579
+        }
+      }
+    },
+    {
+      "method": "joint_retrieval",
+      "seed": 43,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8092105263157895,
+          "ndcg@5": 0.7112165440002242,
+          "hr@10": 0.881578947368421,
+          "ndcg@10": 0.736251997880808,
+          "hr@20": 0.8947368421052632,
+          "ndcg@20": 0.7394744483187562
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.9079497907949791,
+          "ndcg@5": 0.7538798695655019,
+          "hr@10": 0.9623430962343096,
+          "ndcg@10": 0.7719751241708467,
+          "hr@20": 0.9801255230125523,
+          "ndcg@20": 0.7765187423269542
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8157894736842105,
+          "ndcg@5": 0.6392809401371862,
+          "hr@10": 0.8618421052631579,
+          "ndcg@10": 0.6544387585367378,
+          "hr@20": 0.8947368421052632,
+          "ndcg@20": 0.6629393682501701
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.881578947368421
+        }
+      }
+    },
+    {
+      "method": "joint_retrieval",
+      "seed": 44,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8289473684210527,
+          "ndcg@5": 0.7077239879401779,
+          "hr@10": 0.868421052631579,
+          "ndcg@10": 0.7207972572867535,
+          "hr@20": 0.8947368421052632,
+          "ndcg@20": 0.7274965770422215
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.9147489539748954,
+          "ndcg@5": 0.7596295515697404,
+          "hr@10": 0.9639121338912134,
+          "ndcg@10": 0.7759502446472016,
+          "hr@20": 0.9780334728033473,
+          "ndcg@20": 0.779548611473362
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.7894736842105263,
+          "ndcg@5": 0.6424296451467993,
+          "hr@10": 0.8421052631578947,
+          "ndcg@10": 0.6598494326394132,
+          "hr@20": 0.881578947368421,
+          "ndcg@20": 0.6702837322009682
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.868421052631579
+        }
+      }
+    },
+    {
+      "method": "joint_bidirectional",
+      "seed": 42,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8355263157894737,
+          "ndcg@5": 0.7199507202885936,
+          "hr@10": 0.868421052631579,
+          "ndcg@10": 0.7312495345744039,
+          "hr@20": 0.9013157894736842,
+          "ndcg@20": 0.7396978992186856
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.9089958158995816,
+          "ndcg@5": 0.7530842552694368,
+          "hr@10": 0.9539748953974896,
+          "ndcg@10": 0.7681124751015141,
+          "hr@20": 0.977510460251046,
+          "ndcg@20": 0.7740721767346138
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8092105263157895,
+          "ndcg@5": 0.6500224561264847,
+          "hr@10": 0.8355263157894737,
+          "ndcg@10": 0.659033321632985,
+          "hr@20": 0.9342105263157895,
+          "ndcg@20": 0.6836216686899631
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.868421052631579
+        }
+      }
+    },
+    {
+      "method": "joint_bidirectional",
+      "seed": 43,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8092105263157895,
+          "ndcg@5": 0.71212869455189,
+          "hr@10": 0.881578947368421,
+          "ndcg@10": 0.7371641484324738,
+          "hr@20": 0.8947368421052632,
+          "ndcg@20": 0.7404536221166843
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.9095188284518828,
+          "ndcg@5": 0.7546712461788998,
+          "hr@10": 0.9644351464435147,
+          "ndcg@10": 0.7728185943581427,
+          "hr@20": 0.979602510460251,
+          "ndcg@20": 0.7767061029608969
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8157894736842105,
+          "ndcg@5": 0.640193090688852,
+          "hr@10": 0.8618421052631579,
+          "ndcg@10": 0.6553509090884037,
+          "hr@20": 0.8947368421052632,
+          "ndcg@20": 0.6638907163334795
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.881578947368421
+        }
+      }
+    },
+    {
+      "method": "joint_bidirectional",
+      "seed": 44,
+      "query_split_metrics": {
+        "test": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.8289473684210527,
+          "ndcg@5": 0.7080123020904336,
+          "hr@10": 0.868421052631579,
+          "ndcg@10": 0.7210855714370091,
+          "hr@20": 0.8947368421052632,
+          "ndcg@20": 0.7277231796261043
+        },
+        "train": {
+          "users": 956,
+          "queries": 1912,
+          "hr@5": 0.9126569037656904,
+          "ndcg@5": 0.7589345547215768,
+          "hr@10": 0.9639121338912134,
+          "ndcg@10": 0.7760168281206172,
+          "hr@20": 0.9780334728033473,
+          "ndcg@20": 0.7796206141821391
+        },
+        "validation": {
+          "users": 76,
+          "queries": 152,
+          "hr@5": 0.7828947368421053,
+          "ndcg@5": 0.6398845608886773,
+          "hr@10": 0.8421052631578947,
+          "ndcg@10": 0.659798302597625,
+          "hr@20": 0.881578947368421,
+          "ndcg@20": 0.6702326021591799
+        }
+      },
+      "test_by_target_train_degree": {
+        "cold": {
+          "users": 0,
+          "hr@10": null
+        },
+        "warm": {
+          "users": 76,
+          "hr@10": 0.868421052631579
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Paired-user percentile intervals conditional on the existing seeds; not training-data uncertainty.",
+    "76 rule-generated test-user goals, two correlated language variants per goal; 294/304 validation+test texts also occur in train. Not human relevance, observed dialogue, or evidence of real preference understanding.",
+    "Composite validation checkpoint selection differs from earlier RecSys-only experiments.",
+    "Exploratory comparisons, no multiple-testing correction; no parameter selection using this analysis."
+  ]
+}
