@@ -1,0 +1,123 @@
+{
+  "name": "web_vi_study_v1",
+  "status": "DRAFT: not frozen. Freeze (set the date here and commit) before any query is generated and before any weight setting is evaluated",
+  "purpose": "choose the channel weights the web uses, on Vietnamese queries over the web's own listings, and measure how often an unguarded ranking breaks the shopper's stated conditions",
+  "claim_scope": "known-item retrieval with queries written for the purpose, on the demo catalog of the web; not queries from real users",
+
+  "catalog": {
+    "source": "every AVAILABLE post of the running demo stack at freeze time, indexed by the AI service",
+    "expected_counts": {"dien-thoai": 58, "laptop": 48, "tai-nghe": 60, "total": 166},
+    "snapshot": "post ids, title, description, brand, model, category, specs, price, condition and image URLs exported to webapp/docs/ket_qua/web_vi_study_v1/catalog.json, whose SHA-256 is stored with the results; the stack is not reseeded until the test stage has run",
+    "origin": {
+      "vi": "91 posts written by the team in Vietnamese; every one has a model, and many share one (up to 13 posts of a model)",
+      "en": "75 posts seeded from Amazon Reviews 2023 metadata: English title, a fixed Vietnamese notice as description, no model; each is a different product",
+      "rule": "a post is 'en' when its description is the fixed seeding notice, otherwise 'vi'"
+    },
+    "family": "posts with a model: same category, brand and model (case-normalised) are one family; a post without a model is a family of its own"
+  },
+
+  "queries": {
+    "language": "Vietnamese",
+    "unit": "one query has one target post",
+    "count": {"text": 200, "photo": 30},
+    "per_group_text": {"dien-thoai": 70, "laptop": 58, "tai-nghe": 72},
+    "per_group_reason": "proportional to the posts of each group",
+    "types": {
+      "specification": "states numbers with units or explicit capabilities",
+      "appearance": "states colour or visible form",
+      "brand": "names a brand, never the model",
+      "need": "states a use or a need in everyday words, without numbers"
+    },
+    "type_balance": "the four types equally within each group, as far as the group's posts allow",
+    "targets": "drawn at random (seed 20261209) without replacement within each group; a post is used again only when the group has fewer posts than queries; a reused post gets a type it has not had yet when it supports one",
+    "not_targets": "a post whose fact card supports no query type (no spec, colour, named brand or usable phrase) stays in the catalog but is never a target; each is logged",
+    "type_assignment": "each drawn target takes, among the types its card supports, the type used least so far in its group; ties in the order specification, appearance, brand, need",
+    "writer": "a language model drafts each query from a fact card; a team member reads every draft and may rewrite it; model, prompt, draft, final text and whether it was edited are stored",
+    "fact_card": "the group, the target's structured specs, colour, price and condition, and at most three short phrases that contain no digit and no brand; never the full title, model name or post id",
+    "fact_card_phrases": "vi posts: phrases from the description; en posts (description is only the seeding notice): phrases of at most four words from the title, dropping any phrase with a digit, a brand or model word, or the title's first word (the maker, also when the brand field says 'Khác')",
+    "leakage_checks": "reject a query that contains the target's model name or shares 5 or more consecutive words with its title or description; at most two redrafts, then the next target is drawn; every rejection is logged",
+    "photo_queries": "a photo of the target's model that is not one of the photos of any post in the catalog (another source or taken by a team member); the source of each photo is logged; an optional short text goes with it"
+  },
+
+  "relevance": {
+    "gain": {"target": 2, "same family as the target": 1, "other": 0},
+    "metrics_use": "graded NDCG@10 uses these gains; Hit@10 and MRR@10 count the target only"
+  },
+
+  "split": {
+    "unit": "target post, so every query of a post is in one split",
+    "stratified_by": ["group"],
+    "type_note": "types are assigned after the split, so their balance across splits is reported rather than forced",
+    "validation": 0.5,
+    "test": 0.5,
+    "seed": 20261209,
+    "photo": "the 30 photo queries are split the same way (15 validation, 15 test)"
+  },
+
+  "system": {
+    "code": "webapp/ai-service at the commit named in the results; rule-based query understanding only (no language model), so runs are deterministic",
+    "channels": {
+      "bm25": "BM25Retriever of the service",
+      "text": "paraphrase-multilingual-MiniLM-L12-v2 at the pinned revision of config/encoders.json",
+      "image": "clip-ViT-B-32-multilingual-v1 text query against the post photos (best photo of each post)",
+      "photo": "clip-ViT-B-32 image query against the post photos; only for photo queries"
+    },
+    "ranking": "the full web ranking: category as a hard filter, rrf / max_rrf + a * satisfied - b * unknown - c * violated with a, b, c = 0.2, 0.1, 0.8 as in config/ranking.json",
+    "depth": 100,
+    "k0": 60
+  },
+
+  "weights": {
+    "constraint": "every weight vector sums to 1 over the channels it covers; the text-query vector covers bm25, text, image; the photo-query vector covers bm25, text, image, photo",
+    "text_grid": "w_bm25, w_text, w_image in {0, 0.1, ..., 1} with sum 1: 66 vectors",
+    "photo_grid": "keep the chosen text-query ratio r = (r_bm25, r_text, r_image); w_photo in {0, 0.1, ..., 1} and the other three are (1 - w_photo) * r: 11 vectors",
+    "photo_grid_reason": "15 validation photo queries are too few for the 286 vectors of a full four-channel grid",
+    "named_settings": {
+      "web_current_text": {"bm25": 0.4, "text": 0.4, "image": 0.2},
+      "web_current_photo": {"bm25": 0.2857, "text": 0.2857, "image": 0.1429, "photo": 0.2857},
+      "amazon_best": {"bm25": 0.8889, "text": 0.0, "image": 0.1111},
+      "equal": {"bm25": 0.3333, "text": 0.3333, "image": 0.3334},
+      "bm25_only": {"bm25": 1.0, "text": 0.0, "image": 0.0},
+      "text_only": {"bm25": 0.0, "text": 1.0, "image": 0.0},
+      "image_only": {"bm25": 0.0, "text": 0.0, "image": 1.0}
+    },
+    "selection": "highest validation NDCG@10; ties by Hit@10, then by the smallest L1 distance to web_current_text (web_current_photo for photo queries)",
+    "k0_sensitivity": "k0 in {10, 30, 60, 100} at the chosen weights, on validation, reported only"
+  },
+
+  "metrics": {
+    "primary": "graded NDCG@10 on text test queries",
+    "secondary": ["Hit@10", "MRR@10", "Precision@10 with family as relevant", "Recall@10 of the family", "Coverage@10 (share of catalog posts that appear in any top 10)"],
+    "slices": ["all", "dien-thoai", "laptop", "tai-nghe", "each query type", "target origin vi / en (Vietnamese query against a Vietnamese or an English post)"]
+  },
+
+  "comparisons": {
+    "primary": ["chosen vs web_current_text", "chosen vs amazon_best"],
+    "reported": ["every named setting", "photo: chosen w_photo vs web_current_photo vs w_photo = 0"],
+    "statistics": "paired bootstrap over queries (10000 resamples, 95% interval); paired sign-flip permutation p-values (100000 flips); Holm over the two primary comparisons",
+    "power_note": "100 test text queries: intervals are wide; a null result is reported as inconclusive, not as no difference"
+  },
+
+  "deployment_rule": "config/ranking.json takes the chosen text-query weights only if chosen vs web_current_text has a positive paired 95% interval on test after Holm; otherwise the web keeps its weights (rewritten to sum to 1) and the result is reported. The photo weight follows the same rule on the 15 photo test queries, and otherwise stays as it is",
+
+  "problem_evidence": {
+    "purpose": "numbers for section 1.4: semantic closeness does not mean the stated conditions hold",
+    "on": "text test queries whose rule parser finds at least one condition besides category",
+    "measures": [
+      "share of top-10 slots of the unguarded hybrid (web_current_text, a = b = c = 0) holding a post that violates a condition, and one with an unknown condition",
+      "share of queries where a hard filter that drops violated posts leaves fewer than 10 results, and where one that also drops unknown posts does; and the share of empty slots",
+      "the same shares for the web ranking with a, b, c"
+    ],
+    "catalog_measures": "per group and spec field: share of posts with the field missing, and share where the title states a value that differs from the structured field (webapp/scripts/measure_catalog_coverage.py)"
+  },
+
+  "human_audit": {
+    "who": "two team members, independently, blind to which setting returned a post",
+    "what": "graded relevance 0, 1, 2 for the union of the top 10 of the chosen setting, web_current_text and amazon_best, on 40 test queries drawn at random by group",
+    "agreement": "quadratic-weighted kappa between the two people and between each person and the family-based gains",
+    "use": "NDCG@10 recomputed with the agreed human labels on these 40 queries is reported beside the automatic one",
+    "rule": "these labels are never produced or filled in by a model"
+  },
+
+  "reporting": "results are reported whether or not the chosen setting beats the current one; test is run once, after validation choices are written into the results file"
+}

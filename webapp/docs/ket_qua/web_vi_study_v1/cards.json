@@ -1,0 +1,4787 @@
+[
+ {
+  "qid": "q001",
+  "target": 160,
+  "family": "post:160",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Black",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.7
+   },
+   "price": 16980000,
+   "condition": "NEW",
+   "phrases": [
+    "GSM Only",
+    "No CDMA",
+    "not Compatible with Verizon"
+   ]
+  }
+ },
+ {
+  "qid": "q002",
+  "target": 163,
+  "family": "post:163",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Dark Nebula",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.67
+   },
+   "price": 6250000,
+   "condition": "NEW",
+   "phrases": [
+    "not Verizon Sprint Boost",
+    "Fast Car Charger Bundle",
+    "Dark Nebula"
+   ]
+  }
+ },
+ {
+  "qid": "q003",
+  "target": 29,
+  "family": "dien-thoai|samsung|galaxy a54",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Exynos 1380",
+    "color": "Trắng",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4,
+    "batteryHealth": 97
+   },
+   "price": 8050000,
+   "condition": "POOR",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q004",
+  "target": 21,
+  "family": "dien-thoai|samsung|galaxy s23",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 8 Gen 2",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 98
+   },
+   "price": 13600000,
+   "condition": "NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ },
+ {
+  "qid": "q005",
+  "target": 171,
+  "family": "post:171",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Blue Global Version",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.67
+   },
+   "price": 12480000,
+   "condition": "NEW",
+   "phrases": [
+    "Unlocked Worldwide",
+    "Only T",
+    "Mobile"
+   ]
+  }
+ },
+ {
+  "qid": "q006",
+  "target": 89,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 78
+   },
+   "price": 4750000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Pin còn tốt",
+    "dùng cả ngày thoải mái"
+   ]
+  }
+ },
+ {
+  "qid": "q007",
+  "target": 166,
+  "family": "post:166",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Cloud Red",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.5
+   },
+   "price": 7980000,
+   "condition": "NEW",
+   "phrases": [
+    "Dual SIM GSM Unlocked",
+    "International Model SM",
+    "Wireless Charger Bundle"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q008",
+  "target": 48,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 93
+   },
+   "price": 4700000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q009",
+  "target": 46,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Cam",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 91
+   },
+   "price": 5050000,
+   "condition": "NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Pin còn tốt",
+    "dùng cả ngày thoải mái"
+   ]
+  }
+ },
+ {
+  "qid": "q010",
+  "target": 126,
+  "family": "dien-thoai|samsung|galaxy s23",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 8 Gen 2",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 79
+   },
+   "price": 11500000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q011",
+  "target": 176,
+  "family": "post:176",
+  "origin": "en",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Cosmic Gray",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.7
+   },
+   "price": 5430000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "US Version",
+    "Cosmic Gray for GSM",
+    "Renewed"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q012",
+  "target": 153,
+  "family": "post:153",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "White",
+    "ramGb": 4,
+    "storageGb": 64,
+    "screenInch": 6.5
+   },
+   "price": 4110000,
+   "condition": "NEW",
+   "phrases": [
+    "GSM Unlocked",
+    "CDMA Verizon",
+    "Sprint Not Supported"
+   ]
+  }
+ },
+ {
+  "qid": "q013",
+  "target": 77,
+  "family": "dien-thoai|apple|iphone 13 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Vàng",
+    "ramGb": 6,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 83
+   },
+   "price": 16150000,
+   "condition": "GOOD",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Pin còn tốt"
+   ]
+  }
+ },
+ {
+  "qid": "q014",
+  "target": 57,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Cam",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 88
+   },
+   "price": 5650000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q015",
+  "target": 158,
+  "family": "post:158",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Cloud Navy",
+    "storageGb": 256,
+    "screenInch": 6.5
+   },
+   "price": 7030000,
+   "condition": "NEW",
+   "phrases": [
+    "International Version",
+    "No US Warranty",
+    "Cloud Navy"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q016",
+  "target": 132,
+  "family": "dien-thoai|samsung|galaxy s23",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 8 Gen 2",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 94
+   },
+   "price": 10450000,
+   "condition": "POOR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q017",
+  "target": 175,
+  "family": "post:175",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "White",
+    "storageGb": 8
+   },
+   "price": 11750000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Factory Unlocked Android Cell",
+    "Brightest Display",
+    "Long Battery Life"
+   ]
+  }
+ },
+ {
+  "qid": "q018",
+  "target": 137,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 92
+   },
+   "price": 6050000,
+   "condition": "GOOD",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q019",
+  "target": 82,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 80
+   },
+   "price": 4750000,
+   "condition": "GOOD",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ],
+   "brand": "OPPO"
+  }
+ },
+ {
+  "qid": "q020",
+  "target": 125,
+  "family": "dien-thoai|samsung|galaxy a54",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Exynos 1380",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4,
+    "batteryHealth": 84
+   },
+   "price": 5100000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Máy chưa qua sửa chữa",
+    "còn tem bảo hành"
+   ]
+  }
+ },
+ {
+  "qid": "q021",
+  "target": 156,
+  "family": "post:156",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Mystic Bronze",
+    "ramGb": 12,
+    "storageGb": 128,
+    "screenInch": 6.9
+   },
+   "price": 22000000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q022",
+  "target": 145,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Cam",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 99
+   },
+   "price": 5400000,
+   "condition": "FAIR",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q023",
+  "target": 92,
+  "family": "dien-thoai|xiaomi|redmi note 12",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 685",
+    "color": "Xanh",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.67,
+    "batteryHealth": 92
+   },
+   "price": 4350000,
+   "condition": "GOOD",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ],
+   "brand": "Xiaomi"
+  }
+ },
+ {
+  "qid": "q024",
+  "target": 169,
+  "family": "post:169",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Black",
+    "ramGb": 4,
+    "storageGb": 64,
+    "screenInch": 6.5
+   },
+   "price": 6250000,
+   "condition": "NEW",
+   "phrases": [
+    "All Day Battery",
+    "Only for T",
+    "Mobile"
+   ]
+  }
+ },
+ {
+  "qid": "q025",
+  "target": 62,
+  "family": "dien-thoai|apple|iphone 13 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Xanh Alpine",
+    "ramGb": 6,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 95
+   },
+   "price": 10700000,
+   "condition": "NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q026",
+  "target": 159,
+  "family": "post:159",
+  "origin": "en",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "White",
+    "ramGb": 16,
+    "storageGb": 16,
+    "screenInch": 8.0
+   },
+   "price": 1750000,
+   "condition": "NEW",
+   "phrases": [
+    "White"
+   ]
+  }
+ },
+ {
+  "qid": "q027",
+  "target": 86,
+  "family": "dien-thoai|apple|iphone 14",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Xanh",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.1,
+    "batteryHealth": 87
+   },
+   "price": 17950000,
+   "condition": "FAIR",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Ngoại hình còn đẹp",
+    "có vài vết xước dăm rất nhỏ ở cạnh"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q028",
+  "target": 67,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 88
+   },
+   "price": 4850000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Kèm hộp",
+    "sạc và cáp zin theo máy"
+   ]
+  }
+ },
+ {
+  "qid": "q029",
+  "target": 157,
+  "family": "post:157",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Space Gray",
+    "storageGb": 16,
+    "screenInch": 4.0
+   },
+   "price": 5130000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Space Gray",
+    "Renewed"
+   ]
+  }
+ },
+ {
+  "qid": "q030",
+  "target": 173,
+  "family": "post:173",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Silver",
+    "ramGb": 12,
+    "storageGb": 256,
+    "screenInch": 6.8
+   },
+   "price": 6670000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Renewed",
+    "Silver",
+    "AT&T"
+   ]
+  }
+ },
+ {
+  "qid": "q031",
+  "target": 131,
+  "family": "dien-thoai|apple|iphone 13 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Xanh Alpine",
+    "ramGb": 6,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 79
+   },
+   "price": 16600000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Ngoại hình còn đẹp"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q032",
+  "target": 161,
+  "family": "post:161",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Cosmic Gray",
+    "storageGb": 128,
+    "screenInch": 6.9
+   },
+   "price": 6930000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Cosmic Gray",
+    "Fully Unlocked",
+    "Renewed"
+   ]
+  }
+ },
+ {
+  "qid": "q033",
+  "target": 83,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Cam",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 92
+   },
+   "price": 6150000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Kèm hộp",
+    "sạc và cáp zin theo máy"
+   ]
+  }
+ },
+ {
+  "qid": "q034",
+  "target": 172,
+  "family": "post:172",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Black"
+   },
+   "price": 10000000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q035",
+  "target": 58,
+  "family": "dien-thoai|apple|iphone 14",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Tím",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.1,
+    "batteryHealth": 97
+   },
+   "price": 18000000,
+   "condition": "POOR",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Ngoại hình còn đẹp"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q036",
+  "target": 72,
+  "family": "dien-thoai|samsung|galaxy s23",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 8 Gen 2",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 85
+   },
+   "price": 12800000,
+   "condition": "GOOD",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q037",
+  "target": 59,
+  "family": "dien-thoai|samsung|galaxy a54",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Exynos 1380",
+    "color": "Trắng",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4,
+    "batteryHealth": 96
+   },
+   "price": 7600000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q038",
+  "target": 111,
+  "family": "dien-thoai|samsung|galaxy a54",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Exynos 1380",
+    "color": "Trắng",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4,
+    "batteryHealth": 88
+   },
+   "price": 5550000,
+   "condition": "GOOD",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q039",
+  "target": 170,
+  "family": "post:170",
+  "origin": "en",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Prism Black",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4
+   },
+   "price": 9750000,
+   "condition": "NEW",
+   "phrases": [
+    "Fully Unlocked US Model",
+    "Mobile",
+    "AT&T"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q040",
+  "target": 91,
+  "family": "dien-thoai|samsung|galaxy s23",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 8 Gen 2",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 90
+   },
+   "price": 12600000,
+   "condition": "NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Kèm hộp"
+   ]
+  }
+ },
+ {
+  "qid": "q041",
+  "target": 164,
+  "family": "post:164",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "BLACK",
+    "ramGb": 6,
+    "storageGb": 256,
+    "screenInch": 6.5
+   },
+   "price": 6500000,
+   "condition": "NEW",
+   "phrases": [
+    "Black",
+    "Prepaid Smartphone",
+    "Locked"
+   ]
+  }
+ },
+ {
+  "qid": "q042",
+  "target": 152,
+  "family": "post:152",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Graphite Gray",
+    "ramGb": 4,
+    "storageGb": 128,
+    "screenInch": 6.7
+   },
+   "price": 3480000,
+   "condition": "NEW",
+   "phrases": [
+    "Not Verizon Sprint Boost",
+    "Fast Car Charger Bundle",
+    "Graphite Gray"
+   ]
+  }
+ },
+ {
+  "qid": "q043",
+  "target": 64,
+  "family": "dien-thoai|samsung|galaxy a54",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Exynos 1380",
+    "color": "Trắng",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4,
+    "batteryHealth": 83
+   },
+   "price": 6600000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn",
+    "Có ship COD toàn quốc"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q044",
+  "target": 165,
+  "family": "post:165",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Aura Black",
+    "storageGb": 256,
+    "screenInch": 6.3
+   },
+   "price": 6210000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Aura Black",
+    "for AT&T",
+    "Renewed"
+   ]
+  }
+ },
+ {
+  "qid": "q045",
+  "target": 155,
+  "family": "post:155",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Phantom Black",
+    "storageGb": 256,
+    "screenInch": 6.1
+   },
+   "price": 19000000,
+   "condition": "NEW",
+   "phrases": [
+    "Factory Unlocked Android Smartphone",
+    "Night Mode",
+    "Long Battery Life"
+   ]
+  }
+ },
+ {
+  "qid": "q046",
+  "target": 97,
+  "family": "dien-thoai|apple|iphone 14",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Tím",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.1,
+    "batteryHealth": 83
+   },
+   "price": 15150000,
+   "condition": "GOOD",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q047",
+  "target": 80,
+  "family": "dien-thoai|samsung|galaxy a54",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Exynos 1380",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4,
+    "batteryHealth": 93
+   },
+   "price": 6900000,
+   "condition": "NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Pin còn tốt"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q048",
+  "target": 167,
+  "family": "post:167",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Black",
+    "storageGb": 128,
+    "screenInch": 6.5
+   },
+   "price": 3380000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Renewed"
+   ]
+  }
+ },
+ {
+  "qid": "q049",
+  "target": 140,
+  "family": "dien-thoai|xiaomi|redmi note 12",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 685",
+    "color": "Xanh",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.67,
+    "batteryHealth": 86
+   },
+   "price": 3600000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Kèm hộp"
+   ]
+  }
+ },
+ {
+  "qid": "q050",
+  "target": 49,
+  "family": "dien-thoai|apple|iphone 14",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Tím",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.1,
+    "batteryHealth": 87
+   },
+   "price": 18250000,
+   "condition": "POOR",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Kèm hộp"
+   ]
+  }
+ },
+ {
+  "qid": "q051",
+  "target": 162,
+  "family": "post:162",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.2
+   },
+   "price": 14870000,
+   "condition": "NEW",
+   "phrases": [
+    "Global",
+    "International Variant",
+    "US Compatible LTE"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q052",
+  "target": 23,
+  "family": "dien-thoai|xiaomi|redmi note 12",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 685",
+    "color": "Xanh",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.67,
+    "batteryHealth": 84
+   },
+   "price": 3300000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Pin còn tốt"
+   ]
+  }
+ },
+ {
+  "qid": "q053",
+  "target": 25,
+  "family": "dien-thoai|apple|iphone 13 pro",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Bạc",
+    "ramGb": 6,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 90
+   },
+   "price": 14400000,
+   "condition": "GOOD",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q054",
+  "target": 168,
+  "family": "post:168",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "ramGb": 4,
+    "storageGb": 4,
+    "screenInch": 6.5
+   },
+   "price": 4610000,
+   "condition": "NEW",
+   "phrases": [
+    "Dual SIM",
+    "Factory Unlocked GSM",
+    "International Version"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q055",
+  "target": 154,
+  "family": "post:154",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Mystic Bronze",
+    "ramGb": 12,
+    "storageGb": 256,
+    "screenInch": 7.6
+   },
+   "price": 50000000,
+   "condition": "NEW",
+   "phrases": [
+    "Factory Unlocked Android Cell",
+    "US Version Smartphone Tablet",
+    "Flex Mode"
+   ]
+  }
+ },
+ {
+  "qid": "q056",
+  "target": 174,
+  "family": "post:174",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Power Black",
+    "storageGb": 128,
+    "screenInch": 6.4
+   },
+   "price": 7030000,
+   "condition": "NEW",
+   "phrases": [
+    "Not Verizon",
+    "Boost",
+    "Cricket"
+   ]
+  }
+ },
+ {
+  "qid": "q057",
+  "target": 11,
+  "family": "dien-thoai|xiaomi|redmi note 12",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 685",
+    "color": "Xanh",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.67,
+    "batteryHealth": 99
+   },
+   "price": 3650000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Pin còn tốt"
+   ]
+  }
+ },
+ {
+  "qid": "q058",
+  "target": 134,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Cam",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 96
+   },
+   "price": 4650000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q059",
+  "target": 175,
+  "family": "post:175",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "White",
+    "storageGb": 8
+   },
+   "price": 11750000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Factory Unlocked Android Cell",
+    "Brightest Display",
+    "Long Battery Life"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q060",
+  "target": 64,
+  "family": "dien-thoai|samsung|galaxy a54",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Exynos 1380",
+    "color": "Trắng",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4,
+    "batteryHealth": 83
+   },
+   "price": 6600000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn",
+    "Có ship COD toàn quốc"
+   ]
+  }
+ },
+ {
+  "qid": "q061",
+  "target": 156,
+  "family": "post:156",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Mystic Bronze",
+    "ramGb": 12,
+    "storageGb": 128,
+    "screenInch": 6.9
+   },
+   "price": 22000000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q062",
+  "target": 131,
+  "family": "dien-thoai|apple|iphone 13 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Xanh Alpine",
+    "ramGb": 6,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 79
+   },
+   "price": 16600000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q063",
+  "target": 49,
+  "family": "dien-thoai|apple|iphone 14",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Apple A15 Bionic",
+    "color": "Tím",
+    "ramGb": 6,
+    "storageGb": 128,
+    "screenInch": 6.1,
+    "batteryHealth": 87
+   },
+   "price": 18250000,
+   "condition": "POOR",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Kèm hộp"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q064",
+  "target": 21,
+  "family": "dien-thoai|samsung|galaxy s23",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Snapdragon 8 Gen 2",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.1,
+    "batteryHealth": 98
+   },
+   "price": 13600000,
+   "condition": "NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ },
+ {
+  "qid": "q065",
+  "target": 160,
+  "family": "post:160",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "Black",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.7
+   },
+   "price": 16980000,
+   "condition": "NEW",
+   "phrases": [
+    "GSM Only",
+    "No CDMA",
+    "not Compatible with Verizon"
+   ]
+  }
+ },
+ {
+  "qid": "q066",
+  "target": 153,
+  "family": "post:153",
+  "origin": "en",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "color": "White",
+    "ramGb": 4,
+    "storageGb": 64,
+    "screenInch": 6.5
+   },
+   "price": 4110000,
+   "condition": "NEW",
+   "phrases": [
+    "GSM Unlocked",
+    "CDMA Verizon",
+    "Sprint Not Supported"
+   ]
+  }
+ },
+ {
+  "qid": "q067",
+  "target": 29,
+  "family": "dien-thoai|samsung|galaxy a54",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Exynos 1380",
+    "color": "Trắng",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 6.4,
+    "batteryHealth": 97
+   },
+   "price": 8050000,
+   "condition": "POOR",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q068",
+  "target": 89,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 78
+   },
+   "price": 4750000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Pin còn tốt",
+    "dùng cả ngày thoải mái"
+   ],
+   "brand": "OPPO"
+  }
+ },
+ {
+  "qid": "q069",
+  "target": 168,
+  "family": "post:168",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "ramGb": 4,
+    "storageGb": 4,
+    "screenInch": 6.5
+   },
+   "price": 4610000,
+   "condition": "NEW",
+   "phrases": [
+    "Dual SIM",
+    "Factory Unlocked GSM",
+    "International Version"
+   ]
+  }
+ },
+ {
+  "qid": "q070",
+  "target": 67,
+  "family": "dien-thoai|oppo|reno8 t",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "dien-thoai",
+   "specs": {
+    "cpu": "Helio G99",
+    "color": "Đen",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 6.4,
+    "batteryHealth": 88
+   },
+   "price": 4850000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Kèm hộp",
+    "sạc và cáp zin theo máy"
+   ]
+  }
+ },
+ {
+  "qid": "q071",
+  "target": 8,
+  "family": "laptop|hp|elitebook 840 g8",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1145G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 86
+   },
+   "price": 12500000,
+   "condition": "POOR",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q072",
+  "target": 130,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Xám",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 91
+   },
+   "price": 12600000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Kèm hộp"
+   ]
+  }
+ },
+ {
+  "qid": "q073",
+  "target": 187,
+  "family": "post:187",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Ryzen 7 5700U",
+    "ramGb": 64,
+    "storageGb": 2048,
+    "screenInch": 15.6
+   },
+   "price": 36730000,
+   "condition": "NEW",
+   "phrases": [
+    "Octa",
+    "Fingerprint Reader"
+   ],
+   "brand": "HP"
+  }
+ },
+ {
+  "qid": "q074",
+  "target": 183,
+  "family": "post:183",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Blue",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 17.3
+   },
+   "price": 20980000,
+   "condition": "NEW",
+   "phrases": [
+    "Display",
+    "Backlit Keyboard"
+   ]
+  }
+ },
+ {
+  "qid": "q075",
+  "target": 149,
+  "family": "laptop|asus|zenbook 14 ux425",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1135G7",
+    "color": "Xám",
+    "ramGb": 8,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 98
+   },
+   "price": 10300000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Kèm hộp",
+    "sạc và cáp zin theo máy"
+   ]
+  }
+ },
+ {
+  "qid": "q076",
+  "target": 28,
+  "family": "laptop|hp|elitebook 840 g8",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1145G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 96
+   },
+   "price": 12300000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q077",
+  "target": 144,
+  "family": "laptop|dell|xps 13 9310",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i7-1185G7",
+    "color": "Trắng",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 13.4,
+    "batteryHealth": 91
+   },
+   "price": 19050000,
+   "condition": "GOOD",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Máy chưa qua sửa chữa"
+   ],
+   "brand": "Dell"
+  }
+ },
+ {
+  "qid": "q078",
+  "target": 179,
+  "family": "post:179",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Ash Gray",
+    "ramGb": 4,
+    "storageGb": 32,
+    "screenInch": 11.6
+   },
+   "price": 3680000,
+   "condition": "NEW",
+   "phrases": [
+    "Glare Display",
+    "Chrome OS",
+    "Long Battery Life"
+   ]
+  }
+ },
+ {
+  "qid": "q079",
+  "target": 191,
+  "family": "post:191",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "ramGb": 64,
+    "storageGb": 2048,
+    "screenInch": 17.3
+   },
+   "price": 30750000,
+   "condition": "NEW",
+   "phrases": [
+    "Intel Iris Xe",
+    "Backlit KYB",
+    "Dockztorm Dock"
+   ]
+  }
+ },
+ {
+  "qid": "q080",
+  "target": 68,
+  "family": "laptop|asus|zenbook 14 ux425",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1135G7",
+    "color": "Xám",
+    "ramGb": 8,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 79
+   },
+   "price": 9250000,
+   "condition": "POOR",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q081",
+  "target": 63,
+  "family": "laptop|asus|zenbook 14 ux425",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1135G7",
+    "color": "Xám",
+    "ramGb": 8,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 79
+   },
+   "price": 7000000,
+   "condition": "NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Kèm hộp"
+   ],
+   "brand": "ASUS"
+  }
+ },
+ {
+  "qid": "q082",
+  "target": 114,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Bạc",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 94
+   },
+   "price": 17200000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ },
+ {
+  "qid": "q083",
+  "target": 74,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Vàng hồng",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 97
+   },
+   "price": 14000000,
+   "condition": "NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q084",
+  "target": 199,
+  "family": "post:199",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Black",
+    "ramGb": 16,
+    "storageGb": 256,
+    "screenInch": 13.3
+   },
+   "price": 7630000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Touchscreen",
+    "Renewed"
+   ]
+  }
+ },
+ {
+  "qid": "q085",
+  "target": 120,
+  "family": "laptop|asus|zenbook 14 ux425",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1135G7",
+    "color": "Xám",
+    "ramGb": 8,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 96
+   },
+   "price": 11150000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn",
+    "Máy chưa qua sửa chữa"
+   ],
+   "brand": "ASUS"
+  }
+ },
+ {
+  "qid": "q086",
+  "target": 196,
+  "family": "post:196",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 14.0
+   },
+   "price": 4450000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Backlit Keyboard",
+    "HDMI",
+    "Renewed"
+   ]
+  }
+ },
+ {
+  "qid": "q087",
+  "target": 195,
+  "family": "post:195",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Black",
+    "screenInch": 14.0
+   },
+   "price": 28230000,
+   "condition": "NEW",
+   "phrases": [
+    "Backlit Keyboard",
+    "Webcam",
+    "HDMI"
+   ]
+  }
+ },
+ {
+  "qid": "q088",
+  "target": 27,
+  "family": "laptop|lenovo|thinkpad t14 gen 2",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Ryzen 5 Pro 5650U",
+    "color": "Đen",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 84
+   },
+   "price": 12950000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Kèm hộp",
+    "sạc và cáp zin theo máy"
+   ]
+  }
+ },
+ {
+  "qid": "q089",
+  "target": 84,
+  "family": "laptop|hp|elitebook 840 g8",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1145G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 80
+   },
+   "price": 11850000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Kèm hộp"
+   ],
+   "brand": "HP"
+  }
+ },
+ {
+  "qid": "q090",
+  "target": 107,
+  "family": "laptop|dell|xps 13 9310",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i7-1185G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 13.4,
+    "batteryHealth": 85
+   },
+   "price": 17550000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Máy chưa qua sửa chữa",
+    "còn tem bảo hành"
+   ]
+  }
+ },
+ {
+  "qid": "q091",
+  "target": 190,
+  "family": "post:190",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Gold",
+    "ramGb": 16,
+    "screenInch": 15.6
+   },
+   "price": 11250000,
+   "condition": "NEW",
+   "phrases": [
+    "Year",
+    "College Student Bundle",
+    "ROKC HDMI Cable"
+   ]
+  }
+ },
+ {
+  "qid": "q092",
+  "target": 193,
+  "family": "post:193",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Eclipse Grey",
+    "ramGb": 8,
+    "storageGb": 512,
+    "screenInch": 17.3
+   },
+   "price": 21180000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q093",
+  "target": 128,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Bạc",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 90
+   },
+   "price": 11150000,
+   "condition": "POOR",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q094",
+  "target": 35,
+  "family": "laptop|hp|elitebook 840 g8",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1145G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 83
+   },
+   "price": 13150000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ },
+ {
+  "qid": "q095",
+  "target": 177,
+  "family": "post:177",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Non-Touchsceen",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 15.6
+   },
+   "price": 14980000,
+   "condition": "NEW",
+   "phrases": [
+    "Edge HD Laptop",
+    "Lightweight",
+    "Bluetooth"
+   ]
+  }
+ },
+ {
+  "qid": "q096",
+  "target": 105,
+  "family": "laptop|dell|xps 13 9310",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i7-1185G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 13.4,
+    "batteryHealth": 83
+   },
+   "price": 12200000,
+   "condition": "POOR",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Pin còn tốt"
+   ]
+  }
+ },
+ {
+  "qid": "q097",
+  "target": 184,
+  "family": "post:184",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Silver",
+    "ramGb": 4,
+    "storageGb": 128,
+    "screenInch": 14.0
+   },
+   "price": 3370000,
+   "condition": "NEW",
+   "phrases": [
+    "Silver"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q098",
+  "target": 87,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Vàng hồng",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 89
+   },
+   "price": 13650000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Ngoại hình còn đẹp",
+    "có vài vết xước dăm rất nhỏ ở cạnh"
+   ]
+  }
+ },
+ {
+  "qid": "q099",
+  "target": 180,
+  "family": "post:180",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "ramGb": 4,
+    "storageGb": 500,
+    "screenInch": 15.6
+   },
+   "price": 13730000,
+   "condition": "NEW",
+   "phrases": [
+    "Inch Laptop",
+    "Black"
+   ]
+  }
+ },
+ {
+  "qid": "q100",
+  "target": 181,
+  "family": "post:181",
+  "origin": "en",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Black",
+    "ramGb": 16,
+    "storageGb": 256,
+    "screenInch": 14.0
+   },
+   "price": 7980000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Backlit Keyboard",
+    "HDMI",
+    "Type"
+   ]
+  }
+ },
+ {
+  "qid": "q101",
+  "target": 188,
+  "family": "post:188",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "ramGb": 12,
+    "storageGb": 256,
+    "screenInch": 15.6
+   },
+   "price": 15750000,
+   "condition": "NEW",
+   "phrases": [
+    "HDMI",
+    "Platinum Grey",
+    "IFT Accessories"
+   ],
+   "brand": "Lenovo"
+  }
+ },
+ {
+  "qid": "q102",
+  "target": 182,
+  "family": "post:182",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "ramGb": 32,
+    "storageGb": 1024,
+    "screenInch": 17.3
+   },
+   "price": 42480000,
+   "condition": "NEW",
+   "phrases": [
+    "Core",
+    "Wifi",
+    "Bluetooth"
+   ]
+  }
+ },
+ {
+  "qid": "q103",
+  "target": 201,
+  "family": "post:201",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Black",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 15.6
+   },
+   "price": 25000000,
+   "condition": "NEW",
+   "phrases": [
+    "Webcam",
+    "HDMI"
+   ]
+  }
+ },
+ {
+  "qid": "q104",
+  "target": 192,
+  "family": "post:192",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Grey",
+    "ramGb": 20,
+    "storageGb": 2048,
+    "screenInch": 15.6
+   },
+   "price": 18980000,
+   "condition": "NEW",
+   "phrases": [
+    "Intel UHD Graphics",
+    "Webcam",
+    "HDMI"
+   ]
+  }
+ },
+ {
+  "qid": "q105",
+  "target": 197,
+  "family": "post:197",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Gray",
+    "ramGb": 4,
+    "screenInch": 10.1
+   },
+   "price": 12500000,
+   "condition": "NEW",
+   "phrases": [
+    "Bluetooth",
+    "Halo Keyboard",
+    "Stylus"
+   ],
+   "brand": "Lenovo"
+  }
+ },
+ {
+  "qid": "q106",
+  "target": 198,
+  "family": "post:198",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0
+   },
+   "price": 62500000,
+   "condition": "NEW",
+   "phrases": [
+    "Plane Switching",
+    "Technology",
+    "English Keyboar"
+   ]
+  }
+ },
+ {
+  "qid": "q107",
+  "target": 5,
+  "family": "laptop|lenovo|thinkpad t14 gen 2",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Ryzen 5 Pro 5650U",
+    "color": "Đen",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 89
+   },
+   "price": 12850000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ },
+ {
+  "qid": "q108",
+  "target": 194,
+  "family": "post:194",
+  "origin": "en",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Grey",
+    "screenInch": 15.6
+   },
+   "price": 9380000,
+   "condition": "NEW",
+   "phrases": [
+    "Touch Display",
+    "Webcam",
+    "HDMI"
+   ]
+  }
+ },
+ {
+  "qid": "q109",
+  "target": 185,
+  "family": "post:185",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Blue",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 13.3
+   },
+   "price": 9850000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Renewed"
+   ],
+   "brand": "Lenovo"
+  }
+ },
+ {
+  "qid": "q110",
+  "target": 54,
+  "family": "laptop|lenovo|thinkpad t14 gen 2",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Ryzen 5 Pro 5650U",
+    "color": "Đen",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 99
+   },
+   "price": 9150000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn",
+    "Pin còn tốt"
+   ]
+  }
+ },
+ {
+  "qid": "q111",
+  "target": 178,
+  "family": "post:178",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Blue",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 14.0
+   },
+   "price": 25000000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q112",
+  "target": 200,
+  "family": "post:200",
+  "origin": "en",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "16GB RAM | 512GB SSD",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 15.0
+   },
+   "price": 27480000,
+   "condition": "NEW",
+   "phrases": [
+    "SD Card Reader",
+    "WiFi",
+    "Bluetooth"
+   ]
+  }
+ },
+ {
+  "qid": "q113",
+  "target": 189,
+  "family": "post:189",
+  "origin": "en",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Jet Black",
+    "ramGb": 4,
+    "storageGb": 64,
+    "screenInch": 14.0
+   },
+   "price": 6480000,
+   "condition": "NEW",
+   "phrases": [
+    "inch Diagonal HD Laptop",
+    "Bluetooth",
+    "HDMI"
+   ],
+   "brand": "HP"
+  }
+ },
+ {
+  "qid": "q114",
+  "target": 31,
+  "family": "laptop|lenovo|thinkpad t14 gen 2",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Ryzen 5 Pro 5650U",
+    "color": "Đen",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 81
+   },
+   "price": 9600000,
+   "condition": "NEW",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q115",
+  "target": 116,
+  "family": "laptop|lenovo|thinkpad t14 gen 2",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Ryzen 5 Pro 5650U",
+    "color": "Đen",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 83
+   },
+   "price": 11950000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q116",
+  "target": 186,
+  "family": "post:186",
+  "origin": "en",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "ramGb": 16,
+    "storageGb": 256,
+    "screenInch": 17.3
+   },
+   "price": 22980000,
+   "condition": "NEW",
+   "phrases": [
+    "UHD Graphics",
+    "Webcam",
+    "HDMI"
+   ],
+   "brand": "ASUS"
+  }
+ },
+ {
+  "qid": "q117",
+  "target": 99,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Bạc",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 87
+   },
+   "price": 16200000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q118",
+  "target": 148,
+  "family": "laptop|hp|elitebook 840 g8",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1145G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 99
+   },
+   "price": 13000000,
+   "condition": "GOOD",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q119",
+  "target": 144,
+  "family": "laptop|dell|xps 13 9310",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i7-1185G7",
+    "color": "Trắng",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 13.4,
+    "batteryHealth": 91
+   },
+   "price": 19050000,
+   "condition": "GOOD",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q120",
+  "target": 8,
+  "family": "laptop|hp|elitebook 840 g8",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1145G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 86
+   },
+   "price": 12500000,
+   "condition": "POOR",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q121",
+  "target": 182,
+  "family": "post:182",
+  "origin": "en",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "ramGb": 32,
+    "storageGb": 1024,
+    "screenInch": 17.3
+   },
+   "price": 42480000,
+   "condition": "NEW",
+   "phrases": [
+    "Core",
+    "Wifi",
+    "Bluetooth"
+   ],
+   "brand": "ASUS"
+  }
+ },
+ {
+  "qid": "q122",
+  "target": 148,
+  "family": "laptop|hp|elitebook 840 g8",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1145G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 99
+   },
+   "price": 13000000,
+   "condition": "GOOD",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q123",
+  "target": 114,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Bạc",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 94
+   },
+   "price": 17200000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ },
+ {
+  "qid": "q124",
+  "target": 185,
+  "family": "post:185",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Blue",
+    "ramGb": 8,
+    "storageGb": 128,
+    "screenInch": 13.3
+   },
+   "price": 9850000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Renewed"
+   ]
+  }
+ },
+ {
+  "qid": "q125",
+  "target": 197,
+  "family": "post:197",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "color": "Gray",
+    "ramGb": 4,
+    "screenInch": 10.1
+   },
+   "price": 12500000,
+   "condition": "NEW",
+   "phrases": [
+    "Bluetooth",
+    "Halo Keyboard",
+    "Stylus"
+   ]
+  }
+ },
+ {
+  "qid": "q126",
+  "target": 87,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Vàng hồng",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 89
+   },
+   "price": 13650000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Ngoại hình còn đẹp",
+    "có vài vết xước dăm rất nhỏ ở cạnh"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q127",
+  "target": 35,
+  "family": "laptop|hp|elitebook 840 g8",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Core i5-1145G7",
+    "color": "Bạc",
+    "ramGb": 16,
+    "storageGb": 512,
+    "screenInch": 14.0,
+    "batteryHealth": 83
+   },
+   "price": 13150000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ },
+ {
+  "qid": "q128",
+  "target": 130,
+  "family": "laptop|apple|macbook air m1",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "laptop",
+   "specs": {
+    "cpu": "Apple M1 8 nhân",
+    "color": "Xám",
+    "ramGb": 8,
+    "storageGb": 256,
+    "screenInch": 13.3,
+    "batteryHealth": 91
+   },
+   "price": 12600000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Kèm hộp"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q129",
+  "target": 108,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 750000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q130",
+  "target": 215,
+  "family": "post:215",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Pink",
+    "connectivity": "wireless"
+   },
+   "price": 980000,
+   "condition": "NEW",
+   "phrases": [
+    "Gaming Pro",
+    "Bluetooth&Wired Connection",
+    "Pink"
+   ]
+  }
+ },
+ {
+  "qid": "q131",
+  "target": 222,
+  "family": "post:222",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Beige",
+    "connectivity": "wired"
+   },
+   "price": 560000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q132",
+  "target": 119,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Xanh",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 650000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ],
+   "brand": "JBL"
+  }
+ },
+ {
+  "qid": "q133",
+  "target": 211,
+  "family": "post:211",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Red",
+    "connectivity": "wired"
+   },
+   "price": 400000,
+   "condition": "NEW",
+   "phrases": [
+    "Ear Earbuds with Microphone",
+    "Crystal Clear Sound Noise",
+    "iPod"
+   ]
+  }
+ },
+ {
+  "qid": "q134",
+  "target": 100,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 6450000,
+   "condition": "FAIR",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q135",
+  "target": 138,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Xanh",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 700000,
+   "condition": "POOR",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ],
+   "brand": "JBL"
+  }
+ },
+ {
+  "qid": "q136",
+  "target": 129,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 2200000,
+   "condition": "GOOD",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q137",
+  "target": 118,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Bạc",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 4300000,
+   "condition": "GOOD",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q138",
+  "target": 76,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 2150000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Máy chưa qua sửa chữa",
+    "còn tem bảo hành"
+   ]
+  }
+ },
+ {
+  "qid": "q139",
+  "target": 109,
+  "family": "tai-nghe|apple|airpods pro 2",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Trắng",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 4800000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Pin còn tốt"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q140",
+  "target": 71,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Xanh",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 800000,
+   "condition": "FAIR",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Kèm hộp"
+   ]
+  }
+ },
+ {
+  "qid": "q141",
+  "target": 213,
+  "family": "post:213",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Black",
+    "connectivity": "wireless"
+   },
+   "price": 500000,
+   "condition": "NEW",
+   "phrases": [
+    "Sports Bluetooth Headphones with",
+    "Mics Clear Call",
+    "LED Display"
+   ]
+  }
+ },
+ {
+  "qid": "q142",
+  "target": 112,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Bạc",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 6800000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q143",
+  "target": 202,
+  "family": "post:202",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Black",
+    "connectivity": "wired"
+   },
+   "price": 3960000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q144",
+  "target": 214,
+  "family": "post:214",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Blue",
+    "connectivity": "wireless"
+   },
+   "price": 250000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q145",
+  "target": 56,
+  "family": "tai-nghe|apple|airpods pro 2",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Trắng",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 3900000,
+   "condition": "GOOD",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q146",
+  "target": 205,
+  "family": "post:205",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Blue"
+   },
+   "price": 250000,
+   "condition": "NEW",
+   "phrases": [
+    "Blue"
+   ]
+  }
+ },
+ {
+  "qid": "q147",
+  "target": 81,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 6150000,
+   "condition": "NEW",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ],
+   "brand": "Sony"
+  }
+ },
+ {
+  "qid": "q148",
+  "target": 55,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 1750000,
+   "condition": "GOOD",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q149",
+  "target": 73,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Bạc",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 4750000,
+   "condition": "FAIR",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q150",
+  "target": 208,
+  "family": "post:208",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Black",
+    "connectivity": "wireless"
+   },
+   "price": 750000,
+   "condition": "NEW",
+   "phrases": [
+    "Passive Noise Cancelling Headphone",
+    "Foldable Wireless Headphones",
+    "Fi Deep Bass for"
+   ]
+  }
+ },
+ {
+  "qid": "q151",
+  "target": 216,
+  "family": "post:216",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "White+pink",
+    "connectivity": "wireless"
+   },
+   "price": 650000,
+   "condition": "NEW",
+   "phrases": [
+    "Unicorn Bluetooth Headphones Foldable",
+    "ipad",
+    "Amazon fire"
+   ]
+  }
+ },
+ {
+  "qid": "q152",
+  "target": 204,
+  "family": "post:204",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "White",
+    "connectivity": "wireless"
+   },
+   "price": 500000,
+   "condition": "NEW",
+   "phrases": [
+    "White"
+   ]
+  }
+ },
+ {
+  "qid": "q153",
+  "target": 32,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Bạc",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 4550000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Kèm hộp"
+   ],
+   "brand": "Sony"
+  }
+ },
+ {
+  "qid": "q154",
+  "target": 40,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 2450000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q155",
+  "target": 143,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Bạc",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 5850000,
+   "condition": "NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Ngoại hình còn đẹp",
+    "có vài vết xước dăm rất nhỏ ở cạnh"
+   ],
+   "brand": "Sony"
+  }
+ },
+ {
+  "qid": "q156",
+  "target": 42,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 700000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Pin còn tốt"
+   ]
+  }
+ },
+ {
+  "qid": "q157",
+  "target": 203,
+  "family": "post:203",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Purple",
+    "connectivity": "wired"
+   },
+   "price": 750000,
+   "condition": "NEW",
+   "phrases": [
+    "Comfortably Designed to fit",
+    "Purple"
+   ]
+  }
+ },
+ {
+  "qid": "q158",
+  "target": 221,
+  "family": "post:221",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Black",
+    "connectivity": "wireless"
+   },
+   "price": 820000,
+   "condition": "NEW",
+   "phrases": [
+    "Home",
+    "Work"
+   ]
+  }
+ },
+ {
+  "qid": "q159",
+  "target": 124,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 850000,
+   "condition": "GOOD",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Pin còn tốt",
+    "dùng cả ngày thoải mái"
+   ],
+   "brand": "JBL"
+  }
+ },
+ {
+  "qid": "q160",
+  "target": 18,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Xanh",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 850000,
+   "condition": "GOOD",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Kèm hộp"
+   ]
+  }
+ },
+ {
+  "qid": "q161",
+  "target": 206,
+  "family": "post:206",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Silver",
+    "connectivity": "wired"
+   },
+   "price": 830000,
+   "condition": "NEW",
+   "phrases": [
+    "Discontinued by Manufacturer"
+   ]
+  }
+ },
+ {
+  "qid": "q162",
+  "target": 9,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 550000,
+   "condition": "FAIR",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Kèm hộp"
+   ]
+  }
+ },
+ {
+  "qid": "q163",
+  "target": 41,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Tím",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 1900000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Kèm hộp",
+    "sạc và cáp zin theo máy"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q164",
+  "target": 103,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 1900000,
+   "condition": "POOR",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q165",
+  "target": 44,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Xanh",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 850000,
+   "condition": "GOOD",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q166",
+  "target": 209,
+  "family": "post:209",
+  "origin": "en",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "White",
+    "connectivity": "wireless"
+   },
+   "price": 500000,
+   "condition": "NEW",
+   "phrases": [
+    "Ear Bluetooth Headphones Waterproof"
+   ]
+  }
+ },
+ {
+  "qid": "q167",
+  "target": 22,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 5250000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Pin còn tốt"
+   ],
+   "brand": "Sony"
+  }
+ },
+ {
+  "qid": "q168",
+  "target": 94,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 600000,
+   "condition": "GOOD",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q169",
+  "target": 207,
+  "family": "post:207",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "White",
+    "connectivity": "wireless"
+   },
+   "price": 750000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q170",
+  "target": 7,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 700000,
+   "condition": "POOR",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q171",
+  "target": 150,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 700000,
+   "condition": "GOOD",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Ngoại hình còn đẹp"
+   ],
+   "brand": "JBL"
+  }
+ },
+ {
+  "qid": "q172",
+  "target": 226,
+  "family": "post:226",
+  "origin": "en",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "EB93",
+    "connectivity": "wireless"
+   },
+   "price": 250000,
+   "condition": "NEW",
+   "phrases": [
+    "Ear Noise",
+    "Isolating Wired Earphones",
+    "Line Mic and Multi"
+   ]
+  }
+ },
+ {
+  "qid": "q173",
+  "target": 136,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 1850000,
+   "condition": "NEW",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q174",
+  "target": 65,
+  "family": "tai-nghe|apple|airpods pro 2",
+  "origin": "vi",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Trắng",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 3900000,
+   "condition": "GOOD",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Máy chưa qua sửa chữa"
+   ]
+  }
+ },
+ {
+  "qid": "q175",
+  "target": 220,
+  "family": "post:220",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Black Gray",
+    "connectivity": "wired",
+    "noiseCancelling": true
+   },
+   "price": 1370000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q176",
+  "target": 66,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Tím",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 2400000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q177",
+  "target": 210,
+  "family": "post:210",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "White",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 3300000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q178",
+  "target": 217,
+  "family": "post:217",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Black",
+    "connectivity": "wireless"
+   },
+   "price": 6230000,
+   "condition": "NEW",
+   "phrases": [
+    "Ear Wireless Earphones",
+    "Black",
+    "One Size"
+   ]
+  }
+ },
+ {
+  "qid": "q179",
+  "target": 225,
+  "family": "post:225",
+  "origin": "en",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Black",
+    "connectivity": "wireless"
+   },
+   "price": 720000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Black",
+    "Long Playtime",
+    "Renewed"
+   ]
+  }
+ },
+ {
+  "qid": "q180",
+  "target": 212,
+  "family": "post:212",
+  "origin": "en",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Navy",
+    "connectivity": "wireless"
+   },
+   "price": 750000,
+   "condition": "NEW",
+   "phrases": [
+    "Bluetooth",
+    "Touch Control",
+    "Dual Mics"
+   ]
+  }
+ },
+ {
+  "qid": "q181",
+  "target": 223,
+  "family": "post:223",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Navy Blue",
+    "connectivity": "wireless"
+   },
+   "price": 670000,
+   "condition": "NEW",
+   "phrases": [
+    "Ear Headphones with Extra",
+    "Built",
+    "in Mic"
+   ]
+  }
+ },
+ {
+  "qid": "q182",
+  "target": 218,
+  "family": "post:218",
+  "origin": "en",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "True Black/Orange",
+    "connectivity": "wireless"
+   },
+   "price": 720000,
+   "condition": "NEW",
+   "phrases": [
+    "Use with iPhone and",
+    "Best for Gym",
+    "and Gaming"
+   ],
+   "brand": "Skullcandy"
+  }
+ },
+ {
+  "qid": "q183",
+  "target": 78,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Xanh",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 550000,
+   "condition": "POOR",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ],
+   "brand": "JBL"
+  }
+ },
+ {
+  "qid": "q184",
+  "target": 146,
+  "family": "tai-nghe|apple|airpods pro 2",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Trắng",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 4650000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q185",
+  "target": 90,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "validation",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 2200000,
+   "condition": "GOOD",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ },
+ {
+  "qid": "q186",
+  "target": 219,
+  "family": "post:219",
+  "origin": "en",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "BLACK",
+    "connectivity": "wireless"
+   },
+   "price": 1500000,
+   "condition": "NEW",
+   "phrases": [
+    "Bluetooth Headset with AI",
+    "Remote Work",
+    "Call Center"
+   ]
+  }
+ },
+ {
+  "qid": "q187",
+  "target": 115,
+  "family": "tai-nghe|apple|airpods pro 2",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Trắng",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 3150000,
+   "condition": "POOR",
+   "phrases": [
+    "nay lên đời nên để lại cho bạn nào cần",
+    "Ngoại hình còn đẹp",
+    "có vài vết xước dăm rất nhỏ ở cạnh"
+   ],
+   "brand": "Apple"
+  }
+ },
+ {
+  "qid": "q188",
+  "target": 136,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 1850000,
+   "condition": "NEW",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q189",
+  "target": 150,
+  "family": "tai-nghe|jbl|tune 510bt",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": false
+   },
+   "price": 700000,
+   "condition": "GOOD",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q190",
+  "target": 112,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Bạc",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 6800000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Máy chưa qua sửa chữa"
+   ],
+   "brand": "Sony"
+  }
+ },
+ {
+  "qid": "q191",
+  "target": 220,
+  "family": "post:220",
+  "origin": "en",
+  "split": "validation",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Black Gray",
+    "connectivity": "wired",
+    "noiseCancelling": true
+   },
+   "price": 1370000,
+   "condition": "NEW",
+   "phrases": []
+  }
+ },
+ {
+  "qid": "q192",
+  "target": 22,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "test",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 5250000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Hàng xách tay",
+    "đã test đầy đủ chức năng",
+    "Pin còn tốt"
+   ]
+  }
+ },
+ {
+  "qid": "q193",
+  "target": 129,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 2200000,
+   "condition": "GOOD",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q194",
+  "target": 211,
+  "family": "post:211",
+  "origin": "en",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Red",
+    "connectivity": "wired"
+   },
+   "price": 400000,
+   "condition": "NEW",
+   "phrases": [
+    "Ear Earbuds with Microphone",
+    "Crystal Clear Sound Noise",
+    "iPod"
+   ]
+  }
+ },
+ {
+  "qid": "q195",
+  "target": 55,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "validation",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 1750000,
+   "condition": "GOOD",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q196",
+  "target": 100,
+  "family": "tai-nghe|sony|wh-1000xm5",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 6450000,
+   "condition": "FAIR",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ]
+  }
+ },
+ {
+  "qid": "q197",
+  "target": 209,
+  "family": "post:209",
+  "origin": "en",
+  "split": "test",
+  "type": "specification",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "White",
+    "connectivity": "wireless"
+   },
+   "price": 500000,
+   "condition": "NEW",
+   "phrases": [
+    "Ear Bluetooth Headphones Waterproof"
+   ]
+  }
+ },
+ {
+  "qid": "q198",
+  "target": 66,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "appearance",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Tím",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 2400000,
+   "condition": "LIKE_NEW",
+   "phrases": [
+    "Bán giúp người nhà",
+    "máy dùng kỹ",
+    "ngoại hình còn đẹp"
+   ]
+  }
+ },
+ {
+  "qid": "q199",
+  "target": 103,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "test",
+  "type": "brand",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 1900000,
+   "condition": "POOR",
+   "phrases": [
+    "Máy mua chính hãng",
+    "dùng cẩn thận",
+    "chưa rơi rớt hay vào nước"
+   ],
+   "brand": "Samsung"
+  }
+ },
+ {
+  "qid": "q200",
+  "target": 90,
+  "family": "tai-nghe|samsung|galaxy buds2 pro",
+  "origin": "vi",
+  "split": "validation",
+  "type": "need",
+  "card": {
+   "group": "tai-nghe",
+   "specs": {
+    "color": "Đen",
+    "connectivity": "wireless",
+    "noiseCancelling": true
+   },
+   "price": 2200000,
+   "condition": "GOOD",
+   "phrases": [
+    "Thanh lý vì công ty cấp máy mới",
+    "máy còn rất đẹp",
+    "Tặng kèm ốp lưng và cường lực đã dán sẵn"
+   ]
+  }
+ }
+]

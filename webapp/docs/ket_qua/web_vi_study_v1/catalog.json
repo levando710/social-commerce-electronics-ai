@@ -1,0 +1,3712 @@
+[
+ {
+  "id": 5,
+  "title": "ThinkPad T14 Gen 2 512GB đen, cần bán gấp",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Ryzen 5 Pro 5650U, RAM 16GB, bộ nhớ 512GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": "ThinkPad T14 Gen 2",
+  "price": 12850000,
+  "condition": "FAIR",
+  "conditionPercent": 99,
+  "specs": {
+   "cpu": "Ryzen 5 Pro 5650U",
+   "color": "Đen",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 89
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/a68c9231-c79a-4055-81b6-0d597cbab2fb.jpg",
+   "http://localhost:8080/files/2026/11/d473a18d-e784-4236-be58-3a3807eda04f.jpg",
+   "http://localhost:8080/files/2026/11/843c12b3-e010-4915-a52f-c275c7c8312b.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|lenovo|thinkpad t14 gen 2"
+ },
+ {
+  "id": 7,
+  "title": "JBL Tune 510BT đen, đẹp keng",
+  "description": "Mình dùng được khoảng 10 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 700000,
+  "condition": "POOR",
+  "conditionPercent": 98,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/64a9040d-6f16-4088-b477-83d1480752be.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 8,
+  "title": "HP EliteBook 840 G8 512GB bạc, cần bán gấp",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Core i5-1145G7, RAM 16GB, bộ nhớ 512GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": "EliteBook 840 G8",
+  "price": 12500000,
+  "condition": "POOR",
+  "conditionPercent": 92,
+  "specs": {
+   "cpu": "Core i5-1145G7",
+   "color": "Bạc",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 86
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/5b252af3-db11-4835-a442-f9fad6d487de.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|hp|elitebook 840 g8"
+ },
+ {
+  "id": 9,
+  "title": "JBL Tune 510BT đen, bảo hành dài",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nKèm hộp, sạc và cáp zin theo máy.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 550000,
+  "condition": "FAIR",
+  "conditionPercent": 99,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3d2d1390-26c1-4e2b-a471-ffe980d02062.jpg",
+   "http://localhost:8080/files/2026/11/7826a039-164c-43f6-a364-676c67916e57.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 11,
+  "title": "Redmi Note 12 128GB xanh, ít dùng",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Snapdragon 685, RAM 6GB, bộ nhớ 128GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": "Redmi Note 12",
+  "price": 3650000,
+  "condition": "FAIR",
+  "conditionPercent": 92,
+  "specs": {
+   "cpu": "Snapdragon 685",
+   "color": "Xanh",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.67,
+   "batteryHealth": 99
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/61b2b6bf-02a0-4b44-850d-6ef346204013.jpg",
+   "http://localhost:8080/files/2026/11/197fa07c-979c-486d-8f47-8917e8838b57.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|xiaomi|redmi note 12"
+ },
+ {
+  "id": 18,
+  "title": "JBL Tune 510BT xanh, pin trâu",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nKèm hộp, sạc và cáp zin theo máy.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 850000,
+  "condition": "GOOD",
+  "conditionPercent": 89,
+  "specs": {
+   "color": "Xanh",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/4eb92ddc-dfaf-472a-aa14-77b376875ed3.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 21,
+  "title": "Galaxy S23 256GB đen, chính hãng VN/A",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Snapdragon 8 Gen 2, RAM 8GB, bộ nhớ 256GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy S23",
+  "price": 13600000,
+  "condition": "NEW",
+  "conditionPercent": 97,
+  "specs": {
+   "cpu": "Snapdragon 8 Gen 2",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 98
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f23ce8d0-112f-4477-aca6-8a521b5a40a0.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy s23"
+ },
+ {
+  "id": 22,
+  "title": "Sony WH-1000XM5 đen, chính hãng VN/A",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 5250000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 96,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/2f1aa1b5-d175-4660-b540-4c6a9251efa2.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|sony|wh-1000xm5"
+ },
+ {
+  "id": 23,
+  "title": "Redmi Note 12 128GB xanh, đẹp keng",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Snapdragon 685, RAM 6GB, bộ nhớ 128GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": "Redmi Note 12",
+  "price": 3300000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 85,
+  "specs": {
+   "cpu": "Snapdragon 685",
+   "color": "Xanh",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.67,
+   "batteryHealth": 84
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/0fb5ba15-5845-4d99-b348-d3cbc275ddd2.jpg",
+   "http://localhost:8080/files/2026/11/ad4b0196-3fd2-4a5d-8942-8370a7ce6d5e.jpg",
+   "http://localhost:8080/files/2026/11/816b00f3-af97-43c6-81ce-4b3a71a18b4a.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|xiaomi|redmi note 12"
+ },
+ {
+  "id": 25,
+  "title": "iPhone 13 Pro 256GB bạc, pin trâu",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Apple A15 Bionic, RAM 6GB, bộ nhớ 256GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 13 Pro",
+  "price": 14400000,
+  "condition": "GOOD",
+  "conditionPercent": 99,
+  "specs": {
+   "cpu": "Apple A15 Bionic",
+   "color": "Bạc",
+   "ramGb": 6,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 90
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/0502f2bd-650c-49b9-8e53-66e0164f420a.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|apple|iphone 13 pro"
+ },
+ {
+  "id": 27,
+  "title": "ThinkPad T14 Gen 2 512GB đen, zin 100%",
+  "description": "Mình dùng được khoảng 21 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nKèm hộp, sạc và cáp zin theo máy.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Ryzen 5 Pro 5650U, RAM 16GB, bộ nhớ 512GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": "ThinkPad T14 Gen 2",
+  "price": 12950000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 96,
+  "specs": {
+   "cpu": "Ryzen 5 Pro 5650U",
+   "color": "Đen",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 84
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b4a10eaa-3950-4f07-8f89-25c375b66c6f.jpg",
+   "http://localhost:8080/files/2026/11/5a048a13-1035-450c-a357-0facaa8d06c5.jpg",
+   "http://localhost:8080/files/2026/11/9e7ac6c1-a3e1-475d-b0a5-22bffd7513d0.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|lenovo|thinkpad t14 gen 2"
+ },
+ {
+  "id": 28,
+  "title": "HP EliteBook 840 G8 512GB bạc, pin trâu",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Core i5-1145G7, RAM 16GB, bộ nhớ 512GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": "EliteBook 840 G8",
+  "price": 12300000,
+  "condition": "FAIR",
+  "conditionPercent": 97,
+  "specs": {
+   "cpu": "Core i5-1145G7",
+   "color": "Bạc",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 96
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/45de7f08-ccb8-4417-9115-a63e0b5b5fa7.jpg",
+   "http://localhost:8080/files/2026/11/97f04559-8168-4a2f-98b3-479af502133f.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|hp|elitebook 840 g8"
+ },
+ {
+  "id": 29,
+  "title": "Galaxy A54 5G 128GB trắng, chính hãng VN/A",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nKèm hộp, sạc và cáp zin theo máy.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Exynos 1380, RAM 8GB, bộ nhớ 128GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy A54",
+  "price": 8050000,
+  "condition": "POOR",
+  "conditionPercent": 92,
+  "specs": {
+   "cpu": "Exynos 1380",
+   "color": "Trắng",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.4,
+   "batteryHealth": 97
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/15ef70cf-8205-4173-b30c-1e212c3114f6.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy a54"
+ },
+ {
+  "id": 31,
+  "title": "ThinkPad T14 Gen 2 512GB đen, bảo hành dài",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Ryzen 5 Pro 5650U, RAM 16GB, bộ nhớ 512GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": "ThinkPad T14 Gen 2",
+  "price": 9600000,
+  "condition": "NEW",
+  "conditionPercent": 93,
+  "specs": {
+   "cpu": "Ryzen 5 Pro 5650U",
+   "color": "Đen",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 81
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/badb61df-d104-4779-8575-d1f977648e5e.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|lenovo|thinkpad t14 gen 2"
+ },
+ {
+  "id": 32,
+  "title": "Sony WH-1000XM5 bạc, đẹp keng",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nKèm hộp, sạc và cáp zin theo máy.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 4550000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 96,
+  "specs": {
+   "color": "Bạc",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/0617497c-3208-40d0-83b0-dd9cc03eba41.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|sony|wh-1000xm5"
+ },
+ {
+  "id": 35,
+  "title": "HP EliteBook 840 G8 512GB bạc, zin 100%",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Core i5-1145G7, RAM 16GB, bộ nhớ 512GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": "EliteBook 840 G8",
+  "price": 13150000,
+  "condition": "FAIR",
+  "conditionPercent": 88,
+  "specs": {
+   "cpu": "Core i5-1145G7",
+   "color": "Bạc",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 83
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c91166be-2f7a-43fd-847f-7b48308f6807.jpg",
+   "http://localhost:8080/files/2026/11/d9d0fee4-45cb-463e-852b-b546126fd5b8.jpg",
+   "http://localhost:8080/files/2026/11/cf4fdd87-d2c6-4d7f-b484-118cc1c4d5d9.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|hp|elitebook 840 g8"
+ },
+ {
+  "id": 40,
+  "title": "Galaxy Buds2 Pro đen, zin 100%",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 2450000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 88,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/8c83b3e2-5245-4e4d-8eb6-c465d474f8cc.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 41,
+  "title": "Galaxy Buds2 Pro tím, fullbox",
+  "description": "Mình dùng được khoảng 10 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nKèm hộp, sạc và cáp zin theo máy.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 1900000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 94,
+  "specs": {
+   "color": "Tím",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/117ebebd-4590-4cbf-99fd-e9f307c2de00.jpg",
+   "http://localhost:8080/files/2026/11/6785f82b-7cb5-47f4-8b23-4233dbbc39e9.jpg",
+   "http://localhost:8080/files/2026/11/9aa984db-dd6a-405f-9f62-a4ba653bc591.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 42,
+  "title": "JBL Tune 510BT đen, pin trâu",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 700000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 89,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/cba38dcf-7159-4bd8-afb0-5bd72bba91b9.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 44,
+  "title": "JBL Tune 510BT xanh, zin 100%",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 850000,
+  "condition": "GOOD",
+  "conditionPercent": 94,
+  "specs": {
+   "color": "Xanh",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/006615c7-a6c4-4d0b-b3c8-aef7ed9a38b7.jpg",
+   "http://localhost:8080/files/2026/11/104739bd-c2a2-432f-8c5b-65c14567dba2.jpg",
+   "http://localhost:8080/files/2026/11/bb89b802-d405-47a0-b445-e1cf379bc781.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 46,
+  "title": "OPPO Reno8 T 256GB cam, giá tốt",
+  "description": "Mình dùng được khoảng 7 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 5050000,
+  "condition": "NEW",
+  "conditionPercent": 98,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Cam",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 91
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/4520eac6-4ca7-4f1d-a0e8-bb8b30d60b85.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 48,
+  "title": "OPPO Reno8 T 256GB đen, giá tốt",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 4700000,
+  "condition": "FAIR",
+  "conditionPercent": 86,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 93
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/506250de-58ac-41f7-a2e8-88588d4eded3.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 49,
+  "title": "iPhone 14 128GB tím, ít dùng",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nKèm hộp, sạc và cáp zin theo máy.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Apple A15 Bionic, RAM 6GB, bộ nhớ 128GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 14",
+  "price": 18250000,
+  "condition": "POOR",
+  "conditionPercent": 95,
+  "specs": {
+   "cpu": "Apple A15 Bionic",
+   "color": "Tím",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.1,
+   "batteryHealth": 87
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/eb3950fc-bf60-4d46-a1ac-bb7877b39746.jpg",
+   "http://localhost:8080/files/2026/11/60b91fc2-7d19-4a03-a7b2-d5c319ff91f8.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|apple|iphone 14"
+ },
+ {
+  "id": 54,
+  "title": "ThinkPad T14 Gen 2 512GB đen, đẹp keng",
+  "description": "Mình dùng được khoảng 5 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Ryzen 5 Pro 5650U, RAM 16GB, bộ nhớ 512GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": "ThinkPad T14 Gen 2",
+  "price": 9150000,
+  "condition": "GOOD",
+  "conditionPercent": 94,
+  "specs": {
+   "cpu": "Ryzen 5 Pro 5650U",
+   "color": "Đen",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 99
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f4766b38-4773-4d87-8c4e-abb7e0fd0d21.jpg",
+   "http://localhost:8080/files/2026/11/efd967f1-4f32-4da9-9ec1-9b5833efd592.jpg",
+   "http://localhost:8080/files/2026/11/0a6c51a6-6d7e-4ecf-aea5-8eb7266aa82a.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|lenovo|thinkpad t14 gen 2"
+ },
+ {
+  "id": 55,
+  "title": "Galaxy Buds2 Pro đen, đẹp keng",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 1750000,
+  "condition": "GOOD",
+  "conditionPercent": 85,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/bd605a93-368b-479b-9011-fa2b31d4ce5d.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 56,
+  "title": "AirPods Pro 2 trắng, fullbox",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "Apple",
+  "model": "AirPods Pro 2",
+  "price": 3900000,
+  "condition": "GOOD",
+  "conditionPercent": 87,
+  "specs": {
+   "color": "Trắng",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/a2ad621d-2274-4a2f-b07a-f3fff4e0a6e0.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|apple|airpods pro 2"
+ },
+ {
+  "id": 57,
+  "title": "OPPO Reno8 T 256GB cam, như mới",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nKèm hộp, sạc và cáp zin theo máy.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 5650000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 96,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Cam",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 88
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b6afcaff-fcb4-4c73-9d18-feb1d38e433b.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 58,
+  "title": "iPhone 14 128GB tím, giá tốt",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Apple A15 Bionic, RAM 6GB, bộ nhớ 128GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 14",
+  "price": 18000000,
+  "condition": "POOR",
+  "conditionPercent": 92,
+  "specs": {
+   "cpu": "Apple A15 Bionic",
+   "color": "Tím",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.1,
+   "batteryHealth": 97
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/35990883-1b23-4143-ac46-e34382927d18.jpg",
+   "http://localhost:8080/files/2026/11/cd53240f-a572-4100-aabb-ec971326db9a.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|apple|iphone 14"
+ },
+ {
+  "id": 59,
+  "title": "Galaxy A54 5G 128GB trắng, cần bán gấp",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Exynos 1380, RAM 8GB, bộ nhớ 128GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy A54",
+  "price": 7600000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 90,
+  "specs": {
+   "cpu": "Exynos 1380",
+   "color": "Trắng",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.4,
+   "batteryHealth": 96
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/79e85b5f-30cc-41f4-9b20-94a839ad6a1d.jpg",
+   "http://localhost:8080/files/2026/11/0df41882-4e09-446e-aa0c-737009b72bb1.jpg",
+   "http://localhost:8080/files/2026/11/b03c2bac-331e-4adc-bd51-0bf9599f70cc.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy a54"
+ },
+ {
+  "id": 62,
+  "title": "iPhone 13 Pro 256GB xanh alpine, giá tốt",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Apple A15 Bionic, RAM 6GB, bộ nhớ 256GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 13 Pro",
+  "price": 10700000,
+  "condition": "NEW",
+  "conditionPercent": 92,
+  "specs": {
+   "cpu": "Apple A15 Bionic",
+   "color": "Xanh Alpine",
+   "ramGb": 6,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 95
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/bf462f30-862e-4dca-877e-e14aeb1ab6fe.jpg",
+   "http://localhost:8080/files/2026/11/dae10c10-72fd-432e-81d4-e961c2c1345b.jpg",
+   "http://localhost:8080/files/2026/11/9d0f5d94-c28c-4d31-952d-9908afb57aac.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|apple|iphone 13 pro"
+ },
+ {
+  "id": 63,
+  "title": "ZenBook 14 UX425 512GB xám, như mới",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nKèm hộp, sạc và cáp zin theo máy.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Core i5-1135G7, RAM 8GB, bộ nhớ 512GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": "ZenBook 14 UX425",
+  "price": 7000000,
+  "condition": "NEW",
+  "conditionPercent": 94,
+  "specs": {
+   "cpu": "Core i5-1135G7",
+   "color": "Xám",
+   "ramGb": 8,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 79
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b28753b3-4797-40c7-a69c-33ac0e2c964a.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|asus|zenbook 14 ux425"
+ },
+ {
+  "id": 64,
+  "title": "Galaxy A54 5G 128GB trắng, đẹp keng",
+  "description": "Mình dùng được khoảng 7 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Exynos 1380, RAM 8GB, bộ nhớ 128GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy A54",
+  "price": 6600000,
+  "condition": "GOOD",
+  "conditionPercent": 87,
+  "specs": {
+   "cpu": "Exynos 1380",
+   "color": "Trắng",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.4,
+   "batteryHealth": 83
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/684b81f4-8dc7-4c9b-b57d-ce444a8bd3f7.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy a54"
+ },
+ {
+  "id": 65,
+  "title": "AirPods Pro 2 trắng, fullbox",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "tai-nghe",
+  "brand": "Apple",
+  "model": "AirPods Pro 2",
+  "price": 3900000,
+  "condition": "GOOD",
+  "conditionPercent": 97,
+  "specs": {
+   "color": "Trắng",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/57601418-8f03-46ad-81ca-fb6a77bff357.jpg",
+   "http://localhost:8080/files/2026/11/bad16628-67d9-46c5-a836-8c7d9161a1ca.jpg",
+   "http://localhost:8080/files/2026/11/2cab5014-4ea6-43a0-8655-61af088ec2ef.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|apple|airpods pro 2"
+ },
+ {
+  "id": 66,
+  "title": "Galaxy Buds2 Pro tím, giá tốt",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 2400000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 89,
+  "specs": {
+   "color": "Tím",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/7f0b7163-a87e-4527-ac22-eb3321c84cb4.jpg",
+   "http://localhost:8080/files/2026/11/323b7ae2-aec6-40f1-a4dd-f4ed4e4f71d6.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 67,
+  "title": "OPPO Reno8 T 256GB đen, pin trâu",
+  "description": "Mình dùng được khoảng 17 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nKèm hộp, sạc và cáp zin theo máy.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 4850000,
+  "condition": "GOOD",
+  "conditionPercent": 88,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 88
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/08e85c5a-7380-4b7d-82db-171301e20512.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 68,
+  "title": "ZenBook 14 UX425 512GB xám, fullbox",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Core i5-1135G7, RAM 8GB, bộ nhớ 512GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": "ZenBook 14 UX425",
+  "price": 9250000,
+  "condition": "POOR",
+  "conditionPercent": 85,
+  "specs": {
+   "cpu": "Core i5-1135G7",
+   "color": "Xám",
+   "ramGb": 8,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 79
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/af2c0151-4517-4e5f-8ec5-6e75e57158bf.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|asus|zenbook 14 ux425"
+ },
+ {
+  "id": 71,
+  "title": "JBL Tune 510BT xanh, ít dùng",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nKèm hộp, sạc và cáp zin theo máy.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 800000,
+  "condition": "FAIR",
+  "conditionPercent": 91,
+  "specs": {
+   "color": "Xanh",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/da68c7c1-a4ba-4b97-b90e-a6e1a1b85d3e.jpg",
+   "http://localhost:8080/files/2026/11/c5850ac0-245d-42a7-8558-6ec29f98df8c.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 72,
+  "title": "Galaxy S23 256GB đen, fullbox",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Snapdragon 8 Gen 2, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy S23",
+  "price": 12800000,
+  "condition": "GOOD",
+  "conditionPercent": 93,
+  "specs": {
+   "cpu": "Snapdragon 8 Gen 2",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 85
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3651f0d7-032a-44be-ba46-97f865e50375.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy s23"
+ },
+ {
+  "id": 73,
+  "title": "Sony WH-1000XM5 bạc, ít dùng",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nKèm hộp, sạc và cáp zin theo máy.\nKèm hộp, sạc và cáp zin theo máy.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 4750000,
+  "condition": "FAIR",
+  "conditionPercent": 94,
+  "specs": {
+   "color": "Bạc",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/4e7a632e-827f-4943-8bfd-948f22eee34f.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|sony|wh-1000xm5"
+ },
+ {
+  "id": 74,
+  "title": "MacBook Air M1 256GB vàng hồng, bảo hành dài",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Apple M1 8 nhân, RAM 8GB, bộ nhớ 256GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "laptop",
+  "brand": "Apple",
+  "model": "MacBook Air M1",
+  "price": 14000000,
+  "condition": "NEW",
+  "conditionPercent": 98,
+  "specs": {
+   "cpu": "Apple M1 8 nhân",
+   "color": "Vàng hồng",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 13.3,
+   "batteryHealth": 97
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/565de2e8-51c5-4260-8639-286fa85aee0e.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|apple|macbook air m1"
+ },
+ {
+  "id": 76,
+  "title": "Galaxy Buds2 Pro đen, chính hãng VN/A",
+  "description": "Mình dùng được khoảng 12 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 2150000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 96,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/ea5f028b-72da-4c93-aeda-0b840e6bee57.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 77,
+  "title": "iPhone 13 Pro 256GB vàng, đẹp keng",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Apple A15 Bionic, RAM 6GB, bộ nhớ 256GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 13 Pro",
+  "price": 16150000,
+  "condition": "GOOD",
+  "conditionPercent": 95,
+  "specs": {
+   "cpu": "Apple A15 Bionic",
+   "color": "Vàng",
+   "ramGb": 6,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 83
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/73d0cae6-8503-4e21-971d-1e44e33ae833.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|apple|iphone 13 pro"
+ },
+ {
+  "id": 78,
+  "title": "JBL Tune 510BT xanh, ít dùng",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nKèm hộp, sạc và cáp zin theo máy.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 550000,
+  "condition": "POOR",
+  "conditionPercent": 93,
+  "specs": {
+   "color": "Xanh",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/2e73115b-9a2e-47ee-9d2b-a0159a37b870.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 80,
+  "title": "Galaxy A54 5G 128GB đen, cần bán gấp",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Exynos 1380, RAM 8GB, bộ nhớ 128GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy A54",
+  "price": 6900000,
+  "condition": "NEW",
+  "conditionPercent": 91,
+  "specs": {
+   "cpu": "Exynos 1380",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.4,
+   "batteryHealth": 93
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/7d2a5bea-5eda-4ad4-8f0d-186e11c620a7.jpg",
+   "http://localhost:8080/files/2026/11/a058ab8c-2600-4778-9ccc-a55a5f31e66d.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy a54"
+ },
+ {
+  "id": 81,
+  "title": "Sony WH-1000XM5 đen, zin 100%",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 6150000,
+  "condition": "NEW",
+  "conditionPercent": 89,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3df64e09-f725-4e80-afb1-8dbff364e54a.jpg",
+   "http://localhost:8080/files/2026/11/5ba7a241-0944-4a84-830f-a88f1c32bf5d.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|sony|wh-1000xm5"
+ },
+ {
+  "id": 82,
+  "title": "OPPO Reno8 T 256GB đen, fullbox",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 4750000,
+  "condition": "GOOD",
+  "conditionPercent": 92,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 80
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/9dff4340-5343-42ec-8060-00c1e5a4bf48.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 83,
+  "title": "OPPO Reno8 T 256GB cam, fullbox",
+  "description": "Mình dùng được khoảng 19 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nKèm hộp, sạc và cáp zin theo máy.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 6150000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 94,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Cam",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 92
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/e326bf94-7b6c-4961-ac61-1ea8dc436f70.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 84,
+  "title": "HP EliteBook 840 G8 512GB bạc, bảo hành dài",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nKèm hộp, sạc và cáp zin theo máy.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Core i5-1145G7, RAM 16GB, bộ nhớ 512GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": "EliteBook 840 G8",
+  "price": 11850000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 92,
+  "specs": {
+   "cpu": "Core i5-1145G7",
+   "color": "Bạc",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 80
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/ab0b048d-ea78-45f2-942c-a3e564985307.jpg",
+   "http://localhost:8080/files/2026/11/a3fa3fa6-c68b-4f0a-a8f7-5812ae13d612.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|hp|elitebook 840 g8"
+ },
+ {
+  "id": 86,
+  "title": "iPhone 14 128GB xanh, cần bán gấp",
+  "description": "Mình dùng được khoảng 11 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Apple A15 Bionic, RAM 6GB, bộ nhớ 128GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 14",
+  "price": 17950000,
+  "condition": "FAIR",
+  "conditionPercent": 98,
+  "specs": {
+   "cpu": "Apple A15 Bionic",
+   "color": "Xanh",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.1,
+   "batteryHealth": 87
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/9eab2de3-6189-429b-9e09-9c787460d281.jpg",
+   "http://localhost:8080/files/2026/11/d506342b-f9bc-4756-92e5-b7fb8419bb39.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|apple|iphone 14"
+ },
+ {
+  "id": 87,
+  "title": "MacBook Air M1 256GB vàng hồng, như mới",
+  "description": "Mình dùng được khoảng 12 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Apple M1 8 nhân, RAM 8GB, bộ nhớ 256GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "laptop",
+  "brand": "Apple",
+  "model": "MacBook Air M1",
+  "price": 13650000,
+  "condition": "GOOD",
+  "conditionPercent": 86,
+  "specs": {
+   "cpu": "Apple M1 8 nhân",
+   "color": "Vàng hồng",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 13.3,
+   "batteryHealth": 89
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/bf613b95-f85a-4105-b47f-436f4afd1ed6.jpg",
+   "http://localhost:8080/files/2026/11/4a33d72f-a86d-4dfa-9806-81ecf6e4bb3a.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|apple|macbook air m1"
+ },
+ {
+  "id": 89,
+  "title": "OPPO Reno8 T 256GB đen, đẹp keng",
+  "description": "Mình dùng được khoảng 21 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 4750000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 99,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 78
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/9047b81a-810e-49ab-b438-1ce06b51ebcd.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 90,
+  "title": "Galaxy Buds2 Pro đen, fullbox",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 2200000,
+  "condition": "GOOD",
+  "conditionPercent": 87,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c3b8d191-60d6-4826-83c1-34e0f7156dcc.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 91,
+  "title": "Galaxy S23 256GB đen, đẹp keng",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nKèm hộp, sạc và cáp zin theo máy.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Snapdragon 8 Gen 2, RAM 8GB, bộ nhớ 256GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy S23",
+  "price": 12600000,
+  "condition": "NEW",
+  "conditionPercent": 91,
+  "specs": {
+   "cpu": "Snapdragon 8 Gen 2",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 90
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/6ce87915-ce17-40c8-abdd-e76ee5bd4e33.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy s23"
+ },
+ {
+  "id": 92,
+  "title": "Redmi Note 12 128GB xanh, pin trâu",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Snapdragon 685, RAM 6GB, bộ nhớ 128GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": "Redmi Note 12",
+  "price": 4350000,
+  "condition": "GOOD",
+  "conditionPercent": 91,
+  "specs": {
+   "cpu": "Snapdragon 685",
+   "color": "Xanh",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.67,
+   "batteryHealth": 92
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/8da215c3-f44a-46bf-9000-2293f7cc4772.jpg",
+   "http://localhost:8080/files/2026/11/9a62b1e2-4eb6-42ac-bea0-80f713116a16.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|xiaomi|redmi note 12"
+ },
+ {
+  "id": 94,
+  "title": "JBL Tune 510BT đen, fullbox",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 600000,
+  "condition": "GOOD",
+  "conditionPercent": 87,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/bc474e70-bb78-4501-a0bd-b55c25178f32.jpg",
+   "http://localhost:8080/files/2026/11/9f17c0c5-daef-45a5-a5b0-d161b88e9998.jpg",
+   "http://localhost:8080/files/2026/11/fd0c64eb-5f51-4dc6-8ffb-c20b43683d1b.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 97,
+  "title": "iPhone 14 128GB tím, bảo hành dài",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nKèm hộp, sạc và cáp zin theo máy.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Apple A15 Bionic, RAM 6GB, bộ nhớ 128GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 14",
+  "price": 15150000,
+  "condition": "GOOD",
+  "conditionPercent": 98,
+  "specs": {
+   "cpu": "Apple A15 Bionic",
+   "color": "Tím",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.1,
+   "batteryHealth": 83
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/6cf4ef57-6ebc-4baa-af4b-339b7ce139d5.jpg",
+   "http://localhost:8080/files/2026/11/02875c9a-d6bd-4e51-81f8-60f1d10a8b5b.jpg",
+   "http://localhost:8080/files/2026/11/9fad5da5-2dab-4cab-8798-eaa72c2dd5f9.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|apple|iphone 14"
+ },
+ {
+  "id": 99,
+  "title": "MacBook Air M1 256GB bạc, fullbox",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Apple M1 8 nhân, RAM 8GB, bộ nhớ 256GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "laptop",
+  "brand": "Apple",
+  "model": "MacBook Air M1",
+  "price": 16200000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 97,
+  "specs": {
+   "cpu": "Apple M1 8 nhân",
+   "color": "Bạc",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 13.3,
+   "batteryHealth": 87
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/e10d252d-09a8-4556-9061-1dbb436953c3.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|apple|macbook air m1"
+ },
+ {
+  "id": 100,
+  "title": "Sony WH-1000XM5 đen, ít dùng",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nKèm hộp, sạc và cáp zin theo máy.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 6450000,
+  "condition": "FAIR",
+  "conditionPercent": 96,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/863ec437-ec60-489f-bbdd-5d7aff936262.jpg",
+   "http://localhost:8080/files/2026/11/6b79df17-2e8f-401b-b357-ac74f469452f.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|sony|wh-1000xm5"
+ },
+ {
+  "id": 103,
+  "title": "Galaxy Buds2 Pro đen, cần bán gấp",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 1900000,
+  "condition": "POOR",
+  "conditionPercent": 90,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c41d4c4a-2f24-48b2-b246-1a43389a13a9.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 105,
+  "title": "Dell XPS 13 9310 512GB bạc, pin trâu",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Core i7-1185G7, RAM 16GB, bộ nhớ 512GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "laptop",
+  "brand": "Dell",
+  "model": "XPS 13 9310",
+  "price": 12200000,
+  "condition": "POOR",
+  "conditionPercent": 99,
+  "specs": {
+   "cpu": "Core i7-1185G7",
+   "color": "Bạc",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 13.4,
+   "batteryHealth": 83
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c968085c-aa89-42e1-95d4-303f761645c0.jpg",
+   "http://localhost:8080/files/2026/11/bbb621e6-9390-43eb-bfa0-e3203e7ac983.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|dell|xps 13 9310"
+ },
+ {
+  "id": 107,
+  "title": "Dell XPS 13 9310 512GB bạc, bảo hành dài",
+  "description": "Mình dùng được khoảng 4 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Core i7-1185G7, RAM 16GB, bộ nhớ 512GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "laptop",
+  "brand": "Dell",
+  "model": "XPS 13 9310",
+  "price": 17550000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 86,
+  "specs": {
+   "cpu": "Core i7-1185G7",
+   "color": "Bạc",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 13.4,
+   "batteryHealth": 85
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c4252be9-4a2e-46ce-a9e3-d15fdf884889.jpg",
+   "http://localhost:8080/files/2026/11/ae862999-236c-43c3-99b9-bf6fd676b547.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|dell|xps 13 9310"
+ },
+ {
+  "id": 108,
+  "title": "JBL Tune 510BT đen, ít dùng",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 750000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 91,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/7fd6a773-9455-4bfe-a67a-5117c2923911.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 109,
+  "title": "AirPods Pro 2 trắng, cần bán gấp",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "tai-nghe",
+  "brand": "Apple",
+  "model": "AirPods Pro 2",
+  "price": 4800000,
+  "condition": "FAIR",
+  "conditionPercent": 99,
+  "specs": {
+   "color": "Trắng",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/a84f23fc-1dfb-49fd-955c-c72af33e5f56.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|apple|airpods pro 2"
+ },
+ {
+  "id": 111,
+  "title": "Galaxy A54 5G 128GB trắng, bảo hành dài",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Exynos 1380, RAM 8GB, bộ nhớ 128GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy A54",
+  "price": 5550000,
+  "condition": "GOOD",
+  "conditionPercent": 85,
+  "specs": {
+   "cpu": "Exynos 1380",
+   "color": "Trắng",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.4,
+   "batteryHealth": 88
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/fb07308e-d644-4a9c-ae27-1acd8f60ed2a.jpg",
+   "http://localhost:8080/files/2026/11/69991ed9-6cf1-4fc8-ac29-db7c0a6c12f5.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy a54"
+ },
+ {
+  "id": 112,
+  "title": "Sony WH-1000XM5 bạc, cần bán gấp",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nKèm hộp, sạc và cáp zin theo máy.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 6800000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 92,
+  "specs": {
+   "color": "Bạc",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c33249c3-1984-4840-995b-e56fbf450b0d.jpg",
+   "http://localhost:8080/files/2026/11/9befe257-46ad-46fb-b3c8-61de2402f593.jpg",
+   "http://localhost:8080/files/2026/11/2e1994ff-88a2-4d02-8be1-deecbe489620.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|sony|wh-1000xm5"
+ },
+ {
+  "id": 114,
+  "title": "MacBook Air M1 256GB bạc, giá tốt",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Apple M1 8 nhân, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "laptop",
+  "brand": "Apple",
+  "model": "MacBook Air M1",
+  "price": 17200000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 85,
+  "specs": {
+   "cpu": "Apple M1 8 nhân",
+   "color": "Bạc",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 13.3,
+   "batteryHealth": 94
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c7f25fab-241a-4a3e-b758-553bb7f368ec.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|apple|macbook air m1"
+ },
+ {
+  "id": 115,
+  "title": "AirPods Pro 2 trắng, fullbox",
+  "description": "Mình dùng được khoảng 17 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "Apple",
+  "model": "AirPods Pro 2",
+  "price": 3150000,
+  "condition": "POOR",
+  "conditionPercent": 85,
+  "specs": {
+   "color": "Trắng",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/8daca4af-ed91-44ea-8b8c-03b50d866de4.jpg",
+   "http://localhost:8080/files/2026/11/26920b23-692a-4cec-9ae1-fd1341d34ebf.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|apple|airpods pro 2"
+ },
+ {
+  "id": 116,
+  "title": "ThinkPad T14 Gen 2 512GB đen, chính hãng VN/A",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Ryzen 5 Pro 5650U, RAM 16GB, bộ nhớ 512GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": "ThinkPad T14 Gen 2",
+  "price": 11950000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 85,
+  "specs": {
+   "cpu": "Ryzen 5 Pro 5650U",
+   "color": "Đen",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 83
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/9d8bdd05-0e19-4f19-a5a2-4378b29f8d67.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|lenovo|thinkpad t14 gen 2"
+ },
+ {
+  "id": 118,
+  "title": "Sony WH-1000XM5 bạc, giá tốt",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 4300000,
+  "condition": "GOOD",
+  "conditionPercent": 86,
+  "specs": {
+   "color": "Bạc",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f785e9c9-d479-499a-b4f9-92f8a4744713.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|sony|wh-1000xm5"
+ },
+ {
+  "id": 119,
+  "title": "JBL Tune 510BT xanh, đẹp keng",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 650000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 99,
+  "specs": {
+   "color": "Xanh",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/ce7086e7-b936-4f0b-8c5d-f44894ce165a.jpg",
+   "http://localhost:8080/files/2026/11/0d8e4d3c-6a71-4a36-8920-78f6f4aef5f6.jpg",
+   "http://localhost:8080/files/2026/11/ff6a26f1-9a5e-481e-b4c8-cc4ac9b5d6d4.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 120,
+  "title": "ZenBook 14 UX425 512GB xám, như mới",
+  "description": "Mình dùng được khoảng 15 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Core i5-1135G7, RAM 8GB, bộ nhớ 512GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": "ZenBook 14 UX425",
+  "price": 11150000,
+  "condition": "GOOD",
+  "conditionPercent": 89,
+  "specs": {
+   "cpu": "Core i5-1135G7",
+   "color": "Xám",
+   "ramGb": 8,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 96
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f1fa3a14-bb33-495d-9f1b-70031fff5052.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|asus|zenbook 14 ux425"
+ },
+ {
+  "id": 124,
+  "title": "JBL Tune 510BT đen, đẹp keng",
+  "description": "Mình dùng được khoảng 21 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 850000,
+  "condition": "GOOD",
+  "conditionPercent": 89,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/22acfaac-52de-4c58-83af-021e6714a528.jpg",
+   "http://localhost:8080/files/2026/11/a46682eb-2fdd-422a-a4c3-90a1bfdfae93.jpg",
+   "http://localhost:8080/files/2026/11/a7a643ea-61af-4821-ab3b-7be976a9a16f.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 125,
+  "title": "Galaxy A54 5G 128GB đen, cần bán gấp",
+  "description": "Mình dùng được khoảng 19 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Exynos 1380, RAM 8GB, bộ nhớ 128GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy A54",
+  "price": 5100000,
+  "condition": "GOOD",
+  "conditionPercent": 87,
+  "specs": {
+   "cpu": "Exynos 1380",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.4,
+   "batteryHealth": 84
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/0a2833a7-37b4-4fd0-a500-ad7fdba59f8a.jpg",
+   "http://localhost:8080/files/2026/11/36c30ff5-b551-4d92-adf2-99420fae2838.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy a54"
+ },
+ {
+  "id": 126,
+  "title": "Galaxy S23 256GB đen, pin trâu",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Snapdragon 8 Gen 2, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy S23",
+  "price": 11500000,
+  "condition": "FAIR",
+  "conditionPercent": 93,
+  "specs": {
+   "cpu": "Snapdragon 8 Gen 2",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 79
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/4e3aa341-0d44-40f8-88ef-72aa3b0e988f.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy s23"
+ },
+ {
+  "id": 128,
+  "title": "MacBook Air M1 256GB bạc, chính hãng VN/A",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Apple M1 8 nhân, RAM 8GB, bộ nhớ 256GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "laptop",
+  "brand": "Apple",
+  "model": "MacBook Air M1",
+  "price": 11150000,
+  "condition": "POOR",
+  "conditionPercent": 94,
+  "specs": {
+   "cpu": "Apple M1 8 nhân",
+   "color": "Bạc",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 13.3,
+   "batteryHealth": 90
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/7eea0f40-5452-481e-ad43-142beb3d4436.jpg",
+   "http://localhost:8080/files/2026/11/fdb523ef-7a5b-4c3b-9602-a457a777778a.jpg",
+   "http://localhost:8080/files/2026/11/9e334103-d1db-4c7d-89ee-217670117d3f.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|apple|macbook air m1"
+ },
+ {
+  "id": 129,
+  "title": "Galaxy Buds2 Pro đen, như mới",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nTặng kèm ốp lưng và cường lực đã dán sẵn.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 2200000,
+  "condition": "GOOD",
+  "conditionPercent": 94,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f8419eeb-3ab7-4b56-9ff4-2cb4b8fb1bd5.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 130,
+  "title": "MacBook Air M1 256GB xám, fullbox",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nKèm hộp, sạc và cáp zin theo máy.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Apple M1 8 nhân, RAM 8GB, bộ nhớ 256GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "laptop",
+  "brand": "Apple",
+  "model": "MacBook Air M1",
+  "price": 12600000,
+  "condition": "FAIR",
+  "conditionPercent": 99,
+  "specs": {
+   "cpu": "Apple M1 8 nhân",
+   "color": "Xám",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 13.3,
+   "batteryHealth": 91
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/d1176646-8f92-4568-ac9f-083a60399c89.jpg",
+   "http://localhost:8080/files/2026/11/b7db6298-85f3-4eb8-af36-123f262d167b.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|apple|macbook air m1"
+ },
+ {
+  "id": 131,
+  "title": "iPhone 13 Pro 256GB xanh alpine, fullbox",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Apple A15 Bionic, RAM 6GB, bộ nhớ 256GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": "iPhone 13 Pro",
+  "price": 16600000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 89,
+  "specs": {
+   "cpu": "Apple A15 Bionic",
+   "color": "Xanh Alpine",
+   "ramGb": 6,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 79
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/bb47edc0-bb92-4645-a3ee-c4340a4f63a3.jpg",
+   "http://localhost:8080/files/2026/11/50774bfc-f010-4353-aed4-d1a65640fd64.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|apple|iphone 13 pro"
+ },
+ {
+  "id": 132,
+  "title": "Galaxy S23 256GB đen, fullbox",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Snapdragon 8 Gen 2, RAM 8GB, bộ nhớ 256GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": "Galaxy S23",
+  "price": 10450000,
+  "condition": "POOR",
+  "conditionPercent": 89,
+  "specs": {
+   "cpu": "Snapdragon 8 Gen 2",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.1,
+   "batteryHealth": 94
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/258ee756-92e5-464d-9ff3-85cb0709a7a0.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|samsung|galaxy s23"
+ },
+ {
+  "id": 134,
+  "title": "OPPO Reno8 T 256GB cam, ít dùng",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 4650000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 98,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Cam",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 96
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/914771ff-6396-430d-b9e6-86fbf5b842df.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 136,
+  "title": "Galaxy Buds2 Pro đen, đẹp keng",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nKèm hộp, sạc và cáp zin theo máy.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": "Galaxy Buds2 Pro",
+  "price": 1850000,
+  "condition": "NEW",
+  "conditionPercent": 87,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/9e73bf94-80d5-497b-917b-caf0bbde44d4.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|samsung|galaxy buds2 pro"
+ },
+ {
+  "id": 137,
+  "title": "OPPO Reno8 T 256GB đen, fullbox",
+  "description": "Máy mua chính hãng, dùng cẩn thận, chưa rơi rớt hay vào nước.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nTặng kèm ốp lưng và cường lực đã dán sẵn.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 6050000,
+  "condition": "GOOD",
+  "conditionPercent": 90,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Đen",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 92
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b87887c1-aebe-46ef-9a09-2060efc66a57.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 138,
+  "title": "JBL Tune 510BT xanh, cần bán gấp",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nPin còn tốt, dùng cả ngày thoải mái. Loa, mic, camera hoạt động bình thường.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 700000,
+  "condition": "POOR",
+  "conditionPercent": 86,
+  "specs": {
+   "color": "Xanh",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/9b6bfc73-63da-45ae-9e9c-82df3c3f5c1d.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 140,
+  "title": "Redmi Note 12 128GB xanh, zin 100%",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nKèm hộp, sạc và cáp zin theo máy.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nCấu hình: Snapdragon 685, RAM 6GB, bộ nhớ 128GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": "Redmi Note 12",
+  "price": 3600000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 90,
+  "specs": {
+   "cpu": "Snapdragon 685",
+   "color": "Xanh",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.67,
+   "batteryHealth": 86
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/1c9b29e5-3e45-4b46-9804-dce13d8c9bdf.jpg",
+   "http://localhost:8080/files/2026/11/50f85097-b95a-40ce-a5df-0e1ab3b46bf2.jpg",
+   "http://localhost:8080/files/2026/11/6ee5ab33-f2d3-40ae-8983-9a0cd0bb1c7f.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|xiaomi|redmi note 12"
+ },
+ {
+  "id": 143,
+  "title": "Sony WH-1000XM5 bạc, như mới",
+  "description": "Mình dùng được khoảng 12 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "tai-nghe",
+  "brand": "Sony",
+  "model": "WH-1000XM5",
+  "price": 5850000,
+  "condition": "NEW",
+  "conditionPercent": 88,
+  "specs": {
+   "color": "Bạc",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/7f8c379a-8313-40e6-850a-35585adc8930.jpg",
+   "http://localhost:8080/files/2026/11/5b3077ec-2922-4d22-8c8e-acafaa09dfc2.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|sony|wh-1000xm5"
+ },
+ {
+  "id": 144,
+  "title": "Dell XPS 13 9310 512GB trắng, cần bán gấp",
+  "description": "Thanh lý vì công ty cấp máy mới, máy còn rất đẹp.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Core i7-1185G7, RAM 16GB, bộ nhớ 512GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "laptop",
+  "brand": "Dell",
+  "model": "XPS 13 9310",
+  "price": 19050000,
+  "condition": "GOOD",
+  "conditionPercent": 85,
+  "specs": {
+   "cpu": "Core i7-1185G7",
+   "color": "Trắng",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 13.4,
+   "batteryHealth": 91
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/80263dad-0b22-4d24-8074-8741de963deb.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|dell|xps 13 9310"
+ },
+ {
+  "id": 145,
+  "title": "OPPO Reno8 T 256GB cam, pin trâu",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Helio G99, RAM 8GB, bộ nhớ 256GB.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "dien-thoai",
+  "brand": "OPPO",
+  "model": "Reno8 T",
+  "price": 5400000,
+  "condition": "FAIR",
+  "conditionPercent": 89,
+  "specs": {
+   "cpu": "Helio G99",
+   "color": "Cam",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.4,
+   "batteryHealth": 99
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c4337f40-ff3f-4edb-85f0-4d9005d605d1.jpg"
+  ],
+  "origin": "vi",
+  "family": "dien-thoai|oppo|reno8 t"
+ },
+ {
+  "id": 146,
+  "title": "AirPods Pro 2 trắng, bảo hành dài",
+  "description": "Bán giúp người nhà, máy dùng kỹ, ngoại hình còn đẹp.\n\nMáy chưa qua sửa chữa, còn tem bảo hành, có hóa đơn mua hàng.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCó ship COD toàn quốc, kiểm tra hàng rồi mới thanh toán.",
+  "categorySlug": "tai-nghe",
+  "brand": "Apple",
+  "model": "AirPods Pro 2",
+  "price": 4650000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 90,
+  "specs": {
+   "color": "Trắng",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/510df5ca-1ecd-411e-8f97-61bc7c6b84f2.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|apple|airpods pro 2"
+ },
+ {
+  "id": 148,
+  "title": "HP EliteBook 840 G8 512GB bạc, giá tốt",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nCấu hình: Core i5-1145G7, RAM 16GB, bộ nhớ 512GB.\n\nƯu tiên giao dịch trực tiếp, bao test 7 ngày.",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": "EliteBook 840 G8",
+  "price": 13000000,
+  "condition": "GOOD",
+  "conditionPercent": 98,
+  "specs": {
+   "cpu": "Core i5-1145G7",
+   "color": "Bạc",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 99
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f70ba3b2-3941-48b3-81b3-38d3f1f82215.jpg",
+   "http://localhost:8080/files/2026/11/9a99978e-8745-4d62-8f1d-97fdd73fceb3.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|hp|elitebook 840 g8"
+ },
+ {
+  "id": 149,
+  "title": "ZenBook 14 UX425 512GB xám, cần bán gấp",
+  "description": "Mình dùng được khoảng 15 tháng, nay lên đời nên để lại cho bạn nào cần.\n\nKèm hộp, sạc và cáp zin theo máy.\nKèm hộp, sạc và cáp zin theo máy.\n\nCấu hình: Core i5-1135G7, RAM 8GB, bộ nhớ 512GB.\n\nGiá có thương lượng nhẹ cho bạn thiện chí.",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": "ZenBook 14 UX425",
+  "price": 10300000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": 86,
+  "specs": {
+   "cpu": "Core i5-1135G7",
+   "color": "Xám",
+   "ramGb": 8,
+   "storageGb": 512,
+   "screenInch": 14.0,
+   "batteryHealth": 98
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/a3c5ff7d-130a-45b4-956d-f71a7ba3a5bf.jpg",
+   "http://localhost:8080/files/2026/11/c24d13f3-5661-4415-b0ac-8a3d2f8a5b6c.jpg",
+   "http://localhost:8080/files/2026/11/bb18c227-3727-4ab0-b56d-41388687fd1b.jpg"
+  ],
+  "origin": "vi",
+  "family": "laptop|asus|zenbook 14 ux425"
+ },
+ {
+  "id": 150,
+  "title": "JBL Tune 510BT đen, giá tốt",
+  "description": "Hàng xách tay, đã test đầy đủ chức năng.\n\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\nNgoại hình còn đẹp, có vài vết xước dăm rất nhỏ ở cạnh, màn hình không ám, không điểm chết.\n\nKhông trả giá qua tin nhắn, xem máy ưng thì bớt chút xăng xe.",
+  "categorySlug": "tai-nghe",
+  "brand": "JBL",
+  "model": "Tune 510BT",
+  "price": 700000,
+  "condition": "GOOD",
+  "conditionPercent": 89,
+  "specs": {
+   "color": "Đen",
+   "connectivity": "wireless",
+   "noiseCancelling": false
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/8fb80cac-b4aa-4c20-85d1-8d833b8a1703.jpg",
+   "http://localhost:8080/files/2026/11/d8dd3a7f-d9a2-4f23-939c-7ca10131ccf2.jpg"
+  ],
+  "origin": "vi",
+  "family": "tai-nghe|jbl|tune 510bt"
+ },
+ {
+  "id": 152,
+  "title": "Xiaomi Redmi 10C 4G Volte 128GB + 4GB Factory Unlocked 6.71\" 50MP Camera (Not Verizon Sprint Boost Cricket Metro At&T) + (w/Fast Car Charger Bundle) (Graphite Gray)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": null,
+  "price": 3480000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Graphite Gray",
+   "ramGb": 4,
+   "storageGb": 128,
+   "screenInch": 6.7
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/ed58245d-7958-4cdf-8b31-603382367167.jpg"
+  ],
+  "origin": "en",
+  "family": "post:152"
+ },
+ {
+  "id": 153,
+  "title": "Samsung Galaxy A12 (A127M) 64GB Dual SIM, GSM Unlocked, (CDMA Verizon/Sprint Not Supported) Smartphone Latin American Version No Warranty (Omega Fast Car Charger Bundle) (White)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 4110000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "White",
+   "ramGb": 4,
+   "storageGb": 64,
+   "screenInch": 6.5
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/490c9594-d553-499f-9421-2a48db2dba8a.jpg"
+  ],
+  "origin": "en",
+  "family": "post:153"
+ },
+ {
+  "id": 154,
+  "title": "Samsung Galaxy Z Fold 2 5G | Factory Unlocked Android Cell Phone | 256GB Storage | US Version Smartphone Tablet | 2-in-1 Refined Design, Flex Mode | Mystic Bronze",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 50000000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Mystic Bronze",
+   "ramGb": 12,
+   "storageGb": 256,
+   "screenInch": 7.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/faef81b2-4d15-4f70-a5ed-62ef424bb0d6.jpg"
+  ],
+  "origin": "en",
+  "family": "post:154"
+ },
+ {
+  "id": 155,
+  "title": "SAMSUNG Galaxy S23 Cell Phone, Factory Unlocked Android Smartphone, 256GB Storage, 50MP Camera, Night Mode, Long Battery Life, Adaptive Display, US Version, 2023, Phantom Black",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 19000000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Phantom Black",
+   "storageGb": 256,
+   "screenInch": 6.1
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/cb5ff894-0ac7-427c-9a11-db6eba726297.jpg"
+  ],
+  "origin": "en",
+  "family": "post:155"
+ },
+ {
+  "id": 156,
+  "title": "Samsung Note 20 Ultra 128GB Mystic Bronze Verizon Locked",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 22000000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Mystic Bronze",
+   "ramGb": 12,
+   "storageGb": 128,
+   "screenInch": 6.9
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/2b407f86-0c8f-42a7-bc97-692b157e210e.jpg"
+  ],
+  "origin": "en",
+  "family": "post:156"
+ },
+ {
+  "id": 157,
+  "title": "Apple iPod Touch 16GB (5th Generation) - Space Gray (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Apple",
+  "model": null,
+  "price": 5130000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Space Gray",
+   "storageGb": 16,
+   "screenInch": 4.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/80c7d18f-4657-4e92-abd3-a1e8ca2791eb.jpg"
+  ],
+  "origin": "en",
+  "family": "post:157"
+ },
+ {
+  "id": 158,
+  "title": "Samsung Galaxy S20 FE G780F, International Version (No US Warranty), 256GB, Cloud Navy - GSM Unlocked",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 7030000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Cloud Navy",
+   "storageGb": 256,
+   "screenInch": 6.5
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/d1fdf692-ad47-47ee-a890-1268f0a778f9.jpg"
+  ],
+  "origin": "en",
+  "family": "post:158"
+ },
+ {
+  "id": 159,
+  "title": "Samsung Galaxy Note 8.0 16GB GSM Unlocked AT&T SGH-I467 - White",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 1750000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "White",
+   "ramGb": 16,
+   "storageGb": 16,
+   "screenInch": 8.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/90500b4b-b163-4521-a84c-abb047f54260.jpg"
+  ],
+  "origin": "en",
+  "family": "post:159"
+ },
+ {
+  "id": 160,
+  "title": "ASUS Rog Phone 6 5G Dual AI2201 128GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) Tencent Version - Black",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "ASUS",
+  "model": null,
+  "price": 16980000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.7
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/1882007d-e3b4-4972-9bf7-26e912b69bbf.jpg"
+  ],
+  "origin": "en",
+  "family": "post:160"
+ },
+ {
+  "id": 161,
+  "title": "Samsung Galaxy S20 Ultra, 128GB, Cosmic Gray - Fully Unlocked (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 6930000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Cosmic Gray",
+   "storageGb": 128,
+   "screenInch": 6.9
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/faa5632f-f771-4578-9dd4-6ac5cf39b9eb.jpg"
+  ],
+  "origin": "en",
+  "family": "post:161"
+ },
+ {
+  "id": 162,
+  "title": "Samsung Galaxy S21 5G G991B 128GB Dual Sim GSM Unlocked Android Smartphone (Global, International Variant/US Compatible LTE) - Phantom Gray",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 14870000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.2
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/7f75f633-4b93-445d-9412-e1f808626a53.jpg"
+  ],
+  "origin": "en",
+  "family": "post:162"
+ },
+ {
+  "id": 163,
+  "title": "redmi Xiaomi Note 10 Pro 4G Volte 128GB + 6GB Factory Unlocked 6.67\" 64MP Quad Camera Night Mode (not Verizon Sprint Boost Cricket) (w/Fast Car Charger Bundle) (Dark Nebula)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": null,
+  "price": 6250000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Dark Nebula",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.67
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b5145af1-9704-4b6c-aacd-14a0a2653fb3.jpg"
+  ],
+  "origin": "en",
+  "family": "post:163"
+ },
+ {
+  "id": 164,
+  "title": "Simple Mobile Samsung Galaxy A53 5G, 128GB, Black - Prepaid Smartphone (Locked)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 6500000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "BLACK",
+   "ramGb": 6,
+   "storageGb": 256,
+   "screenInch": 6.5
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/09463fd5-1832-4719-a662-e2ed500bb187.jpg"
+  ],
+  "origin": "en",
+  "family": "post:164"
+ },
+ {
+  "id": 165,
+  "title": "Samsung Galaxy Note 10, 256GB, Aura Black - for AT&T (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 6210000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Aura Black",
+   "storageGb": 256,
+   "screenInch": 6.3
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/55150062-32ca-41de-a7c9-f1966d2ea706.jpg"
+  ],
+  "origin": "en",
+  "family": "post:165"
+ },
+ {
+  "id": 166,
+  "title": "Samsung Galaxy S20 FE (128GB, 6GB) 6.5\" 120Hz AMOLED, Snapdragon 865, IP68 Water Resistant, Dual SIM GSM Unlocked (Global 4G LTE) International Model SM-G780G/DS (Wireless Charger Bundle, Red)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 7980000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Cloud Red",
+   "ramGb": 6,
+   "storageGb": 128,
+   "screenInch": 6.5
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/d257c631-a57f-4240-953a-a747a8b57ccc.jpg"
+  ],
+  "origin": "en",
+  "family": "post:166"
+ },
+ {
+  "id": 167,
+  "title": "SAMSUNG Galaxy A51 Verizon + GSM Unlocked 128GB Black (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 3380000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "storageGb": 128,
+   "screenInch": 6.5
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/01baf4f4-4196-475c-ac3b-e212f888dc43.jpg"
+  ],
+  "origin": "en",
+  "family": "post:167"
+ },
+ {
+  "id": 168,
+  "title": "Samsung Galaxy A12 (SM-A125F/DS) Dual SIM,128 GB, Factory Unlocked GSM, International Version - No Warranty - Blue",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 4610000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 4,
+   "storageGb": 4,
+   "screenInch": 6.5
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/386897a6-24cf-4e0d-9e37-ca6aa6d56d14.jpg"
+  ],
+  "origin": "en",
+  "family": "post:168"
+ },
+ {
+  "id": 169,
+  "title": "Samsung Galaxy A32 5G (64GB, 4GB) 6.5\" 90Hz Display, 48MP Quad Camera, All Day Battery, GSM (Only for T-Mobile) 4G LTE A326U (Awesome Black)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 6250000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "ramGb": 4,
+   "storageGb": 64,
+   "screenInch": 6.5
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/9e5b8b26-5147-4311-bb57-00dc88b01e0b.jpg"
+  ],
+  "origin": "en",
+  "family": "post:169"
+ },
+ {
+  "id": 170,
+  "title": "SAMSUNG Galaxy S10+ Plus (128GB, 8GB) 6.4\" AMOLED, Snapdragon 855, IP68 Water Resistant, 4G LTE (Fully Unlocked US Model for T-Mobile, AT&T, Verizon, Global) G975U1 (Wireless Charger Bundle, Black)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 9750000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Prism Black",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.4
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/1f762246-67d2-4d9c-a609-6537514e99a7.jpg"
+  ],
+  "origin": "en",
+  "family": "post:170"
+ },
+ {
+  "id": 171,
+  "title": "Xiaomi 12T 5G + 4G LTE (256GB+8GB) Unlocked Worldwide (Only T-Mobile/Metro/Mint USA Market) 108MP Pro Camera 6.67\" 120Mhz + (w/Fast 51w Car Charger) (Blue Global Version)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": null,
+  "price": 12480000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Blue Global Version",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 6.67
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/4f327256-672f-43b1-bfa4-5839401eabb5.jpg"
+  ],
+  "origin": "en",
+  "family": "post:171"
+ },
+ {
+  "id": 172,
+  "title": "Dell Venue Pro Phone 8 GB with Windows 7 Operating System, 5MP Camera for ATT Network",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Dell",
+  "model": null,
+  "price": 10000000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/26308291-c171-42e8-a841-64ee123a5862.jpg"
+  ],
+  "origin": "en",
+  "family": "post:172"
+ },
+ {
+  "id": 173,
+  "title": "Samsung Galaxy Note 10+ Plus N975 6.8\" Android 256GB Smartphone (Renewed) (Silver, AT&T)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 6670000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Silver",
+   "ramGb": 12,
+   "storageGb": 256,
+   "screenInch": 6.8
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/be5b299f-e28b-430c-ae14-396c6be8125c.jpg"
+  ],
+  "origin": "en",
+  "family": "post:173"
+ },
+ {
+  "id": 174,
+  "title": "Xiaomi Poco M4 PRO 4G Volte Global Unlocked 128GB + 6GB GSM 6.6in 64 mp Camera (Not Verizon/Boost/Cricket/AT&T/Metro/Tmobile CDMA) + Fast Car Charger Bundle (Power Black)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Xiaomi",
+  "model": null,
+  "price": 7030000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Power Black",
+   "storageGb": 128,
+   "screenInch": 6.4
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/6c20d4c7-f291-4e03-b3ab-3d12b05a7aa5.jpg"
+  ],
+  "origin": "en",
+  "family": "post:174"
+ },
+ {
+  "id": 175,
+  "title": "Samsung Galaxy S22 Smartphone, Factory Unlocked Android Cell Phone, 256GB, 8K Camera & Video, Brightest Display, Long Battery Life, Fast 4nm Processor, US Version, Phantom White (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 11750000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "White",
+   "storageGb": 8
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3685d54b-484a-4fd2-a83e-c798e02adc7d.jpg"
+  ],
+  "origin": "en",
+  "family": "post:175"
+ },
+ {
+  "id": 176,
+  "title": "Samsung Galaxy S20+ 5G, US Version, 128GB, Cosmic Gray for GSM (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "dien-thoai",
+  "brand": "Samsung",
+  "model": null,
+  "price": 5430000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Cosmic Gray",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 6.7
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c4fde238-97b5-4d8e-9c82-03a61b25aa58.jpg"
+  ],
+  "origin": "en",
+  "family": "post:176"
+ },
+ {
+  "id": 177,
+  "title": "HP 15.6\" Micro-Edge HD Laptop, Intel Core i3-1115G4 up to 4.1GHz (Beat i5-1035G4), 16GB RAM, 512GB PCIe SSD, Wi-Fi 6, Lightweight, Bluetooth, Webcam, Fast Charge, 11 Hours Battery Life, HDMI, Win11",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": null,
+  "price": 14980000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Non-Touchsceen",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 15.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f4d15d61-75d1-4c81-b9a1-502ea483cb0f.jpg"
+  ],
+  "origin": "en",
+  "family": "post:177"
+ },
+ {
+  "id": 178,
+  "title": "ASUS UX430UN-NB71 ZenBook 14\" Ultra-Slim Laptop with 14 inch FHD Display, Intel Core i7-8550U (up to 4.00 GHz)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": null,
+  "price": 25000000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Blue",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 14.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b878d13b-30ec-4d0f-9b62-940a810673c2.jpg"
+  ],
+  "origin": "en",
+  "family": "post:178"
+ },
+ {
+  "id": 179,
+  "title": "HP Chromebook 11a Laptop, MediaTek MT8183, 4 GB RAM, 32 GB eMMC, 11.6” HD Anti-Glare Display, Chrome OS, Long Battery Life, USB-C Port, Custom-Tuned Speakers, Lightweight Design (11a-na0027nr, 2022)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": null,
+  "price": 3680000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Ash Gray",
+   "ramGb": 4,
+   "storageGb": 32,
+   "screenInch": 11.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/1600dfd6-11c5-4e52-907c-37047e2fd804.jpg"
+  ],
+  "origin": "en",
+  "family": "post:179"
+ },
+ {
+  "id": 180,
+  "title": "Asus X551CA 15.6-Inch Laptop, Intel Core i3, 4GB DDR3, 500GB HD, Windows 8, Black",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": null,
+  "price": 13730000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 4,
+   "storageGb": 500,
+   "screenInch": 15.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/2d72c5c5-e5a9-4a7d-bdd4-0855fcefc7cf.jpg"
+  ],
+  "origin": "en",
+  "family": "post:180"
+ },
+ {
+  "id": 181,
+  "title": "Lenovo Thinkpad T470s 14\" FHD Touchscreen Laptop, Intel Core i7-7600U, 16GB DDR4 RAM, 256GB SSD, Backlit Keyboard, HDMI, Type-C, Windows 10 Pro (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": null,
+  "price": 7980000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "ramGb": 16,
+   "storageGb": 256,
+   "screenInch": 14.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/c9c45cf6-cd50-42c5-bac2-530ab44c7152.jpg"
+  ],
+  "origin": "en",
+  "family": "post:181"
+ },
+ {
+  "id": 182,
+  "title": "ASUS TUF A17 Gaming and Entertainment Laptop (AMD Ryzen 7 4800H 8-Core, 32GB RAM, 1TB PCIe SSD, NVIDIA GTX 1660 Ti, 17.3\" Full HD (1920x1080), Wifi, Bluetooth, Webcam, 1xHDMI, Win 10 Pro) with USB Hub",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": null,
+  "price": 42480000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 32,
+   "storageGb": 1024,
+   "screenInch": 17.3
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/8e617924-810e-4507-be96-26db8ff03e00.jpg"
+  ],
+  "origin": "en",
+  "family": "post:182"
+ },
+ {
+  "id": 183,
+  "title": "Lenovo Legion 5 Gaming Laptop, 17.3” FHD (1920 x 1080) Display, AMD Ryzen 5 5600H Processor, 8GB RAM, 256GB SSD, NVIDIA GeForce GTX 1650, Backlit Keyboard, Windows 11 Home",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": null,
+  "price": 20980000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Blue",
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 17.3
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f07a76e5-c1e7-4cb5-8ce6-fcb76a5c9906.jpg"
+  ],
+  "origin": "en",
+  "family": "post:183"
+ },
+ {
+  "id": 184,
+  "title": "SAMSUNG Galaxy Book Go Laptop Computer PC Power Performance 18-Hour Battery Compact Light Shockproof Design WFH Ready WiFi 5, Silver, 128GB",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Samsung",
+  "model": null,
+  "price": 3370000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Silver",
+   "ramGb": 4,
+   "storageGb": 128,
+   "screenInch": 14.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/d0f2e847-00eb-421f-9041-233b31d0f962.jpg"
+  ],
+  "origin": "en",
+  "family": "post:184"
+ },
+ {
+  "id": 185,
+  "title": "Lenovo Chromebook Flex 5 Convertible 2-in-1 Laptop 13.3 FHD Touch Display 11th Gen Intel Core i3-1115G4 (Beats i5-7200U) Processor 8GB DDR4 RAM 128GB SSD Intel Integrated Graphics Chrome OS (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": null,
+  "price": 9850000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Blue",
+   "ramGb": 8,
+   "storageGb": 128,
+   "screenInch": 13.3
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/666cc7b5-74c9-4d55-88c4-dfadc6974842.jpg"
+  ],
+  "origin": "en",
+  "family": "post:185"
+ },
+ {
+  "id": 186,
+  "title": "ASUS Newest High-Performance VivoBook 17 Laptop: 17.3\" HD+ IPS Display, 4-Core Intel i7-1065G7(Upto 3.9GHz), 16GB RAM, 1TB PCIe SSD, UHD Graphics, Webcam, HDMI, WiFi, USB-C, Sonic Master, Win10S, TF",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": null,
+  "price": 22980000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 16,
+   "storageGb": 256,
+   "screenInch": 17.3
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/30a9c547-849a-4622-ab0f-96fcdf53b745.jpg"
+  ],
+  "origin": "en",
+  "family": "post:186"
+ },
+ {
+  "id": 187,
+  "title": "[Windows 11 Pro] HP Envy x360 15 2-in-1 Business Laptop, 15.6\" FHD Touchscreen, Octa-Core AMD Ryzen 7 5700U (Beat i7-1165G7), 64GB DDR4 RAM, 2TB PCIe SSD, WiFi 6, Fingerprint Reader, 64GB Flash Stylus",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": null,
+  "price": 36730000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Ryzen 7 5700U",
+   "ramGb": 64,
+   "storageGb": 2048,
+   "screenInch": 15.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/5d6480ce-c5a1-416d-aeb5-29397b0eb352.jpg"
+  ],
+  "origin": "en",
+  "family": "post:187"
+ },
+ {
+  "id": 188,
+  "title": "Lenovo 2021 IdeaPad 3 15.6\" HD Touchscreen Laptop, Intel Core i5-1035G1 Processor, 12GB DDR4 RAM, 256GB SSD, HDMI, Windows 10 S, Platinum Grey, W/IFT Accessories",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": null,
+  "price": 15750000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 12,
+   "storageGb": 256,
+   "screenInch": 15.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/54e7d73a-fbe1-4c31-bb52-56940afddb63.jpg"
+  ],
+  "origin": "en",
+  "family": "post:188"
+ },
+ {
+  "id": 189,
+  "title": "HP 2022 14-inch Diagonal HD Laptop PC, Intel Celeron N4120 Processor, Intel UHD Graphics 600, 4GB RAM, 64GB eMMC, 802.11ac, Bluetooth, HDMI, Windows 11 Home, W/Silmarils Accessories (Jet Black)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": null,
+  "price": 6480000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Jet Black",
+   "ramGb": 4,
+   "storageGb": 64,
+   "screenInch": 14.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/03472be2-c5b4-49f2-a532-cffcb065f516.jpg"
+  ],
+  "origin": "en",
+  "family": "post:189"
+ },
+ {
+  "id": 190,
+  "title": "HP 2022 Newest Laptop with Microsoft Office Included 1-Year, 15.6\" HD Screen, AMD Athlon 3050U 16GB RAM 1TB SSD HDMI Port Webcam Gold White Windows 11 | College Student Bundle, ROKC HDMI Cable",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": null,
+  "price": 11250000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Gold",
+   "ramGb": 16,
+   "screenInch": 15.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/500e98fd-f358-4bdf-9ceb-806d5690fbf2.jpg"
+  ],
+  "origin": "en",
+  "family": "post:190"
+ },
+ {
+  "id": 191,
+  "title": "HP Envy 17t 17.3\" Touchscreen FHD IPS Laptop (Intel i7-1260P 12-Core 2.10GHz, 64GB RAM, 2TB PCIe SSD, Intel Iris Xe, Backlit KYB, 2 Thunderbolt 4, WiFi 6E, BT 5.3, Win 11 Pro) w/Dockztorm Dock",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": null,
+  "price": 30750000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 64,
+   "storageGb": 2048,
+   "screenInch": 17.3
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/72669518-477d-4970-ab89-a2f5312c6315.jpg"
+  ],
+  "origin": "en",
+  "family": "post:191"
+ },
+ {
+  "id": 192,
+  "title": "2022 Newest Lenovo IdeaPad Business Laptop, 15.6\" HD Touchscreen, 11th Gen Intel Core i3-1115G4 Processor, Intel UHD Graphics, 20GB RAM, 2TB PCIe NVMe SSD, Webcam, HDMI, Bluetooth 5.0, Windows 11",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": null,
+  "price": 18980000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Grey",
+   "ramGb": 20,
+   "storageGb": 2048,
+   "screenInch": 15.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/202cb78f-588f-4656-991a-03ac2cf57cb7.jpg"
+  ],
+  "origin": "en",
+  "family": "post:192"
+ },
+ {
+  "id": 193,
+  "title": "ASUS - TUF Gaming 17.3\" Laptop - Intel Core i5-8GB Memory - NVIDIA GeForce RTX3050-512",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": null,
+  "price": 21180000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Eclipse Grey",
+   "ramGb": 8,
+   "storageGb": 512,
+   "screenInch": 17.3
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/cd7de246-fbf3-4328-9764-965bdf8821d9.jpg"
+  ],
+  "origin": "en",
+  "family": "post:193"
+ },
+ {
+  "id": 194,
+  "title": "Lenovo Ideapad 3i Laptop, 15.6\" Full HD 1080P Non-Touch Display, Intel Pentium Gold 7505 Processor, Webcam, HDMI, Wireless-AX Wi-Fi 6, Bluetoooth, Windows 11 Home (8GB RAM | 256GB SSD)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": null,
+  "price": 9380000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Grey",
+   "screenInch": 15.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/f809e641-724e-4784-9b0e-d4bab52c3ad1.jpg"
+  ],
+  "origin": "en",
+  "family": "post:194"
+ },
+ {
+  "id": 195,
+  "title": "ASUS Newest Vivobook Laptop, 15.6\" Full HD Touchscreen, Intel Core i7-1065G7 Processor, 32GB RAM,1TB PCIe NVMe SSD+1TB HDD, Backlit Keyboard, Wi-Fi, Webcam, HDMI, Windows 10 Home, 32GB ES USB",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "ASUS",
+  "model": null,
+  "price": 28230000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "screenInch": 14.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/6b651136-ab5e-435f-890c-f3bc1bab5f4d.jpg"
+  ],
+  "origin": "en",
+  "family": "post:195"
+ },
+ {
+  "id": 196,
+  "title": "Dell Latitude E7450 14in FHD Business Laptop Computer, Intel Core i5-5300U Up to 2.9GHz, 8GB RAM, 256GB SSD, Backlit Keyboard, 802.11AC WiFi, HDMI, Windows 10 Professional( Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Dell",
+  "model": null,
+  "price": 4450000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 8,
+   "storageGb": 256,
+   "screenInch": 14.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b0151f01-f373-4c2f-bfaa-77db45857825.jpg"
+  ],
+  "origin": "en",
+  "family": "post:196"
+ },
+ {
+  "id": 197,
+  "title": "Lenovo Yoga Book 10.1\" Full HD Touchscreen IPS (1920x1200) 2-in-1 Tablet PC, Intel Atom x5-Z8550 Processor, 4GB RAM, 64GB SSD, Bluetooth, Halo Keyboard, Stylus, Android 6.0.1 Marshmallow- Grey",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Lenovo",
+  "model": null,
+  "price": 12500000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Gray",
+   "ramGb": 4,
+   "screenInch": 10.1
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/bb7a19fe-1de3-4b0f-92a3-0c34dd0d03b4.jpg"
+  ],
+  "origin": "en",
+  "family": "post:197"
+ },
+ {
+  "id": 198,
+  "title": "HP EliteBook 840 G6 14\" Notebook - 1920 x 1080 - Core i7 i7-8665U - 16 GB RAM - 512 GB SSD - Windows 10 Pro 64-bit - Intel UHD Graphics 620 - in-Plane Switching (IPS) Technology - English Keyboar",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "HP",
+  "model": null,
+  "price": 62500000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 14.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/7445779e-a9b9-4efd-89f3-7df6a1e38204.jpg"
+  ],
+  "origin": "en",
+  "family": "post:198"
+ },
+ {
+  "id": 199,
+  "title": "Dell Latitude 7390 2-in-1 Laptop, 13.3inch FHD WVA (1920 X 1080) Touchscreen, Intel Quad Core i5-8350U, 16GB RAM, 256GB SSD, Windows 10 Pro (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Dell",
+  "model": null,
+  "price": 7630000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "ramGb": 16,
+   "storageGb": 256,
+   "screenInch": 13.3
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3f767ff6-bf2a-4a7b-b06a-bc20b6e2bde0.jpg"
+  ],
+  "origin": "en",
+  "family": "post:199"
+ },
+ {
+  "id": 200,
+  "title": "Dell Inspiron 15.6\" FHD Touchscreen Business Laptop, Intel Core i7-1165G7 Up to 4.7GHz, Windows 11 Pro, 512GB SSD, 16GB RAM, SD Card Reader, WiFi, Bluetooth, A",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Dell",
+  "model": null,
+  "price": 27480000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "16GB RAM | 512GB SSD",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 15.0
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3f1f137b-2cc1-479f-9c72-cc406375e315.jpg"
+  ],
+  "origin": "en",
+  "family": "post:200"
+ },
+ {
+  "id": 201,
+  "title": "2021 Newest Dell Business Laptop Latitude 3520, 15.6\" FHD IPS Backlit Display, i7-1165G7, 16GB RAM, 512GB SSD, Webcam, WiFi 6, USB-C, HDMI, Win 10 Pro",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "laptop",
+  "brand": "Dell",
+  "model": null,
+  "price": 25000000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "ramGb": 16,
+   "storageGb": 512,
+   "screenInch": 15.6
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3d3c9d5f-668f-4aa5-b2ba-25506ae0888e.jpg"
+  ],
+  "origin": "en",
+  "family": "post:201"
+ },
+ {
+  "id": 202,
+  "title": "Roland RH-300 Stereo Headphones",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 3960000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "connectivity": "wired"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/ce6a4334-4897-4338-b30b-dcef8053423c.jpg"
+  ],
+  "origin": "en",
+  "family": "post:202"
+ },
+ {
+  "id": 203,
+  "title": "Tonies Foldable Wired Headphones for Kids - Comfortably Designed to fit On-Ear - Works with Toniebox and All 3.5mm Devices - Purple",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 750000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Purple",
+   "connectivity": "wired"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/520a99de-4b81-4007-8732-c20bef383956.jpg"
+  ],
+  "origin": "en",
+  "family": "post:203"
+ },
+ {
+  "id": 204,
+  "title": "ZIUTY Wireless Earbuds, Bluetooth 5.3 Headphones 50H Playtime with LED Digital Display Charging Case, IPX5 Waterproof Earphones with Mic for Android iOS Cell Phone Computer Laptop Sports (White)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 500000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "White",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b95317ac-72e8-4ac1-8905-c6df71b72308.jpg"
+  ],
+  "origin": "en",
+  "family": "post:204"
+ },
+ {
+  "id": 205,
+  "title": "Freeze Limited Edition I-kool Freeze Series Foldable Headphone with Swivel Function (Blue)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 250000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Blue"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/e587783b-3f18-4215-b856-b217e146b0c9.jpg"
+  ],
+  "origin": "en",
+  "family": "post:205"
+ },
+ {
+  "id": 206,
+  "title": "Skullcandy Ink'd (Discontinued by Manufacturer)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Skullcandy",
+  "model": null,
+  "price": 830000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Silver",
+   "connectivity": "wired"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/713b8f2e-cfd9-4587-a677-9220fb4e97b7.jpg"
+  ],
+  "origin": "en",
+  "family": "post:206"
+ },
+ {
+  "id": 207,
+  "title": "GIEC Wireless Earbuds Bluetooth Earbuds Noise Cancelling Earbuds with Mic True Wireless Earbuds 60H Playtime IP55 Waterproof Earbuds in Ear Headphones Bluetooth Earbuds for Android and iOS White",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 750000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "White",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/73fe4dd2-c487-46ff-ba55-e925f4820886.jpg"
+  ],
+  "origin": "en",
+  "family": "post:207"
+ },
+ {
+  "id": 208,
+  "title": "Bluetooth Headphones, PowerLocus Bluetooth Headphones Over-Ear, Passive Noise Cancelling Headphone with Microphone, 70Hrs Playtime, Foldable Wireless Headphones,Hi-Fi Deep Bass for Work,Home Office,PC",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 750000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/dd232174-6760-41f9-b3db-f1363bd66db8.jpg"
+  ],
+  "origin": "en",
+  "family": "post:208"
+ },
+ {
+  "id": 209,
+  "title": "Eumspo Wireless Earbuds Bluetooth V5.1 Earbuds 35H Playtime Stereo Sound in-Ear Bluetooth Headphones Waterproof Touch Control Wireless Headphones with LED Charging Case for Sports Running Workout",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 500000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "White",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/20378bbf-82c4-4e25-bde8-86f9555d881a.jpg"
+  ],
+  "origin": "en",
+  "family": "post:209"
+ },
+ {
+  "id": 210,
+  "title": "SAMSUNG Galaxy Buds 2 True Wireless Earbuds US Version White Galaxy Earbuds Charging Case Cover",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Samsung",
+  "model": null,
+  "price": 3300000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "White",
+   "connectivity": "wireless",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/5aadb431-14c9-4957-9a39-6b896e605d3f.jpg"
+  ],
+  "origin": "en",
+  "family": "post:210"
+ },
+ {
+  "id": 211,
+  "title": "In Ear Headphones, MR01 Comfortable Tangle-Free Stylish Wired in-Ear Earbuds with Microphone, Crystal Clear Sound Noise Cancelling Earphones for iPhone/iPod/Samsung/laptop/Computer, Red",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 400000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Red",
+   "connectivity": "wired"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/9297a87e-9bb6-4204-971d-314901d20a19.jpg"
+  ],
+  "origin": "en",
+  "family": "post:211"
+ },
+ {
+  "id": 212,
+  "title": "ausounds Wireless Earbuds, Bluetooth, Touch Control, Dual Mics, Workout Sweat Resistant(Navy)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 750000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Navy",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/4b714861-84a7-455e-8b42-4e0b2362408b.jpg"
+  ],
+  "origin": "en",
+  "family": "post:212"
+ },
+ {
+  "id": 213,
+  "title": "CAIMOSHY Wireless Earbuds, Sports Bluetooth Headphones with Earhooks, 4-Mics Clear Call,60Hrs Playtime,IPX7 Waterproof,LED Display,Support Low Latency Mode, for Sports Running Workout Gaming",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 500000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b70bc905-fc9e-492f-814d-d99d34dcb6d3.jpg"
+  ],
+  "origin": "en",
+  "family": "post:213"
+ },
+ {
+  "id": 214,
+  "title": "MIDOLA Kids Headphone Wired Over Ear Foldable Noise Protection Light Stereo Headset with Inline Cable AUX 3.5mm Mic for Young Boy Girl Child Travel School Pad Notebook Laptop Tablet Blue",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 250000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Blue",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3883e7be-12d0-4dd1-8818-93ead0d000df.jpg"
+  ],
+  "origin": "en",
+  "family": "post:214"
+ },
+ {
+  "id": 215,
+  "title": "kuayang Wireless Cat Ear Headphones (7 Color Changing) with & 3.5mm Jack, Gaming Pro, Bluetooth&Wired Connection (Pink)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 980000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Pink",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/e19ba3bc-f3e6-442f-a5db-f3cd294aeaf9.jpg"
+  ],
+  "origin": "en",
+  "family": "post:215"
+ },
+ {
+  "id": 216,
+  "title": "YUSONIC Unicorn Kids Headphones,Unicorn Bluetooth Headphones Foldable for Girls Boys Toddlers Phones/ipad/Amazon fire,Light Up Kids Wireless Headphone Birthday Gifts (White+Pink)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 650000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "White+pink",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/d36765d3-4f88-4d92-8681-5719df27f0e7.jpg"
+  ],
+  "origin": "en",
+  "family": "post:216"
+ },
+ {
+  "id": 217,
+  "title": "Bang & Olufsen Beoplay E6 In-Ear Wireless Earphones - Black, One Size - 1645300",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 6230000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/82592fe6-77f6-4b79-84d9-680a3d93f44a.jpg"
+  ],
+  "origin": "en",
+  "family": "post:217"
+ },
+ {
+  "id": 218,
+  "title": "Skullcandy Jib True Wireless Earbud with Microphone / 22 Hour Battery Life / Use with iPhone and Android / Best for Gym, and Gaming / Bluetooth Earbud Headphones - Black/Orange",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Skullcandy",
+  "model": null,
+  "price": 720000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "True Black/Orange",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/94d12f6e-9986-4f4d-983e-44b2ae0bc470.jpg"
+  ],
+  "origin": "en",
+  "family": "post:218"
+ },
+ {
+  "id": 219,
+  "title": "FXWONTY Wireless Headset, Bluetooth Headset with AI Noise Cancelling Microphone & Charging Base, 50Hrs Bluetooth 5.0 Headphones with USB for PC/Remote Work/Call Center/Online Class/Trucker/Zoom/Skype",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 1500000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "BLACK",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/cb287303-1282-463b-b6d1-ee550f8c0d7c.jpg"
+  ],
+  "origin": "en",
+  "family": "post:219"
+ },
+ {
+  "id": 220,
+  "title": "Maxell 190400 Noise Cancellation Headphone",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 1370000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black Gray",
+   "connectivity": "wired",
+   "noiseCancelling": true
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/5c1124aa-63ed-4e8c-a93c-52b076a41cff.jpg"
+  ],
+  "origin": "en",
+  "family": "post:220"
+ },
+ {
+  "id": 221,
+  "title": "SZHTFX Invisible Earbuds Small Mini Wireless Bluetooth Earpiece Phone Discreet Earbud for Music, Home, Work",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 820000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/b82bb94a-5f94-435a-a27b-3c935b39a64f.jpg"
+  ],
+  "origin": "en",
+  "family": "post:221"
+ },
+ {
+  "id": 222,
+  "title": "Califone 2924AVPV Deluxe Volume Control Mono Headphones",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 560000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Beige",
+   "connectivity": "wired"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/1f6dacee-4cf3-40fb-b5f9-9bfa1232338f.jpg"
+  ],
+  "origin": "en",
+  "family": "post:222"
+ },
+ {
+  "id": 223,
+  "title": "AIHOOR Wireless Earbuds for iOS & Android Phones, Bluetooth 5.3 in-Ear Headphones with Extra Bass, Built-in Mic, Touch Control, USB Charging Case, 30hr Battery Earphones, Waterproof for Sport",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 670000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Navy Blue",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/3382790f-ef44-495f-a8ed-a860d3764ecb.jpg"
+  ],
+  "origin": "en",
+  "family": "post:223"
+ },
+ {
+  "id": 224,
+  "title": "New Headset for 6136 N93 2855i 2366i 6085 6086 E50 6275",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 210000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {},
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/63ab2690-1988-4cdd-95ce-78e700de0ebf.jpg"
+  ],
+  "origin": "en",
+  "family": "post:224"
+ },
+ {
+  "id": 225,
+  "title": "JLab Audio JBuds Air Executive True Wireless Bluetooth Earbuds + Charging Case - Black - C3 Calling with Dual Microphones - Long Playtime - Bluetooth 5.0 Connection - 3 EQ Settings (Renewed)",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 720000,
+  "condition": "LIKE_NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "Black",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/71d3e505-03ac-41d4-bf63-ef673be585da.jpg"
+  ],
+  "origin": "en",
+  "family": "post:225"
+ },
+ {
+  "id": 226,
+  "title": "KICKER 43EB93B Microfit Premium Earbuds | in-Ear Noise-Isolating Wired Earphones | Silicon Ear Tips 4 Sizes | in-Line Mic and Multi-Function Button | Legendary Audio Quality, Black",
+  "description": "Bài đăng minh hoạ tạo từ dữ liệu công khai Amazon Reviews 2023 (không phải bài bán thật).",
+  "categorySlug": "tai-nghe",
+  "brand": "Khác",
+  "model": null,
+  "price": 250000,
+  "condition": "NEW",
+  "conditionPercent": null,
+  "specs": {
+   "color": "EB93",
+   "connectivity": "wireless"
+  },
+  "imageUrls": [
+   "http://localhost:8080/files/2026/11/51a40989-af87-4c9a-8f5d-718ad5f885bc.jpg"
+  ],
+  "origin": "en",
+  "family": "post:226"
+ }
+]
