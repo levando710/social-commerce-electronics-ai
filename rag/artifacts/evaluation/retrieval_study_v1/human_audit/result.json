@@ -1,0 +1,32 @@
+{
+  "labelers": {
+    "A": "Le Tra My",
+    "B": "Truong Nam Khanh"
+  },
+  "queries": 100,
+  "A_vs_B": {
+    "pairs": 1306,
+    "requirement_judgments": 3567,
+    "relevance_kappa_quadratic": 0.6756379386613441,
+    "relevance_agreement": 0.7105666156202144,
+    "requirement_kappa": 0.6191595477435562,
+    "requirement_agreement": 0.8144098682366134
+  },
+  "A_vs_model": {
+    "pairs": 1306,
+    "requirement_judgments": 3567,
+    "relevance_kappa_quadratic": 0.6514670913376353,
+    "relevance_agreement": 0.6546707503828484,
+    "requirement_kappa": 0.6075227932536863,
+    "requirement_agreement": 0.8071208298289879
+  },
+  "B_vs_model": {
+    "pairs": 1306,
+    "requirement_judgments": 3567,
+    "relevance_kappa_quadratic": 0.8951195379096878,
+    "relevance_agreement": 0.8759571209800919,
+    "requirement_kappa": 0.881406996938852,
+    "requirement_agreement": 0.9456125595738716
+  },
+  "disagreeing_pairs": 658
+}

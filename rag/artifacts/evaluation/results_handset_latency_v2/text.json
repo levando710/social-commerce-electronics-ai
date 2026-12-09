@@ -1,0 +1,22 @@
+{
+  "phase": "text",
+  "source_sha256": "030b3a4bc688c917b4f935643d34d3ec33e0e23a210c5b6918fec4a086ce6123",
+  "runtime_manifest_sha256": "94fa7b3c1d608cbac53fbd981cc971049413e219d5b001cd015ad695d5d01d52",
+  "queries": 16,
+  "api_calls": 0,
+  "device": "cpu",
+  "threads": 2,
+  "scope": "Single-process local microbenchmark, not a concurrent service or LLM generation latency benchmark.",
+  "model_load_seconds": 9.970245499978773,
+  "timing": {
+    "samples": 16,
+    "mean_ms": 23.28395625227131,
+    "p50_ms": 22.587049985304475,
+    "p95_ms": 30.821449996437877
+  },
+  "encoder": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "exclusions": "Query encoding only after one warmup query; no query cache hits, search, guard or generation."
+}

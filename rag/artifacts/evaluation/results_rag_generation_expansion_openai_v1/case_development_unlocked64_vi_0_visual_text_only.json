@@ -1,0 +1,380 @@
+{
+  "case_id": "development_unlocked64_vi_0_visual_text_only",
+  "pair_id": "development_unlocked64_vi_0_visual",
+  "source_id": "unlocked64_vi_0",
+  "intent_id": "unlocked64",
+  "cohort": "development",
+  "question_type": "visual",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.",
+  "contexts": [
+    {
+      "doc_id": "B017JHA7UO",
+      "score": 0.01639344262295082,
+      "title": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B017JHA7UO.img"
+      ],
+      "evidence": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty memory storage capacity: 64 gb The Phone is AT&T locked.",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy note 5 n920 64gb factory unlocked gsm - international version no warranty galaxy note 5",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 64GB không khóa mạng",
+        "query_rewrite": "điện thoại 64GB không khóa mạng phone 64 GB unlocked",
+        "constraints": {
+          "storage_gb": 64,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "storage_gb": 64,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B017JHA7UO",
+          "B00U8KSILK",
+          "B09963SWCY",
+          "B08126B44P",
+          "B07QFFGQ52",
+          "B0BTTQY5MR",
+          "B082XXNF36",
+          "B0843HCT63",
+          "B0833FBYKQ",
+          "B08KGTGD2H",
+          "B09RG5FYXS",
+          "B08CZJFV8F",
+          "B07SS5HC8D",
+          "B07HD3QC65",
+          "B0BQHR1V6D",
+          "B010TQAREI",
+          "B07B9638J2",
+          "B078KGP5K5",
+          "B07M9JCLKQ",
+          "B0097CZJF8"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B00U8KSILK",
+      "score": 0.016129032258064516,
+      "title": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B00U8KSILK.img"
+      ],
+      "evidence": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black Internal Memory: 64GB, 3 GB RAM This cell phone may not include a US warranty as some manufacturers do not honor warranties for international version phones.",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy s6 sm-g920i unlocked cellphone, international version, 64gb, black galaxy s6",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Exynos 7420"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[1]",
+              "quote": "Exynos 7420"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 64GB không khóa mạng",
+        "query_rewrite": "điện thoại 64GB không khóa mạng phone 64 GB unlocked",
+        "constraints": {
+          "storage_gb": 64,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "storage_gb": 64,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B017JHA7UO",
+          "B00U8KSILK",
+          "B09963SWCY",
+          "B08126B44P",
+          "B07QFFGQ52",
+          "B0BTTQY5MR",
+          "B082XXNF36",
+          "B0843HCT63",
+          "B0833FBYKQ",
+          "B08KGTGD2H",
+          "B09RG5FYXS",
+          "B08CZJFV8F",
+          "B07SS5HC8D",
+          "B07HD3QC65",
+          "B0BQHR1V6D",
+          "B010TQAREI",
+          "B07B9638J2",
+          "B078KGP5K5",
+          "B07M9JCLKQ",
+          "B0097CZJF8"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B09963SWCY",
+      "score": 0.015873015873015872,
+      "title": "Rugged Smartphone Unlocked OUKITEL F150, Octa-Core 6GB+64GB 8000mAh Battery Android 10 Cell Phones, 5.86\" HD+ Screen, IP68 Shockproof, Face, Fingerprint, GPS, NFC Dual SIM 4G, B2021 Phone",
+      "brand": "Google",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B09963SWCY.img"
+      ],
+      "evidence": "Rugged Smartphone Unlocked OUKITEL F150, Octa-Core 6GB+64GB 8000mAh Battery Android 10 Cell Phones, 5.86\" HD+ Screen, IP68 Shockproof, Face, Fingerprint, GPS, NFC Dual SIM 4G, B2021 Phone memory storage capacity: 64 gb wireless carrier: unlocked for all carriers",
+      "catalog_facts": {
+        "brands": [
+          "google"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": 8000,
+        "price": null,
+        "price_currency": null,
+        "model_text": "rugged smartphone unlocked oukitel f150, octa-core 6gb+64gb 8000mah battery android 10 cell phones, 5.86\" hd+ screen, ip68 shockproof, face, fingerprint, gps, nfc dual sim 4g, b2021 phone ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "google",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 64GB không khóa mạng",
+        "query_rewrite": "điện thoại 64GB không khóa mạng phone 64 GB unlocked",
+        "constraints": {
+          "storage_gb": 64,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "storage_gb": 64,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B017JHA7UO",
+          "B00U8KSILK",
+          "B09963SWCY",
+          "B08126B44P",
+          "B07QFFGQ52",
+          "B0BTTQY5MR",
+          "B082XXNF36",
+          "B0843HCT63",
+          "B0833FBYKQ",
+          "B08KGTGD2H",
+          "B09RG5FYXS",
+          "B08CZJFV8F",
+          "B07SS5HC8D",
+          "B07HD3QC65",
+          "B0BQHR1V6D",
+          "B010TQAREI",
+          "B07B9638J2",
+          "B078KGP5K5",
+          "B07M9JCLKQ",
+          "B0097CZJF8"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy S6 SM-G920i (doc_id [B00U8KSILK]) có mô tả màu sắc rõ ràng là màu đen (Black). Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được cung cấp trong CONTEXT để mô tả chính xác vị trí hoặc hình dáng camera. Các sản phẩm khác không có mô tả màu sắc hoặc vị trí camera rõ ràng.\n\nTóm lại:  \n- Samsung Galaxy S6 SM-G920i có màu đen.  \n- Vị trí camera chưa xác minh được do thiếu dữ liệu hình ảnh hoặc mô tả chi tiết.  \n- Các sản phẩm khác không có thông tin màu sắc hoặc camera rõ ràng.\n\nNguồn evidence:  \n- Samsung Galaxy S6 SM-G920i, màu đen [B00U8KSILK]  \n- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO] (không có mô tả màu hoặc camera)  \n- Rugged Smartphone OUKITEL F150 [B09963SWCY] (không có mô tả màu hoặc camera)",
+  "raw_answer": "Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy S6 SM-G920i (doc_id [2]) có mô tả màu sắc rõ ràng là màu đen (Black). Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được cung cấp trong CONTEXT để mô tả chính xác vị trí hoặc hình dáng camera. Các sản phẩm khác không có mô tả màu sắc hoặc vị trí camera rõ ràng.\n\nTóm lại:  \n- Samsung Galaxy S6 SM-G920i có màu đen.  \n- Vị trí camera chưa xác minh được do thiếu dữ liệu hình ảnh hoặc mô tả chi tiết.  \n- Các sản phẩm khác không có thông tin màu sắc hoặc camera rõ ràng.\n\nNguồn evidence:  \n- Samsung Galaxy S6 SM-G920i, màu đen [B00U8KSILK]  \n- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO] (không có mô tả màu hoặc camera)  \n- Rugged Smartphone OUKITEL F150 [B09963SWCY] (không có mô tả màu hoặc camera)",
+  "citation_audit": {
+    "normalized": 1,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1327,
+    "candidatesTokenCount": 243,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1570
+  },
+  "generation_latency_seconds": 2.14,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Samsung Galaxy S6 SM-G920i has a color described as Black.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "No product has a clear textual or visual description of the camera position or shape.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "No information or images specifically describing camera position or shape are provided in the context.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 2,
+      "supported": 1,
+      "unsupported": 0,
+      "unknown": 1,
+      "judge_coverage": 0.5,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1489,
+      "candidatesTokenCount": 130,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 1619
+    },
+    "latency_seconds": 1.513
+  }
+}

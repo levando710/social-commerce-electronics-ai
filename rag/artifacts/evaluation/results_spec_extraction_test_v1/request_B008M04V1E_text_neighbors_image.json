@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"ASUS\",\n    \"source\": \"own_text\",\n    \"quote\": \"ASUS\"\n  },\n  \"screen_inch\": {\n    \"value\": 7,\n    \"source\": \"own_text\",\n    \"quote\": \"7 inch\"\n  },\n  \"os\": {\n    \"value\": \"Android 4.1 (Jelly Bean)\",\n    \"source\": \"own_text\",\n    \"quote\": \"Android 4.1 (Jelly Bean)\"\n  },\n  \"storage_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16 GB internal storage\"\n  },\n  \"ram_gb\": {\n    \"value\": 1,\n    \"source\": \"own_text\",\n    \"quote\": \"Installed: 1GB\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2755,
+    "candidatesTokenCount": 185,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2940
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.359,
+  "worst_case_usd": 0.002281
+}

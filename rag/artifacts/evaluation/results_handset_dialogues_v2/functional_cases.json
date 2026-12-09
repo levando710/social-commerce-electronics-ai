@@ -1,0 +1,1024 @@
+{
+  "scope": "20 researcher-authored state/guard/reference checks, no generator, not human dialogs or joint training data.",
+  "runtime_manifest_sha256": "94fa7b3c1d608cbac53fbd981cc971049413e219d5b001cd015ad695d5d01d52",
+  "source_sha256": {
+    "evaluate_handset_dialogues.py": "d2081e82c5f0b4324d3d0741689c858fdb6c0339e06aa0b0399b1c31b74f75da",
+    "handset_dialogue.py": "4d872693d80d2291f8c95c47b8bb948527dfabe19d33633b63d8bd7e2b275a30",
+    "conversation_state.py": "d56cd9f27ae0ef28eecd37e1a52eae4c40e1aaaa85f7a7f04f34644180779662",
+    "co_guiding.py": "e4f4ba5fb06b59247de49b9ca8b21eb3d448c8a6475fe24b5c58a4c7b8225ae4"
+  },
+  "cases": [
+    {
+      "dialogue_id": 0,
+      "turn": 0,
+      "query": "Samsung phone 128GB \u0111\u1ec3 ch\u01a1i game",
+      "expected": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 128
+      },
+      "expected_absent": [],
+      "expected_preferences": [
+        "gaming"
+      ],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "Samsung phone 128GB \u0111\u1ec3 ch\u01a1i game",
+        "query_rewrite": "Samsung phone 128GB \u0111\u1ec3 ch\u01a1i game phone samsung 128 GB gaming performance",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [
+          "gaming"
+        ],
+        "last_result_ids": [
+          "B09V1M7KTM",
+          "B07VZNDZY6",
+          "B09PPWVQSB",
+          "B07FZH9BGV",
+          "B08WCTYSDF"
+        ]
+      },
+      "result_ids": [
+        "B09V1M7KTM",
+        "B07VZNDZY6",
+        "B09PPWVQSB",
+        "B07FZH9BGV",
+        "B08WCTYSDF"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 0,
+      "turn": 1,
+      "query": "c\u00f2n 256GB th\u00ec sao",
+      "expected": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256
+      },
+      "expected_absent": [],
+      "expected_preferences": [
+        "gaming"
+      ],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "c\u00f2n 256GB th\u00ec sao",
+        "query_rewrite": "c\u00f2n 256GB th\u00ec sao phone samsung 256 GB gaming performance",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [
+          "gaming"
+        ],
+        "last_result_ids": [
+          "B088FK1TWC",
+          "B088FJF1CJ",
+          "B09PMHLVTT",
+          "B08JKZFFK1",
+          "B09JJCXC2M"
+        ]
+      },
+      "result_ids": [
+        "B088FK1TWC",
+        "B088FJF1CJ",
+        "B09PMHLVTT",
+        "B08JKZFFK1",
+        "B09JJCXC2M"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 0,
+      "turn": 2,
+      "query": "8GB RAM n\u1eefa",
+      "expected": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256,
+        "ram_gb": 8
+      },
+      "expected_absent": [],
+      "expected_preferences": [
+        "gaming"
+      ],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "8GB RAM n\u1eefa",
+        "query_rewrite": "8GB RAM n\u1eefa phone samsung 256 GB 8 GB RAM gaming performance",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone",
+          "ram_gb": 8
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone",
+          "ram_gb": 8
+        },
+        "focus_doc_ids": [],
+        "preferences": [
+          "gaming"
+        ],
+        "last_result_ids": [
+          "B0B783YH4L",
+          "B091NDMP7K",
+          "B08JKZFFK1",
+          "B092SPMKG6",
+          "B096YJS2HZ"
+        ]
+      },
+      "result_ids": [
+        "B0B783YH4L",
+        "B091NDMP7K",
+        "B08JKZFFK1",
+        "B092SPMKG6",
+        "B096YJS2HZ"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 0,
+      "turn": 3,
+      "query": "kh\u00f4ng ch\u1ecdn Samsung",
+      "expected": {
+        "brands": [],
+        "avoid_brands": [
+          "samsung"
+        ],
+        "storage_gb": 256
+      },
+      "expected_absent": [
+        "manufacturer_names"
+      ],
+      "expected_preferences": [
+        "gaming"
+      ],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "kh\u00f4ng ch\u1ecdn Samsung",
+        "query_rewrite": "kh\u00f4ng ch\u1ecdn Samsung phone 256 GB 8 GB RAM gaming performance",
+        "constraints": {
+          "brands": [],
+          "storage_gb": 256,
+          "avoid_brands": [
+            "samsung"
+          ],
+          "product_type": "phone",
+          "ram_gb": 8
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [],
+          "storage_gb": 256,
+          "avoid_brands": [
+            "samsung"
+          ],
+          "product_type": "phone",
+          "ram_gb": 8
+        },
+        "focus_doc_ids": [],
+        "preferences": [
+          "gaming"
+        ],
+        "last_result_ids": [
+          "B07Q8V5H4N"
+        ]
+      },
+      "result_ids": [
+        "B07Q8V5H4N"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 0,
+      "turn": 4,
+      "query": "b\u1eaft \u0111\u1ea7u l\u1ea1i Nokia",
+      "expected": {
+        "brands": [
+          "nokia"
+        ]
+      },
+      "expected_absent": [
+        "storage_gb",
+        "ram_gb"
+      ],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "b\u1eaft \u0111\u1ea7u l\u1ea1i Nokia",
+        "query_rewrite": "b\u1eaft \u0111\u1ea7u l\u1ea1i Nokia phone nokia",
+        "constraints": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": true,
+        "filters": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B00LIWB34Q",
+          "B005OUV2IU",
+          "B07V71FT2K",
+          "B000IEBSXG",
+          "B07XZSNYCK"
+        ]
+      },
+      "result_ids": [
+        "B00LIWB34Q",
+        "B005OUV2IU",
+        "B07V71FT2K",
+        "B000IEBSXG",
+        "B07XZSNYCK"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 1,
+      "turn": 0,
+      "query": "iPhone 13 128GB",
+      "expected": {
+        "brands": [
+          "apple"
+        ],
+        "model_terms": "iphone 13",
+        "storage_gb": 128
+      },
+      "expected_absent": [],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "iPhone 13 128GB",
+        "query_rewrite": "iPhone 13 128GB phone apple iphone 13 128 GB",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "model_terms": "iphone 13",
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "model_terms": "iphone 13",
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B0BGYC7HYQ",
+          "B09LP9P1FM",
+          "B09LPJQ9B2"
+        ]
+      },
+      "result_ids": [
+        "B0BGYC7HYQ",
+        "B09LP9P1FM",
+        "B09LPJQ9B2"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 1,
+      "turn": 1,
+      "query": "c\u00f2n 256GB",
+      "expected": {
+        "brands": [
+          "apple"
+        ],
+        "model_terms": "iphone 13",
+        "storage_gb": 256
+      },
+      "expected_absent": [],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "c\u00f2n 256GB",
+        "query_rewrite": "c\u00f2n 256GB phone apple iphone 13 256 GB",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "model_terms": "iphone 13",
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "model_terms": "iphone 13",
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B09LPBQBPT",
+          "B09LLBX2PZ"
+        ]
+      },
+      "result_ids": [
+        "B09LPBQBPT",
+        "B09LLBX2PZ"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 1,
+      "turn": 2,
+      "query": "Samsung phone",
+      "expected": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256
+      },
+      "expected_absent": [
+        "model_terms"
+      ],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "Samsung phone",
+        "query_rewrite": "Samsung phone phone samsung 256 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B088FK1TWC",
+          "B08JKZFFK1",
+          "B092SPMKG6",
+          "B096YJS2HZ",
+          "B09JJCXC2M"
+        ]
+      },
+      "result_ids": [
+        "B088FK1TWC",
+        "B08JKZFFK1",
+        "B092SPMKG6",
+        "B096YJS2HZ",
+        "B09JJCXC2M"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 2,
+      "turn": 0,
+      "query": "Samsung phone 128GB unlocked",
+      "expected": {
+        "network": "unlocked",
+        "storage_gb": 128
+      },
+      "expected_absent": [],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "Samsung phone 128GB unlocked",
+        "query_rewrite": "Samsung phone 128GB unlocked phone samsung 128 GB unlocked",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "network": "unlocked",
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "network": "unlocked",
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B09V1M7KTM",
+          "B08FRT6G9W",
+          "B07H8PXT7K",
+          "B09C6N8P6Y",
+          "B08WCTYSDF"
+        ]
+      },
+      "result_ids": [
+        "B09V1M7KTM",
+        "B08FRT6G9W",
+        "B07H8PXT7K",
+        "B09C6N8P6Y",
+        "B08WCTYSDF"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 2,
+      "turn": 1,
+      "query": "kh\u00f4ng ph\u1ea3i Samsung",
+      "expected": {
+        "brands": [],
+        "avoid_brands": [
+          "samsung"
+        ],
+        "network": "unlocked"
+      },
+      "expected_absent": [
+        "manufacturer_names"
+      ],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "kh\u00f4ng ph\u1ea3i Samsung",
+        "query_rewrite": "kh\u00f4ng ph\u1ea3i Samsung phone 128 GB unlocked",
+        "constraints": {
+          "brands": [],
+          "storage_gb": 128,
+          "network": "unlocked",
+          "avoid_brands": [
+            "samsung"
+          ],
+          "product_type": "phone"
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "brands": [],
+          "storage_gb": 128,
+          "network": "unlocked",
+          "avoid_brands": [
+            "samsung"
+          ],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B0BS6T2Q3P",
+          "B07WWJB1MN",
+          "B01M9AWZMG",
+          "B08XRDVWQ2"
+        ]
+      },
+      "result_ids": [
+        "B0BS6T2Q3P",
+        "B07WWJB1MN",
+        "B01M9AWZMG",
+        "B08XRDVWQ2"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 2,
+      "turn": 2,
+      "query": "ch\u1ecdn Samsung",
+      "expected": {
+        "brands": [
+          "samsung"
+        ],
+        "avoid_brands": []
+      },
+      "expected_absent": [],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "ch\u1ecdn Samsung",
+        "query_rewrite": "ch\u1ecdn Samsung phone samsung 128 GB unlocked",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "network": "unlocked",
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 128,
+          "network": "unlocked",
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B09V1M7KTM",
+          "B09C6N8P6Y",
+          "B08FRT6G9W",
+          "B08WCTYSDF",
+          "B08ZL4ZJQY"
+        ]
+      },
+      "result_ids": [
+        "B09V1M7KTM",
+        "B09C6N8P6Y",
+        "B08FRT6G9W",
+        "B08WCTYSDF",
+        "B08ZL4ZJQY"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 3,
+      "turn": 0,
+      "query": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh",
+      "expected": {
+        "battery_min_mah": 4000
+      },
+      "expected_absent": [],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh",
+        "query_rewrite": "\u0111i\u1ec7n tho\u1ea1i pin \u00edt nh\u1ea5t 4000 mAh phone",
+        "constraints": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "battery_good"
+        ],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "battery_min_mah": 4000,
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B0129TQLPW",
+          "B07FZH9BGV",
+          "B0129TQNQY",
+          "B095S16FFL",
+          "B07PW7FWNS"
+        ]
+      },
+      "result_ids": [
+        "B0129TQLPW",
+        "B07FZH9BGV",
+        "B0129TQNQY",
+        "B095S16FFL",
+        "B07PW7FWNS"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 3,
+      "turn": 1,
+      "query": "pin 5000 mAh",
+      "expected": {
+        "battery_mah": 5000
+      },
+      "expected_absent": [
+        "battery_min_mah",
+        "battery_max_mah"
+      ],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "pin 5000 mAh",
+        "query_rewrite": "pin 5000 mAh phone 5000 mAh",
+        "constraints": {
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": [],
+          "battery_mah": 5000
+        },
+        "tags": [
+          "battery_good"
+        ],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": [],
+          "battery_mah": 5000
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B01686OYKQ",
+          "B08NLDT3DD",
+          "B097MZF398",
+          "B07X35G4DY",
+          "B0BH8LFJS3"
+        ]
+      },
+      "result_ids": [
+        "B01686OYKQ",
+        "B08NLDT3DD",
+        "B097MZF398",
+        "B07X35G4DY",
+        "B0BH8LFJS3"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 3,
+      "turn": 2,
+      "query": "new search phone",
+      "expected": {
+        "product_type": "phone"
+      },
+      "expected_absent": [
+        "battery_mah"
+      ],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "new search phone",
+        "query_rewrite": "new search phone phone",
+        "constraints": {
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [],
+        "reset": true,
+        "filters": {
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B005KN5ZI4",
+          "B00769EZMC",
+          "B0033SFV5A",
+          "B098VY2V6V",
+          "B097J2VKNB"
+        ]
+      },
+      "result_ids": [
+        "B005KN5ZI4",
+        "B00769EZMC",
+        "B0033SFV5A",
+        "B098VY2V6V",
+        "B097J2VKNB"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 4,
+      "turn": 0,
+      "query": "\u0111i\u1ec7n tho\u1ea1i Samsung d\u01b0\u1edbi 5 tri\u1ec7u",
+      "expected": {
+        "max_price": 5000000
+      },
+      "expected_absent": [],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "\u0111i\u1ec7n tho\u1ea1i Samsung d\u01b0\u1edbi 5 tri\u1ec7u",
+        "query_rewrite": "\u0111i\u1ec7n tho\u1ea1i Samsung d\u01b0\u1edbi 5 tri\u1ec7u phone samsung",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "max_price": 5000000.0,
+          "price_currency": "VND",
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "max_price": 5000000.0,
+          "price_currency": "VND",
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": []
+      },
+      "result_ids": [],
+      "abstention": true,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 4,
+      "turn": 1,
+      "query": "new search Samsung phone",
+      "expected": {
+        "brands": [
+          "samsung"
+        ]
+      },
+      "expected_absent": [
+        "max_price"
+      ],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "new search Samsung phone",
+        "query_rewrite": "new search Samsung phone phone samsung",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": true,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B06ZZD12BC",
+          "B0033SFV5A",
+          "B07NRCRFVJ",
+          "B09V1M7KTM",
+          "B088FK1TWC"
+        ]
+      },
+      "result_ids": [
+        "B06ZZD12BC",
+        "B0033SFV5A",
+        "B07NRCRFVJ",
+        "B09V1M7KTM",
+        "B088FK1TWC"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 5,
+      "turn": 0,
+      "query": "DOOGEE phone",
+      "expected": {
+        "manufacturer_names": [
+          "doogee"
+        ]
+      },
+      "expected_absent": [],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "DOOGEE phone",
+        "query_rewrite": "DOOGEE phone phone doogee",
+        "constraints": {
+          "product_type": "phone",
+          "manufacturer_names": [
+            "doogee"
+          ],
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "manufacturer_names": [
+            "doogee"
+          ],
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B0BWQ4HZ3V",
+          "B0BT9W9WR7",
+          "B0C275VDGX",
+          "B0BJTVL449",
+          "B08YR88KQW"
+        ]
+      },
+      "result_ids": [
+        "B0BWQ4HZ3V",
+        "B0BT9W9WR7",
+        "B0C275VDGX",
+        "B0BJTVL449",
+        "B08YR88KQW"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "dialogue_id": 5,
+      "turn": 1,
+      "query": "Samsung phone",
+      "expected": {
+        "brands": [
+          "samsung"
+        ]
+      },
+      "expected_absent": [
+        "manufacturer_names"
+      ],
+      "expected_preferences": [],
+      "plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "Samsung phone",
+        "query_rewrite": "Samsung phone phone samsung",
+        "constraints": {
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": [
+            "samsung"
+          ]
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": [
+            "samsung"
+          ]
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B0033SFV5A",
+          "B07NRCRFVJ",
+          "B0BTTQY5MR",
+          "B09WT8N5X7",
+          "B088FK1TWC"
+        ]
+      },
+      "result_ids": [
+        "B0033SFV5A",
+        "B07NRCRFVJ",
+        "B0BTTQY5MR",
+        "B09WT8N5X7",
+        "B088FK1TWC"
+      ],
+      "abstention": false,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "query": "m\u00e1y \u0111\u1ea7u ti\u00ean",
+      "expected_focus_ids": [
+        "B0033SFV5A"
+      ],
+      "actual_focus_ids": [
+        "B0033SFV5A"
+      ],
+      "passed": true,
+      "errors": []
+    },
+    {
+      "query": "so s\u00e1nh hai m\u00e1y",
+      "expected_focus_ids": [
+        "B0033SFV5A",
+        "B07NRCRFVJ"
+      ],
+      "actual_focus_ids": [
+        "B0033SFV5A",
+        "B07NRCRFVJ"
+      ],
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "total": 20,
+  "passed": 20,
+  "llm_calls": 0
+}

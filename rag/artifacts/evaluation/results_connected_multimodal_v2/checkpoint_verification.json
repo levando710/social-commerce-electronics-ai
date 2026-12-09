@@ -1,0 +1,178 @@
+{
+  "all_passed": true,
+  "runs": 18,
+  "verification": [
+    {
+      "method": "lightgcn",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "lightgcn",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "lightgcn",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "vbpr",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "vbpr",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "vbpr",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "bm3",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "bm3",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "bm3",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_text_only",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_text_only",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_text_only",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    }
+  ],
+  "experiment_sha256": "97050e0e4ea16620230ea3c93082e5731f26ed650817f8b4175211aabb15ff1a",
+  "source_sha256": "25527011fd95a85f02761ab900a8f1fd239c05e4a9ccde0e07d0d61ec48e56a6",
+  "split_manifest_sha256": "e5908679ae2ba6e63723701fc8319a7eaafd4e1dce1da1ddacb4403fea55ae10",
+  "feature_manifest_sha256": "95ac0a1c3b0b3810c326c11def4abb2ae5a8c8f48ffe0bc8675974ffb35b3c38",
+  "tolerances": {
+    "atol": 1e-06,
+    "rtol": 1e-05
+  },
+  "verification_device": "cpu",
+  "scope": "Rebuild static graph/features and selected parameters; compare exported inference vectors, no training or test reranking"
+}

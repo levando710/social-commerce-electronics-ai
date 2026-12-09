@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Tech Armor\",\n    \"source\": \"own_text\",\n    \"quote\": \"Tech Armor HD Clear Film Screen Protector Designed for Apple iPad Air 9.7 Inch 2017 [ 2 Pack ] Tech Armor ULTIMATE SCREEN PROTECTION\"\n  },\n  \"screen_inch\": {\n    \"value\": 9.7,\n    \"source\": \"own_text\",\n    \"quote\": \"Apple iPad Air 9.7 Inch 2017\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4538,
+    "candidatesTokenCount": 137,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4675
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 9.351,
+  "worst_case_usd": 0.002522
+}

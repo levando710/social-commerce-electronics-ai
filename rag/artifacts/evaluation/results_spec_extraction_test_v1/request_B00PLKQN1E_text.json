@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Brown\",\n    \"source\": \"own_text\",\n    \"quote\": \"iPad Mini (Brown)\"\n  },\n  \"brand\": {\n    \"value\": \"ESR\",\n    \"source\": \"own_text\",\n    \"quote\": \"ESR Folio Stand Case Cover\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 351,
+    "candidatesTokenCount": 101,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 452
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.203,
+  "worst_case_usd": 0.000956
+}

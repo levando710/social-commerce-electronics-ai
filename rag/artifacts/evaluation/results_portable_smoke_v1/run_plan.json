@@ -1,0 +1,33 @@
+{
+  "config": {
+    "features": null,
+    "methods": [
+      "lightgcn"
+    ],
+    "seeds": [
+      42
+    ],
+    "epochs": 4,
+    "eval_every": 2,
+    "dim": 16,
+    "layers": 2,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "reg": 0.0001,
+    "ssl_weight": 0.05,
+    "threads": 2,
+    "device": "cpu"
+  },
+  "split_manifest_sha256": "e5908679ae2ba6e63723701fc8319a7eaafd4e1dce1da1ddacb4403fea55ae10",
+  "feature_manifest_sha256": null,
+  "source_sha256": {
+    "train_recsys_portable.py": "72ec30eb0a7f6b669b8e8c0ff53ab475eb0fc7d790aa85155b3f95e2f9b36e5f",
+    "train_recsys.py": "1fd3357e92d7dc3d169b3fd0146ca3e334e9c5cae68f95780852616a1a87a204",
+    "recsys_models.py": "58897335ccefe9f75f88dbe67f37966c3ab8e924dbb0a87e255421cdb9e512e4",
+    "recsys_data.py": "8a3411e5ffbf48e5ad80fc2e2dcb12bf149adf27a2f59403364edf4b32a13ce7"
+  },
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6"
+  }
+}

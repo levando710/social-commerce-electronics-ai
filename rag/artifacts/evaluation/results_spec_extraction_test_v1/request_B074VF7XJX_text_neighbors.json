@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"HP\",\n    \"source\": \"own_text\",\n    \"quote\": \"HP ELITEDESK 800 G1 SFF Slim Business Desktop Computer\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows 10 Professional\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10 Professional (64 Bit)\"\n  },\n  \"storage_gb\": {\n    \"value\": 500,\n    \"source\": \"own_text\",\n    \"quote\": \"500GB Hard Drive\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1072,
+    "candidatesTokenCount": 164,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1236
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.642,
+  "worst_case_usd": 0.001424
+}

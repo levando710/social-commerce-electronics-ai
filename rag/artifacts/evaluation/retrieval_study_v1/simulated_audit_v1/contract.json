@@ -1,0 +1,20 @@
+{
+  "kind": "model_simulation",
+  "human_annotation": false,
+  "independent_human_raters": false,
+  "description": "Two separately prompted passes of one model, not two people or two independent models.",
+  "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "audit_id": "20261127-3924036083dd",
+  "audit_sha256": "d545e9b1e4c127404abc8c2119ff8afd54bfe23f190aa3a57987ddce096fcb59",
+  "model": "gemini-2.5-flash",
+  "prompt_sha256": "d5fb45d38f92fd915b6d707dd37ed44d49cb42741227b5e1197db12a10fa5b09",
+  "batch_size": 24,
+  "output_token_limit": 4096,
+  "seeds_for_order": [
+    20261128,
+    20261129
+  ],
+  "temperature": 0.2,
+  "budget_usd": 2.0,
+  "max_requests": 160
+}

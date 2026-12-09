@@ -1,0 +1,424 @@
+[
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:126",
+    "query": "I'm looking for a rugged phone with a really big battery\u2014something that can last days, ideally over 10,000 mAh. Also needs to be waterproof and work outdoors.",
+    "target": "B08SVPS87W",
+    "title": "DOOGEE S59 Pro Unlocked Rugged Smartphone 10050mAh Battery 4GB+128GB Unlocked Cell Phones 2W Loud Speaker 16MP Camera Android 10 5.71\" Screen Helio P22 Waterproof Phone Unlocking\uff08Black\uff09",
+    "constraints": {
+      "battery_mah": 0,
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "battery_mah"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:165",
+    "query": "I need something for my phone, you know, to keep it safe.",
+    "target": "B07PX8JYCG",
+    "title": "ImpactStrong iPhone X Case/iPhone Xs Case, Heavy Duty Dual Layer Protection Cover Heavy Duty Case for iPhone X/Xs 5.8 inch (2018) - Gold",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:210",
+    "query": "I need a power bank that\u2019s not too big but has good capacity\u2014something around 10,000 to 13,000 mAh, preferably from a reliable brand. Fast charging would be a plus.",
+    "target": "B072155XVX",
+    "title": "Anker PowerCore 13000 C (USB-C Input only), Compact 13000mAh 2-Port Ultra Portable Phone Charger, Power Bank with PowerIQ and VoltageBoost Technology, for iPhone, Samsung Galaxy and More",
+    "constraints": {
+      "battery_mah": 0,
+      "product_type": "power_bank"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "battery_mah"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:377",
+    "query": "Hi, I'm looking for something that makes using my phone easier when I'm doing other things.",
+    "target": "B003NYIS68",
+    "title": "S4 Voice Controlled Sun Visor Handsfree Speakerphone -- Text-to-Speech and Speech-to Text",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [],
+      "unknown": [
+        "product_type"
+      ]
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:444",
+    "query": "Hi, I'm looking for something to protect my phone, but I'm not really sure what I want yet.",
+    "target": "B08XVZ5QDS",
+    "title": "YOUMAKER Compatible with iPhone 12 & iPhone 12 Pro Case, Shockproof Case with Built-in Screen Protector Full Body Rugged Protective Heavy Duty Cover for iPhone 12/ iPhone 12 Pro 6.1 inch-Black",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:502",
+    "query": "I need something to carry my phone in... it\u2019s a bit old, but I just want something that\u2019ll keep it safe and easy to grab when I need it.",
+    "target": "B076G7BN17",
+    "title": "AH Premium Military Grade Canvas Belt Case, Rugged Pouch Belt Clip Holster Nylon Metal Flip Phone Belt Case Holder Fits Most Small FLIP Cell Phones & Key Fob & for Airpod Omnipod Carrying Pouch",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:507",
+    "query": "I just need something for my phone, you know? Not sure exactly what I want, but I want it to feel... different.",
+    "target": "B07YWWFMYL",
+    "title": "OATSBASF Aluminum Bumper Case Compatible with iPhone 11 Pro Max, Utral-Thin Corner Corver Bumpers Case for iPhone 11 Pro Max 6.5-inch (Black)",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:515",
+    "query": "Hi, I'm looking for something to protect my phone, but I'm not sure what kind of thing would be best.",
+    "target": "B06WRRF36B",
+    "title": "Spigen Rugged Armor Designed for Samsung Galaxy J7 Case / J7 Prime Case / J7 Sky Pro Case / J7 Perx Case (2017) - Black",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:522",
+    "query": "Hi, I'm looking for something to protect my phone... not sure exactly what though.",
+    "target": "B06WRRF36B",
+    "title": "Spigen Rugged Armor Designed for Samsung Galaxy J7 Case / J7 Prime Case / J7 Sky Pro Case / J7 Perx Case (2017) - Black",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:631",
+    "query": "Hi, I'm looking for something for my phone... not sure exactly what, but I want it to be useful and not another thing that breaks right away.",
+    "target": "B0B645YQCL",
+    "title": "amFilm OneTouch Glass Screen Protector Compatible for iPhone 14 Pro 6.1 Inch 2022, Easiest Installation, Dynamic Island Compatible, Bubble Free and Full Coverage Case Friendly, Tempered Glass, 2 Pack",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:632",
+    "query": "Hi, I'm looking for something to protect my phone, but I'm not sure what kind of thing would work best.",
+    "target": "B0B645YQCL",
+    "title": "amFilm OneTouch Glass Screen Protector Compatible for iPhone 14 Pro 6.1 Inch 2022, Easiest Installation, Dynamic Island Compatible, Bubble Free and Full Coverage Case Friendly, Tempered Glass, 2 Pack",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:647",
+    "query": "I just need something for my phone. Protection, I guess, but also\u2026 I don\u2019t know, something that feels nice and looks good?",
+    "target": "B07588QC2B",
+    "title": "SmartLegend Galaxy S8 Plus Case, 2 in 1 Hybrid Dual Layer Heavy Duty Protection Impact Resist Armor Protective Case with Shockproof Rubber Bumper for Samsung Galaxy S8 Plus - Lotus Flower",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:652",
+    "query": "Hi, I'm looking for something to go on my phone... not sure exactly what, but maybe something fun and decorative?",
+    "target": "B089JT94G4",
+    "title": "onomarket : ONO Jewerly Grip & Stand for Phones and Tablets - Rose of Sharon Silver ABCubic Grip",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [],
+      "unknown": [
+        "product_type"
+      ]
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:654",
+    "query": "I need something for my phone. Just... not sure what exactly.",
+    "target": "B0922KDBZT",
+    "title": "Vofolen for Galaxy S9 Case Wallet Card Holder Leather PU Flip Cover Folio Lanyard Crossbody Strap Women Girl Magnetic Clasp Kickstand Square Heavy Duty Protective Bumper Armor for Galaxy S9 Black",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:658",
+    "query": "Hi, I'm looking for something to protect a phone, maybe with some extra features? Not totally sure what I want yet.",
+    "target": "B07BYNSJ5N",
+    "title": "Yiakeng for Moto E5 Play Case, Moto E5 Cruise Case, Dual Layer Shockproof Slim Protective with Kickstand Hard Phone Case Cover for Motorola Moto E5 Play (Blue)",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:662",
+    "query": "Hi, I'm looking for something nice for my phone... not sure exactly what, but I want it to be pretty and fun to use.",
+    "target": "B089JT94G4",
+    "title": "onomarket : ONO Jewerly Grip & Stand for Phones and Tablets - Rose of Sharon Silver ABCubic Grip",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [],
+      "unknown": [
+        "product_type"
+      ]
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:703",
+    "query": "I'm looking for a brown leather case for my iPhone 6 Plus that has a vintage look, with a card slot and a metal clasp. It should also work as a stand and have a clean, stitched design.",
+    "target": "B00P0IFC8M",
+    "title": "EIGELIU Headphone Jack Adapter Cable Car Charger Dongle AUX Audio Jack Earphone Extender Jack Stereo Cable (White)",
+    "constraints": {
+      "avoid_brands": [],
+      "product_type": "case",
+      "compatibility_brands": [
+        "apple"
+      ],
+      "compatibility_models": [
+        "iphone 6 plus"
+      ]
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": [
+        "compatibility_models",
+        "compatibility_brands"
+      ]
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:707",
+    "query": "I'm looking for a brown leather flip-style case for my iPhone 6 Plus that can also hold a card or two and works as a stand. Something with a vintage look would be perfect.",
+    "target": "B00P0IFC8M",
+    "title": "EIGELIU Headphone Jack Adapter Cable Car Charger Dongle AUX Audio Jack Earphone Extender Jack Stereo Cable (White)",
+    "constraints": {
+      "avoid_brands": [],
+      "product_type": "case",
+      "compatibility_brands": [
+        "apple"
+      ],
+      "compatibility_models": [
+        "iphone 6 plus"
+      ]
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": [
+        "compatibility_models",
+        "compatibility_brands"
+      ]
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:759",
+    "query": "I'm looking for something for my phone... not sure exactly what, but just something that feels sturdy and keeps it safe.",
+    "target": "B08353JK8T",
+    "title": "LeYi Compatible with Samsung Galaxy A01 Case, Samsung A01 Case with Tempered Glass Screen Protector [2 Pack], Full-Body Rugged Hybrid Bumper Shockproof Clear Phone Cover Cases for A01 Light Blue",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:761",
+    "query": "I\u2019m looking for something for my phone. Not sure exactly what, but I want it to be safe and maybe look nice too.",
+    "target": "B08353JK8T",
+    "title": "LeYi Compatible with Samsung Galaxy A01 Case, Samsung A01 Case with Tempered Glass Screen Protector [2 Pack], Full-Body Rugged Hybrid Bumper Shockproof Clear Phone Cover Cases for A01 Light Blue",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:769",
+    "query": "Hey, I'm looking for something for my phone. Nothing too flashy, just... useful.",
+    "target": "B09KNKP8TX",
+    "title": "TECMIC Magnetic Clear for iPhone 13 Pro Max Case Compatible with MagSafe, Military Grade Shockproof Anti-Yellowing Crystal Clear Cover Case for iPhone 13 Pro Max 6.7\", Clear",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:770",
+    "query": "Hey, I'm looking for a new phone accessory. Something simple but useful.",
+    "target": "B09KNKP8TX",
+    "title": "TECMIC Magnetic Clear for iPhone 13 Pro Max Case Compatible with MagSafe, Military Grade Shockproof Anti-Yellowing Crystal Clear Cover Case for iPhone 13 Pro Max 6.7\", Clear",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:786",
+    "query": "Hi, I'm looking for something to help me with my phone while I'm driving. Not really sure what's out there.",
+    "target": "B09B5NP66Q",
+    "title": "vanva Universal Air Vent Car Mount, [ Big Phones & Thick Case Friendly ] Cell Phone Holder for Car Hands Free Clamp Cradle Vehicle fit for All Apple (B2)",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:789",
+    "query": "Hi, I'm looking for something that helps me use my phone more easily when I'm driving.",
+    "target": "B09B5NP66Q",
+    "title": "vanva Universal Air Vent Car Mount, [ Big Phones & Thick Case Friendly ] Cell Phone Holder for Car Hands Free Clamp Cradle Vehicle fit for All Apple (B2)",
+    "constraints": {
+      "product_type": "phone"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:800",
+    "query": "Hi, I'm looking for something like a phone case or cover... not really sure what exactly, but something practical and nice-looking.",
+    "target": "B00J5VRDEQ",
+    "title": "MYBAT MyJacket Wallet with Tray 561 for Samsung i527 Galaxy Mega - Retail Packaging - Black",
+    "constraints": {
+      "product_type": "case"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  }
+]

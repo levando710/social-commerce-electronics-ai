@@ -1,0 +1,415 @@
+{
+  "case_id": "previously_evaluated_test_google_vi_0_condition_text_image",
+  "pair_id": "previously_evaluated_test_google_vi_0_condition",
+  "source_id": "google_vi_0",
+  "intent_id": "google",
+  "cohort": "previously_evaluated_test",
+  "question_type": "condition",
+  "source_kind": "retrieval",
+  "arm": "text_image",
+  "question": "Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.",
+  "contexts": [
+    {
+      "doc_id": "B084GZ1V9V",
+      "score": 0.01639344262295082,
+      "title": "Google Pixel 4 XL 64 GB Verizon (Just Black)",
+      "brand": "Google",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B084GZ1V9V.img"
+      ],
+      "evidence": "Google Pixel 4 XL is the phone made the Google Way, with a camera that takes a perfect shot every time and the new Google Assistant. Google Pixel 4 XL 64 GB Verizon (Just Black) Google Pixel 4 XL is built around Google software you know and love that's always getting better.",
+      "catalog_facts": {
+        "brands": [
+          "google"
+        ],
+        "storage_gb": 64.0,
+        "network": null,
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "google pixel 4 xl 64 gb verizon (just black) ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "google",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [
+          "usb_c"
+        ],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Google Pixel",
+        "query_rewrite": "điện thoại Google Pixel phone google",
+        "constraints": {
+          "brands": [
+            "google"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "google"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B084GZ1V9V",
+          "B07WWJB1MN",
+          "B07J6MSJ17",
+          "B07HKPN611",
+          "B07PH1Y4J7",
+          "B079J59FGT",
+          "B07C3YPDPS",
+          "B09NP4C1MF",
+          "B07K339LD7",
+          "B06ZZRFKJP",
+          "B0BFCL244S",
+          "B079B2K621",
+          "B07HXQ6KNS",
+          "B078KGP5K5",
+          "B097J2VKNB",
+          "B08CJKML8X",
+          "B079K21CHH",
+          "B08BXBT8MD",
+          "B07MVNFHN2",
+          "B0884ZX4CX"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B07WWJB1MN",
+      "score": 0.016129032258064516,
+      "title": "Google Pixel 3 XL (128GB, 4GB RAM) 6.3\" QHD+, IP68 Water Resistant, Snapdragon 845 - GSM/CDMA Factory Unlocked (AT&T/T-Mobile/Verizon/Sprint) (Just Black)",
+      "brand": "Google",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07WWJB1MN.img"
+      ],
+      "evidence": "Google Pixel 3 XL (128GB, 4GB RAM) 6.3\" QHD+, IP68 Water Resistant, Snapdragon 845 - GSM/CDMA Factory Unlocked (AT&T/T-Mobile/Verizon/Sprint) (Just Black) Meet the Google Pixel 3 XL. Screen phone calls and get answers with Google Assistant.",
+      "catalog_facts": {
+        "brands": [
+          "google"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 4.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "google pixel 3 xl (128gb, 4gb ram) 6.3\" qhd+, ip68 water resistant, snapdragon 845 - gsm/cdma factory unlocked (at&t/t-mobile/verizon/sprint) (just black) pixel 3xl",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "google",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Snapdragon 845"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "4 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[2]",
+              "quote": "Snapdragon 845"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Google Pixel",
+        "query_rewrite": "điện thoại Google Pixel phone google",
+        "constraints": {
+          "brands": [
+            "google"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "google"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B084GZ1V9V",
+          "B07WWJB1MN",
+          "B07J6MSJ17",
+          "B07HKPN611",
+          "B07PH1Y4J7",
+          "B079J59FGT",
+          "B07C3YPDPS",
+          "B09NP4C1MF",
+          "B07K339LD7",
+          "B06ZZRFKJP",
+          "B0BFCL244S",
+          "B079B2K621",
+          "B07HXQ6KNS",
+          "B078KGP5K5",
+          "B097J2VKNB",
+          "B08CJKML8X",
+          "B079K21CHH",
+          "B08BXBT8MD",
+          "B07MVNFHN2",
+          "B0884ZX4CX"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B07J6MSJ17",
+      "score": 0.015873015873015872,
+      "title": "Google Pixel 3 XL Verizon Just Black, 64GB",
+      "brand": "Google",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07J6MSJ17.img"
+      ],
+      "evidence": "Screen phone calls and get answers with Google Assistant.2 The Google Pixel 3 XL features wireless charging and an all-day battery for more power on the go. Google Pixel 3 XL Verizon Just Black, 64GB Meet the Google Pixel 3 XL.",
+      "catalog_facts": {
+        "brands": [
+          "google"
+        ],
+        "storage_gb": 4.0,
+        "network": null,
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "google pixel 3 xl verizon just black, 64gb pixel 3 xl",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "google",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "4 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "4 GB"
+            }
+          ]
+        },
+        "fact_warnings": [
+          "ram_capacity_requires_review"
+        ]
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Google Pixel",
+        "query_rewrite": "điện thoại Google Pixel phone google",
+        "constraints": {
+          "brands": [
+            "google"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "google"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B084GZ1V9V",
+          "B07WWJB1MN",
+          "B07J6MSJ17",
+          "B07HKPN611",
+          "B07PH1Y4J7",
+          "B079J59FGT",
+          "B07C3YPDPS",
+          "B09NP4C1MF",
+          "B07K339LD7",
+          "B06ZZRFKJP",
+          "B0BFCL244S",
+          "B079B2K621",
+          "B07HXQ6KNS",
+          "B078KGP5K5",
+          "B097J2VKNB",
+          "B08CJKML8X",
+          "B079K21CHH",
+          "B08BXBT8MD",
+          "B07MVNFHN2",
+          "B0884ZX4CX"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [
+    {
+      "image_id": "image_1",
+      "doc_id": "B084GZ1V9V",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B084GZ1V9V.img",
+      "sha256": "946f46fec97de258ed23ee51563c4a7429b207406a0f3f27c03efa66f9cabf79",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "image_id": "image_2",
+      "doc_id": "B07WWJB1MN",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07WWJB1MN.img",
+      "sha256": "f17526eaa5498924a86628046df617095004f1f55addfea412e6ac606c20b374",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "answer": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các nguồn chỉ cung cấp thông tin về model, dung lượng lưu trữ, RAM, màu sắc và một số tính năng chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\n\nNguồn evidence:\n- Google Pixel 4 XL 64 GB Verizon (Just Black) [B084GZ1V9V]\n- Google Pixel 3 XL (128GB, 4GB RAM) (Just Black) [B07WWJB1MN]\n- Google Pixel 3 XL Verizon Just Black, 64GB [B07J6MSJ17]",
+  "raw_answer": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các nguồn chỉ cung cấp thông tin về model, dung lượng lưu trữ, RAM, màu sắc và một số tính năng chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\n\nNguồn evidence:\n- Google Pixel 4 XL 64 GB Verizon (Just Black) [B084GZ1V9V]\n- Google Pixel 3 XL (128GB, 4GB RAM) (Just Black) [B07WWJB1MN]\n- Google Pixel 3 XL Verizon Just Black, 64GB [B07J6MSJ17]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 3498,
+    "candidatesTokenCount": 149,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3647
+  },
+  "generation_latency_seconds": 2.066,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B084GZ1V9V",
+        "quote": "Google Pixel 4 XL is built around Google software you know and love that's always getting better. ... battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B07WWJB1MN",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Các nguồn chỉ cung cấp thông tin về model, dung lượng lưu trữ, RAM, màu sắc và một số tính năng chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B07J6MSJ17",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 3,
+      "supported": 2,
+      "unsupported": 0,
+      "unknown": 1,
+      "judge_coverage": 0.6666666666666666,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 3559,
+      "candidatesTokenCount": 224,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 3783
+    },
+    "latency_seconds": 2.224
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"PRUVEEO\",\n    \"source\": \"own_text\",\n    \"quote\": \"PRUVEEO Dash Cam\"\n  },\n  \"screen_inch\": {\n    \"value\": 2.0,\n    \"source\": \"own_text\",\n    \"quote\": \"The 2.0-inch LCD's size\"\n  },\n  \"os\": null,\n  \"storage_gb\": {\n    \"value\": 512,\n    \"source\": \"own_text\",\n    \"quote\": \"Supports class 10 or above micro-SD cards up to 512GB\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 712,
+    "candidatesTokenCount": 145,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 857
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.675,
+  "worst_case_usd": 0.001276
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Không có thông tin về sức khỏe pin (ví dụ 95%) của bất kỳ chiếc máy nào trong các sản phẩm đã cho.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B091NDMP7K\",\n      \"quote\": \"battery_mah: null\"\n    },\n    {\n      \"text\": \"Không có thông tin về lịch sử thay màn hình của bất kỳ chiếc máy nào trong các sản phẩm đã cho.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B088FJF1CJ\",\n      \"quote\": \"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"\n    },\n    {\n      \"text\": \"Các thông tin chỉ bao gồm cấu hình, bộ nhớ, chip xử lý, màu sắc và một số tính năng cơ bản, không có dữ liệu kiểm định pin hay sửa chữa.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0B783YH4L\",\n      \"quote\": \"memory storage capacity: 256 gb ... battery_mah: null\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1703,
+    "candidatesTokenCount": 269,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1972
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.553,
+  "worst_case_usd": 0.006146
+}

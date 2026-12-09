@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"GrayRabbit 1080P VGA to HDMI Adapter (Male to Female) for Computer, Desktop, Laptop, PC, Monitor, Projector, HDTV with Audio Cable and USB Cable (Black)\"\n  },\n  \"brand\": {\n    \"value\": \"GrayRabbit\",\n    \"source\": \"own_text\",\n    \"quote\": \"GrayRabbit 1080P VGA to HDMI Adapter\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 508,
+    "candidatesTokenCount": 137,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 645
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.706,
+  "worst_case_usd": 0.00108
+}

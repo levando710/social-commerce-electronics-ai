@@ -1,0 +1,18 @@
+{
+  "case_id": "development_unlocked64_vi_0_visual_text_image",
+  "at": 1794382971.9503427,
+  "status": "returned",
+  "questions": [
+    "Màu sắc và vị trí camera của các sản phẩm Samsung Galaxy Note 5, Samsung Galaxy S6 và OUKITEL F150 như thế nào?",
+    "Có thể mô tả đặc điểm camera sau và màu sắc của Samsung Galaxy Note 5 và Samsung Galaxy S6 không?",
+    "Thông tin về màu sắc và vị trí camera của OUKITEL F150 có rõ ràng không?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 378,
+    "candidatesTokenCount": 104,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 482
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

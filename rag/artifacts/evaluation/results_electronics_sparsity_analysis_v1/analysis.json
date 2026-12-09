@@ -1,0 +1,130 @@
+{
+  "source_sha256": "d1d1f45a6afe107da26ccd311fbcd6ea8d25d9002a5c41d671caa36ce925033e",
+  "experiment_sha256": {
+    "full": "1bb9df834e881bd2c6719bd76edebc1516f55c346e55b304e2e369a81ddcdace",
+    "sparse": "e6356eac87c465034621d9e4effe748c16daeba149839f3aafca1e7ff2589740"
+  },
+  "sparse_summary": {
+    "users": 2380,
+    "items": 4781,
+    "train_before": 10080,
+    "train_after": 5813,
+    "actual_retain_fraction": 0.5766865079365079,
+    "train_two_core": {
+      "interactions": 3934,
+      "users": 1719,
+      "items": 715
+    },
+    "target_retain_fraction": 0.5,
+    "minimum_train_events_per_user": 1,
+    "limitations": [
+      "Missing-feedback simulation, not measured social noise or a new test population.",
+      "Minimum one event per user makes actual retention exceed target on short histories.",
+      "Same fixed mask for all model seeds; intervals do not cover mask uncertainty."
+    ]
+  },
+  "comparisons": {
+    "full:GCL_minus_MM": {
+      "hr@10": {
+        "users": 2038,
+        "mean_delta": -0.007196597971867845,
+        "percentile_ci95": [
+          -0.015865227347072294,
+          0.00081779522407589
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 2038,
+        "mean_delta": 0.0015014363063709344,
+        "percentile_ci95": [
+          -0.00284519974785495,
+          0.00561797197037773
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "sparse:GCL_minus_MM": {
+      "hr@10": {
+        "users": 2038,
+        "mean_delta": 0.006051684658161595,
+        "percentile_ci95": [
+          -0.0011449133137062485,
+          0.012594046450768726
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 2038,
+        "mean_delta": 0.005911581087324609,
+        "percentile_ci95": [
+          0.0023007155829034257,
+          0.00955859823374957
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_multimodal:sparse_minus_full": {
+      "hr@10": {
+        "users": 2038,
+        "mean_delta": -0.014883873078181224,
+        "percentile_ci95": [
+          -0.023388943408570496,
+          -0.00670592083742231
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 2038,
+        "mean_delta": -0.006072083479529495,
+        "percentile_ci95": [
+          -0.009757128693878446,
+          -0.0023420891434983984
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "graph_multimodal_gcl:sparse_minus_full": {
+      "hr@10": {
+        "users": 2038,
+        "mean_delta": -0.001635590448151783,
+        "percentile_ci95": [
+          -0.008014393195943737,
+          0.0044201831861301714
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 2038,
+        "mean_delta": -0.0016619386985758204,
+        "percentile_ci95": [
+          -0.0052549077673545615,
+          0.0018172093057287253
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    }
+  },
+  "limitations": [
+    "Fixed mask and dataset, conditional on existing training seeds; no mask/source-data uncertainty.",
+    "Only one missing-feedback regime; not a study of all sparsity/noise conditions.",
+    "Ceiling per-user retained counts explains why actual retention exceeds 50%; the minimum-one constraint also guarantees user presence.",
+    "No model or parameter selection based on these test comparisons."
+  ]
+}

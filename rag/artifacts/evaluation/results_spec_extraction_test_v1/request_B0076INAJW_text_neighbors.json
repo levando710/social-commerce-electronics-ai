@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"aubergine\",\n    \"source\": \"own_text\",\n    \"quote\": \"BUILT City Collection Sleeve for 13-inch Laptop, aubergine\"\n  },\n  \"brand\": {\n    \"value\": \"BUILT\",\n    \"source\": \"own_text\",\n    \"quote\": \"BUILT City Collection Sleeve for 13-inch Laptop, aubergine BUILT\"\n  },\n  \"screen_inch\": {\n    \"value\": 13,\n    \"source\": \"own_text\",\n    \"quote\": \"Sleeve includes discreet front pocket for accessories such as a charger, mouse, personal items, files, etc. and grab and go ribbed loop for easy portability. ... to safeguard any laptop up to 13-inches.\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1087,
+    "candidatesTokenCount": 244,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1331
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.195,
+  "worst_case_usd": 0.001579
+}

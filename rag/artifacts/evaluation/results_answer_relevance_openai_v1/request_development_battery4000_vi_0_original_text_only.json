@@ -1,0 +1,18 @@
+{
+  "case_id": "development_battery4000_vi_0_original_text_only",
+  "at": 1794382888.9480028,
+  "status": "returned",
+  "questions": [
+    "Những điện thoại nào có pin ít nhất 4000 mAh trong dữ liệu hiện tại?",
+    "Có những mẫu điện thoại nào phù hợp với nhu cầu sử dụng cơ bản đến trung bình về pin?",
+    "Thông tin chi tiết về pin và cấu hình của các điện thoại có pin lớn là gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 381,
+    "candidatesTokenCount": 75,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 456
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

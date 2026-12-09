@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Rivo\",\n    \"source\": \"own_text\",\n    \"quote\": \"Rivo PCI-E Riser PCIe M.2 PCIe SSD to PCIe Express 3.0 x4 Adapter Card\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 569,
+    "candidatesTokenCount": 93,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 662
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.233,
+  "worst_case_usd": 0.001069
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"5GHz Only,Black\"\n  },\n  \"brand\": {\n    \"value\": \"TP-Link\",\n    \"source\": \"own_text\",\n    \"quote\": \"TP-Link Archer T1U AC450 Nano USB Wireless WiFi Network Adapter\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows and Mac OS\",\n    \"source\": \"own_text\",\n    \"quote\": \"Works with Windows and Mac OS\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2327,
+    "candidatesTokenCount": 140,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2467
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.833,
+  "worst_case_usd": 0.002736
+}

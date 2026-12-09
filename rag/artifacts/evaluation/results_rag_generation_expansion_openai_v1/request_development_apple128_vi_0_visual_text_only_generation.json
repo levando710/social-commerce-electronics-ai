@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, có thông tin về màu sắc như sau:\n\n- Apple iPhone 7 (Jet Black) có màu đen bóng (Jet Black) [B01M9AWZMG], [B01LYT97PP].\n- Apple iPhone 7 Plus có màu đỏ (Red) [B06XTKMWV9].\n\nTuy nhiên, trong CONTEXT không có mô tả hoặc hình ảnh cụ thể về vị trí hoặc hình dáng camera của các sản phẩm này. Do đó, chưa xác minh được chi tiết về camera từ dữ liệu hiện có.\n\nNguồn evidence:  \n- Apple iPhone 7 AT&T 128 GB (Jet Black) [B01M9AWZMG]  \n- Apple iPhone 7 128 GB Unlocked, Jet Black [B01LYT97PP]  \n- Apple iPhone 7 Plus 128 GB Unlocked, Red [B06XTKMWV9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1167,
+    "candidatesTokenCount": 199,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1366
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.95,
+  "worst_case_usd": 0.002485
+}

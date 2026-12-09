@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"AGM H5 Rugged Smartphone has 4GB RAM and 64GB internal storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0B2ZHVWYW\",\n      \"quote\": \"RUN AT EASE: 4GB RAM+ 64GB ROM, the maximum expansion memory of H5 rugged cell phone is 512GB (MicroSD card not included)... ram: 4 gb\"\n    },\n    {\n      \"text\": \"OUKITEL WP8 Pro has 4GB RAM and 64GB internal storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08KVYR2D1\",\n      \"quote\": \"4GB+64GB--64GB Internal Memory 4GB RAM and 64GB of body memory, and support additional 256GB of memory expansion via SD card... ram: 4 gb\"\n    },\n    {\n      \"text\": \"Samsung Galaxy S8 SM-G950F has 4GB RAM and 64GB internal storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B06XYMCMHD\",\n      \"quote\": \"Memory: Internal Memory 64 GB, RAM 4GB ram: 4 gb memory storage capacity: 64 gb\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1704,
+    "candidatesTokenCount": 311,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2015
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.593,
+  "worst_case_usd": 0.006096
+}

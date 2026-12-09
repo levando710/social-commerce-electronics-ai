@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Motorola W450 is a phone product that has a camera.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B003W2BRB4\",\"quote\":\"Motorola W450 Unlocked Phone with Camera, and Video Player US Version with No Wa Motorola W450 Unlocked Phone.\"},{\"text\":\"There is no specific description of the color or camera position for the Motorola W450 in the provided data.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B003W2BRB4\",\"quote\":\"No description of color or camera position is given in the text.\"},{\"text\":\"Motorola W260g is a prepaid flip phone with unique external light-up icons but no mention of camera or its color or position.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B001B1APM0\",\"quote\":\"Motorola W260g Prepaid Phone (Tracfone) Motorola Prepaid flip phone with unique external light-up icons that signal new messages\"},{\"text\":\"Motorola Moto E5 Play is described as a gold-colored international version smartphone but no camera position is described.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B07GX3T3D9\",\"quote\":\"Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\\\" LTE Factory Unlocked Smartphone - International Version (Gold)\"},{\"text\":\"No images or text provide explicit details on camera position or color for any product.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B003W2BRB4\",\"quote\":\"No description of camera position or color in any product data or images.\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1189,
+    "candidatesTokenCount": 350,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1539
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.537,
+  "worst_case_usd": 0.005836
+}

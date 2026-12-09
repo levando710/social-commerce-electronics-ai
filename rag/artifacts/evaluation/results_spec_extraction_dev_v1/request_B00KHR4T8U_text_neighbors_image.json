@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Silver\",\n    \"source\": \"own_text\",\n    \"quote\": \"Silver\"\n  },\n  \"brand\": {\n    \"value\": \"Microsoft\",\n    \"source\": \"own_text\",\n    \"quote\": \"Microsoft Surface Pro 3\"\n  },\n  \"screen_inch\": {\n    \"value\": 12,\n    \"source\": \"own_text\",\n    \"quote\": \"12-Inch Full HD\"\n  },\n  \"os\": {\n    \"value\": \"Windows 8.1 Pro\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 8.1 Pro\"\n  },\n  \"storage_gb\": {\n    \"value\": 128,\n    \"source\": \"own_text\",\n    \"quote\": \"128 GB Storage Capacity\"\n  },\n  \"ram_gb\": {\n    \"value\": 4,\n    \"source\": \"own_text\",\n    \"quote\": \"4 GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2906,
+    "candidatesTokenCount": 205,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3111
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.211,
+  "worst_case_usd": 0.002279
+}

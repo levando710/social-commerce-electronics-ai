@@ -1,0 +1,52 @@
+{
+  "phase": "text",
+  "source_sha256": "2afe069e3cf0f871419688bf9b529b19a2fd9bc0be456b94563f3be7a96eaf38",
+  "split_manifest_sha256": "3be9871575998e8d4ac998072c8dac60f6c14b1a38b55260d941c1ab674512b4",
+  "feature_manifest_sha256": "be8820760ba0e86a95736c4833bbe4fc5e1bdb2bb33d99634eb4d9ad67c018ce",
+  "query_source_sha256": "61d8b1b26efb0f8139ae07e8d33e3f23edf7fc9d2eac35f57161b9bcac82ee1c",
+  "query_ids": [
+    "Electronics:102",
+    "Electronics:104",
+    "Electronics:106",
+    "Electronics:118",
+    "Electronics:133",
+    "Electronics:14",
+    "Electronics:143",
+    "Electronics:152",
+    "Electronics:16",
+    "Electronics:166",
+    "Electronics:178",
+    "Electronics:180"
+  ],
+  "queries": 12,
+  "catalog_items": 4781,
+  "cpu_threads": 2,
+  "api_calls": 0,
+  "scope": "Local phase microbenchmark on validation queries; no web load, generation or concurrent-training comparison.",
+  "model_load_seconds": 31.22534419997828,
+  "timing": {
+    "samples": 12,
+    "mean_ms": 32.903541665291414,
+    "p50_ms": 33.82325000711717,
+    "p95_ms": 44.64580498752184
+  },
+  "raw_milliseconds": [
+    45.940999989397824,
+    35.36259999964386,
+    32.28390001459047,
+    43.58609998598695,
+    23.830600024666637,
+    26.438200031407177,
+    25.996999989729375,
+    36.60169994691387,
+    38.32719998899847,
+    37.412800011225045,
+    25.402500003110617,
+    23.658899997826666
+  ],
+  "encoder": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+  },
+  "exclusions": "Encoder loading, search, guard, transport and generation; one warmup query omitted."
+}

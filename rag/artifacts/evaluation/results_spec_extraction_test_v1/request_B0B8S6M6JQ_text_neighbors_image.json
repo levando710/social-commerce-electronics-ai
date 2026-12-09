@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"silver\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Unitek\",\n    \"source\": \"own_text\",\n    \"quote\": \"Unitek USB C SD Card Reader\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows & Mac\",\n    \"source\": \"own_text\",\n    \"quote\": \"Compatibility: Windows, Mac OS and Linus\"\n  },\n  \"storage_gb\": {\n    \"value\": 2048,\n    \"source\": \"own_text\",\n    \"quote\": \"Support SDXC up to 2TB\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4437,
+    "candidatesTokenCount": 158,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4595
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.878,
+  "worst_case_usd": 0.002577
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"AnyTone\",\n    \"source\": \"own_text\",\n    \"quote\": \"AnyTone AT-778UV Dual Band Transceiver Mobile Radio VHF/Uhf Two Way Radio AnyTone\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2435,
+    "candidatesTokenCount": 184,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2619
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.226,
+  "worst_case_usd": 0.00206
+}

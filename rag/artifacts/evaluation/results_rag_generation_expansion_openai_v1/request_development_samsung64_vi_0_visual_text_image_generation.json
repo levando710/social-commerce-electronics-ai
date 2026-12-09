@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, có thể mô tả như sau:\n\n- Samsung Galaxy S6 SM-G920i (64GB, màu đen) có màu đen ở mặt trước và mặt sau. Camera sau nằm ở vị trí trung tâm phía trên mặt lưng, hình dạng vuông/cụm camera hơi nhô lên so với mặt lưng. [B00U8KSILK]\n\n- Samsung Galaxy Note 5 N920 (64GB) có màu bạc/xám ánh kim. Camera sau cũng nằm ở vị trí trung tâm phía trên mặt lưng, hình dạng vuông, kèm đèn flash bên cạnh. [B017JHA7UO]\n\n- Samsung Galaxy Note 8 N950U (64GB) có màu xám hoa lan (Orchid Gray). Tuy nhiên, không có ảnh trực tiếp để mô tả vị trí camera rõ ràng trong dữ liệu. [B07JML1XPT]\n\nNguồn evidence: [B00U8KSILK], [B017JHA7UO], [B07JML1XPT]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1741,
+    "candidatesTokenCount": 228,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1969
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.31,
+  "worst_case_usd": 0.004625
+}

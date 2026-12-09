@@ -1,0 +1,151 @@
+{
+  "all_passed": true,
+  "runs": 15,
+  "verification": [
+    {
+      "method": "vbpr",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "vbpr",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "vbpr",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "bm3",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "bm3",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "bm3",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_text_only",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_text_only",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_text_only",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    }
+  ],
+  "experiment_sha256": "e35a35f3d46f58e8a223b26f8bf389fd50f55f7ea2751ca94dc7a9f8617f48ad",
+  "source_sha256": "25527011fd95a85f02761ab900a8f1fd239c05e4a9ccde0e07d0d61ec48e56a6",
+  "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+  "feature_manifest_sha256": "b31f92dad58aef20da05565350e9842cb585e3fce0d67ce0eaea088c0e01d137",
+  "tolerances": {
+    "atol": 1e-06,
+    "rtol": 1e-05
+  },
+  "verification_device": "cpu",
+  "scope": "Rebuild static graph/features and selected parameters; compare exported inference vectors, no training or test reranking"
+}

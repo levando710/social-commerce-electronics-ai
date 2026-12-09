@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Deep Blue\",\n    \"source\": \"own_text\",\n    \"quote\": \"Color: Deep Blue\"\n  },\n  \"brand\": {\n    \"value\": \"SAMSUNG\",\n    \"source\": \"own_text\",\n    \"quote\": \"SAMSUNG Galaxy A20\"\n  },\n  \"screen_inch\": {\n    \"value\": 6.4,\n    \"source\": \"own_text\",\n    \"quote\": \"6.4\\\" HD+ Infinity-V Display\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 32,\n    \"source\": \"own_text\",\n    \"quote\": \"32GB + 3GB RAM\"\n  },\n  \"ram_gb\": {\n    \"value\": 3,\n    \"source\": \"own_text\",\n    \"quote\": \"32GB + 3GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 704,
+    "candidatesTokenCount": 212,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 916
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.932,
+  "worst_case_usd": 0.001148
+}

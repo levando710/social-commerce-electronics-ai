@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Belkin\",\n    \"source\": \"own_text\",\n    \"quote\": \"Belkin AC 1750 DB Wi-Fi Dual-Band AC+ Gigabit Router (F9K1115) Belkin Optimized performance\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1237,
+    "candidatesTokenCount": 116,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1353
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.804,
+  "worst_case_usd": 0.002042
+}

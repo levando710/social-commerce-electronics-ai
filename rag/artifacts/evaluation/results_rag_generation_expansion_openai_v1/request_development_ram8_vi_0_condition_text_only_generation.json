@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm được liệt kê. Các thông tin chỉ xác nhận cấu hình phần cứng cơ bản như RAM, bộ nhớ, chip xử lý, dung lượng pin (chỉ có ASUS ROG Phone 2 ghi 6000 mAh) nhưng không có dữ liệu kiểm định pin hay sửa chữa.\n\nDo đó, không thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình dựa trên bằng chứng hiện có.\n\nNguồn evidence: ASUS ROG Phone 2 [B07X1WL39V], OnePlus 7T [B0874FGXMB], Motorola Moto G200 [B09Z4C3JZ9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1460,
+    "candidatesTokenCount": 177,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1637
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.672,
+  "worst_case_usd": 0.00265
+}

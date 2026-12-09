@@ -1,0 +1,18 @@
+{
+  "case_id": "development_unlocked64_vi_0_original_text_only",
+  "at": 1794382969.1378865,
+  "status": "returned",
+  "questions": [
+    "Có những điện thoại 64GB nào không khóa mạng trong dữ liệu?",
+    "Danh sách điện thoại 64GB unlocked gồm những mẫu nào?",
+    "Tôi muốn biết các mẫu điện thoại 64GB không khóa mạng có trong dữ liệu là gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 352,
+    "candidatesTokenCount": 64,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 416
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

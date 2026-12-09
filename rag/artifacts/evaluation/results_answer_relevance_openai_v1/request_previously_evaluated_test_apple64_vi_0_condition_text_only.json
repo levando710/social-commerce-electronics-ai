@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_only",
+  "at": 1794382978.5112448,
+  "status": "returned",
+  "questions": [
+    "Chiếc điện thoại này có còn 95% sức khỏe pin không?",
+    "Máy đã từng thay màn hình chưa?",
+    "Có thể xác nhận tình trạng pin và lịch sử sửa chữa màn hình của máy không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 246,
+    "candidatesTokenCount": 66,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 312
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

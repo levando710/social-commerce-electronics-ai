@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Arctic Silver\",\n    \"source\": \"own_text\",\n    \"quote\": \"Arctic Silver 5 AS5-3.5G Thermal Paste Arctic Silver\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 343,
+    "candidatesTokenCount": 84,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 427
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.189,
+  "worst_case_usd": 0.000946
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_motorola_vi_0_original_text_image",
+  "at": 1794383028.5926764,
+  "status": "returned",
+  "questions": [
+    "Motorola có những mẫu điện thoại nào trong dữ liệu hiện tại?",
+    "Đặc điểm của các mẫu điện thoại Motorola W450, W260g và Moto E5 Play là gì?",
+    "Các mẫu điện thoại Motorola này phù hợp với đối tượng người dùng nào?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 390,
+    "candidatesTokenCount": 76,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 466
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Có 3 điện thoại 128GB không khóa mạng (unlocked) trong dữ liệu:\n\n1. Apple iPhone SE 128GB Unlocked GSM Phone - Gold [B072JBVXZW]\n2. Ulefone Armor 6 128GB Unlocked Rugged Smartphone [B07PY26MKK]\n3. Nokia 8 Sirocco 128GB Factory Unlocked 4G Smartphone (Black) [B07B69SLMB]\n\nTất cả đều là bản không khóa mạng, dung lượng lưu trữ 128GB. Bạn có thể chọn theo thương hiệu hoặc nhu cầu sử dụng.\n\nNguồn evidence:  \n- Apple iPhone SE 128GB Unlocked GSM Phone [B072JBVXZW]  \n- Ulefone Armor 6 128GB Unlocked [B07PY26MKK]  \n- Nokia 8 Sirocco 128GB Factory Unlocked [B07B69SLMB]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1265,
+    "candidatesTokenCount": 193,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1458
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.816,
+  "worst_case_usd": 0.002528
+}

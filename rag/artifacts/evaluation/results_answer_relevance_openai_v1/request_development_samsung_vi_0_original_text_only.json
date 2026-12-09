@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung_vi_0_original_text_only",
+  "at": 1794382955.7333426,
+  "status": "returned",
+  "questions": [
+    "Samsung có những mẫu điện thoại nào trong dữ liệu hiện tại?",
+    "Thông tin chi tiết về một số điện thoại Samsung là gì?",
+    "Có thể liệt kê các mẫu điện thoại Samsung với một số đặc điểm cơ bản không?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 363,
+    "candidatesTokenCount": 60,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 423
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

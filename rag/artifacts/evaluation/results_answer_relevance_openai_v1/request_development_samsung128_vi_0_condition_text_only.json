@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung128_vi_0_condition_text_only",
+  "at": 1794382925.0682294,
+  "status": "returned",
+  "questions": [
+    "Có thông tin nào về sức khỏe pin của các điện thoại trong danh sách không?",
+    "Lịch sử thay màn hình của các điện thoại đã được cung cấp không?",
+    "Dữ liệu có bao gồm kiểm định pin hoặc sửa chữa các mẫu điện thoại này không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 313,
+    "candidatesTokenCount": 76,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 389
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

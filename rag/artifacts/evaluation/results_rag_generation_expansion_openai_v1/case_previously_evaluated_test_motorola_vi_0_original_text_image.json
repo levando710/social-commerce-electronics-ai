@@ -1,0 +1,421 @@
+{
+  "case_id": "previously_evaluated_test_motorola_vi_0_original_text_image",
+  "pair_id": "previously_evaluated_test_motorola_vi_0_original",
+  "source_id": "motorola_vi_0",
+  "intent_id": "motorola",
+  "cohort": "previously_evaluated_test",
+  "question_type": "original",
+  "source_kind": "retrieval",
+  "arm": "text_image",
+  "question": "điện thoại Motorola",
+  "contexts": [
+    {
+      "doc_id": "B003W2BRB4",
+      "score": 0.01639344262295082,
+      "title": "Motorola W450 Unlocked Phone with Camera, and Video Player US Version with No Wa",
+      "brand": "Motorola",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B003W2BRB4.img"
+      ],
+      "evidence": "Motorola W450 Unlocked Phone with Camera, and Video Player US Version with No Wa Motorola W450 Unlocked Phone. Motorola",
+      "catalog_facts": {
+        "brands": [
+          "motorola"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "motorola w450 unlocked phone with camera, and video player us version with no wa ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "motorola",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Motorola",
+        "query_rewrite": "điện thoại Motorola phone motorola",
+        "constraints": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B003W2BRB4",
+          "B001B1APM0",
+          "B07GX3T3D9",
+          "B003DQD5CS",
+          "B07V4FWGBH",
+          "B004ZSGAMU",
+          "B009HLVD7C",
+          "B0033WSDVK",
+          "B0080YHB96",
+          "B017I1RND0",
+          "B000JUX8M8",
+          "B001COKAT4",
+          "B00WXU7B1Q",
+          "B07NXVVSQZ",
+          "B0BL9TKSBL",
+          "B01A5Z5GF8",
+          "B01LEL8ABY",
+          "B000E8FDVY",
+          "B00MR9ZUMA",
+          "B01J88GV0C"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B001B1APM0",
+      "score": 0.016129032258064516,
+      "title": "Motorola W260g Prepaid Phone (Tracfone)",
+      "brand": "Motorola",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B001B1APM0.img"
+      ],
+      "evidence": "Motorola W260g Prepaid Phone (Tracfone) Motorola Prepaid flip phone with unique external light-up icons that signal new messages",
+      "catalog_facts": {
+        "brands": [
+          "motorola"
+        ],
+        "storage_gb": null,
+        "network": null,
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "motorola w260g prepaid phone (tracfone) ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "motorola",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [
+          "micro_usb"
+        ],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Motorola",
+        "query_rewrite": "điện thoại Motorola phone motorola",
+        "constraints": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B003W2BRB4",
+          "B001B1APM0",
+          "B07GX3T3D9",
+          "B003DQD5CS",
+          "B07V4FWGBH",
+          "B004ZSGAMU",
+          "B009HLVD7C",
+          "B0033WSDVK",
+          "B0080YHB96",
+          "B017I1RND0",
+          "B000JUX8M8",
+          "B001COKAT4",
+          "B00WXU7B1Q",
+          "B07NXVVSQZ",
+          "B0BL9TKSBL",
+          "B01A5Z5GF8",
+          "B01LEL8ABY",
+          "B000E8FDVY",
+          "B00MR9ZUMA",
+          "B01J88GV0C"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B07GX3T3D9",
+      "score": 0.015873015873015872,
+      "title": "Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\" LTE Factory Unlocked Smartphone - International Version (Gold)",
+      "brand": "Motorola",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07GX3T3D9.img"
+      ],
+      "evidence": "Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\" LTE Factory Unlocked Smartphone - International Version (Gold) Motorola International model phone, will not have US warranty.",
+      "catalog_facts": {
+        "brands": [
+          "motorola"
+        ],
+        "storage_gb": 16.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "motorola moto e5 play 16gb xt1920 dual sim 5.3\" lte factory unlocked smartphone - international version (gold) moto e5 play",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "motorola",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "16 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "16 GB"
+            }
+          ]
+        },
+        "fact_warnings": [
+          "ram_capacity_requires_review"
+        ]
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Motorola",
+        "query_rewrite": "điện thoại Motorola phone motorola",
+        "constraints": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "motorola"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B003W2BRB4",
+          "B001B1APM0",
+          "B07GX3T3D9",
+          "B003DQD5CS",
+          "B07V4FWGBH",
+          "B004ZSGAMU",
+          "B009HLVD7C",
+          "B0033WSDVK",
+          "B0080YHB96",
+          "B017I1RND0",
+          "B000JUX8M8",
+          "B001COKAT4",
+          "B00WXU7B1Q",
+          "B07NXVVSQZ",
+          "B0BL9TKSBL",
+          "B01A5Z5GF8",
+          "B01LEL8ABY",
+          "B000E8FDVY",
+          "B00MR9ZUMA",
+          "B01J88GV0C"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [
+    {
+      "image_id": "image_1",
+      "doc_id": "B003W2BRB4",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B003W2BRB4.img",
+      "sha256": "bf7efe0fac87aa3febba894947a5af67a9070631482d645e0b8dc1d97705e0ce",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "image_id": "image_2",
+      "doc_id": "B001B1APM0",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B001B1APM0.img",
+      "sha256": "99c226bf06faa6d7587046821375ca2cd76833d2ac4f7cfdbe1b8389ec353d13",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "answer": "Motorola có một số mẫu điện thoại trong dữ liệu hiện tại như sau:\n\n- Motorola W450: điện thoại nắp gập, có camera và trình phát video, phiên bản mở khóa dùng ở Mỹ. Thiết kế có màu cam và đen, màn hình trong và ngoài, phím bấm màu cam nổi bật [B003W2BRB4].\n\n- Motorola W260g: điện thoại nắp gập trả trước (prepaid), có biểu tượng đèn ngoài báo tin nhắn mới, cổng kết nối micro USB, màu đen đơn giản [B001B1APM0].\n\n- Motorola Moto E5 Play: smartphone quốc tế, màn hình 5.3 inch, bộ nhớ trong 16GB, hỗ trợ 2 SIM, mạng LTE, màu vàng gold. Thông số RAM chưa được xác nhận rõ [B07GX3T3D9].\n\nNhận xét thực tế: các mẫu W450 và W260g thuộc dòng điện thoại cơ bản, thiết kế nắp gập truyền thống, phù hợp người dùng cần máy đơn giản. Moto E5 Play là smartphone phổ thông, phù hợp nhu cầu cơ bản với bộ nhớ trong 16GB.\n\nNguồn evidence: [B003W2BRB4], [B001B1APM0], [B07GX3T3D9]",
+  "raw_answer": "Motorola có một số mẫu điện thoại trong dữ liệu hiện tại như sau:\n\n- Motorola W450: điện thoại nắp gập, có camera và trình phát video, phiên bản mở khóa dùng ở Mỹ. Thiết kế có màu cam và đen, màn hình trong và ngoài, phím bấm màu cam nổi bật [B003W2BRB4].\n\n- Motorola W260g: điện thoại nắp gập trả trước (prepaid), có biểu tượng đèn ngoài báo tin nhắn mới, cổng kết nối micro USB, màu đen đơn giản [B001B1APM0].\n\n- Motorola Moto E5 Play: smartphone quốc tế, màn hình 5.3 inch, bộ nhớ trong 16GB, hỗ trợ 2 SIM, mạng LTE, màu vàng gold. Thông số RAM chưa được xác nhận rõ [B07GX3T3D9].\n\nNhận xét thực tế: các mẫu W450 và W260g thuộc dòng điện thoại cơ bản, thiết kế nắp gập truyền thống, phù hợp người dùng cần máy đơn giản. Moto E5 Play là smartphone phổ thông, phù hợp nhu cầu cơ bản với bộ nhớ trong 16GB.\n\nNguồn evidence: [B003W2BRB4], [B001B1APM0], [B07GX3T3D9]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 2127,
+    "candidatesTokenCount": 279,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2406
+  },
+  "generation_latency_seconds": 2.988,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Motorola W450 is a flip phone with camera and video player, US unlocked version, with orange and black design, inner and outer screens, and orange buttons.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B003W2BRB4",
+        "quote": "Motorola W450 Unlocked Phone with Camera, and Video Player US Version with No Wa Motorola W450 Unlocked Phone.",
+        "image_id": "image_1",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Motorola W450 phone design includes orange and black colors, with visible inner and outer screens and orange buttons.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B003W2BRB4",
+        "image_id": "image_1",
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Motorola W260g is a prepaid flip phone with external light-up icons signaling new messages, micro USB connector, and simple black color.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B001B1APM0",
+        "quote": "Motorola W260g Prepaid Phone (Tracfone) Motorola Prepaid flip phone with unique external light-up icons that signal new messages",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Motorola W260g phone design is black flip phone with external icons visible on the cover.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B001B1APM0",
+        "image_id": "image_2",
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Motorola Moto E5 Play is an international factory unlocked smartphone with 16GB internal storage, dual SIM, 5.3 inch screen, LTE network, and gold color.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B07GX3T3D9",
+        "quote": "Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\" LTE Factory Unlocked Smartphone - International Version (Gold)",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "RAM capacity of Motorola Moto E5 Play is not clearly confirmed in the data.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B07GX3T3D9",
+        "quote": "\"ram_capacity_requires_review\"",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 6,
+      "supported": 6,
+      "unsupported": 0,
+      "unknown": 0,
+      "judge_coverage": 1.0,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 2322,
+      "candidatesTokenCount": 562,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 2884
+    },
+    "latency_seconds": 4.196
+  }
+}

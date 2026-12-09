@@ -1,0 +1,32 @@
+{
+  "status": "prepared_not_executed",
+  "api_requests_sent": 0,
+  "planned_answers": 104,
+  "paired_questions": 52,
+  "source_groups": 20,
+  "cases_sha256": "5bd3de2b9a156d10353bd785ceb14f50f576f81339fdb06970c6f5f5fe383bf5",
+  "budget_sha256": "9ceb3c69bb44412ddc3e493913f9487e20efe31464a39cd748302bd4770faaac",
+  "protocol_sha256": "c3238c595b3d08baaa313d911de30030aa9255bb108c8f35a7cef0c3c5750930",
+  "source_data_sha256": {
+    "development": "808a2ce54721429ddb7aca1c66b022bdbc1f0a395cd32614a83630ac06c74d8c",
+    "previously_evaluated_test": "4f4acfe6c0ee7eff82da257bd2b1c22ee09e6c99a64e85745b70a037d57f68f5"
+  },
+  "source_code_sha256": {
+    "prepare_generation_expansion.py": "6d83d9231de8562e54c932e45eaca3e07f9e87e6bf6ff613f72982d862a58450",
+    "gemini_client.py": "15c8deb1adf1cdee1cbf6e0c45bb3fc654d45c91cbdfebe9aa54a1f8e6806ccf",
+    "image_mime.py": "6b2e2ab6d73a2250e68d1db3f8e4c7d8d743721387447f7a0818e1451bee78f4",
+    "recsys_data.py": "8c84cf14044f91a44c5e37ed8ca1aad996ce3ae53ad09e4012d71e8d06dff318"
+  },
+  "answer_counts_by_type": {
+    "original": 40,
+    "visual": 32,
+    "condition": 32
+  },
+  "limitations": [
+    "Researcher-authored prompts and catalog contexts, not independent human conversations.",
+    "Existing development and previously inspected test cohorts; not a new untouched confirmation set.",
+    "Count matched source groups, not paraphrases/arms as independent users.",
+    "Empty-evidence image arms are negative controls, not visual ablation evidence.",
+    "No answers, automatic quality grades or human labels have been produced."
+  ]
+}

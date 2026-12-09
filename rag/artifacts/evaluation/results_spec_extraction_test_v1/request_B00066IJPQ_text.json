@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Seagate\",\n    \"source\": \"own_text\",\n    \"quote\": \"Seagate Barracuda 7200 1.5 TB 7200RPM SATA 3Gb/s 32MB Cache 3.5 Inch Internal Hard Drive ST31500341AS-Bare Drive\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 1500,\n    \"source\": \"own_text\",\n    \"quote\": \"Delivers 1.5 TB capacity\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 300,
+    "candidatesTokenCount": 220,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 520
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.686,
+  "worst_case_usd": 0.000891
+}

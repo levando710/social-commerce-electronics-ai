@@ -1,0 +1,70 @@
+{
+  "all_passed": true,
+  "runs": 6,
+  "verification": [
+    {
+      "method": "graph_multimodal",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 42,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 43,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "seed": 44,
+      "max_absolute_errors": {
+        "users": 0.0,
+        "items": 0.0,
+        "bias": 0.0
+      }
+    }
+  ],
+  "experiment_sha256": "05eabc0a2fa0dafc66eea90dbb900ca48181af199cad9db7ef923aa7bdf83865",
+  "source_sha256": "25527011fd95a85f02761ab900a8f1fd239c05e4a9ccde0e07d0d61ec48e56a6",
+  "split_manifest_sha256": "3cd0cf2b4e582ecb7a099bcaa86cf7e8d8fb0cedcf03261265f202b5c2184a79",
+  "feature_manifest_sha256": "856991666060069324a979dc98d2317196f33ccdfe32fea2f91e487632bcde88",
+  "tolerances": {
+    "atol": 1e-06,
+    "rtol": 1e-05
+  },
+  "verification_device": "cpu",
+  "scope": "Rebuild static graph/features and selected parameters; compare exported inference vectors, no training or test reranking"
+}

@@ -1,0 +1,37 @@
+{
+  "source_sha256": "9ade97e120e9a6e50f2a0bf99a01f9000d53c19cdf9095b494026ae33c6fcb6a",
+  "matplotlib": "3.10.8",
+  "figures": {
+    "feedback_robustness": {
+      "inputs_sha256": {
+        "evaluation\\results_electronics_robustness_analysis_v1\\analysis.json": "08a63ef6e719b45148f9e422c28a8abb1994d9561d0f9cd8209d4dd288f96227",
+        "evaluation\\results_electronics_multimodal_v1\\experiment.json": "1bb9df834e881bd2c6719bd76edebc1516f55c346e55b304e2e369a81ddcdace"
+      },
+      "outputs_sha256": {
+        "png": "c77f080387882dc3bd254204acd5225e957fbd162033326173ecdce645374750",
+        "svg": "d29c2f1b4c7dee676772c46a23680533ad4ff0e78df673da74c63bde9aa3e194",
+        "pdf": "9b435a6da61d2977ebf4019d0a25ebe8e7198ec6ba0172a4520497bab937c648"
+      }
+    },
+    "anchored_query_retrieval": {
+      "inputs_sha256": {
+        "evaluation\\results_electronics_anchored_analysis_v1\\analysis.json": "9298f7facf18bea92f7a7b80c4eb0eb3d6b67ef2c98c1a8299bf33b1854bbcf4"
+      },
+      "outputs_sha256": {
+        "png": "04d3d4a8a703a4f83d642a2db17342bf1b22bee5334aebbe26d7bbcea1aa5e72",
+        "svg": "117d4864491fc4271afc39a22262954c9d37fded49e8feba270df6ca95ed7be3",
+        "pdf": "f54f6eb8faabe18429eff255eb91b182cfea537c1b1e951ffdd05d8e923379f8"
+      }
+    },
+    "generation_coverage": {
+      "inputs_sha256": {
+        "evaluation\\results_rag_generation_analysis_v1\\analysis.json": "a0b881b213d32d0dbe7794288d9bb97b4681f92890b6ce09f38664bb4ec9ec6a"
+      },
+      "outputs_sha256": {
+        "png": "0aa386001d494ba4703d8f978c3e27e3086142c3417df63d66b64ed6ee98c12f",
+        "svg": "071201478453cd0a446b1a18053acd6ba2dcbebef9089c7a82eb6bd96610b899",
+        "pdf": "5226da0c0c7e7240bcec80042103ef668bcd744a1e8ce9c5c258fd2b3193bcfe"
+      }
+    }
+  }
+}

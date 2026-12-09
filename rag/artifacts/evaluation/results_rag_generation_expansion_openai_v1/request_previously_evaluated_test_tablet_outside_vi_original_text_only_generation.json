@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không có thông tin về máy tính bảng iPad. Vui lòng cung cấp thêm CONTEXT liên quan để hỗ trợ tốt hơn.\n\nNguồn evidence: Không có sản phẩm iPad trong CONTEXT.",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 284,
+    "candidatesTokenCount": 46,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 330
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.067,
+  "worst_case_usd": 0.001855
+}

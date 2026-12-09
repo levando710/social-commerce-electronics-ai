@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"silver\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Lenovo\",\n    \"source\": \"own_text\",\n    \"quote\": \"Lenovo Ideapad 510\"\n  },\n  \"screen_inch\": {\n    \"value\": 15.6,\n    \"source\": \"own_text\",\n    \"quote\": \"15.6\\\" FHD Laptop\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"1TB HDD\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8 GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3878,
+    "candidatesTokenCount": 203,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4081
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.434,
+  "worst_case_usd": 0.002398
+}

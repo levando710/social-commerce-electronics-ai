@@ -1,0 +1,63 @@
+{
+  "channel": "clip",
+  "dialogue_id": "Cell_Phones_and_Accessories:295",
+  "query_words": 56,
+  "encoder": {
+    "model": "sentence-transformers/clip-ViT-B-32",
+    "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+    "file": "clip.npz",
+    "pooling": "one image per item"
+  },
+  "runtime_manifest_sha256": "757f087ff58b923e524caf01623d7d80316d275a38cd3d194f98f667517daebc",
+  "source_sha256": {
+    "smoke_connected_dense.py": "0e79d97b3c00f467a468014ce50673b8cf6889a5110c17083ac000dc4101ba8a",
+    "connected_serving.py": "f23afb0c03878e1c83b229eaa8938cce56a14ae1f17d865e28d569a6c25998fe"
+  },
+  "max_query_vector_absolute_error": 1.1920928955078125e-07,
+  "top10_match": true,
+  "loaded_encoders": [
+    "clip"
+  ],
+  "top10": [
+    [
+      "B01C8KCSUO",
+      0.3342474400997162
+    ],
+    [
+      "B06XXFXTV8",
+      0.329811155796051
+    ],
+    [
+      "B005XBLBS6",
+      0.3282122015953064
+    ],
+    [
+      "B07RPG3K5C",
+      0.3258057236671448
+    ],
+    [
+      "B07VCV87KY",
+      0.3236178457736969
+    ],
+    [
+      "B01GJ0Q3R8",
+      0.3233378529548645
+    ],
+    [
+      "B01MTW2PJQ",
+      0.32232174277305603
+    ],
+    [
+      "B07S19P3SY",
+      0.3208742141723633
+    ],
+    [
+      "B00XW1TTEW",
+      0.32027024030685425
+    ],
+    [
+      "B01FV3H3DC",
+      0.31987953186035156
+    ]
+  ]
+}

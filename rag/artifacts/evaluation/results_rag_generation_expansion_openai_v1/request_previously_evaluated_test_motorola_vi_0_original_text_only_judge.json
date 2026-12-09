@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Motorola W450 is an unlocked phone with camera and video player, US version, with no specified storage or RAM capacity.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B003W2BRB4\",\n      \"quote\": \"Motorola W450 Unlocked Phone with Camera, and Video Player US Version with No Wa Motorola W450 Unlocked Phone.\"\n    },\n    {\n      \"text\": \"Motorola W260g is a prepaid flip phone with unique external light-up icons that signal new messages and uses a micro USB connector.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B001B1APM0\",\n      \"quote\": \"Motorola W260g Prepaid Phone (Tracfone) Motorola Prepaid flip phone with unique external light-up icons that signal new messages\"\n    },\n    {\n      \"text\": \"Motorola Moto E5 Play is a factory unlocked international smartphone with dual SIM, 5.3 inch screen, and 16GB internal storage; RAM capacity is not confirmed.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07GX3T3D9\",\n      \"quote\": \"Motorola Moto E5 Play 16GB XT1920 Dual SIM 5.3\\\" LTE Factory Unlocked Smartphone - International Version (Gold) Motorola International model phone, will not have US warranty.\"\n    },\n    {\n      \"text\": \"The RAM capacity of Motorola Moto E5 Play is ambiguous and requires review.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B07GX3T3D9\",\n      \"quote\": \"\\\"ram_capacity_requires_review\\\"\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1180,
+    "candidatesTokenCount": 395,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1575
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.133,
+  "worst_case_usd": 0.00582
+}

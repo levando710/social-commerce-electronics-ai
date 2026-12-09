@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, không có thông tin hoặc hình ảnh mô tả rõ ràng về màu sắc và vị trí camera của điện thoại. Dữ liệu chưa đủ để mô tả chi tiết về camera của bất kỳ sản phẩm nào.\n\nNguồn evidence: [B000XA8428], [B000HKZ6BG], [B0002RQHKS]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 985,
+    "candidatesTokenCount": 79,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1064
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.129,
+  "worst_case_usd": 0.002379
+}

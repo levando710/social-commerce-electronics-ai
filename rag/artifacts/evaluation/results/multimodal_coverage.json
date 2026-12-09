@@ -1,0 +1,54 @@
+{
+  "documents": 1136,
+  "text_documents": 1136,
+  "documents_with_reviews": 482,
+  "documents_with_product_images": 1043,
+  "documents_with_review_images": 0,
+  "documents_with_visual_evidence": 856,
+  "image_analysis_raw_rows": 896,
+  "image_analysis_unique_images": 856,
+  "image_analysis_rows": 856,
+  "image_analysis_success": 856,
+  "image_analysis_failed": 0,
+  "coverage_percent": {
+    "reviews": 42.43,
+    "product_images": 91.81,
+    "review_images": 0.0,
+    "visual_evidence": 75.35
+  },
+  "visual_product_types": {
+    "phone": 749,
+    "unknown": 98,
+    "phone_accessory": 9
+  },
+  "top_visual_tags": {
+    "brightness_medium": 544,
+    "aspect_low": 508,
+    "contrast_high": 490,
+    "dominant_color_gray": 408,
+    "contrast_medium": 361,
+    "aspect_medium": 325,
+    "image_height_1500": 273,
+    "dominant_color_blue_or_cool": 211,
+    "brightness_high": 157,
+    "brightness_low": 153,
+    "dominant_color_red_or_warm": 149,
+    "dominant_color_green": 40,
+    "image_height_500": 38,
+    "dominant_color_white": 33,
+    "image_width_1500": 24,
+    "aspect_high": 21,
+    "image_height_1000": 17,
+    "image_width_500": 16,
+    "image_width_462": 11,
+    "image_height_497": 8
+  },
+  "top_condition_tags": {
+    "unknown_condition": 856
+  },
+  "top_risk_tags": {
+    "not_enough_visual_evidence": 856,
+    "possible_accessory_only": 9,
+    "possible_service_or_software": 1
+  }
+}

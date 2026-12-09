@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"VIZIO\",\n    \"source\": \"own_text\",\n    \"quote\": \"VIZIO 8-Inch Tablet with WiFi - VTAB1008 VIZIO Android 2.3\"\n  },\n  \"screen_inch\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8 inches Display\"\n  },\n  \"os\": {\n    \"value\": \"Android 2.3\",\n    \"source\": \"own_text\",\n    \"quote\": \"Android 2.3 operating system\"\n  },\n  \"storage_gb\": {\n    \"value\": 4,\n    \"source\": \"own_text\",\n    \"quote\": \"4 GB Flash Memory\"\n  },\n  \"ram_gb\": {\n    \"value\": 0.5,\n    \"source\": \"own_text\",\n    \"quote\": \"0.5 GB RAM Memory\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 328,
+    "candidatesTokenCount": 226,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 554
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.079,
+  "worst_case_usd": 0.000898
+}

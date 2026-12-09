@@ -1,0 +1,400 @@
+{
+  "case_id": "development_samsung64_vi_0_original_text_only",
+  "pair_id": "development_samsung64_vi_0_original",
+  "source_id": "samsung64_vi_0",
+  "intent_id": "samsung64",
+  "cohort": "development",
+  "question_type": "original",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "điện thoại Samsung 64GB",
+  "contexts": [
+    {
+      "doc_id": "B00U8KSILK",
+      "score": 0.01639344262295082,
+      "title": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B00U8KSILK.img"
+      ],
+      "evidence": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black Internal Memory: 64GB, 3 GB RAM This Samsung Galaxy S6 64GB Black (Unlocked) [SM-G920I] is in acceptable condition with medium to heavy scratches or scuffs from use.",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy s6 sm-g920i unlocked cellphone, international version, 64gb, black galaxy s6",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Exynos 7420"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[1]",
+              "quote": "Exynos 7420"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 64GB",
+        "query_rewrite": "điện thoại Samsung 64GB phone samsung 64 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B00U8KSILK",
+          "B017JHA7UO",
+          "B07JML1XPT",
+          "B01NBPHBJO",
+          "B06XYMCMHD",
+          "B0BTTQY5MR",
+          "B01N9NVF1W",
+          "B07BC26KWK",
+          "B07HWYWPN7",
+          "B075ZKTNFW",
+          "B075ZC9B94",
+          "B06XJ6BTYT",
+          "B01N5M50A8",
+          "B078NJ5W3N",
+          "B06Y182ZFD",
+          "B010TQAREI",
+          "B07NRCRFVJ",
+          "B08PZ1B839",
+          "B08LP66PZ9",
+          "B08VPVMHY4"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B017JHA7UO",
+      "score": 0.016129032258064516,
+      "title": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B017JHA7UO.img"
+      ],
+      "evidence": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty memory storage capacity: 64 gb SAMSUNG",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy note 5 n920 64gb factory unlocked gsm - international version no warranty galaxy note 5",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 64GB",
+        "query_rewrite": "điện thoại Samsung 64GB phone samsung 64 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B00U8KSILK",
+          "B017JHA7UO",
+          "B07JML1XPT",
+          "B01NBPHBJO",
+          "B06XYMCMHD",
+          "B0BTTQY5MR",
+          "B01N9NVF1W",
+          "B07BC26KWK",
+          "B07HWYWPN7",
+          "B075ZKTNFW",
+          "B075ZC9B94",
+          "B06XJ6BTYT",
+          "B01N5M50A8",
+          "B078NJ5W3N",
+          "B06Y182ZFD",
+          "B010TQAREI",
+          "B07NRCRFVJ",
+          "B08PZ1B839",
+          "B08LP66PZ9",
+          "B08VPVMHY4"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B07JML1XPT",
+      "score": 0.015873015873015872,
+      "title": "Samsung Galaxy Note 8 N950U 64GB - T-Mobile (Orchid Gray)",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07JML1XPT.img"
+      ],
+      "evidence": "Samsung Galaxy Note 8 N950U 64GB - T-Mobile (Orchid Gray) Samsung Galaxy Note 8 N950U 64GB - GSM Unlocked (Orchid Gray) memory storage capacity: 64 gb",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 64.0,
+        "network": null,
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy note 8 n950u 64gb - t-mobile (orchid gray) note 8",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 64GB",
+        "query_rewrite": "điện thoại Samsung 64GB phone samsung 64 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 64,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B00U8KSILK",
+          "B017JHA7UO",
+          "B07JML1XPT",
+          "B01NBPHBJO",
+          "B06XYMCMHD",
+          "B0BTTQY5MR",
+          "B01N9NVF1W",
+          "B07BC26KWK",
+          "B07HWYWPN7",
+          "B075ZKTNFW",
+          "B075ZC9B94",
+          "B06XJ6BTYT",
+          "B01N5M50A8",
+          "B078NJ5W3N",
+          "B06Y182ZFD",
+          "B010TQAREI",
+          "B07NRCRFVJ",
+          "B08PZ1B839",
+          "B08LP66PZ9",
+          "B08VPVMHY4"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Samsung có nhiều điện thoại bộ nhớ 64GB trong dữ liệu hiện tại, gồm:\n\n- Samsung Galaxy S6 SM-G920i (bản quốc tế, màu đen, bộ nhớ 64GB, RAM không xác định rõ, chip Exynos 7420) [B00U8KSILK].\n- Samsung Galaxy Note 5 N920 (bản quốc tế, bộ nhớ 64GB, RAM không xác định) [B017JHA7UO].\n- Samsung Galaxy Note 8 N950U (bản T-Mobile, màu Orchid Gray, bộ nhớ 64GB, RAM không xác định) [B07JML1XPT].\n\nThông tin về RAM, pin, camera không được xác nhận trong dữ liệu. Các máy đều là bản quốc tế hoặc mở mạng, phù hợp với nhu cầu đa dạng.\n\nNguồn evidence:  \n- Samsung Galaxy S6 SM-G920i 64GB [B00U8KSILK]  \n- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]  \n- Samsung Galaxy Note 8 N950U 64GB [B07JML1XPT]",
+  "raw_answer": "Samsung có nhiều điện thoại bộ nhớ 64GB trong dữ liệu hiện tại, gồm:\n\n- Samsung Galaxy S6 SM-G920i (bản quốc tế, màu đen, bộ nhớ 64GB, RAM không xác định rõ, chip Exynos 7420) [B00U8KSILK].\n- Samsung Galaxy Note 5 N920 (bản quốc tế, bộ nhớ 64GB, RAM không xác định) [B017JHA7UO].\n- Samsung Galaxy Note 8 N950U (bản T-Mobile, màu Orchid Gray, bộ nhớ 64GB, RAM không xác định) [B07JML1XPT].\n\nThông tin về RAM, pin, camera không được xác nhận trong dữ liệu. Các máy đều là bản quốc tế hoặc mở mạng, phù hợp với nhu cầu đa dạng.\n\nNguồn evidence:  \n- Samsung Galaxy S6 SM-G920i 64GB [B00U8KSILK]  \n- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]  \n- Samsung Galaxy Note 8 N950U 64GB [B07JML1XPT]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1148,
+    "candidatesTokenCount": 242,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1390
+  },
+  "generation_latency_seconds": 2.355,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Samsung Galaxy S6 SM-G920i is an international unlocked version with 64GB storage and Exynos 7420 processor.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black Internal Memory: 64GB, 3 GB RAM ... Exynos 7420",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Samsung Galaxy Note 5 N920 is an international unlocked version with 64GB storage.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty memory storage capacity: 64 gb SAMSUNG",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Samsung Galaxy Note 8 N950U is a T-Mobile version with 64GB storage, GSM unlocked.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B07JML1XPT",
+        "quote": "Samsung Galaxy Note 8 N950U 64GB - T-Mobile (Orchid Gray) Samsung Galaxy Note 8 N950U 64GB - GSM Unlocked (Orchid Gray) memory storage capacity: 64 gb",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "RAM, battery, and camera specifications are not confirmed in the supplied data for these Samsung 64GB phones.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "RAM not clearly specified; battery and camera info not confirmed",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 4,
+      "supported": 2,
+      "unsupported": 0,
+      "unknown": 2,
+      "judge_coverage": 0.5,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1300,
+      "candidatesTokenCount": 405,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 1705
+    },
+    "latency_seconds": 2.894
+  }
+}

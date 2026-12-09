@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_lg32_vi_0_condition_text_image",
+  "at": 1794383009.9437494,
+  "status": "returned",
+  "questions": [
+    "Chiếc điện thoại này còn bao nhiêu phần trăm sức khỏe pin?",
+    "Máy đã từng thay màn hình chưa?",
+    "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 250,
+    "candidatesTokenCount": 66,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 316
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

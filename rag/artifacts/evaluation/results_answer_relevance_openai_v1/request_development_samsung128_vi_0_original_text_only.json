@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung128_vi_0_original_text_only",
+  "at": 1794382929.2865226,
+  "status": "returned",
+  "questions": [
+    "Samsung có những điện thoại nào với bộ nhớ 128GB?",
+    "Các mẫu điện thoại Samsung bộ nhớ 128GB là gì?",
+    "Samsung cung cấp điện thoại 128GB nào trên thị trường?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 316,
+    "candidatesTokenCount": 63,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 379
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

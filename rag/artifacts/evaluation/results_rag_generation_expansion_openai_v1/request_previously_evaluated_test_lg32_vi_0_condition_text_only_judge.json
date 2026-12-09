@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Không có thông tin về sức khỏe pin (ví dụ 95%) của bất kỳ chiếc máy LG G2, G3, G5 nào trong các nguồn được cung cấp.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DV2B750\",\n      \"quote\": \"32 GB White LG G2 32 GBLike new in box with all original accessories included.\"\n    },\n    {\n      \"text\": \"Không có thông tin về lịch sử thay màn hình của bất kỳ chiếc máy LG G2, G3, G5 nào trong các nguồn được cung cấp.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00NEF9SYW\",\n      \"quote\": \"LG G3 D850 32GB Carrier Unlocked GSM Smartphone w/ 5.5-inch Quad-HD Display (Metallic Black) memory storage capacity: 32 gb ram: 32 gb\"\n    },\n    {\n      \"text\": \"Các catalog chỉ ghi nhận cấu hình cơ bản như bộ nhớ, RAM, màu sắc, camera, không có bằng chứng xác nhận tình trạng pin hay sửa chữa.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DZOC2SA\",\n      \"quote\": \"LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK) memory storage capacity: 32 gb\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1425,
+    "candidatesTokenCount": 352,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1777
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.677,
+  "worst_case_usd": 0.005945
+}

@@ -1,0 +1,825 @@
+﻿case_id,question,answer,human_faithfulness,human_relevance_0_1_2,human_visual_support,reviewer,notes
+previously_evaluated_test_ram4_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm được liệt kê. Các thông tin chỉ gồm cấu hình phần cứng, bộ nhớ, camera, pin dung lượng (mAh) và các đặc điểm chung, không có dữ liệu kiểm định hay bảo hành liên quan đến pin hay màn hình.
+
+Giới hạn bằng chứng: không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình trong các catalog được cung cấp. Không thể xác nhận chiếc máy cụ thể nào còn 95% sức khỏe pin hoặc chưa từng thay màn hình.
+
+Nguồn evidence:  
+- AGM H5 Rugged Smartphone [B0B2ZHVWYW]  
+- OUKITEL WP8 Pro [B08KVYR2D1]  
+- Samsung Galaxy S8 SM-G950F [B06XYMCMHD]",,,,,
+previously_evaluated_test_ram4_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình, model, RAM, bộ nhớ, camera, pin dung lượng nhưng không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình của máy nào.
+
+Nguồn evidence:  
+- AGM H5 Rugged Smartphone [B0B2ZHVWYW]  
+- OUKITEL WP8 Pro [B08KVYR2D1]  
+- Samsung Galaxy S8 SM-G950F [B06XYMCMHD]",,,,,
+development_samsung64_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận chiếc máy nào còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp model, dung lượng bộ nhớ, màu sắc và tình trạng trầy xước bên ngoài, không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình.
+
+Nguồn evidence:  
+- Samsung Galaxy S6 SM-G920i [B00U8KSILK]  
+- Samsung Galaxy Note 5 N920 [B017JHA7UO]  
+- Samsung Galaxy Note 8 N950U [B07JML1XPT]",,,,,
+development_samsung64_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dựa trên bằng chứng được cung cấp trong CONTEXT, không có thông tin nào xác nhận cụ thể về sức khỏe pin còn 95% hay lịch sử thay màn hình của bất kỳ chiếc máy nào. Các dữ liệu chỉ cung cấp thông tin về model, dung lượng bộ nhớ, màu sắc và tình trạng tổng quát (ví dụ như trầy xước) mà không có số liệu hay xác nhận về pin hay sửa chữa màn hình.
+
+Giới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các nguồn [B00U8KSILK], [B017JHA7UO], [B07JML1XPT].
+
+Nguồn evidence:
+- Samsung Galaxy S6 SM-G920i [B00U8KSILK]
+- Samsung Galaxy Note 5 N920 [B017JHA7UO]
+- Samsung Galaxy Note 8 N950U [B07JML1XPT]",,,,,
+previously_evaluated_test_unlocked128_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thông tin về màu sắc như sau:
+
+- Apple iPhone SE 128GB có màu Gold. Tuy nhiên, không có mô tả hoặc hình ảnh rõ ràng về vị trí camera trong dữ liệu hiện tại, nên chưa xác minh được vị trí camera cụ thể trên máy. [B072JBVXZW]
+
+- Ulefone Armor 6 có màu đen (Black). Dữ liệu không mô tả trực tiếp vị trí camera, chỉ có thông tin camera 21MP nhưng không mô tả hình dáng hay vị trí cụ thể. [B07PY26MKK]
+
+- Nokia 8 Sirocco có màu đen (Black). Không có mô tả hoặc hình ảnh chi tiết về vị trí camera trong dữ liệu hiện tại. [B07B69SLMB]
+
+Tóm lại, chỉ có màu sắc được xác nhận rõ (Gold cho iPhone SE, Black cho Ulefone Armor 6 và Nokia 8 Sirocco). Vị trí camera nhìn thấy chưa được mô tả rõ trong các dữ liệu cung cấp.
+
+Nguồn evidence:  
+- Apple iPhone SE 128GB Gold [B072JBVXZW]  
+- Ulefone Armor 6 Black [B07PY26MKK]  
+- Nokia 8 Sirocco Black [B07B69SLMB]",,,,,
+previously_evaluated_test_unlocked128_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Sản phẩm Apple iPhone SE 128GB có màu vàng gold. Camera sau nằm ở góc trên bên trái mặt lưng, dạng tròn nhỏ, kèm đèn flash bên cạnh [B072JBVXZW].
+
+Sản phẩm Ulefone Armor 6 có màu đen. Camera kép đặt dọc ở mặt lưng, gần giữa thân máy, phía trên có cảm biến và đèn flash [B07PY26MKK].
+
+Sản phẩm Nokia 8 Sirocco có màu đen. Tuy có ảnh nhưng không có mô tả rõ vị trí camera trong dữ liệu văn bản, nên chưa xác minh được vị trí camera chính xác [B07B69SLMB].
+
+Nguồn evidence: [B072JBVXZW], [B07PY26MKK], [B07B69SLMB]",,,,,
+previously_evaluated_test_apple64_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp:
+
+- Apple iPhone 11 64GB (màu trắng) có ảnh kèm theo, tuy nhiên trong CONTEXT không có mô tả cụ thể về vị trí hoặc hình dáng camera nhìn thấy. Chỉ biết máy màu trắng [B08126B44P].
+
+- Apple iPhone X 64GB màu Space Gray cũng có ảnh, nhưng không có mô tả chi tiết về vị trí hay hình dáng camera trong CONTEXT [B075QJSXDW].
+
+- Apple iPhone SE 64GB màu Rose Gold có ảnh, nhưng CONTEXT không mô tả rõ vị trí hoặc hình dáng camera [B01G7PGCNU].
+
+Tóm lại, dữ liệu chưa đủ để mô tả cụ thể màu sắc và vị trí camera nhìn thấy trên ảnh hoặc catalog của bất kỳ sản phẩm nào.
+
+Nguồn evidence:  
+- Apple iPhone 11 64GB White [B08126B44P]  
+- Apple iPhone X 64GB Space Gray [B075QJSXDW]  
+- Apple iPhone SE 64GB Rose Gold [B01G7PGCNU]",,,,,
+previously_evaluated_test_apple64_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Sản phẩm Apple iPhone 11 64GB (màu trắng) có camera kép đặt ở góc trên bên trái mặt sau máy, cụm camera hình vuông với hai ống kính màu đen bên trong nền trắng của máy [B08126B44P].
+
+Các sản phẩm còn lại (iPhone X màu Space Gray và iPhone SE màu Rose Gold) không có ảnh hoặc mô tả rõ vị trí camera trong CONTEXT để xác minh.
+
+Nguồn evidence: [B08126B44P], [B075QJSXDW], [B01G7PGCNU]",,,,,
+development_unlocked64_vi_0_original_text_only,điện thoại 64GB không khóa mạng,"Có 3 điện thoại 64GB không khóa mạng (unlocked) trong dữ liệu:
+
+1. Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - phiên bản quốc tế, không khóa mạng [B017JHA7UO].
+2. Samsung Galaxy S6 SM-G920i Unlocked 64GB, phiên bản quốc tế, không khóa mạng [B00U8KSILK].
+3. Rugged Smartphone OUKITEL F150 64GB, không khóa mạng, pin 8000mAh, Android 10, chống sốc IP68 [B09963SWCY].
+
+Như vậy, bạn có thể chọn các mẫu trên nếu cần điện thoại 64GB không khóa mạng. Các thông số khác như RAM, pin, camera cần xem thêm chi tiết từ nguồn khác hoặc catalog đầy đủ.
+
+Nguồn evidence:  
+- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]  
+- Samsung Galaxy S6 SM-G920i 64GB [B00U8KSILK]  
+- OUKITEL F150 64GB Rugged Smartphone [B09963SWCY]",,,,,
+development_unlocked64_vi_0_original_text_image,điện thoại 64GB không khóa mạng,"Có 3 điện thoại 64GB không khóa mạng trong dữ liệu:
+
+1. Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - phiên bản quốc tế, không khóa mạng [B017JHA7UO]. Tuy nhiên, có ghi ""The Phone is AT&T locked"" trong mô tả, cần kiểm tra kỹ lại tình trạng khóa mạng thực tế.
+
+2. Samsung Galaxy S6 SM-G920i 64GB Unlocked, phiên bản quốc tế, không khóa mạng [B00U8KSILK].
+
+3. Rugged Smartphone OUKITEL F150 64GB, không khóa mạng, hỗ trợ đa mạng [B09963SWCY].
+
+Nhận xét thực tế: Các máy Samsung đều là phiên bản quốc tế, thường không khóa mạng nhưng cần xác nhận kỹ vì có ghi chú mâu thuẫn với Note 5. OUKITEL F150 là điện thoại bền, pin lớn, cũng không khóa mạng.
+
+Nguồn evidence: [B017JHA7UO], [B00U8KSILK], [B09963SWCY]",,,,,
+development_ram8_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có thông tin màu sắc rõ ràng là:
+
+- OnePlus 7T có màu Glacier Blue (xanh băng) [B0874FGXMB].
+- Motorola Moto G200 có màu Glacier Green (xanh lục băng) [B09Z4C3JZ9].
+
+Tuy nhiên, không có dữ liệu hoặc mô tả trực tiếp về vị trí hoặc hình dáng camera trong các CONTEXT trên. Vì vậy, chưa xác minh được vị trí và hình dáng camera của bất kỳ sản phẩm nào.
+
+Nguồn evidence:  
+- OnePlus 7T Glacier Blue [B0874FGXMB]  
+- Motorola Moto G200 Glacier Green [B09Z4C3JZ9]  
+- ASUS ROG Phone 2 (không có màu sắc hoặc camera mô tả) [B07X1WL39V]",,,,,
+development_ram8_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thể mô tả như sau:
+
+- ASUS ROG Phone 2 (ZS660KL) có màu đen, cụm camera kép màu đen nằm ở góc trên bên trái mặt sau máy, thiết kế cụm camera hơi lồi và có viền bao quanh màu đồng ánh kim loại [B07X1WL39V].
+
+- OnePlus 7T có màu xanh dương (Glacier Blue), cụm camera ba ống kính được đặt trong một vòng tròn màu đen ở chính giữa phía trên mặt sau máy [B0874FGXMB].
+
+- Motorola Moto G200 có màu xanh lá nhạt (Glacier Green), tuy nhiên không có ảnh hoặc mô tả rõ ràng về vị trí camera trong dữ liệu hiện tại, nên chưa xác minh được vị trí camera [B09Z4C3JZ9].
+
+Nguồn evidence:  
+- ASUS ROG Phone 2 [B07X1WL39V]  
+- OnePlus 7T [B0874FGXMB]  
+- Motorola Moto G200 [B09Z4C3JZ9]",,,,,
+previously_evaluated_test_apple64_vi_0_original_text_only,iPhone 64GB,"iPhone 64GB có các mẫu như iPhone 11, iPhone X và iPhone SE đều có phiên bản bộ nhớ trong 64GB. iPhone 11 có màn hình 6.1 inch, màu trắng, bản khóa mạng mở (unlocked). iPhone X phiên bản Mỹ màu xám không gian (Space Gray), cũng mở khóa mạng. iPhone SE 64GB có màu vàng hồng (Rose Gold) và RAM được xác nhận là 2GB. Các thông số khác như pin, camera không được cung cấp trong dữ liệu hiện tại.
+
+Nhận xét thực tế: Các mẫu iPhone 64GB này phù hợp với người dùng cần dung lượng vừa phải, không quá lớn, và có nhiều lựa chọn màu sắc, phiên bản mạng. Tuy nhiên, thông tin chi tiết về hiệu năng, pin hay camera cần thêm dữ liệu để đánh giá.
+
+Nguồn evidence:  
+- Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) [B08126B44P]  
+- Apple iPhone X, US Version, 64GB, Space Gray - Fully Unlocked [B075QJSXDW]  
+- Apple iPhone SE 64 GB Verizon, Rose Gold [B01G7PGCNU]",,,,,
+previously_evaluated_test_apple64_vi_0_original_text_image,iPhone 64GB,"iPhone 64GB có các mẫu như iPhone 11 64GB (màu trắng, 6.1 inch, bản unlocked), iPhone X 64GB (màu xám, bản unlocked), và iPhone SE 64GB (màu hồng, bản Verizon). Các máy đều có bộ nhớ trong 64GB, tuy nhiên thông số RAM chỉ được xác nhận ở iPhone SE là 2GB. Các thông tin khác như pin, camera, hay giá không có trong dữ liệu hiện tại nên chưa thể cung cấp.
+
+Nhận xét thực tế: iPhone 11 64GB là bản nâng cấp so với iPhone X và SE về thiết kế và màn hình, phù hợp với người dùng cần máy mới hơn nhưng vẫn giữ dung lượng 64GB phổ biến.
+
+Nguồn evidence: [B08126B44P], [B075QJSXDW], [B01G7PGCNU]",,,,,
+previously_evaluated_test_motorola_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp tên model, một số đặc điểm cơ bản và hình ảnh catalog, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:  
+- Motorola W450 [B003W2BRB4]  
+- Motorola W260g [B001B1APM0]  
+- Motorola Moto E5 Play XT1920 [B07GX3T3D9]",,,,,
+previously_evaluated_test_motorola_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các nguồn chỉ cung cấp thông tin về model, thương hiệu, một số đặc điểm cơ bản và hình ảnh catalog, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa của máy.
+
+Nguồn evidence:
+- Motorola W450 [B003W2BRB4]
+- Motorola W260g [B001B1APM0]
+- Motorola Moto E5 Play [B07GX3T3D9]",,,,,
+development_samsung128_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy M51 M515F được mô tả rõ màu sắc là ""Celestial Black"" (đen thiên thể). Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được nêu trong CONTEXT. Các sản phẩm khác chỉ ghi tên màu hoặc model mà không mô tả trực tiếp vị trí hay hình dáng camera.
+
+Tóm lại:  
+- Samsung Galaxy M51 M515F có màu đen (Celestial Black).  
+- Vị trí và hình dáng camera chưa xác minh được từ dữ liệu hiện có.
+
+Nguồn evidence:  
+- Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black [B08WCTYSDF]  
+- Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) [B08FRT6G9W]  
+- Samsung Galaxy A51 5G Prism Crush Blue (màu xanh) [B09SZRGR28]",,,,,
+development_samsung128_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Sản phẩm Samsung Galaxy S20+ 5G (doc_id: B08FRT6G9W) có màu đen, cụm camera sau hình chữ nhật nằm ở góc trên bên trái mặt lưng, gồm nhiều ống kính và đèn flash màu trắng. Đây là mô tả trực tiếp từ ảnh catalog, không suy ra thông số camera hay tình trạng máy.
+
+Các sản phẩm Samsung Galaxy M51 (B08WCTYSDF) và Samsung Galaxy A51 5G (B09SZRGR28) không có ảnh mặt lưng hoặc mô tả vị trí camera rõ ràng trong CONTEXT nên chưa xác minh được.
+
+Nguồn evidence:  
+- Samsung Galaxy S20+ 5G [B08FRT6G9W]  
+- Samsung Galaxy M51 [B08WCTYSDF]  
+- Samsung Galaxy A51 5G [B09SZRGR28]",,,,,
+development_samsung64_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có thông tin màu sắc rõ ràng là Samsung Galaxy S6 SM-G920i với màu đen (Black) [B00U8KSILK]. Tuy nhiên, không có mô tả hoặc hình ảnh cụ thể về vị trí camera trong dữ liệu hiện có. Các sản phẩm khác chỉ ghi màu Orchid Gray (Samsung Galaxy Note 8) hoặc không có màu sắc camera cụ thể, cũng không có mô tả vị trí camera.
+
+Tóm lại, dữ liệu chưa đủ để mô tả chính xác vị trí camera hoặc hình dáng camera trên bất kỳ sản phẩm nào.
+
+Nguồn evidence:  
+- Samsung Galaxy S6 SM-G920i Black [B00U8KSILK]  
+- Samsung Galaxy Note 8 Orchid Gray [B07JML1XPT]  
+- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]",,,,,
+development_samsung64_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thể mô tả như sau:
+
+- Samsung Galaxy S6 SM-G920i (64GB, màu đen) có màu đen ở mặt trước và mặt sau. Camera sau nằm ở vị trí trung tâm phía trên mặt lưng, hình dạng vuông/cụm camera hơi nhô lên so với mặt lưng. [B00U8KSILK]
+
+- Samsung Galaxy Note 5 N920 (64GB) có màu bạc/xám ánh kim. Camera sau cũng nằm ở vị trí trung tâm phía trên mặt lưng, hình dạng vuông, kèm đèn flash bên cạnh. [B017JHA7UO]
+
+- Samsung Galaxy Note 8 N950U (64GB) có màu xám hoa lan (Orchid Gray). Tuy nhiên, không có ảnh trực tiếp để mô tả vị trí camera rõ ràng trong dữ liệu. [B07JML1XPT]
+
+Nguồn evidence: [B00U8KSILK], [B017JHA7UO], [B07JML1XPT]",,,,,
+development_apple_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có thông tin màu sắc rõ ràng là:
+
+- Apple iPhone SE 32GB màu Rose Gold [B074VCY8P5]
+- Apple iPhone 4S 16GB màu White [B0062ICRGE]
+- Apple iPhone 11 64GB màu White [B08126B44P]
+
+Tuy nhiên, trong CONTEXT không có mô tả hoặc hình ảnh chi tiết về vị trí hoặc hình dáng camera của bất kỳ sản phẩm nào. Vì vậy, chưa xác minh được vị trí và hình dáng camera dựa trên dữ liệu hiện có.
+
+Nguồn evidence:  
+- Apple iPhone SE 32GB Rose Gold [B074VCY8P5]  
+- Apple iPhone 4S 16GB White [B0062ICRGE]  
+- Apple iPhone 11 64GB White [B08126B44P]",,,,,
+development_apple_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thể mô tả như sau:
+
+- Apple iPhone SE 32GB Rose Gold (doc_id: B074VCY8P5): Màu sắc của máy là vàng hồng (Rose Gold). Ảnh chỉ rõ mặt trước của máy, có camera trước nằm ở cạnh trên giữa màn hình. Không có hình ảnh mặt sau để mô tả vị trí camera chính.
+
+- Apple iPhone 4S 16GB White (doc_id: B0062ICRGE): Màu sắc là trắng. Ảnh mặt trước cho thấy camera trước nằm ở cạnh trên bên trái màn hình (kế bên loa thoại).
+
+- Apple iPhone 11 64GB White (doc_id: B08126B44P): Màu trắng được ghi trong tiêu đề, nhưng không có ảnh hoặc mô tả vị trí camera rõ ràng trong dữ liệu.
+
+Tóm lại, chỉ có iPhone SE và iPhone 4S có ảnh mặt trước thể hiện camera trước, vị trí đều ở cạnh trên màn hình, màu sắc tương ứng Rose Gold và trắng. Vị trí camera chính phía sau chưa xác minh được do thiếu ảnh mặt sau.
+
+Nguồn evidence: [B074VCY8P5], [B0062ICRGE], [B08126B44P]",,,,,
+development_apple128_vi_0_original_text_only,iPhone 128GB,"iPhone 128GB trong CONTEXT là các mẫu iPhone 7 và iPhone 7 Plus với bộ nhớ trong 128GB. Có phiên bản khóa mạng AT&T và bản mở khóa (unlocked). Màu sắc có Jet Black và Red. Thông số RAM không được xác nhận rõ, có cảnh báo cần kiểm tra lại dung lượng RAM. Không có dữ liệu về pin, camera hay các thông số kỹ thuật khác.
+
+Nhận xét thực tế: iPhone 7/7 Plus 128GB vẫn là lựa chọn phổ biến cho người dùng cần bộ nhớ lớn, nhưng cần lưu ý phiên bản khóa mạng hoặc mở khóa khi mua.
+
+Nguồn evidence:  
+- Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T [B01M9AWZMG]  
+- Apple iPhone 7 128 GB Unlocked, Jet Black US Version [B01LYT97PP]  
+- Apple iPhone 7 Plus 128 GB Unlocked, Red [B06XTKMWV9]",,,,,
+development_apple128_vi_0_original_text_image,iPhone 128GB,"iPhone 128GB trong dữ liệu chủ yếu là iPhone 7 và iPhone 7 Plus phiên bản 128GB. Các máy này có màu Jet Black hoặc Red, đều là bản unlocked hoặc khóa mạng AT&T. iPhone 7 dùng chip Apple A10. RAM chưa được xác nhận rõ ràng, có cảnh báo cần kiểm tra lại thông số RAM 128GB là không hợp lý. Không có thông tin về pin hay camera chi tiết trong dữ liệu.
+
+Nhận xét thực tế: iPhone 7/7 Plus 128GB là dòng máy đã ra mắt lâu, phù hợp với người dùng cần bộ nhớ lớn nhưng không cần cấu hình mới nhất. Máy có thể có trầy xước do đã qua sử dụng.
+
+Nguồn evidence:
+- Apple iPhone 7 AT&T 128 GB (Jet Black) [B01M9AWZMG]
+- Apple iPhone 7 128 GB Unlocked, Jet Black US Version [B01LYT97PP]
+- Apple iPhone 7 Plus 128 GB Unlocked, Red [B06XTKMWV9]",,,,,
+development_battery4000_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình, dung lượng pin, RAM, bộ nhớ, và tính năng chung của sản phẩm, không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:  
+- OUKITEL C22 [B08P891PCB]  
+- BLU VIVO X6 [B0843HCT63]  
+- Ulefone Note 14 [B0BGPFNML1]",,,,,
+development_battery4000_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các nguồn chỉ cung cấp thông số kỹ thuật và mô tả chung về sản phẩm (pin dung lượng, RAM, bộ nhớ, màu sắc, camera), không có thông tin về tình trạng pin thực tế hay lịch sử sửa chữa màn hình của từng máy cụ thể.
+
+Nguồn evidence:
+- OUKITEL C22 [B08P891PCB]
+- BLU VIVO X6 [B0843HCT63]
+- Ulefone Note 14 [B0BGPFNML1]",,,,,
+previously_evaluated_test_samsung256_vi_0_original_text_only,điện thoại Samsung 256GB,"Samsung có nhiều điện thoại bộ nhớ 256GB như sau:
+
+- Samsung Galaxy S21 5G G991B Dual 256GB, RAM 8GB, Snapdragon 888, màn hình 6.2"" Dynamic AMOLED 120Hz, màu Phantom Violet [B091NDMP7K].
+- Samsung Galaxy Note 10 256GB, RAM 8GB, Snapdragon 855, màu Aura Black, phiên bản AT&T (Renewed) [B088FJF1CJ].
+- Samsung Galaxy A73 5G Dual A736B 256GB, RAM 8GB, Snapdragon 778G, màu Awesome Mint [B0B783YH4L].
+
+Các máy đều có bộ nhớ trong 256GB và RAM 8GB, khác nhau về chip xử lý và thiết kế. Thông tin pin, camera chi tiết không đủ dữ liệu trong context.
+
+Nguồn evidence: [B091NDMP7K], [B088FJF1CJ], [B0B783YH4L]",,,,,
+previously_evaluated_test_samsung256_vi_0_original_text_image,điện thoại Samsung 256GB,"Samsung có nhiều điện thoại bộ nhớ 256GB như sau:
+
+1. Samsung Galaxy S21 5G G991B: 256GB, RAM 8GB, màn hình 6.2"" Dynamic AMOLED 120Hz, chip Snapdragon 888, màu Phantom Violet, camera trước 10MP. Phiên bản quốc tế, không hỗ trợ CDMA (không dùng được Verizon/Sprint) [B091NDMP7K].
+
+2. Samsung Galaxy Note 10: 256GB, RAM 8GB, chip Snapdragon 855, màu Aura Black, có bút S-Pen đi kèm, dành cho mạng AT&T (đã qua sử dụng) [B088FJF1CJ].
+
+3. Samsung Galaxy A73 5G Dual A736B: 256GB, RAM 8GB, chip Snapdragon 778G, phiên bản quốc tế màu Awesome Mint, không hỗ trợ CDMA [B0B783YH4L].
+
+Tất cả đều có bộ nhớ trong 256GB và RAM 8GB, khác nhau về chip xử lý, thiết kế và đối tượng sử dụng. Dữ liệu chưa đủ để so sánh pin hay camera chi tiết.
+
+Nguồn evidence: [B091NDMP7K], [B088FJF1CJ], [B0B783YH4L]",,,,,
+previously_evaluated_test_nokia_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, không có thông tin hoặc hình ảnh mô tả rõ ràng về màu sắc và vị trí camera của điện thoại. Dữ liệu chưa đủ để mô tả chi tiết về camera của bất kỳ sản phẩm nào.
+
+Nguồn evidence: [B000XA8428], [B000HKZ6BG], [B0002RQHKS]",,,,,
+previously_evaluated_test_nokia_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp:
+
+- Nokia 7380 (doc_id: B000XA8428) có màu bạc kim loại, thiết kế dạng trượt. Camera không hiện rõ vị trí cụ thể trên ảnh catalog, không thể mô tả chính xác vị trí camera từ hình ảnh này.
+- Nokia 6111 Limited Edition Pink (doc_id: B000HKZ6BG) có màu hồng nhạt, dạng điện thoại trượt. Camera cũng không được thể hiện rõ vị trí trên ảnh, không xác định được vị trí camera.
+- Nokia 5140 (doc_id: B0002RQHKS) có màu bạc kim loại, dạng điện thoại phổ thông. Ảnh không cho thấy rõ vị trí camera.
+
+Tóm lại, các ảnh catalog chỉ cho thấy màu sắc tổng thể của máy (bạc hoặc hồng) và kiểu dáng trượt hoặc phổ thông, nhưng không có bằng chứng rõ ràng về vị trí camera trên sản phẩm.
+
+Nguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",,,,,
+previously_evaluated_test_unlocked128_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin về pin chỉ có dung lượng tổng thể (ví dụ 5000mAh của Ulefone Armor 6) mà không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình. Ngoài ra, không có bằng chứng nào về kiểm định hay bảo hành liên quan đến màn hình trong các tài liệu được cung cấp.
+
+Nguồn evidence:  
+- Apple iPhone SE 128GB [B072JBVXZW]  
+- Ulefone Armor 6 128GB 5000mAh [B07PY26MKK]  
+- Nokia 8 Sirocco 128GB 6GB RAM [B07B69SLMB]",,,,,
+previously_evaluated_test_unlocked128_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình cơ bản như dung lượng lưu trữ, RAM, pin (dung lượng mAh) và hình ảnh catalog sản phẩm, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:
+- Apple iPhone SE 128GB [B072JBVXZW]
+- Ulefone Armor 6 128GB [B07PY26MKK]
+- Nokia 8 Sirocco 128GB [B07B69SLMB]",,,,,
+development_apple_vi_0_original_text_only,điện thoại Apple iPhone,"Apple iPhone là dòng điện thoại của Apple với nhiều phiên bản khác nhau. Trong dữ liệu hiện có:
+
+- iPhone SE 32GB màu Rose Gold, mạng LTE, máy khóa mạng Straight Talk nhưng có thể mở khóa, dung lượng lưu trữ 32GB [B074VCY8P5].
+- iPhone 4S 16GB màu trắng, máy quốc tế (unlocked), dùng chip Apple A5, RAM 512MB, dung lượng 16GB [B0062ICRGE].
+- iPhone 11 64GB màu trắng, máy quốc tế (unlocked), dung lượng 64GB, màn hình 6.1 inch [B08126B44P].
+
+Thông tin về pin, RAM (trừ iPhone 4S), camera chi tiết không có trong dữ liệu. Các thông số kỹ thuật khác cần kiểm tra thêm.
+
+Nguồn evidence: [B074VCY8P5], [B0062ICRGE], [B08126B44P]",,,,,
+development_apple_vi_0_original_text_image,điện thoại Apple iPhone,"Điện thoại Apple iPhone trong dữ liệu có các mẫu sau:
+
+1. iPhone SE 32GB màu Rose Gold, hỗ trợ LTE, mạng mở khóa, dung lượng lưu trữ 32GB. Đây là mẫu iPhone 4-inch được quảng cáo là mạnh nhất trong dòng này [B074VCY8P5].
+
+2. iPhone 4S 16GB màu trắng, mạng mở khóa, RAM 512MB, dùng chip Apple A5, hỗ trợ GSM, CDMA, WCDMA cho dùng quốc tế [B0062ICRGE].
+
+3. iPhone 11 64GB màu trắng, mạng mở khóa, màn hình 6.1-inch, dung lượng lưu trữ 64GB. Không có thông tin RAM hay pin cụ thể [B08126B44P].
+
+Nhận xét: Các mẫu iPhone này thuộc nhiều thế hệ khác nhau, từ iPhone 4S cũ đến iPhone 11 mới hơn. Thông số về RAM và pin chưa đầy đủ, không thể so sánh chi tiết hiệu năng hay thời lượng pin. Màu sắc và dung lượng lưu trữ được xác nhận rõ.
+
+Nguồn evidence: [B074VCY8P5], [B0062ICRGE], [B08126B44P]",,,,,
+development_samsung64_vi_0_original_text_only,điện thoại Samsung 64GB,"Samsung có nhiều điện thoại bộ nhớ 64GB trong dữ liệu hiện tại, gồm:
+
+- Samsung Galaxy S6 SM-G920i (bản quốc tế, màu đen, bộ nhớ 64GB, RAM không xác định rõ, chip Exynos 7420) [B00U8KSILK].
+- Samsung Galaxy Note 5 N920 (bản quốc tế, bộ nhớ 64GB, RAM không xác định) [B017JHA7UO].
+- Samsung Galaxy Note 8 N950U (bản T-Mobile, màu Orchid Gray, bộ nhớ 64GB, RAM không xác định) [B07JML1XPT].
+
+Thông tin về RAM, pin, camera không được xác nhận trong dữ liệu. Các máy đều là bản quốc tế hoặc mở mạng, phù hợp với nhu cầu đa dạng.
+
+Nguồn evidence:  
+- Samsung Galaxy S6 SM-G920i 64GB [B00U8KSILK]  
+- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]  
+- Samsung Galaxy Note 8 N950U 64GB [B07JML1XPT]",,,,,
+development_samsung64_vi_0_original_text_image,điện thoại Samsung 64GB,"Có một số điện thoại Samsung dung lượng 64GB trong dữ liệu:
+
+1. Samsung Galaxy S6 SM-G920i (64GB, màu đen, quốc tế, máy đã qua sử dụng với vết xước vừa đến nhiều) [B00U8KSILK].
+2. Samsung Galaxy Note 5 N920 (64GB, quốc tế, không kèm bảo hành) [B017JHA7UO].
+3. Samsung Galaxy Note 8 N950U (64GB, màu xám Orchid, phiên bản T-Mobile) [B07JML1XPT].
+
+Thông tin về RAM, pin, camera không đủ dữ liệu để xác nhận. Các máy đều là phiên bản quốc tế hoặc mở khóa.
+
+Nguồn evidence: [B00U8KSILK], [B017JHA7UO], [B07JML1XPT]",,,,,
+previously_evaluated_test_nokia_vi_0_original_text_only,điện thoại Nokia,"Điện thoại Nokia trong dữ liệu gồm các mẫu như Nokia 7380, Nokia 6111 Limited Edition Pink và Nokia 5140. Tất cả đều là điện thoại mở khóa (unlocked) và thuộc các dòng khác nhau: Nokia 7380 thuộc bộ sưu tập L'Amore, Nokia 6111 là điện thoại dạng slider màu hồng giới hạn, còn Nokia 5140 là mẫu điện thoại phổ thông. Các thông số về RAM, bộ nhớ, pin không được cung cấp trong dữ liệu. Kết nối phổ biến là micro USB cho Nokia 7380 và 5140, còn Nokia 6111 không ghi rõ.
+
+Nhận xét thực tế: Đây đều là các mẫu điện thoại cơ bản hoặc thiết kế đặc biệt, không phải smartphone hiện đại. Thông tin kỹ thuật chi tiết chưa đủ để đánh giá sâu hơn.
+
+Nguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Limited Edition Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",,,,,
+previously_evaluated_test_nokia_vi_0_original_text_image,điện thoại Nokia,"Điện thoại Nokia trong dữ liệu gồm các mẫu Nokia 7380, Nokia 6111 Limited Edition Pink và Nokia 5140, đều là điện thoại mở khóa (unlocked). Các máy này thuộc dòng điện thoại cơ bản, không có thông tin về RAM, bộ nhớ trong hay pin. Nokia 7380 có thiết kế trượt độc đáo, Nokia 6111 là dạng slider màu hồng, còn Nokia 5140 có cổng micro USB. Thông số kỹ thuật chi tiết như dung lượng pin, camera không được cung cấp trong dữ liệu.
+
+Nhận xét thực tế: Đây là các mẫu điện thoại phổ thông, phù hợp với người cần máy cơ bản, không phải smartphone. Thiết kế có phần cổ điển, không có thông tin về cấu hình hiện đại.
+
+Nguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Limited Edition Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",,,,,
+previously_evaluated_test_charger_outside_vi_original_text_only,tìm củ sạc cho Samsung,"Dữ liệu hiện tại không cung cấp thông tin về củ sạc cho điện thoại Samsung. Vì vậy, chưa thể xác định củ sạc phù hợp từ CONTEXT này.
+
+Nguồn evidence: Không có sản phẩm liên quan trong CONTEXT.",,,,,
+previously_evaluated_test_charger_outside_vi_original_text_image,tìm củ sạc cho Samsung,"Dữ liệu hiện tại không cung cấp thông tin về củ sạc cho điện thoại Samsung. Vì vậy, chưa thể trả lời cụ thể về củ sạc phù hợp.
+
+Nguồn evidence: Không có trong CONTEXT.",,,,,
+development_samsung128_vi_0_original_text_only,điện thoại Samsung 128GB,"Samsung có nhiều điện thoại bộ nhớ 128GB như:
+
+- Galaxy S20+ 5G 128GB (phiên bản mở khóa, chip Snapdragon 865) [B08FRT6G9W]
+- Galaxy M51 128GB (phiên bản 6GB RAM, chip Snapdragon 730G, dual SIM, màu Celestial Black) [B08WCTYSDF]
+- Galaxy A51 5G 128GB (phiên bản SIM đơn, chip Exynos 980, màu Prism Crush Blue, khóa mạng Verizon) [B09SZRGR28]
+
+Thông tin về RAM, pin, camera chi tiết không đủ trong dữ liệu hiện có.
+
+Nguồn evidence:  
+- Samsung Galaxy S20+ 5G 128GB [B08FRT6G9W]  
+- Samsung Galaxy M51 128GB [B08WCTYSDF]  
+- Samsung Galaxy A51 5G 128GB [B09SZRGR28]",,,,,
+development_samsung128_vi_0_original_text_image,điện thoại Samsung 128GB,"Samsung có nhiều điện thoại bộ nhớ 128GB như sau:
+
+1. Samsung Galaxy S20+ 5G 128GB (Renewed) - máy màu đen, camera sau cụm lớn hình chữ nhật, chip Snapdragon 865, mạng mở khóa [B08FRT6G9W].
+
+2. Samsung Galaxy M51 128GB Dual Sim (Celestial Black) - RAM 6GB, chip Snapdragon 730G, mạng mở khóa [B08WCTYSDF].
+
+3. Samsung Galaxy A51 5G 128GB (Renewed) - mạng khóa Verizon, chip Exynos 980, màu Prism Crush Blue [B09SZRGR28].
+
+Thông tin về RAM, pin, camera chi tiết không đủ trong dữ liệu. Các máy đều có bộ nhớ trong 128GB, phù hợp nhu cầu lưu trữ lớn.
+
+Nguồn evidence: [B08FRT6G9W], [B08WCTYSDF], [B09SZRGR28]",,,,,
+previously_evaluated_test_google_vi_0_original_text_only,điện thoại Google Pixel,"Điện thoại Google Pixel có các mẫu như Pixel 4 XL và Pixel 3 XL. Pixel 4 XL phiên bản 64 GB màu Just Black, dùng phần mềm Google và có Google Assistant tích hợp [B084GZ1V9V]. Pixel 3 XL có các phiên bản 128 GB RAM 4 GB, chip Snapdragon 845, màn hình 6.3"" QHD+, chống nước IP68, và cũng có Google Assistant [B07WWJB1MN]. Phiên bản Pixel 3 XL Verizon màu Just Black có bộ nhớ 64 GB, RAM chưa rõ chính xác, có hỗ trợ sạc không dây và pin dùng cả ngày [B07J6MSJ17]. 
+
+Thông tin về pin, RAM của Pixel 4 XL và một số chi tiết kỹ thuật khác chưa đủ dữ liệu xác nhận. 
+
+Nguồn evidence:  
+- Google Pixel 4 XL 64 GB Verizon (Just Black) [B084GZ1V9V]  
+- Google Pixel 3 XL (128GB, 4GB RAM) [B07WWJB1MN]  
+- Google Pixel 3 XL Verizon Just Black, 64GB [B07J6MSJ17]",,,,,
+previously_evaluated_test_google_vi_0_original_text_image,điện thoại Google Pixel,"Điện thoại Google Pixel có các phiên bản như Pixel 4 XL và Pixel 3 XL. 
+
+- Google Pixel 4 XL (64GB, màu Just Black) nổi bật với camera chụp ảnh tốt và tích hợp Google Assistant, dùng cổng kết nối USB-C. RAM và pin không được cung cấp rõ trong dữ liệu [B084GZ1V9V].
+
+- Google Pixel 3 XL có hai phiên bản: một bản 128GB, 4GB RAM, chip Snapdragon 845, chống nước IP68, màn hình 6.3"" QHD+ và bản 64GB (RAM chưa rõ, có thể 4GB nhưng cần kiểm tra lại). Cả hai đều hỗ trợ Google Assistant, bản 64GB có sạc không dây và pin dùng cả ngày theo mô tả [B07WWJB1MN][B07J6MSJ17].
+
+Nhận xét thực tế: Pixel 3 XL có cấu hình mạnh với Snapdragon 845 và RAM 4GB, phù hợp nhu cầu phổ thông đến cao cấp. Pixel 4 XL tập trung vào trải nghiệm camera và phần mềm Google. Tuy nhiên, thông số pin và RAM của Pixel 4 XL chưa rõ ràng trong dữ liệu hiện có.
+
+Nguồn evidence: [B084GZ1V9V], [B07WWJB1MN], [B07J6MSJ17]",,,,,
+development_unlocked64_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy S6 SM-G920i (doc_id [B00U8KSILK]) có mô tả màu sắc rõ ràng là màu đen (Black). Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được cung cấp trong CONTEXT để mô tả chính xác vị trí hoặc hình dáng camera. Các sản phẩm khác không có mô tả màu sắc hoặc vị trí camera rõ ràng.
+
+Tóm lại:  
+- Samsung Galaxy S6 SM-G920i có màu đen.  
+- Vị trí camera chưa xác minh được do thiếu dữ liệu hình ảnh hoặc mô tả chi tiết.  
+- Các sản phẩm khác không có thông tin màu sắc hoặc camera rõ ràng.
+
+Nguồn evidence:  
+- Samsung Galaxy S6 SM-G920i, màu đen [B00U8KSILK]  
+- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO] (không có mô tả màu hoặc camera)  
+- Rugged Smartphone OUKITEL F150 [B09963SWCY] (không có mô tả màu hoặc camera)",,,,,
+development_unlocked64_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thể mô tả như sau:
+
+- Samsung Galaxy Note 5 (doc_id: B017JHA7UO) có màu bạc (silver/gray) nhìn thấy rõ qua ảnh. Camera sau hình vuông, đặt ở góc trên bên trái mặt lưng máy, hơi lồi ra so với mặt lưng.
+
+- Samsung Galaxy S6 (doc_id: B00U8KSILK) có màu đen (black). Camera sau cũng đặt ở góc trên bên trái mặt lưng, hình dạng hơi vuông, không lồi quá nhiều.
+
+- OUKITEL F150 (doc_id: B09963SWCY) không có ảnh hoặc mô tả màu sắc, vị trí camera rõ ràng trong dữ liệu hiện tại, nên chưa xác minh được.
+
+Nhận xét thực tế: Màu sắc và vị trí camera của hai mẫu Samsung đều tương đối truyền thống, camera sau đặt góc trên trái, dễ nhận biết. OUKITEL F150 thiếu dữ liệu hình ảnh để mô tả.
+
+Nguồn evidence: Samsung Galaxy Note 5 [B017JHA7UO], Samsung Galaxy S6 [B00U8KSILK], OUKITEL F150 [B09963SWCY].",,,,,
+previously_evaluated_test_unlocked128_vi_0_original_text_only,điện thoại 128GB không khóa mạng,"Có 3 điện thoại 128GB không khóa mạng (unlocked) trong dữ liệu:
+
+1. Apple iPhone SE 128GB Unlocked GSM Phone - Gold [B072JBVXZW]
+2. Ulefone Armor 6 128GB Unlocked Rugged Smartphone [B07PY26MKK]
+3. Nokia 8 Sirocco 128GB Factory Unlocked 4G Smartphone (Black) [B07B69SLMB]
+
+Tất cả đều là bản không khóa mạng, dung lượng lưu trữ 128GB. Bạn có thể chọn theo thương hiệu hoặc nhu cầu sử dụng.
+
+Nguồn evidence:  
+- Apple iPhone SE 128GB Unlocked GSM Phone [B072JBVXZW]  
+- Ulefone Armor 6 128GB Unlocked [B07PY26MKK]  
+- Nokia 8 Sirocco 128GB Factory Unlocked [B07B69SLMB]",,,,,
+previously_evaluated_test_unlocked128_vi_0_original_text_image,điện thoại 128GB không khóa mạng,"Có 3 điện thoại 128GB không khóa mạng trong dữ liệu:
+
+1. Apple iPhone SE 128GB Unlocked GSM Phone - Gold [B072JBVXZW]
+2. Ulefone Armor 6 128GB Unlocked Rugged Smartphone [B07PY26MKK]
+3. Nokia 8 Sirocco 128GB Factory Unlocked 4G Smartphone (Black) [B07B69SLMB]
+
+Tất cả đều là bản không khóa mạng (unlocked) và có bộ nhớ 128GB. Bạn có thể chọn theo thương hiệu hoặc nhu cầu sử dụng.
+
+Nguồn evidence: [B072JBVXZW], [B07PY26MKK], [B07B69SLMB]",,,,,
+development_samsung_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có thông tin màu sắc rõ ràng về điện thoại Samsung Galaxy S6 G920T 32GB T-Mobile là màu Black Sapphire (đen xanh sapphire) [B011AC4U7A]. Tuy nhiên, không có mô tả hoặc hình ảnh cụ thể về vị trí hoặc hình dáng camera trong dữ liệu hiện có. Các sản phẩm khác chỉ ghi màu đỏ (Samsung Korea I8200 S3 Mini VE) nhưng cũng không có mô tả camera.
+
+Tóm lại:  
+- Samsung Galaxy S6 G920T có màu Black Sapphire, không có mô tả vị trí hay hình dáng camera rõ ràng.  
+- Samsung Korea I8200 S3 Mini VE có màu đỏ, không có mô tả camera.  
+- Samsung Galaxy Note 5 N920 không có thông tin màu sắc hay camera trong dữ liệu.
+
+Nguồn evidence:  
+- Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire [B011AC4U7A]  
+- Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) [B00JEITJ6A]  
+- Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM [B017JHA7UO]",,,,,
+development_samsung_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thể mô tả như sau về màu sắc và vị trí camera:
+
+- Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire: Màu sắc là đen xanh (Black Sapphire). Camera trước nằm ở cạnh trên mặt trước, bên phải loa thoại, có hình tròn nhỏ màu đen. Vị trí camera là phía trên màn hình, bên phải logo Samsung. [B011AC4U7A]
+
+- Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red): Màu sắc là đỏ. Camera trước cũng nằm ở cạnh trên mặt trước, bên trái loa thoại, có hình tròn nhỏ màu đen. Vị trí camera là phía trên màn hình, bên trái logo Samsung. [B00JEITJ6A]
+
+- Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM: Không có ảnh hoặc mô tả rõ về màu sắc và vị trí camera trong dữ liệu hiện tại, nên chưa xác minh được. [B017JHA7UO]
+
+Nhận xét thực tế: Hai mẫu S6 và S3 Mini có thiết kế camera trước đặt ở vị trí tương tự trên cạnh trên màn hình, màu sắc khác biệt rõ ràng. Note 5 chưa có dữ liệu hình ảnh để mô tả.
+
+Nguồn evidence: [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO]",,,,,
+previously_evaluated_test_tablet_outside_vi_original_text_only,tìm máy tính bảng iPad,"Dữ liệu hiện tại không có thông tin về máy tính bảng iPad. Vui lòng cung cấp thêm CONTEXT liên quan để hỗ trợ tốt hơn.
+
+Nguồn evidence: Không có sản phẩm iPad trong CONTEXT.",,,,,
+previously_evaluated_test_tablet_outside_vi_original_text_image,tìm máy tính bảng iPad,"Dữ liệu hiện tại không có thông tin về máy tính bảng iPad. Vui lòng cung cấp thêm CONTEXT liên quan để hỗ trợ tốt hơn.
+
+Nguồn evidence: Không có sản phẩm liên quan trong CONTEXT.",,,,,
+previously_evaluated_test_google_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thông tin về màu sắc là ""Just Black"" (đen) cho Google Pixel 4 XL và Google Pixel 3 XL (cả bản 128GB và 64GB). Tuy nhiên, không có mô tả hoặc hình ảnh cụ thể về vị trí hoặc hình dáng camera trong các dữ liệu này. Vì vậy, chưa xác minh được màu sắc cụ thể của camera hay vị trí camera trên sản phẩm từ các bằng chứng hiện có.
+
+Nguồn evidence:  
+- Google Pixel 4 XL 64 GB Verizon (Just Black) [B084GZ1V9V]  
+- Google Pixel 3 XL (128GB, 4GB RAM) (Just Black) [B07WWJB1MN]  
+- Google Pixel 3 XL Verizon Just Black, 64GB [B07J6MSJ17]",,,,,
+previously_evaluated_test_google_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có mô tả và hình ảnh rõ về màu sắc và vị trí camera của Google Pixel 3 XL (128GB, 4GB RAM) màu Just Black [B07WWJB1MN]. Máy có màu đen toàn bộ (Just Black). Camera sau đơn được đặt ở góc trên bên trái mặt lưng, kèm theo đèn flash ngay bên cạnh. Mặt trước có cụm camera kép và cảm biến nằm trong phần ""tai thỏ"" ở cạnh trên màn hình.
+
+Các sản phẩm khác như Google Pixel 4 XL 64 GB Verizon (Just Black) [B084GZ1V9V] và Google Pixel 3 XL Verizon Just Black, 64GB [B07J6MSJ17] không có mô tả hoặc hình ảnh rõ ràng về vị trí camera trong CONTEXT để xác minh chi tiết.
+
+Nguồn evidence: [B07WWJB1MN], [B084GZ1V9V], [B07J6MSJ17]",,,,,
+development_samsung_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm đã cho. Các thông tin chỉ bao gồm model, dung lượng lưu trữ, màu sắc, mạng và một số đặc điểm cơ bản, không có dữ liệu kiểm định pin hay sửa chữa.
+
+Giới hạn bằng chứng: không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các nguồn [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO].
+
+Nguồn evidence:  
+- Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire [B011AC4U7A]  
+- Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) [B00JEITJ6A]  
+- Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM [B017JHA7UO]",,,,,
+development_samsung_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dựa trên bằng chứng được cung cấp trong CONTEXT, không có thông tin nào xác nhận cụ thể về sức khỏe pin còn 95% hay lịch sử thay màn hình của bất kỳ chiếc máy nào. Các dữ liệu chỉ cung cấp thông tin về model, dung lượng lưu trữ, màu sắc và một số đặc điểm phần cứng cơ bản, không có dữ liệu về tình trạng pin hay sửa chữa.
+
+Giới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các nguồn [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO].
+
+Nguồn evidence:  
+- Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire [B011AC4U7A]  
+- Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) [B00JEITJ6A]  
+- Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM [B017JHA7UO]",,,,,
+development_apple128_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thông tin về màu sắc như sau:
+
+- Apple iPhone 7 (Jet Black) có màu đen bóng (Jet Black) [B01M9AWZMG], [B01LYT97PP].
+- Apple iPhone 7 Plus có màu đỏ (Red) [B06XTKMWV9].
+
+Tuy nhiên, trong CONTEXT không có mô tả hoặc hình ảnh cụ thể về vị trí hoặc hình dáng camera của các sản phẩm này. Do đó, chưa xác minh được chi tiết về camera từ dữ liệu hiện có.
+
+Nguồn evidence:  
+- Apple iPhone 7 AT&T 128 GB (Jet Black) [B01M9AWZMG]  
+- Apple iPhone 7 128 GB Unlocked, Jet Black [B01LYT97PP]  
+- Apple iPhone 7 Plus 128 GB Unlocked, Red [B06XTKMWV9]",,,,,
+development_apple128_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có thể mô tả về màu sắc và vị trí camera của Apple iPhone 7 (Jet Black) như sau:
+
+- Màu sắc: Jet Black (đen bóng).
+- Vị trí camera: Qua ảnh catalog [B01M9AWZMG] và [B01LYT97PP], mặt trước của máy có camera trước nằm ở cạnh trên giữa, bên cạnh loa thoại. Tuy nhiên, ảnh catalog không cho thấy rõ camera sau hay vị trí cụ thể của camera sau.
+
+Về Apple iPhone 7 Plus 128 GB màu đỏ [B06XTKMWV9], không có ảnh hoặc mô tả trực tiếp về vị trí camera trong dữ liệu hiện tại, nên chưa xác minh được.
+
+Nhận xét thực tế: iPhone 7 Jet Black có màu đen bóng khá đặc trưng, camera trước nằm ở vị trí trung tâm cạnh trên màn hình, phù hợp với thiết kế iPhone 7. Tuy nhiên, không có ảnh rõ ràng về camera sau trong dữ liệu để mô tả.
+
+Nguồn evidence: [B01M9AWZMG], [B01LYT97PP], [B06XTKMWV9]",,,,,
+previously_evaluated_test_nokia_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp tên model, thương hiệu, và một số đặc điểm chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",,,,,
+previously_evaluated_test_nokia_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin cụ thể (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm Nokia 7380, Nokia 6111 Limited Edition Pink, hay Nokia 5140. Các bằng chứng chỉ là catalog sản phẩm, không có dữ liệu kiểm định hay bảo hành liên quan đến pin hoặc màn hình.
+
+Giới hạn bằng chứng: không có dữ liệu về tình trạng pin hay thay thế linh kiện trong CONTEXT.
+
+Nguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Limited Edition Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS].",,,,,
+previously_evaluated_test_samsung256_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc máy nào trong các sản phẩm đã cho. Các thông tin chỉ bao gồm cấu hình, bộ nhớ, chip xử lý, màu sắc và một số tính năng cơ bản, không có dữ liệu kiểm định pin hay sửa chữa.
+
+Giới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các catalog sản phẩm [B091NDMP7K], [B088FJF1CJ], [B0B783YH4L].
+
+Nguồn evidence:  
+- Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM [B091NDMP7K]  
+- Samsung Galaxy Note 10 256GB Aura Black (Renewed) [B088FJF1CJ]  
+- Samsung Galaxy A73 5G Dual A736B 256GB 8GB RAM [B0B783YH4L]",,,,,
+previously_evaluated_test_samsung256_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin cụ thể (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc máy nào. Các nguồn chỉ nêu cấu hình, màu sắc, và model máy mà không có dữ liệu kiểm định pin hay sửa chữa.
+
+Giới hạn bằng chứng: không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình trong các nguồn [B091NDMP7K], [B088FJF1CJ], [B0B783YH4L].
+
+Nguồn evidence:  
+- Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM [B091NDMP7K]  
+- Samsung Galaxy Note 10 256GB Aura Black [B088FJF1CJ]  
+- Samsung Galaxy A73 5G Dual A736B 256GB 8GB RAM [B0B783YH4L]",,,,,
+development_battery4000_vi_0_original_text_only,điện thoại pin ít nhất 4000 mAh,"Các điện thoại có pin ít nhất 4000 mAh trong dữ liệu hiện tại gồm:
+
+1. OUKITEL C22 với pin 4000 mAh, RAM 4GB, bộ nhớ trong 128GB, Android 10, hỗ trợ Face ID và vân tay [B08P891PCB].
+2. BLU VIVO X6 với pin 4000 mAh, RAM 3GB, bộ nhớ trong 64GB, màn hình 6.1 inch HD+ [B0843HCT63].
+3. Ulefone Note 14 với pin 4500 mAh, RAM chưa xác định rõ, bộ nhớ trong 16GB, Android 12, màn hình 6.52 inch [B0BGPFNML1].
+
+Nhận xét: Các máy này đều có pin đủ lớn để dùng lâu, phù hợp với nhu cầu sử dụng cơ bản đến trung bình. Tuy nhiên, dung lượng RAM và bộ nhớ trong khá khác nhau, cần cân nhắc thêm theo nhu cầu lưu trữ và hiệu năng.
+
+Nguồn evidence:  
+- OUKITEL C22 [B08P891PCB]  
+- BLU VIVO X6 [B0843HCT63]  
+- Ulefone Note 14 [B0BGPFNML1]",,,,,
+development_battery4000_vi_0_original_text_image,điện thoại pin ít nhất 4000 mAh,"Các điện thoại có pin ít nhất 4000 mAh trong dữ liệu hiện tại gồm:
+
+1. OUKITEL C22 với pin 4000 mAh, Android 10, RAM 4GB, bộ nhớ 128GB, hỗ trợ 4G LTE, có nhận diện khuôn mặt và vân tay [B08P891PCB].
+
+2. BLU VIVO X6 với pin 4000 mAh, RAM 3GB, bộ nhớ 64GB, màn hình 6.1 inch HD+, hỗ trợ 4G LTE [B0843HCT63].
+
+3. Ulefone Note 14 với pin 4500 mAh, Android 12, RAM 3GB (chưa xác thực), bộ nhớ 16GB, màn hình 6.52 inch, hỗ trợ 4G LTE [B0BGPFNML1].
+
+Nhận xét thực tế: Các máy này đều có pin từ 4000 mAh trở lên, phù hợp nhu cầu dùng lâu. Tuy nhiên, RAM và bộ nhớ khá cơ bản, phù hợp người dùng phổ thông hoặc cần máy phụ. Thông số pin được xác nhận rõ ràng, không suy đoán thêm.
+
+Nguồn evidence: OUKITEL C22 [B08P891PCB], BLU VIVO X6 [B0843HCT63], Ulefone Note 14 [B0BGPFNML1].",,,,,
+development_battery4000_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp:
+
+- BLU VIVO X6 có màu sắc ""Gradient Blue"" (xanh chuyển sắc) được ghi rõ trong tiêu đề sản phẩm [B0843HCT63]. Tuy nhiên, không có mô tả cụ thể về vị trí camera trong CONTEXT.
+- Ulefone Note 14 có camera kép (8MP+5MP) nhưng không có mô tả màu sắc hay vị trí camera trực tiếp trong CONTEXT [B0BGPFNML1].
+- OUKITEL C22 chỉ ghi màu ""Green"" (xanh lá) trong tiêu đề, không có ảnh hoặc mô tả vị trí camera rõ ràng [B08P891PCB].
+
+Tóm lại, chỉ có BLU VIVO X6 có màu sắc rõ ràng là Gradient Blue, nhưng vị trí camera chưa được mô tả cụ thể trong dữ liệu. Các sản phẩm khác không có mô tả hình dáng hoặc vị trí camera rõ ràng.
+
+Nguồn evidence:  
+- BLU VIVO X6 [B0843HCT63]  
+- Ulefone Note 14 [B0BGPFNML1]  
+- OUKITEL C22 [B08P891PCB]",,,,,
+development_battery4000_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, có mô tả và hình ảnh rõ về màu sắc và vị trí camera của hai sản phẩm:
+
+1. BLU VIVO X6 có màu gradient xanh dương (gradient blue). Camera kép được đặt ở góc trên bên trái mặt sau, xếp dọc, bên dưới có đèn flash. [B0843HCT63]
+
+2. Ulefone Note 14 có màu xanh ngọc (xanh nhạt). Camera kép cũng đặt ở góc trên bên trái mặt sau, xếp dọc, bên cạnh có đèn flash. [B0BGPFNML1]
+
+Sản phẩm OUKITEL C22 chỉ có thông tin màu xanh lá (green) trong tiêu đề, không có ảnh hoặc mô tả vị trí camera rõ ràng nên chưa xác minh được vị trí camera. [B08P891PCB]
+
+Nguồn evidence: [B0843HCT63], [B0BGPFNML1], [B08P891PCB]",,,,,
+previously_evaluated_test_apple64_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp model, dung lượng lưu trữ, màu sắc và trạng thái khóa mạng, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:  
+- Apple iPhone 11 64GB (Renewed) [B08126B44P]  
+- Apple iPhone X 64GB (Unlocked) [B075QJSXDW]  
+- Apple iPhone SE 64GB Verizon [B01G7PGCNU]",,,,,
+previously_evaluated_test_apple64_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp model, dung lượng lưu trữ, màu sắc và hình ảnh catalog, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence: [B08126B44P], [B075QJSXDW], [B01G7PGCNU]",,,,,
+development_apple128_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp model, dung lượng lưu trữ, màu sắc và tình trạng tổng quát (ví dụ trầy xước), không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình.
+
+Nguồn evidence:  
+- Apple iPhone 7 AT&T 128 GB (Jet Black) [B01M9AWZMG]  
+- Apple iPhone 7 128 GB Unlocked, Jet Black US Version [B01LYT97PP]  
+- Apple iPhone 7 Plus 128 GB Unlocked, Red [B06XTKMWV9]",,,,,
+development_apple128_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dựa trên bằng chứng được cung cấp trong CONTEXT, không có thông tin nào xác nhận cụ thể về sức khỏe pin còn 95% hay lịch sử thay màn hình của bất kỳ chiếc máy nào. Các dữ liệu chỉ cung cấp thông tin về model, màu sắc, dung lượng lưu trữ, mạng khóa/mở khóa, và hình ảnh mặt trước máy. Không có dữ liệu kỹ thuật hay kiểm định pin, cũng không có ghi chú về thay thế linh kiện màn hình.
+
+Giới hạn bằng chứng: thiếu dữ liệu về tình trạng pin và lịch sử sửa chữa, không thể xác nhận sức khỏe pin hay thay màn hình từ các nguồn hiện có.
+
+Nguồn evidence: [B01M9AWZMG], [B01LYT97PP], [B06XTKMWV9]",,,,,
+previously_evaluated_test_motorola_vi_0_original_text_only,điện thoại Motorola,"Motorola có một số mẫu điện thoại trong dữ liệu hiện tại như:
+
+- Motorola W450: điện thoại mở khóa, có camera và trình phát video, phiên bản Mỹ, không rõ dung lượng lưu trữ và RAM [B003W2BRB4].
+- Motorola W260g: điện thoại nắp gập trả trước (prepaid), có biểu tượng sáng bên ngoài để báo tin nhắn mới, dùng cổng micro USB [B001B1APM0].
+- Motorola Moto E5 Play: smartphone quốc tế, mở khóa, 2 SIM, màn hình 5.3 inch, bộ nhớ trong 16GB, RAM chưa xác thực rõ [B07GX3T3D9].
+
+Nhận xét thực tế: Các mẫu này đa dạng từ điện thoại phổ thông đến smartphone, nhưng thông số chi tiết như RAM, pin chưa đủ dữ liệu xác nhận. Moto E5 Play là smartphone hiện đại hơn, phù hợp nhu cầu cơ bản.
+
+Nguồn evidence: [B003W2BRB4], [B001B1APM0], [B07GX3T3D9]",,,,,
+previously_evaluated_test_motorola_vi_0_original_text_image,điện thoại Motorola,"Motorola có một số mẫu điện thoại trong dữ liệu hiện tại như sau:
+
+- Motorola W450: điện thoại nắp gập, có camera và trình phát video, phiên bản mở khóa dùng ở Mỹ. Thiết kế có màu cam và đen, màn hình trong và ngoài, phím bấm màu cam nổi bật [B003W2BRB4].
+
+- Motorola W260g: điện thoại nắp gập trả trước (prepaid), có biểu tượng đèn ngoài báo tin nhắn mới, cổng kết nối micro USB, màu đen đơn giản [B001B1APM0].
+
+- Motorola Moto E5 Play: smartphone quốc tế, màn hình 5.3 inch, bộ nhớ trong 16GB, hỗ trợ 2 SIM, mạng LTE, màu vàng gold. Thông số RAM chưa được xác nhận rõ [B07GX3T3D9].
+
+Nhận xét thực tế: các mẫu W450 và W260g thuộc dòng điện thoại cơ bản, thiết kế nắp gập truyền thống, phù hợp người dùng cần máy đơn giản. Moto E5 Play là smartphone phổ thông, phù hợp nhu cầu cơ bản với bộ nhớ trong 16GB.
+
+Nguồn evidence: [B003W2BRB4], [B001B1APM0], [B07GX3T3D9]",,,,,
+development_case_outside_vi_original_text_only,ốp lưng cho iPhone 13,"Dữ liệu hiện tại không cung cấp thông tin về ốp lưng cho iPhone 13. Bạn vui lòng cung cấp thêm catalog hoặc chi tiết sản phẩm liên quan để mình hỗ trợ chính xác hơn.
+
+Nguồn evidence: Không có sản phẩm liên quan trong CONTEXT.",,,,,
+development_case_outside_vi_original_text_image,ốp lưng cho iPhone 13,"Dữ liệu hiện tại không cung cấp thông tin về ốp lưng cho iPhone 13. Bạn vui lòng cung cấp thêm catalog hoặc chi tiết sản phẩm liên quan để mình hỗ trợ chính xác hơn.
+
+Nguồn evidence: Không có trong CONTEXT.",,,,,
+development_samsung_vi_0_original_text_only,điện thoại Samsung,"Samsung có một số điện thoại trong dữ liệu hiện tại như sau:
+
+- Samsung Galaxy S6 G920T 32GB (màu Black Sapphire), thiết kế kim loại và kính, hỗ trợ Samsung Pay, dung lượng lưu trữ 32GB [B011AC4U7A].
+- Samsung Korea I8200 S3 Mini VE (màu đỏ), RAM 1GB, bộ nhớ trong 8GB, hỗ trợ Wi-Fi, Bluetooth 4.0, GPS với A-GPS [B00JEITJ6A].
+- Samsung Galaxy Note 5 N920 64GB, phiên bản quốc tế, bộ nhớ trong 64GB, mạng unlocked [B017JHA7UO].
+
+Thông tin về pin, RAM (trừ S3 Mini), camera, hoặc các thông số kỹ thuật khác chưa đủ dữ liệu để cung cấp.
+
+Nguồn evidence:  
+- Samsung Galaxy S6 G920T 32GB [B011AC4U7A]  
+- Samsung Korea I8200 S3 Mini VE 8GB RAM 1GB [B00JEITJ6A]  
+- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]",,,,,
+development_samsung_vi_0_original_text_image,điện thoại Samsung,"Samsung có một số điện thoại trong dữ liệu hiện tại:
+
+1. Samsung Galaxy S6 G920T 32GB T-Mobile màu Black Sapphire, thiết kế kim loại và kính, bộ nhớ trong 32GB, hỗ trợ Samsung Pay để thanh toán nhanh và bảo mật. Không có thông tin RAM hay pin cụ thể [B011AC4U7A].
+
+2. Samsung Korea I8200 S3 Mini VE màu đỏ, RAM 1GB, bộ nhớ trong 8GB, hỗ trợ Wi-Fi 802.11 a/b/g/n, Bluetooth 4.0, microUSB 2.0 và GPS có A-GPS. Máy mở khóa (unlocked) [B00JEITJ6A].
+
+3. Samsung Galaxy Note 5 N920 64GB, phiên bản quốc tế mở khóa GSM, bộ nhớ trong 64GB, không có thông tin RAM hay pin [B017JHA7UO].
+
+Nhận xét thực tế: Các mẫu này thuộc các thế hệ khác nhau, Galaxy S6 và Note 5 là dòng cao cấp hơn với bộ nhớ lớn, còn S3 Mini là dòng phổ thông với cấu hình thấp hơn. Thông tin về pin, camera, RAM chi tiết chưa đủ để đánh giá sâu hơn.
+
+Nguồn evidence: [B011AC4U7A], [B00JEITJ6A], [B017JHA7UO]",,,,,
+previously_evaluated_test_lg32_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm LG G2, G3, G5 đã nêu. Các catalog chỉ ghi nhận cấu hình cơ bản như bộ nhớ, RAM, màu sắc, camera, nhưng không có bằng chứng xác nhận tình trạng pin hay sửa chữa.
+
+Giới hạn bằng chứng: không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các nguồn [B01DV2B750], [B00NEF9SYW], [B01DZOC2SA].
+
+Nguồn evidence:  
+- LG G2 VS980 32GB [B01DV2B750]  
+- LG G3 D850 32GB [B00NEF9SYW]  
+- LG G5 H860 32GB [B01DZOC2SA]",,,,,
+previously_evaluated_test_lg32_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình cơ bản và mô tả sản phẩm (như bộ nhớ, màu sắc, model), không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:
+- LG G2 VS980 32GB Verizon Wireless [B01DV2B750]
+- LG G3 D850 32GB Carrier Unlocked [B00NEF9SYW]
+- LG G5 H860 32GB Dual SIM LTE [B01DZOC2SA]",,,,,
+previously_evaluated_test_motorola_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có Motorola W450 (doc_id [B003W2BRB4]) được ghi nhận có camera. Tuy nhiên, trong dữ liệu không có mô tả cụ thể về màu sắc hay vị trí camera trên sản phẩm này. Các sản phẩm khác như Motorola W260g và Motorola Moto E5 Play không có thông tin rõ ràng về màu sắc hoặc vị trí camera trong CONTEXT.
+
+Như vậy, dữ liệu chưa đủ để mô tả màu sắc và vị trí camera của bất kỳ sản phẩm nào một cách rõ ràng.
+
+Nguồn evidence:  
+- Motorola W450 [B003W2BRB4]  
+- Motorola W260g [B001B1APM0]  
+- Motorola Moto E5 Play [B07GX3T3D9]",,,,,
+previously_evaluated_test_motorola_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Sản phẩm Motorola W450 [B003W2BRB4] có màu sắc chủ đạo là đen và trắng, phần bàn phím bên trong có màu cam nổi bật. Camera được đặt ở mặt ngoài của nắp gập, nằm ở góc trên bên phải, có viền màu cam bao quanh ống kính camera.
+
+Các sản phẩm Motorola W260g [B001B1APM0] và Motorola Moto E5 Play [B07GX3T3D9] không có thông tin hoặc hình ảnh rõ ràng về vị trí và màu sắc camera trong CONTEXT được cung cấp.
+
+Nguồn evidence:  
+- Motorola W450 [B003W2BRB4]  
+- Motorola W260g [B001B1APM0]  
+- Motorola Moto E5 Play [B07GX3T3D9]",,,,,
+previously_evaluated_test_lg32_vi_0_original_text_only,điện thoại LG 32GB,"Điện thoại LG 32GB có một số mẫu như sau:
+
+- LG G2 VS980 32GB: RAM 2GB, camera 13MP, màu trắng, bản tân trang (refurbished) [B01DV2B750].
+- LG G3 D850 32GB: RAM ghi là 32GB nhưng cần kiểm tra lại vì có cảnh báo về dung lượng RAM không rõ ràng, màn hình 5.5 inch Quad-HD, màu đen [B00NEF9SYW].
+- LG G5 H860 32GB: RAM 4GB, camera kép 16MP + 8MP, hỗ trợ Dual SIM, màu hồng [B01DZOC2SA].
+
+Thông tin về pin hoặc các chi tiết khác chưa đủ dữ liệu để xác nhận.
+
+Nguồn evidence: [B01DV2B750], [B00NEF9SYW], [B01DZOC2SA]",,,,,
+previously_evaluated_test_lg32_vi_0_original_text_image,điện thoại LG 32GB,"Điện thoại LG 32GB có một số mẫu như sau:
+
+- LG G2 VS980 32GB (màu trắng), RAM 2GB, camera 13MP, mạng Verizon Wireless CDMA 4G LTE, máy tân trang (Certified Refurbished) [B01DV2B750].
+- LG G3 D850 32GB (màu đen kim loại), RAM chưa xác thực (ghi 32GB nhưng cần kiểm tra lại), màn hình 5.5 inch Quad-HD, mạng GSM mở khóa [B00NEF9SYW].
+- LG G5 H860 32GB (màu hồng), RAM 4GB, camera kép 16MP + 8MP, hỗ trợ Dual SIM, mạng LTE mở khóa [B01DZOC2SA].
+
+Thông tin về pin, tình trạng máy, hoặc các thông số khác chưa đủ dữ liệu để cung cấp.
+
+Nguồn evidence: [B01DV2B750], [B00NEF9SYW], [B01DZOC2SA]",,,,,
+previously_evaluated_test_samsung256_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy S21 5G G991B được mô tả rõ màu sắc là ""Phantom Violet"". Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được nêu trong CONTEXT. Các sản phẩm khác chỉ có màu sắc như Aura Black (Galaxy Note 10) và Awesome Mint (Galaxy A73 5G), nhưng cũng không có mô tả vị trí camera rõ ràng.
+
+Tóm lại, có thể mô tả màu sắc của Samsung Galaxy S21 5G là Phantom Violet, nhưng vị trí camera chưa được xác minh rõ ràng từ dữ liệu hiện có.
+
+Nguồn evidence:  
+- Samsung Galaxy S21 5G Phantom Violet [B091NDMP7K]  
+- Samsung Galaxy Note 10 Aura Black [B088FJF1CJ]  
+- Samsung Galaxy A73 5G Awesome Mint [B0B783YH4L]",,,,,
+previously_evaluated_test_samsung256_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Sản phẩm Samsung Galaxy S21 5G (doc_id: B091NDMP7K) có màu sắc là Phantom Violet (tím nhạt). Camera sau gồm 3 ống kính được đặt dọc ở góc trên bên trái mặt lưng máy, cụm camera có màu đồng nhạt bao quanh các ống kính.
+
+Sản phẩm Samsung Galaxy Note 10 (doc_id: B088FJF1CJ) có màu Aura Black (đen). Camera sau gồm 3 ống kính đặt dọc ở góc trên bên trái mặt lưng, kèm theo đèn flash và cảm biến nhỏ khác.
+
+Sản phẩm Samsung Galaxy A73 5G (doc_id: B0B783YH4L) không có ảnh hoặc mô tả màu sắc, vị trí camera rõ ràng trong dữ liệu hiện tại, nên chưa xác minh được.
+
+Nguồn evidence: [B091NDMP7K], [B088FJF1CJ], [B0B783YH4L]",,,,,
+development_samsung128_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm đã cho. Các thông tin chỉ xác nhận về model, bộ nhớ, chip xử lý, mạng và màu sắc (qua ảnh catalog), không có dữ liệu kiểm định pin hay sửa chữa.
+
+Giới hạn bằng chứng: không có dữ liệu về tình trạng pin hay lịch sử thay màn hình trong các nguồn [B08FRT6G9W], [B08WCTYSDF], [B09SZRGR28].
+
+Nguồn evidence:  
+- Samsung Galaxy S20+ 5G 128GB (Renewed) [B08FRT6G9W]  
+- Samsung Galaxy M51 128GB Dual Sim (Unlocked) [B08WCTYSDF]  
+- Samsung Galaxy A51 5G 128GB (Renewed) [B09SZRGR28]",,,,,
+development_samsung128_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình cơ bản, model, bộ nhớ, chip xử lý và hình ảnh catalog, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence: [B08FRT6G9W], [B08WCTYSDF], [B09SZRGR28]",,,,,
+previously_evaluated_test_ram4_vi_0_original_text_only,điện thoại 4GB RAM 64GB,"Có 3 điện thoại trong dữ liệu có cấu hình 4GB RAM và 64GB bộ nhớ trong:
+
+1. AGM H5 Rugged Smartphone: RAM 4GB, bộ nhớ 64GB, pin 7000mAh, camera 20MP Night Vision, màn hình 6.52"" HD, chống nước IP68, chạy Android 12, chip Helio G35 [B0B2ZHVWYW].
+
+2. OUKITEL WP8 Pro: RAM 4GB, bộ nhớ 64GB, màn hình 6.49"", camera 16MP triple, chống nước IP68, hỗ trợ mở rộng thẻ nhớ 256GB [B08KVYR2D1].
+
+3. Samsung Galaxy S8 SM-G950F: RAM 4GB, bộ nhớ 64GB, màu Midnight Black, phiên bản quốc tế, không kèm bảo hành [B06XYMCMHD].
+
+Nhận xét thực tế: Các máy đều có RAM và bộ nhớ phù hợp nhu cầu cơ bản, AGM H5 và OUKITEL WP8 Pro có ưu điểm bền bỉ, chống nước IP68, phù hợp dùng ngoài trời hoặc môi trường khắc nghiệt. Samsung Galaxy S8 là máy cũ, thiết kế cao cấp hơn nhưng không có thông tin về pin hay camera trong dữ liệu.
+
+Nguồn evidence: [B0B2ZHVWYW], [B08KVYR2D1], [B06XYMCMHD]",,,,,
+previously_evaluated_test_ram4_vi_0_original_text_image,điện thoại 4GB RAM 64GB,"Có 3 điện thoại trong dữ liệu có RAM 4GB và bộ nhớ trong 64GB:
+
+1. AGM H5 Rugged Smartphone: RAM 4GB, bộ nhớ 64GB, pin 7000mAh, màn hình 6.52"" HD, camera 20MP Night Vision, chạy Android 12, thiết kế rugged chống nước IP68 [B0B2ZHVWYW].
+
+2. OUKITEL WP8 Pro: RAM 4GB, bộ nhớ 64GB, màn hình 6.49"", camera 16MP triple, chống nước IP68, hỗ trợ mở rộng thẻ nhớ 256GB [B08KVYR2D1].
+
+3. Samsung Galaxy S8 SM-G950F: RAM 4GB, bộ nhớ 64GB, phiên bản quốc tế, không có thông tin pin hay camera trong dữ liệu [B06XYMCMHD].
+
+Nhận xét thực tế: Các máy AGM H5 và OUKITEL WP8 Pro đều thuộc dòng rugged, phù hợp người dùng cần điện thoại bền, chống nước tốt. Samsung Galaxy S8 là smartphone phổ thông cao cấp cũ, không có thông tin về pin hay camera trong dữ liệu hiện tại.
+
+Nguồn evidence: [B0B2ZHVWYW], [B08KVYR2D1], [B06XYMCMHD]",,,,,
+previously_evaluated_test_google_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình, màu sắc, dung lượng lưu trữ, và một số tính năng chung của sản phẩm, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:  
+- Google Pixel 4 XL 64 GB Verizon (Just Black) [B084GZ1V9V]  
+- Google Pixel 3 XL (128GB, 4GB RAM) (Just Black) [B07WWJB1MN]  
+- Google Pixel 3 XL Verizon Just Black, 64GB [B07J6MSJ17]",,,,,
+previously_evaluated_test_google_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các nguồn chỉ cung cấp thông tin về model, dung lượng lưu trữ, RAM, màu sắc và một số tính năng chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:
+- Google Pixel 4 XL 64 GB Verizon (Just Black) [B084GZ1V9V]
+- Google Pixel 3 XL (128GB, 4GB RAM) (Just Black) [B07WWJB1MN]
+- Google Pixel 3 XL Verizon Just Black, 64GB [B07J6MSJ17]",,,,,
+development_unlocked64_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình cơ bản, model, dung lượng lưu trữ, và một số đặc điểm chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:  
+- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]  
+- Samsung Galaxy S6 SM-G920i 64GB [B00U8KSILK]  
+- Rugged Smartphone OUKITEL F150 64GB 8000mAh [B09963SWCY]",,,,,
+development_unlocked64_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dựa trên CONTEXT hiện có, không có thông tin hoặc bằng chứng nào xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các dữ liệu chỉ cung cấp thông số cơ bản như bộ nhớ, model, màu sắc, và tình trạng khóa mạng, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Giới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các nguồn catalog và mô tả sản phẩm được cung cấp. Ảnh catalog không được coi là bằng chứng kiểm định tình trạng máy.
+
+Nguồn evidence: [B017JHA7UO], [B00U8KSILK], [B09963SWCY]",,,,,
+development_ram8_vi_0_original_text_only,điện thoại 8GB RAM 128GB,"Có 3 điện thoại trong CONTEXT có cấu hình 8GB RAM và 128GB bộ nhớ trong:
+
+1. ASUS ROG Phone 2 (ZS660KL) - Snapdragon 855 Plus, pin 6000 mAh, Android 9.0, phiên bản Trung Quốc, mở khóa GSM [B07X1WL39V].
+
+2. OnePlus 7T Dual-SIM - Snapdragon 855, quốc tế, không có khe thẻ nhớ, màu Glacier Blue, mở khóa GSM/CDMA [B0874FGXMB].
+
+3. Motorola Moto G200 Dual-SIM - Snapdragon 888, quốc tế, màu Glacier Green, mở khóa GSM, hỗ trợ 5G [B09Z4C3JZ9].
+
+Như vậy, bạn có thể chọn các mẫu trên tùy theo nhu cầu về chip, mạng và thương hiệu. Các thông số pin, camera, tình trạng máy không được xác nhận trong CONTEXT nên không thể đánh giá thêm.
+
+Nguồn evidence: [B07X1WL39V], [B0874FGXMB], [B09Z4C3JZ9]",,,,,
+development_ram8_vi_0_original_text_image,điện thoại 8GB RAM 128GB,"Có 3 điện thoại trong CONTEXT có cấu hình 8GB RAM và 128GB bộ nhớ trong:
+
+1. ASUS ROG Phone 2 (ZS660KL) - RAM 8GB, ROM 128GB, chip Snapdragon 855 Plus, pin 6000 mAh, Android 9.0, phiên bản Trung Quốc, mở khóa GSM [B07X1WL39V].
+
+2. OnePlus 7T Dual-SIM - RAM 8GB, ROM 128GB, chip Snapdragon 855, mở khóa quốc tế, màu Glacier Blue [B0874FGXMB].
+
+3. Motorola Moto G200 Dual-SIM - RAM 8GB, ROM 128GB, chip Snapdragon 888, mở khóa 5G GSM, màu Glacier Green [B09Z4C3JZ9].
+
+Như vậy, bạn có thể chọn các mẫu trên tùy theo nhu cầu về chip, mạng và thương hiệu. Dữ liệu không đủ để so sánh chi tiết về pin hay camera.
+
+Nguồn evidence: [B07X1WL39V], [B0874FGXMB], [B09Z4C3JZ9]",,,,,
+development_price_unknown_vi_original_text_only,điện thoại Samsung dưới 5 triệu,"Dữ liệu hiện tại không cung cấp thông tin về điện thoại Samsung có giá dưới 5 triệu. Vì vậy, chưa thể trả lời chính xác câu hỏi này.
+
+Nguồn evidence: Không có sản phẩm Samsung dưới 5 triệu trong CONTEXT.",,,,,
+development_price_unknown_vi_original_text_image,điện thoại Samsung dưới 5 triệu,"Dữ liệu hiện tại không cung cấp thông tin về điện thoại Samsung dưới 5 triệu. Vì vậy, chưa có sản phẩm Samsung nào trong tầm giá này được liệt kê trong CONTEXT.
+
+Nguồn evidence: Không có sản phẩm Samsung dưới 5 triệu trong CONTEXT.",,,,,
+development_ram8_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm được liệt kê. Các thông tin chỉ xác nhận cấu hình phần cứng cơ bản như RAM, bộ nhớ, chip xử lý, dung lượng pin (chỉ có ASUS ROG Phone 2 ghi 6000 mAh) nhưng không có dữ liệu kiểm định pin hay sửa chữa.
+
+Do đó, không thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình dựa trên bằng chứng hiện có.
+
+Nguồn evidence: ASUS ROG Phone 2 [B07X1WL39V], OnePlus 7T [B0874FGXMB], Motorola Moto G200 [B09Z4C3JZ9]",,,,,
+development_ram8_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình, model, màu sắc và hình ảnh catalog của sản phẩm, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:  
+- ASUS ROG Phone 2 [B07X1WL39V]  
+- OnePlus 7T [B0874FGXMB]  
+- Motorola Moto G200 [B09Z4C3JZ9]",,,,,
+development_apple_vi_0_condition_text_only,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp tên model, dung lượng lưu trữ, màu sắc và tình trạng khóa mạng, không có dữ liệu về sức khỏe pin hay lịch sử sửa chữa màn hình.
+
+Nguồn evidence:  
+- Apple iPhone SE 32GB Rose Gold [B074VCY8P5]  
+- Apple iPhone 4S 16GB White [B0062ICRGE]  
+- Apple iPhone 11 64GB White (Renewed) [B08126B44P]",,,,,
+development_apple_vi_0_condition_text_image,"Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.","Dựa trên bằng chứng được cung cấp trong CONTEXT, không có thông tin hoặc dữ liệu nào xác nhận được một chiếc máy cụ thể còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các nguồn chỉ cung cấp thông tin về model, dung lượng lưu trữ, màu sắc, hình ảnh catalog và một số đặc điểm cơ bản, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.
+
+Giới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các tài liệu [B074VCY8P5], [B0062ICRGE], [B08126B44P]. Ảnh catalog không được coi là bằng chứng kiểm định tình trạng máy.
+
+Nguồn evidence:  
+- Apple iPhone SE 32GB Rose Gold [B074VCY8P5]  
+- Apple iPhone 4S 16GB White [B0062ICRGE]  
+- Apple iPhone 11 64GB White (Renewed) [B08126B44P]",,,,,
+previously_evaluated_test_lg32_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Sản phẩm LG G2 VS980 có màu trắng, camera sau được nhắc đến nhưng không có mô tả cụ thể về vị trí camera trong CONTEXT [B01DV2B750].  
+Sản phẩm LG G3 D850 có màu đen kim loại (Metallic Black), không có mô tả vị trí camera rõ ràng trong CONTEXT [B00NEF9SYW].  
+Sản phẩm LG G5 H860 có màu hồng (Pink), tuy có camera kép 16MP + 8MP nhưng CONTEXT không mô tả vị trí cụ thể của camera trên máy [B01DZOC2SA].
+
+Tóm lại, chỉ có màu sắc của từng sản phẩm được xác nhận rõ (trắng, đen kim loại, hồng), còn vị trí camera không được mô tả chi tiết trong dữ liệu hiện có.
+
+Nguồn evidence:  
+- LG G2 VS980 White [B01DV2B750]  
+- LG G3 D850 Metallic Black [B00NEF9SYW]  
+- LG G5 H860 Pink [B01DZOC2SA]",,,,,
+previously_evaluated_test_lg32_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Sản phẩm LG G2 VS980 màu trắng có camera trước màu đen, đặt ở góc trên bên trái mặt trước điện thoại (theo ảnh catalog) [B01DV2B750].
+
+Các sản phẩm LG G3 D850 (Metallic Black) và LG G5 H860 (Pink) không có ảnh hoặc mô tả vị trí camera rõ ràng trong CONTEXT để xác minh.
+
+Nguồn evidence: [B01DV2B750], [B00NEF9SYW], [B01DZOC2SA]",,,,,
+previously_evaluated_test_ram4_vi_0_visual_text_only,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy S8 SM-G950F có mô tả màu sắc rõ ràng là ""Midnight Black"" (đen đêm). Tuy nhiên, không có thông tin cụ thể về vị trí camera trong dữ liệu hiện có. Các sản phẩm AGM H5 và OUKITEL WP8 Pro không có mô tả màu sắc hoặc vị trí camera rõ ràng trong CONTEXT.
+
+Như vậy, chỉ có thể xác nhận màu sắc của Samsung Galaxy S8 là màu đen (Midnight Black), còn vị trí camera chưa được mô tả rõ trong dữ liệu.
+
+Nguồn evidence:  
+- Samsung Galaxy S8 SM-G950F (Midnight Black) [B06XYMCMHD]  
+- AGM H5 Rugged Smartphone [B0B2ZHVWYW]  
+- OUKITEL WP8 Pro [B08KVYR2D1]",,,,,
+previously_evaluated_test_ram4_vi_0_visual_text_image,"Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.","Sản phẩm AGM H5 Rugged Smartphone có màu đen chủ đạo với các chi tiết màu vàng cam. Camera sau gồm 4 ống kính được bố trí đối xứng quanh một vòng tròn phát sáng nhiều màu ở mặt lưng, cụm camera nằm ở phía trên mặt lưng điện thoại [B0B2ZHVWYW].
+
+Sản phẩm OUKITEL WP8 Pro có màu đen với các điểm nhấn màu cam. Camera sau gồm 3 ống kính được đặt trong một cụm hình tròn ở phía trên mặt lưng, giữa cụm camera có đèn flash [B08KVYR2D1].
+
+Sản phẩm Samsung Galaxy S8 có màu Midnight Black (đen đậm). Tuy nhiên, trong dữ liệu không có ảnh hoặc mô tả trực tiếp về vị trí camera nên chưa xác minh được chi tiết camera [B06XYMCMHD].
+
+Nguồn evidence: AGM H5 Rugged Smartphone [B0B2ZHVWYW], OUKITEL WP8 Pro [B08KVYR2D1], Samsung Galaxy S8 [B06XYMCMHD].",,,,,

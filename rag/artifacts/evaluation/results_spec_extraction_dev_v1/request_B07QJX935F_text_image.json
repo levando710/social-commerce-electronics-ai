@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": null,\n  \"screen_inch\": {\n    \"value\": 15.6,\n    \"source\": \"own_text\",\n    \"quote\": \"15.6 inch Screen Protector\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3440,
+    "candidatesTokenCount": 74,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3514
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.088,
+  "worst_case_usd": 0.002158
+}

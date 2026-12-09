@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "text": "C\u00f3 m\u1ed9t s\u1ed1 \u0111i\u1ec7n tho\u1ea1i Samsung c\u00f3 dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef 128GB:\n\n*   **Samsung Galaxy S20+ 5G** [1]: \u0110\u00e2y l\u00e0 m\u1ed9t smartphone \u0111\u00e3 \u0111\u01b0\u1ee3c t\u00e2n trang, h\u1ed7 tr\u1ee3 5G v\u00e0 c\u00f3 b\u1ed9 x\u1eed l\u00fd Snapdragon 865. \u0110i\u1ec7n tho\u1ea1i n\u00e0y \u0111\u01b0\u1ee3c m\u00f4 t\u1ea3 l\u00e0 c\u00f3 pin th\u00f4ng minh, \u0111\u1ee7 l\u1edbn \u0111\u1ec3 chia s\u1ebb. [1]\n*   **Samsung Galaxy M51 M515F** [2]: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 hai phi\u00ean b\u1ea3n RAM, m\u1ed9t v\u1edbi 6GB v\u00e0 m\u1ed9t v\u1edbi 8GB, nh\u01b0ng c\u1ea3 hai \u0111\u1ec1u c\u00f3 128GB b\u1ed9 nh\u1edb trong. N\u00f3 s\u1eed d\u1ee5ng b\u1ed9 x\u1eed l\u00fd Snapdragon 730G v\u00e0 c\u00f3 m\u00e0u Celestial Black. [2]\n*   **Samsung Galaxy A51 5G** [3]: \u0110\u00e2y l\u00e0 m\u1ed9t smartphone \u0111\u00e3 \u0111\u01b0\u1ee3c t\u00e2n trang, kh\u00f3a m\u1ea1ng Verizon, c\u00f3 m\u00e0u Prism Crush Blue. \u0110i\u1ec7n tho\u1ea1i n\u00e0y n\u1ed5i b\u1eadt v\u1edbi kh\u1ea3 n\u0103ng quay video Super Steady OIS/Mode, gi\u00fap video m\u01b0\u1ee3t m\u00e0 v\u1edbi ch\u1ea5t l\u01b0\u1ee3ng UHD v\u00e0 gi\u1ea3m thi\u1ec3u m\u1edd. N\u00f3 s\u1eed d\u1ee5ng b\u1ed9 x\u1eed l\u00fd Exynos 980. [3]\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:** C\u00e1c m\u1eabu \u0111i\u1ec7n tho\u1ea1i n\u00e0y \u0111\u1ec1u c\u00f3 dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef 128GB, ph\u00f9 h\u1ee3p cho ng\u01b0\u1eddi d\u00f9ng c\u00f3 nhu c\u1ea7u l\u01b0u tr\u1eef v\u1eeba ph\u1ea3i. Galaxy S20+ 5G v\u00e0 Galaxy A51 5G \u0111\u1ec1u l\u00e0 c\u00e1c phi\u00ean b\u1ea3n t\u00e2n trang, c\u00f3 th\u1ec3 l\u00e0 l\u1ef1a ch\u1ecdn kinh t\u1ebf h\u01a1n. Galaxy M51 c\u00f3 v\u1ebb ph\u00f9 h\u1ee3p cho ng\u01b0\u1eddi d\u00f9ng c\u1ea7n pin l\u1edbn v\u00e0 hi\u1ec7u n\u0103ng \u1ed5n \u0111\u1ecbnh v\u1edbi Snapdragon 730G.\n\n**Ngu\u1ed3n evidence:**\n*   Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) [1]\n*   Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black [2]\n*   Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed) [3]",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 1420,
+    "candidatesTokenCount": 444,
+    "totalTokenCount": 1864,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1420
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

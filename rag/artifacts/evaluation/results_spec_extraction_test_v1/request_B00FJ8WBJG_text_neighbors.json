@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Samsung Galaxy Note 3, Black 32GB (Sprint)\"\n  },\n  \"brand\": {\n    \"value\": \"SAMSUNG\",\n    \"source\": \"own_text\",\n    \"quote\": \"Samsung Galaxy Note 3, Black 32GB (Sprint) SAMSUNG\"\n  },\n  \"screen_inch\": {\n    \"value\": 5.7,\n    \"source\": \"own_text\",\n    \"quote\": \"Display: 5.7-inches\"\n  },\n  \"os\": {\n    \"value\": \"Android 4.3 (Jelly Bean)\",\n    \"source\": \"own_text\",\n    \"quote\": \"OS: Android 4.3 (Jelly Bean)\"\n  },\n  \"storage_gb\": {\n    \"value\": 32,\n    \"source\": \"own_text\",\n    \"quote\": \"Samsung Galaxy Note 3, Black 32GB (Sprint)\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": null,\n    \"quote\": null\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 858,
+    "candidatesTokenCount": 244,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1102
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.055,
+  "worst_case_usd": 0.00128
+}

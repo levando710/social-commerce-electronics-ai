@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_motorola_vi_0_visual_text_image",
+  "at": 1794383032.961733,
+  "status": "returned",
+  "questions": [
+    "Màu sắc và vị trí camera của Motorola W450 là gì?",
+    "Có thông tin gì về vị trí và màu sắc camera của Motorola W260g và Moto E5 Play không?",
+    "Camera của Motorola W450 được thiết kế như thế nào?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 287,
+    "candidatesTokenCount": 74,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 361
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

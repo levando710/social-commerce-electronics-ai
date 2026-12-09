@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp:\n\n- Nokia 7380 (doc_id: B000XA8428) có màu bạc kim loại, thiết kế dạng trượt. Camera không hiện rõ vị trí cụ thể trên ảnh catalog, không thể mô tả chính xác vị trí camera từ hình ảnh này.\n- Nokia 6111 Limited Edition Pink (doc_id: B000HKZ6BG) có màu hồng nhạt, dạng điện thoại trượt. Camera cũng không được thể hiện rõ vị trí trên ảnh, không xác định được vị trí camera.\n- Nokia 5140 (doc_id: B0002RQHKS) có màu bạc kim loại, dạng điện thoại phổ thông. Ảnh không cho thấy rõ vị trí camera.\n\nTóm lại, các ảnh catalog chỉ cho thấy màu sắc tổng thể của máy (bạc hoặc hồng) và kiểu dáng trượt hoặc phổ thông, nhưng không có bằng chứng rõ ràng về vị trí camera trên sản phẩm.\n\nNguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 Pink [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1359,
+    "candidatesTokenCount": 242,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1601
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.301,
+  "worst_case_usd": 0.004472
+}

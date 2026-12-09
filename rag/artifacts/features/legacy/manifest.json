@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-26T06:54:49.175588+00:00",
+  "split_manifest_sha256": "407cd4648c593ee3c874c7f5b23b83bb4df357d7c2f1215ad731aab2e3c188f6",
+  "source_metadata_sha256": "da0f08fa31ee38c81bbdb549b77bffc480db76ddd85ab80e4d3842f230471605",
+  "source_clip_sha256": "d1bf0f9fcbb39cb85fa339f2b4f1b85f20f09f02879fa5551853e3f4837571ea",
+  "text_policy": "catalog_metadata_allowlist_no_reviews_no_ratings",
+  "text_encoder": {
+    "file": "text.npz",
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "vectors": 6805,
+    "dimensions": 384,
+    "chunk_words": 80,
+    "chunk_overlap": 16,
+    "excludes_visual_tags": true,
+    "build_seconds": 545.5477596001001
+  },
+  "image_encoder": {
+    "file": "clip.npz",
+    "model": "sentence-transformers/clip-ViT-B-32",
+    "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+    "vectors": 1043,
+    "documents": 1043,
+    "dimensions": 512,
+    "images_per_doc": 1,
+    "image_errors": [],
+    "build_seconds": 113.37387890007813,
+    "query_language_note": "CLIP text encoder is English-centric; report Vietnamese queries separately."
+  },
+  "items": 1136,
+  "text_chunks": 5475,
+  "text_dimensions": 384,
+  "image_dimensions": 512,
+  "items_with_images": 1043,
+  "spec_nodes": 2294,
+  "elapsed_seconds": 274.5948740999447,
+  "limitations": [
+    "Catalog metadata/images are a static transductive snapshot, not verified at each event time.",
+    "Marketing descriptions may be noisy; no reviews, ratings or helpful-vote fields are included."
+  ],
+  "artifacts_sha256": {
+    "features.npz": "8b1119f504d35c25489eaaa8ea92fa50c58bab9337cafa7b0584a5e1727bd176",
+    "specs.json": "2ccdf3746a6d534cc60d15fce1338e19ac2b56534d95be078149f059ca4c6c3f"
+  }
+}

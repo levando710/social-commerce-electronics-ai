@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "text": "C\u00f3 ba \u0111i\u1ec7n tho\u1ea1i Samsung v\u1edbi b\u1ed9 nh\u1edb trong 128GB:\n\n*   **Samsung Galaxy S20+ 5G (Renewed)**: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 b\u1ed9 nh\u1edb 128GB [1]. N\u00f3 l\u00e0 phi\u00ean b\u1ea3n \u0111\u00e3 \u0111\u01b0\u1ee3c m\u1edf kh\u00f3a ho\u00e0n to\u00e0n (Fully Unlocked) [1]. Thi\u1ebft b\u1ecb \u0111\u01b0\u1ee3c trang b\u1ecb b\u1ed9 x\u1eed l\u00fd Snapdragon 865 [1]. H\u00ecnh \u1ea3nh cho th\u1ea5y m\u1eb7t l\u01b0ng m\u00e0u \u0111en v\u1edbi c\u1ee5m camera h\u00ecnh ch\u1eef nh\u1eadt \u1edf g\u00f3c tr\u00ean b\u00ean tr\u00e1i v\u00e0 m\u00e0n h\u00ecnh tr\u00e0n vi\u1ec1n v\u1edbi camera \u0111\u1ee5c l\u1ed7 \u1edf gi\u1eefa ph\u00eda tr\u00ean [image_1].\n*   **Samsung Galaxy M51 M515F (Celestial Black)**: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 b\u1ed9 nh\u1edb 128GB v\u00e0 l\u00e0 phi\u00ean b\u1ea3n Dual Sim GSM Unlocked [2]. N\u00f3 c\u00f3 th\u1ec3 c\u00f3 RAM 6GB ho\u1eb7c 8GB, nh\u01b0ng d\u1eef li\u1ec7u hi\u1ec7n t\u1ea1i ch\u1ec9 x\u00e1c nh\u1eadn 6GB RAM [2]. Thi\u1ebft b\u1ecb s\u1eed d\u1ee5ng b\u1ed9 x\u1eed l\u00fd Snapdragon 730G [2]. H\u00ecnh \u1ea3nh cho th\u1ea5y m\u00e0n h\u00ecnh tr\u00e0n vi\u1ec1n v\u1edbi camera \u0111\u1ee5c l\u1ed7 \u1edf gi\u1eefa ph\u00eda tr\u00ean [image_2].\n*   **Samsung Galaxy A51 5G (Prism Crush Blue - Verizon Locked - Renewed)**: \u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 b\u1ed9 nh\u1edb 128GB v\u00e0 l\u00e0 phi\u00ean b\u1ea3n Single SIM, b\u1ecb kh\u00f3a b\u1edfi nh\u00e0 m\u1ea1ng Verizon [3]. N\u00f3 c\u00f3 kh\u1ea3 n\u0103ng quay video Super Steady OIS/Mode v\u1edbi ch\u1ea5t l\u01b0\u1ee3ng UHD [3]. Thi\u1ebft b\u1ecb \u0111\u01b0\u1ee3c trang b\u1ecb b\u1ed9 x\u1eed l\u00fd Exynos 980 [3].\n\n**Ngu\u1ed3n evidence:**\n*   [B08FRT6G9W] Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed)\n*   [B08WCTYSDF] Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black\n*   [B09SZRGR28] Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed)",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 1966,
+    "candidatesTokenCount": 448,
+    "totalTokenCount": 2414,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1450
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 516
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Motiexic\",\n    \"source\": \"own_text\",\n    \"quote\": \"Motiexic Remote Control for Bose Solo Cinemate Series II IIGS 1SR 10 & 15 Bose Solo Soundbar 5, 10, 15 with CR2025 Battery\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1175,
+    "candidatesTokenCount": 108,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1283
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.262,
+  "worst_case_usd": 0.00164
+}

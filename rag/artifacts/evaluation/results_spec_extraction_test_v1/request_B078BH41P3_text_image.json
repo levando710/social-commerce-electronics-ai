@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Marine Blue\",\n    \"source\": \"own_text\",\n    \"quote\": \"This stylish Touchscreen laptop in Marine Blue offers reliable performance\"\n  },\n  \"brand\": {\n    \"value\": \"HP\",\n    \"source\": \"own_text\",\n    \"quote\": \"2018 HP Marine Blue Laptop Bundle\"\n  },\n  \"screen_inch\": {\n    \"value\": 15.6,\n    \"source\": \"own_text\",\n    \"quote\": \"15.6\\\" HD Touchsceen\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10 Home 64 bit\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10 Home 64 bit\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"1 TB HDD\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2904,
+    "candidatesTokenCount": 225,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3129
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.913,
+  "worst_case_usd": 0.002041
+}

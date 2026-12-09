@@ -1,0 +1,521 @@
+{
+  "case_id": "apple128_vi_0_technical_text_only",
+  "source_id": "apple128_vi_0",
+  "question_type": "technical",
+  "arm": "text_only",
+  "question": "iPhone 128GB",
+  "contexts": [
+    {
+      "doc_id": "B01M9AWZMG",
+      "score": 0.01639344262295082,
+      "title": "Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B01M9AWZMG.img"
+      ],
+      "evidence": "Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T This Apple iPhone 7 128GB Jet Black (AT&T) [A1778] is in acceptable condition with medium to heavy scratches or scuffs from use. memory storage capacity: 128 gb",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone 7 at&t 128 gb (jet black) locked to at&t iphone 7",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Apple A10"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[1]",
+              "quote": "Apple A10"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "iPhone 128GB",
+        "query_rewrite": "iPhone 128GB phone apple 128 GB",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B01M9AWZMG",
+          "B01LYT97PP",
+          "B06XTKMWV9",
+          "B06XWNCL7S",
+          "B082MTXNT1",
+          "B072JBVXZW",
+          "B099RCQZ8Z",
+          "B08TDT5ZJD",
+          "B0BGYC7HYQ",
+          "B09LPJQ9B2",
+          "B09LP9P1FM",
+          "B00NQHZ47S",
+          "B08PNTRC2Y",
+          "B08PP9FM9N"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B01LYT97PP",
+      "score": 0.016129032258064516,
+      "title": "Apple iPhone 7 128 GB Unlocked, Jet Black US Version",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B01LYT97PP.img"
+      ],
+      "evidence": "Apple iPhone 7 128 GB Unlocked, Jet Black US Version memory storage capacity: 128 gb ram: 128 gb",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone 7 128 gb unlocked, jet black us version 7",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "128 GB"
+            }
+          ]
+        },
+        "fact_warnings": [
+          "ram_capacity_requires_review"
+        ]
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "iPhone 128GB",
+        "query_rewrite": "iPhone 128GB phone apple 128 GB",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B01M9AWZMG",
+          "B01LYT97PP",
+          "B06XTKMWV9",
+          "B06XWNCL7S",
+          "B082MTXNT1",
+          "B072JBVXZW",
+          "B099RCQZ8Z",
+          "B08TDT5ZJD",
+          "B0BGYC7HYQ",
+          "B09LPJQ9B2",
+          "B09LP9P1FM",
+          "B00NQHZ47S",
+          "B08PNTRC2Y",
+          "B08PP9FM9N"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B06XTKMWV9",
+      "score": 0.015873015873015872,
+      "title": "Apple iPhone 7 Plus 128 GB Unlocked, Red",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B06XTKMWV9.img"
+      ],
+      "evidence": "Apple iPhone 7 Plus 128 GB Unlocked, Red memory storage capacity: 128 gb Apple",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone 7 plus 128 gb unlocked, red 7 plus",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "iPhone 128GB",
+        "query_rewrite": "iPhone 128GB phone apple 128 GB",
+        "constraints": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "apple"
+          ],
+          "storage_gb": 128,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B01M9AWZMG",
+          "B01LYT97PP",
+          "B06XTKMWV9",
+          "B06XWNCL7S",
+          "B082MTXNT1",
+          "B072JBVXZW",
+          "B099RCQZ8Z",
+          "B08TDT5ZJD",
+          "B0BGYC7HYQ",
+          "B09LPJQ9B2",
+          "B09LP9P1FM",
+          "B00NQHZ47S",
+          "B08PNTRC2Y",
+          "B08PP9FM9N"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "D\u1eef li\u1ec7u hi\u1ec7n t\u1ea1i kh\u00f4ng cung c\u1ea5p th\u00f4ng tin v\u1ec1 \"iPhone 128GB\" n\u00f3i chung. Tuy nhi\u00ean, c\u00f3 c\u00e1c m\u1eabu iPhone 7 v\u00e0 iPhone 7 Plus v\u1edbi dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef 128GB.\n\n**C\u00e1c m\u1eabu iPhone 128GB c\u00f3 s\u1eb5n trong d\u1eef li\u1ec7u:**\n\n*   **Apple iPhone 7 AT&T 128 GB (Jet Black)** [B01M9AWZMG]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [B01M9AWZMG].\n    *   M\u00e0u s\u1eafc: Jet Black [B01M9AWZMG].\n    *   T\u00ecnh tr\u1ea1ng: C\u00f3 th\u1ec3 c\u00f3 v\u1ebft tr\u1ea7y x\u01b0\u1edbc ho\u1eb7c s\u1eddn t\u1eeb m\u1ee9c trung b\u00ecnh \u0111\u1ebfn n\u1eb7ng do s\u1eed d\u1ee5ng [B01M9AWZMG].\n    *   M\u1ea1ng: Kh\u00f3a v\u1edbi AT&T [B01M9AWZMG].\n    *   B\u1ed9 x\u1eed l\u00fd: Apple A10 [B01M9AWZMG].\n*   **Apple iPhone 7 128 GB Unlocked, Jet Black US Version** [B01LYT97PP]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [B01LYT97PP].\n    *   M\u00e0u s\u1eafc: Jet Black [B01LYT97PP].\n    *   M\u1ea1ng: M\u1edf kh\u00f3a (Unlocked) [B01LYT97PP].\n    *   RAM: D\u1eef li\u1ec7u g\u1ed1c ghi 128 GB, nh\u01b0ng th\u00f4ng s\u1ed1 n\u00e0y c\u1ea7n \u0111\u01b0\u1ee3c ki\u1ec3m tra l\u1ea1i v\u00ec c\u00f3 th\u1ec3 kh\u00f4ng ch\u00ednh x\u00e1c [B01LYT97PP].\n*   **Apple iPhone 7 Plus 128 GB Unlocked, Red** [B06XTKMWV9]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [B06XTKMWV9].\n    *   M\u00e0u s\u1eafc: \u0110\u1ecf [B06XTKMWV9].\n    *   M\u1ea1ng: M\u1edf kh\u00f3a (Unlocked) [B06XTKMWV9].\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:**\nC\u00e1c m\u1eabu iPhone 7 v\u00e0 7 Plus 128GB n\u00e0y \u0111\u1ec1u l\u00e0 c\u00e1c phi\u00ean b\u1ea3n c\u0169 h\u01a1n c\u1ee7a iPhone. Dung l\u01b0\u1ee3ng 128GB v\u1eabn \u0111\u1ee7 d\u00f9ng cho nhi\u1ec1u ng\u01b0\u1eddi d\u00f9ng c\u01a1 b\u1ea3n, nh\u01b0ng c\u00f3 th\u1ec3 h\u1ea1n ch\u1ebf n\u1ebfu b\u1ea1n th\u01b0\u1eddng xuy\u00ean quay video 4K ho\u1eb7c l\u01b0u tr\u1eef nhi\u1ec1u \u1ee9ng d\u1ee5ng v\u00e0 game n\u1eb7ng.\n\nNgu\u1ed3n evidence:\n*   Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T [B01M9AWZMG]\n*   Apple iPhone 7 128 GB Unlocked, Jet Black US Version [B01LYT97PP]\n*   Apple iPhone 7 Plus 128 GB Unlocked, Red [B06XTKMWV9]",
+  "raw_answer": "D\u1eef li\u1ec7u hi\u1ec7n t\u1ea1i kh\u00f4ng cung c\u1ea5p th\u00f4ng tin v\u1ec1 \"iPhone 128GB\" n\u00f3i chung. Tuy nhi\u00ean, c\u00f3 c\u00e1c m\u1eabu iPhone 7 v\u00e0 iPhone 7 Plus v\u1edbi dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef 128GB.\n\n**C\u00e1c m\u1eabu iPhone 128GB c\u00f3 s\u1eb5n trong d\u1eef li\u1ec7u:**\n\n*   **Apple iPhone 7 AT&T 128 GB (Jet Black)** [1]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [1].\n    *   M\u00e0u s\u1eafc: Jet Black [1].\n    *   T\u00ecnh tr\u1ea1ng: C\u00f3 th\u1ec3 c\u00f3 v\u1ebft tr\u1ea7y x\u01b0\u1edbc ho\u1eb7c s\u1eddn t\u1eeb m\u1ee9c trung b\u00ecnh \u0111\u1ebfn n\u1eb7ng do s\u1eed d\u1ee5ng [1].\n    *   M\u1ea1ng: Kh\u00f3a v\u1edbi AT&T [1].\n    *   B\u1ed9 x\u1eed l\u00fd: Apple A10 [1].\n*   **Apple iPhone 7 128 GB Unlocked, Jet Black US Version** [2]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [2].\n    *   M\u00e0u s\u1eafc: Jet Black [2].\n    *   M\u1ea1ng: M\u1edf kh\u00f3a (Unlocked) [2].\n    *   RAM: D\u1eef li\u1ec7u g\u1ed1c ghi 128 GB, nh\u01b0ng th\u00f4ng s\u1ed1 n\u00e0y c\u1ea7n \u0111\u01b0\u1ee3c ki\u1ec3m tra l\u1ea1i v\u00ec c\u00f3 th\u1ec3 kh\u00f4ng ch\u00ednh x\u00e1c [2].\n*   **Apple iPhone 7 Plus 128 GB Unlocked, Red** [3]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [3].\n    *   M\u00e0u s\u1eafc: \u0110\u1ecf [3].\n    *   M\u1ea1ng: M\u1edf kh\u00f3a (Unlocked) [3].\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:**\nC\u00e1c m\u1eabu iPhone 7 v\u00e0 7 Plus 128GB n\u00e0y \u0111\u1ec1u l\u00e0 c\u00e1c phi\u00ean b\u1ea3n c\u0169 h\u01a1n c\u1ee7a iPhone. Dung l\u01b0\u1ee3ng 128GB v\u1eabn \u0111\u1ee7 d\u00f9ng cho nhi\u1ec1u ng\u01b0\u1eddi d\u00f9ng c\u01a1 b\u1ea3n, nh\u01b0ng c\u00f3 th\u1ec3 h\u1ea1n ch\u1ebf n\u1ebfu b\u1ea1n th\u01b0\u1eddng xuy\u00ean quay video 4K ho\u1eb7c l\u01b0u tr\u1eef nhi\u1ec1u \u1ee9ng d\u1ee5ng v\u00e0 game n\u1eb7ng.\n\nNgu\u1ed3n evidence:\n*   Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T [1]\n*   Apple iPhone 7 128 GB Unlocked, Jet Black US Version [2]\n*   Apple iPhone 7 Plus 128 GB Unlocked, Red [3]",
+  "citation_audit": {
+    "normalized": 18,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1143,
+    "candidatesTokenCount": 504,
+    "totalTokenCount": 1647,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1143
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "There are iPhone 7 models with 128GB storage capacity.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T This Apple iPhone 7 128GB Jet Black (AT&T) [A1778] is in acceptable condition with medium to heavy scratches or scuffs from use. memory storage capacity: 128 gb",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "There are iPhone 7 Plus models with 128GB storage capacity.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B06XTKMWV9",
+        "quote": "Apple iPhone 7 Plus 128 GB Unlocked, Red memory storage capacity: 128 gb Apple",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 AT&T 128 GB (Jet Black) has a storage capacity of 128 GB.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "memory storage capacity: 128 gb",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 AT&T 128 GB (Jet Black) is Jet Black in color.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 AT&T 128 GB (Jet Black) may have medium to heavy scratches or scuffs from use.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "This Apple iPhone 7 128GB Jet Black (AT&T) [A1778] is in acceptable condition with medium to heavy scratches or scuffs from use.",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 AT&T 128 GB (Jet Black) is locked to AT&T.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 AT&T 128 GB (Jet Black) has an Apple A10 processor.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "Apple A10",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 128 GB Unlocked, Jet Black US Version has a storage capacity of 128 GB.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01LYT97PP",
+        "quote": "memory storage capacity: 128 gb",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 128 GB Unlocked, Jet Black US Version is Jet Black in color.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01LYT97PP",
+        "quote": "Apple iPhone 7 128 GB Unlocked, Jet Black US Version",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 128 GB Unlocked, Jet Black US Version is unlocked.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01LYT97PP",
+        "quote": "Apple iPhone 7 128 GB Unlocked, Jet Black US Version",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 128 GB Unlocked, Jet Black US Version has 128 GB of RAM.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01LYT97PP",
+        "quote": "ram: 128 gb",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The RAM specification of 128 GB for the Apple iPhone 7 128 GB Unlocked, Jet Black US Version needs to be re-checked as it might be inaccurate.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01LYT97PP",
+        "quote": "ram_capacity_requires_review",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 Plus 128 GB Unlocked, Red has a storage capacity of 128 GB.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B06XTKMWV9",
+        "quote": "memory storage capacity: 128 gb",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 Plus 128 GB Unlocked, Red is Red in color.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B06XTKMWV9",
+        "quote": "Apple iPhone 7 Plus 128 GB Unlocked, Red",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The Apple iPhone 7 Plus 128 GB Unlocked, Red is unlocked.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B06XTKMWV9",
+        "quote": "Apple iPhone 7 Plus 128 GB Unlocked, Red",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 15,
+      "supported": 15,
+      "unsupported": 0,
+      "unknown": 0,
+      "judge_coverage": 1.0,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1722,
+      "candidatesTokenCount": 1574,
+      "totalTokenCount": 3296,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1722
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  }
+}

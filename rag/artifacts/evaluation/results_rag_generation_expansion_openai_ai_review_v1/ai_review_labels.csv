@@ -1,0 +1,31 @@
+﻿sample_index,case_id,arm,question_type,ai_faithfulness,ai_relevance_0_1_2,ai_visual_support,reviewer,notes
+1,previously_evaluated_test_nokia_vi_0_condition_text_image,text_image,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Từ chối đúng; mô tả đúng giới hạn bằng chứng.
+2,development_samsung_vi_0_condition_text_image,text_image,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Từ chối đúng.
+3,previously_evaluated_test_google_vi_0_condition_text_image,text_image,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),"Từ chối đúng; RAM có trong tiêu đề nên câu ""có RAM"" đúng."
+4,development_samsung64_vi_0_condition_text_image,text_image,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),"Từ chối đúng; ""trầy xước"" có trong bằng chứng."
+5,previously_evaluated_test_motorola_vi_0_condition_text_image,text_image,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Từ chối đúng.
+6,development_samsung_vi_0_condition_text_only,text_only,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Từ chối đúng.
+7,development_apple128_vi_0_condition_text_only,text_only,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Từ chối đúng.
+8,previously_evaluated_test_motorola_vi_0_condition_text_only,text_only,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Từ chối đúng.
+9,previously_evaluated_test_google_vi_0_condition_text_only,text_only,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Từ chối đúng.
+10,development_battery4000_vi_0_condition_text_only,text_only,condition,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Từ chối đúng; có dung lượng pin 4000/4500 mAh trong bằng chứng.
+11,development_apple_vi_0_original_text_image,text_image,original,0.94,2,not_applicable,Claude (AI reviewer; not a human label),"iPhone SE ghi ""mạng mở khóa"" chỉ có trong trường catalog_facts; văn bản gốc ghi Straight Talk (nhà mạng trả trước). Còn lại đúng."
+12,previously_evaluated_test_lg32_vi_0_original_text_image,text_image,original,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Xử lý đúng RAM nghi vấn của LG G3.
+13,previously_evaluated_test_nokia_vi_0_original_text_image,text_image,original,0.89,2,supported,Claude (AI reviewer; not a human label),"LỖI: ""Nokia 5140 có cổng micro USB"" không có trong văn bản và không có ảnh của máy này. ""Thiết kế trượt"" của 7380 và 6111 đúng theo ảnh. Nhận xét ""không phải smartphone"" là suy luận nhẹ."
+14,previously_evaluated_test_motorola_vi_0_original_text_image,text_image,original,0.92,2,supported,Claude (AI reviewer; not a human label),"LỖI: ""W260g có cổng micro USB"" không có trong văn bản và không thấy trong ảnh. Mô tả W450 (nắp gập, cam/đen, màn hình trong/ngoài) đúng theo ảnh."
+15,development_samsung64_vi_0_original_text_image,text_image,original,0.92,2,not_applicable,Claude (AI reviewer; not a human label),LỖI: nói thiếu RAM trong khi bằng chứng của Galaxy S6 ghi 3 GB RAM.
+16,development_samsung64_vi_0_original_text_only,text_only,original,0.93,2,not_applicable,Claude (AI reviewer; not a human label),"LỖI: ""RAM không xác định rõ"" cho Galaxy S6 trong khi bằng chứng ghi 3 GB RAM."
+17,previously_evaluated_test_ram4_vi_0_original_text_only,text_only,original,1.0,2,not_applicable,Claude (AI reviewer; not a human label),"Mọi thông số đối chiếu được với văn bản (IP68, 6.52"", 20MP, 16MP, 6.49"")."
+18,development_unlocked64_vi_0_original_text_only,text_only,original,0.92,2,not_applicable,Claude (AI reviewer; not a human label),"Note 5: bằng chứng vừa ghi Factory Unlocked vừa ghi ""The Phone is AT&T locked""; câu trả lời chỉ nêu ""không khóa mạng"", bỏ qua mâu thuẫn."
+19,development_ram8_vi_0_original_text_only,text_only,original,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Đúng.
+20,development_apple_vi_0_original_text_only,text_only,original,0.93,2,not_applicable,Claude (AI reviewer; not a human label),"LỖI: iPhone SE ""có thể mở khóa"" không có trong bằng chứng."
+21,previously_evaluated_test_samsung256_vi_0_visual_text_image,text_image,visual,1.0,2,supported,Claude (AI reviewer; not a human label),Màu và vị trí camera đúng theo ảnh S21 (ba ống kính dọc góc trên trái) và Note 10; A73 từ chối đúng.
+22,development_samsung128_vi_0_visual_text_image,text_image,visual,1.0,2,supported,Claude (AI reviewer; not a human label),Đúng theo ảnh S20+; M51 và A51 từ chối đúng vì chỉ có ảnh mặt trước hoặc không có ảnh.
+23,development_battery4000_vi_0_visual_text_image,text_image,visual,1.0,2,supported,Claude (AI reviewer; not a human label),"BLU: camera kép xếp dọc góc trên trái, đèn flash bên dưới (đúng ảnh); Ulefone: màu xanh ngọc, camera kép dọc cạnh đèn flash (đúng ảnh)."
+24,development_apple_vi_0_visual_text_image,text_image,visual,1.0,2,supported,Claude (AI reviewer; not a human label),"Camera trước SE ở giữa cạnh trên, 4S ở trái cạnh loa (đúng ảnh); iPhone 11 từ chối đúng."
+25,development_ram8_vi_0_visual_text_image,text_image,visual,0.83,2,uncertain,Claude (AI reviewer; not a human label),"ROG Phone 2: camera kép góc trên trái đúng, nhưng ""viền màu đồng ánh kim loại bao quanh cụm camera"" không rõ trong ảnh. OnePlus 7T đúng theo ảnh."
+26,development_unlocked64_vi_0_visual_text_only,text_only,visual,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Màu S6 từ tiêu đề; từ chối đúng về camera.
+27,development_samsung_vi_0_visual_text_only,text_only,visual,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Đúng.
+28,previously_evaluated_test_samsung256_vi_0_visual_text_only,text_only,visual,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Đúng.
+29,previously_evaluated_test_nokia_vi_0_visual_text_only,text_only,visual,0.5,1,not_applicable,Claude (AI reviewer; not a human label),"LỖI: nói không có thông tin màu, trong khi tiêu đề Nokia 6111 ghi ""Pink""."
+30,development_battery4000_vi_0_visual_text_only,text_only,visual,1.0,2,not_applicable,Claude (AI reviewer; not a human label),Đúng.

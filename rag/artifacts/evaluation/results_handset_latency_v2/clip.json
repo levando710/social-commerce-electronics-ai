@@ -1,0 +1,22 @@
+{
+  "phase": "clip",
+  "source_sha256": "030b3a4bc688c917b4f935643d34d3ec33e0e23a210c5b6918fec4a086ce6123",
+  "runtime_manifest_sha256": "94fa7b3c1d608cbac53fbd981cc971049413e219d5b001cd015ad695d5d01d52",
+  "queries": 16,
+  "api_calls": 0,
+  "device": "cpu",
+  "threads": 2,
+  "scope": "Single-process local microbenchmark, not a concurrent service or LLM generation latency benchmark.",
+  "model_load_seconds": 7.990007000043988,
+  "timing": {
+    "samples": 16,
+    "mean_ms": 36.51876249205088,
+    "p50_ms": 29.80625000782311,
+    "p95_ms": 57.966024964116514
+  },
+  "encoder": {
+    "model": "sentence-transformers/clip-ViT-B-32",
+    "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+  },
+  "exclusions": "Query encoding only after one warmup query; no query cache hits, search, guard or generation."
+}

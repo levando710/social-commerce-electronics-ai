@@ -53,7 +53,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(pairs(result), [("category", "eq", "laptop"), ("brand", "eq", "Dell"),
                                          ("price", "lte", 12_000_000), ("ramGb", "gte", 16),
                                          ("chipTier", "gte", 4), ("gpuDiscrete", "eq", True)])
-        self.assertEqual(result.search_text, "laptop gaming")
+        self.assertEqual(result.search_text, "laptop gaming Dell RAM 16GB")
         self.assertEqual(result.needs, ["gaming"])
 
     def test_a_brand_or_colour_the_message_never_names_is_dropped(self):
@@ -82,6 +82,25 @@ class BuildTest(unittest.TestCase):
 
     def test_the_search_text_is_kept_short(self):
         self.assertEqual(len(build({"searchText": "a " * 200}, "x").search_text), 120)
+
+    def test_stated_specs_are_written_back_into_the_search_text(self):
+        raw = {"category": "dien-thoai", "color": "tím", "ramGbMin": 12, "storageGbMin": 256,
+               "priceMax": 8_000_000, "searchText": "điện thoại chụp ảnh tốt"}
+        result = build(raw, "điện thoại màu tím ram 12gb bộ nhớ 256gb dưới 8 triệu chụp ảnh tốt")
+        self.assertEqual(result.search_text, "điện thoại chụp ảnh tốt màu tím RAM 12GB bộ nhớ 256GB")
+
+    def test_price_negations_and_needs_are_not_written_back(self):
+        raw = {"category": "dien-thoai", "brand": "Apple", "brandNot": ["Samsung"], "priceMax": 8_000_000,
+               "needs": ["gaming"], "searchText": "điện thoại"}
+        result = build(raw, "điện thoại apple không phải samsung chơi game dưới 8 triệu")
+        self.assertEqual(result.search_text, "điện thoại Apple")
+
+    def test_a_word_the_phrase_already_has_is_not_repeated(self):
+        result = build({"brand": "Dell", "searchText": "laptop dell mỏng"}, "laptop dell mỏng")
+        self.assertEqual(result.search_text, "laptop dell mỏng")
+
+    def test_no_phrase_stays_no_phrase_so_the_whole_message_is_searched(self):
+        self.assertIsNone(build({"ramGbMin": 12}, "điện thoại ram 12gb trở lên").search_text)
 
 
 class FakeStore:

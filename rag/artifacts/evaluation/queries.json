@@ -1,0 +1,938 @@
+[
+  {
+    "id": "q01_iphone_unlocked_camera",
+    "query": "iphone unlocked renewed good camera",
+    "intent": "Tim iPhone khong khoa mang, co camera tot va co danh gia nguoi dung.",
+    "relevance": {
+      "must_any": [
+        [
+          "iphone"
+        ],
+        [
+          "unlocked"
+        ],
+        [
+          "camera",
+          "photo"
+        ]
+      ],
+      "min_rating": 3.5,
+      "require_review": true
+    }
+  },
+  {
+    "id": "q02_samsung_battery",
+    "query": "samsung galaxy unlocked good battery",
+    "intent": "Tim dien thoai Samsung Galaxy quoc te co thong tin ve pin.",
+    "relevance": {
+      "must_any": [
+        [
+          "samsung",
+          "galaxy"
+        ],
+        [
+          "battery"
+        ]
+      ],
+      "min_rating": 3.5
+    }
+  },
+  {
+    "id": "q03_nokia_basic",
+    "query": "cheap nokia basic phone",
+    "intent": "Tim dien thoai Nokia co ban, gia re hoac phu hop nhu cau nghe goi.",
+    "relevance": {
+      "must_any": [
+        [
+          "nokia"
+        ],
+        [
+          "basic",
+          "phone",
+          "cell phone"
+        ]
+      ],
+      "exclude_any": [
+        "case",
+        "cover",
+        "protector"
+      ]
+    }
+  },
+  {
+    "id": "q04_pixel_camera",
+    "query": "google pixel phone good camera",
+    "intent": "Tim Google Pixel co the manh camera.",
+    "relevance": {
+      "must_any": [
+        [
+          "google",
+          "pixel"
+        ],
+        [
+          "camera",
+          "photo"
+        ]
+      ],
+      "min_rating": 3.5
+    }
+  },
+  {
+    "id": "q05_oneplus_unlocked",
+    "query": "oneplus unlocked android phone",
+    "intent": "Tim dien thoai OnePlus Android khong khoa mang.",
+    "relevance": {
+      "must_any": [
+        [
+          "oneplus"
+        ],
+        [
+          "unlocked"
+        ],
+        [
+          "android",
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q06_sony_xperia_camera",
+    "query": "sony xperia camera phone with image",
+    "intent": "Tim Sony Xperia co thong tin camera va co anh san pham.",
+    "relevance": {
+      "must_any": [
+        [
+          "sony",
+          "xperia"
+        ],
+        [
+          "camera",
+          "photo"
+        ]
+      ],
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q07_motorola_battery",
+    "query": "motorola unlocked phone battery",
+    "intent": "Tim Motorola khong khoa mang co thong tin ve pin.",
+    "relevance": {
+      "must_any": [
+        [
+          "motorola",
+          "moto"
+        ],
+        [
+          "unlocked"
+        ],
+        [
+          "battery"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q08_review_high_rating",
+    "query": "phone with many reviews and high rating",
+    "intent": "Tim san pham co nhieu review va danh gia cao.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone",
+          "cell phone"
+        ]
+      ],
+      "min_rating": 4.0,
+      "min_review_count": 3
+    }
+  },
+  {
+    "id": "q09_product_image_available",
+    "query": "android phone product image",
+    "intent": "Tim dien thoai Android co anh san pham de minh hoa.",
+    "relevance": {
+      "must_any": [
+        [
+          "android",
+          "smartphone",
+          "phone"
+        ]
+      ],
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q10_budget_android",
+    "query": "budget android phone good value",
+    "intent": "Tim dien thoai Android phu hop nhu cau gia tot.",
+    "relevance": {
+      "must_any": [
+        [
+          "android",
+          "phone"
+        ],
+        [
+          "budget",
+          "cheap",
+          "value",
+          "affordable"
+        ]
+      ],
+      "min_rating": 3.5
+    }
+  },
+  {
+    "id": "q11_vietnamese_pin",
+    "query": "dien thoai pin tot dung ca ngay",
+    "intent": "Truy van tieng Viet ve dien thoai pin tot dung ca ngay.",
+    "relevance": {
+      "must_any": [
+        [
+          "battery",
+          "long lasting",
+          "5000mah",
+          "mah"
+        ],
+        [
+          "phone",
+          "smartphone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q12_vietnamese_quoc_te",
+    "query": "dien thoai quoc te mo khoa co danh gia tot",
+    "intent": "Truy van tieng Viet ve may quoc te/mo khoa co danh gia tot.",
+    "relevance": {
+      "must_any": [
+        [
+          "unlocked",
+          "gsm",
+          "international"
+        ],
+        [
+          "review",
+          "rating",
+          "verified"
+        ]
+      ],
+      "min_rating": 3.5
+    }
+  },
+  {
+    "id": "q13_iphone_battery_review",
+    "query": "iphone battery review renewed unlocked",
+    "intent": "Tim iPhone co review ve pin va trang thai unlocked/renewed.",
+    "relevance": {
+      "must_any": [
+        [
+          "iphone"
+        ],
+        [
+          "battery"
+        ],
+        [
+          "review",
+          "rating",
+          "verified"
+        ]
+      ],
+      "min_rating": 3.5,
+      "require_review": true
+    }
+  },
+  {
+    "id": "q14_samsung_camera_review",
+    "query": "samsung galaxy camera review high rating",
+    "intent": "Tim Samsung Galaxy co review ve camera va rating cao.",
+    "relevance": {
+      "must_any": [
+        [
+          "samsung",
+          "galaxy"
+        ],
+        [
+          "camera",
+          "photo"
+        ],
+        [
+          "review",
+          "rating"
+        ]
+      ],
+      "min_rating": 4.0,
+      "require_review": true
+    }
+  },
+  {
+    "id": "q15_pixel_unlocked",
+    "query": "pixel unlocked android smartphone",
+    "intent": "Tim Google Pixel/Pixel Android khong khoa mang.",
+    "relevance": {
+      "must_any": [
+        [
+          "pixel",
+          "google"
+        ],
+        [
+          "unlocked"
+        ],
+        [
+          "android",
+          "smartphone",
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q16_phone_with_photo_evidence",
+    "query": "phone with product photos and reviews",
+    "intent": "Tim dien thoai co ca anh san pham va review.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ]
+      ],
+      "require_product_image": true,
+      "require_review": true
+    }
+  },
+  {
+    "id": "q17_lg_smartphone",
+    "query": "lg unlocked smartphone good rating",
+    "intent": "Tim dien thoai LG co rating tot.",
+    "relevance": {
+      "must_any": [
+        [
+          "lg"
+        ],
+        [
+          "smartphone",
+          "phone"
+        ]
+      ],
+      "min_rating": 3.5
+    }
+  },
+  {
+    "id": "q18_blackberry_keyboard",
+    "query": "blackberry phone keyboard unlocked",
+    "intent": "Tim BlackBerry co ban phim va co the mo khoa mang.",
+    "relevance": {
+      "must_any": [
+        [
+          "blackberry"
+        ],
+        [
+          "keyboard",
+          "qwerty",
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q19_htc_android",
+    "query": "htc android phone review",
+    "intent": "Tim dien thoai HTC Android co review.",
+    "relevance": {
+      "must_any": [
+        [
+          "htc"
+        ],
+        [
+          "android",
+          "phone"
+        ],
+        [
+          "review",
+          "rating"
+        ]
+      ],
+      "require_review": true
+    }
+  },
+  {
+    "id": "q20_xiaomi_redmi_battery",
+    "query": "xiaomi redmi phone battery",
+    "intent": "Tim Xiaomi/Redmi co thong tin ve pin.",
+    "relevance": {
+      "must_any": [
+        [
+          "xiaomi",
+          "redmi"
+        ],
+        [
+          "battery"
+        ],
+        [
+          "phone",
+          "smartphone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q21_oppo_camera",
+    "query": "oppo phone camera photo",
+    "intent": "Tim Oppo co thong tin camera/anh.",
+    "relevance": {
+      "must_any": [
+        [
+          "oppo"
+        ],
+        [
+          "camera",
+          "photo"
+        ],
+        [
+          "phone",
+          "smartphone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q22_realme_value",
+    "query": "realme budget phone good value",
+    "intent": "Tim Realme gia tot/gia tri su dung tot.",
+    "relevance": {
+      "must_any": [
+        [
+          "realme"
+        ],
+        [
+          "budget",
+          "cheap",
+          "value",
+          "affordable",
+          "phone"
+        ]
+      ],
+      "min_rating": 3.0
+    }
+  },
+  {
+    "id": "q23_vivo_camera",
+    "query": "vivo smartphone camera review",
+    "intent": "Tim Vivo co review lien quan camera.",
+    "relevance": {
+      "must_any": [
+        [
+          "vivo"
+        ],
+        [
+          "camera",
+          "photo"
+        ],
+        [
+          "review",
+          "rating"
+        ]
+      ],
+      "require_review": true
+    }
+  },
+  {
+    "id": "q24_high_rating_image",
+    "query": "high rating smartphone with product image",
+    "intent": "Tim smartphone rating cao va co anh san pham.",
+    "relevance": {
+      "must_any": [
+        [
+          "smartphone",
+          "phone"
+        ]
+      ],
+      "min_rating": 4.0,
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q25_verified_review",
+    "query": "verified purchase phone review",
+    "intent": "Tim dien thoai co review verified purchase.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ],
+        [
+          "verified purchase"
+        ]
+      ],
+      "require_review": true
+    }
+  },
+  {
+    "id": "q26_wireless_carrier_unlocked",
+    "query": "unlocked gsm smartphone carrier",
+    "intent": "Tim smartphone GSM/unlocked lien quan nha mang.",
+    "relevance": {
+      "must_any": [
+        [
+          "unlocked",
+          "gsm"
+        ],
+        [
+          "carrier",
+          "wireless"
+        ],
+        [
+          "smartphone",
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q27_vietnamese_camera",
+    "query": "dien thoai chup anh dep camera tot",
+    "intent": "Truy van tieng Viet ve dien thoai chup anh dep.",
+    "relevance": {
+      "must_any": [
+        [
+          "camera",
+          "photo"
+        ],
+        [
+          "phone",
+          "smartphone"
+        ]
+      ],
+      "min_rating": 3.5
+    }
+  },
+  {
+    "id": "q28_vietnamese_gia_tot",
+    "query": "dien thoai gia tot danh gia cao",
+    "intent": "Truy van tieng Viet ve dien thoai gia tot va danh gia cao.",
+    "relevance": {
+      "must_any": [
+        [
+          "budget",
+          "cheap",
+          "value",
+          "affordable",
+          "phone",
+          "smartphone"
+        ]
+      ],
+      "min_rating": 4.0
+    }
+  },
+  {
+    "id": "q29_old_iphone_value",
+    "query": "older iphone good value renewed",
+    "intent": "Tim iPhone cu/tan trang co gia tri su dung tot.",
+    "relevance": {
+      "must_any": [
+        [
+          "iphone"
+        ],
+        [
+          "renewed",
+          "used",
+          "refurbished"
+        ],
+        [
+          "good",
+          "great",
+          "value"
+        ]
+      ],
+      "min_rating": 3.5
+    }
+  },
+  {
+    "id": "q30_android_large_screen",
+    "query": "android smartphone large screen",
+    "intent": "Tim Android smartphone co man hinh lon.",
+    "relevance": {
+      "must_any": [
+        [
+          "android"
+        ],
+        [
+          "screen",
+          "display"
+        ],
+        [
+          "smartphone",
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q31_image_bright_phone",
+    "query": "phone product image bright",
+    "intent": "Tim san pham co anh sang/ro.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ],
+        [
+          "brightness_high",
+          "brightness_medium",
+          "image"
+        ]
+      ],
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q32_image_dark_phone",
+    "query": "black phone dark product image",
+    "intent": "Tim dien thoai mau den/toi co anh san pham.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ],
+        [
+          "black",
+          "dominant_color_gray",
+          "brightness_low"
+        ]
+      ],
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q33_red_phone_image",
+    "query": "red phone product image",
+    "intent": "Tim dien thoai mau do hoac anh co tong mau am.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ],
+        [
+          "red",
+          "dominant_color_red_or_warm"
+        ]
+      ],
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q34_blue_phone_image",
+    "query": "blue phone product image",
+    "intent": "Tim dien thoai mau xanh hoac anh tong mau lanh.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ],
+        [
+          "blue",
+          "dominant_color_blue_or_cool"
+        ]
+      ],
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q35_product_visual_evidence",
+    "query": "phone with visual evidence",
+    "intent": "Tim dien thoai da co visual evidence.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ],
+        [
+          "visual evidence",
+          "local product image features",
+          "image_width"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q36_accessory_risk",
+    "query": "possible accessory only phone case",
+    "intent": "Tim mau co rui ro la phu kien thay vi dien thoai.",
+    "relevance": {
+      "must_any": [
+        [
+          "case",
+          "cover",
+          "accessory",
+          "possible_accessory_only"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q37_qwerty_keyboard",
+    "query": "qwerty keyboard smartphone",
+    "intent": "Tim dien thoai co ban phim QWERTY.",
+    "relevance": {
+      "must_any": [
+        [
+          "qwerty",
+          "keyboard"
+        ],
+        [
+          "phone",
+          "smartphone",
+          "blackberry"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q38_touchscreen_camera",
+    "query": "touchscreen phone camera",
+    "intent": "Tim dien thoai cam ung co camera.",
+    "relevance": {
+      "must_any": [
+        [
+          "touchscreen",
+          "touch screen"
+        ],
+        [
+          "camera"
+        ],
+        [
+          "phone",
+          "smartphone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q39_windows_phone",
+    "query": "windows phone camera",
+    "intent": "Tim Windows Phone co camera.",
+    "relevance": {
+      "must_any": [
+        [
+          "windows phone",
+          "windows"
+        ],
+        [
+          "camera"
+        ],
+        [
+          "phone",
+          "smartphone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q40_rugged_phone",
+    "query": "rugged waterproof shock phone",
+    "intent": "Tim dien thoai ben, chong nuoc/chong soc.",
+    "relevance": {
+      "must_any": [
+        [
+          "rugged",
+          "waterproof",
+          "shock",
+          "anti-shock"
+        ],
+        [
+          "phone",
+          "cell phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q41_dual_sim_phone",
+    "query": "dual sim unlocked phone",
+    "intent": "Tim dien thoai dual SIM khong khoa mang.",
+    "relevance": {
+      "must_any": [
+        [
+          "dual sim",
+          "dual-sim"
+        ],
+        [
+          "unlocked"
+        ],
+        [
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q42_wifi_gps_phone",
+    "query": "wifi gps smartphone",
+    "intent": "Tim smartphone co Wi-Fi va GPS.",
+    "relevance": {
+      "must_any": [
+        [
+          "wi-fi",
+          "wifi"
+        ],
+        [
+          "gps"
+        ],
+        [
+          "smartphone",
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q43_large_storage",
+    "query": "phone 16gb storage",
+    "intent": "Tim dien thoai co bo nho 16GB.",
+    "relevance": {
+      "must_any": [
+        [
+          "16gb",
+          "16 gb"
+        ],
+        [
+          "phone",
+          "smartphone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q44_old_basic_flip",
+    "query": "basic flip phone camera",
+    "intent": "Tim dien thoai gap co ban co camera.",
+    "relevance": {
+      "must_any": [
+        [
+          "flip"
+        ],
+        [
+          "camera"
+        ],
+        [
+          "phone",
+          "cell phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q45_music_phone",
+    "query": "music phone mp3 player",
+    "intent": "Tim dien thoai nghe nhac co MP3 player.",
+    "relevance": {
+      "must_any": [
+        [
+          "music",
+          "walkman",
+          "mp3"
+        ],
+        [
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q46_vietnamese_anh_san_pham",
+    "query": "dien thoai co anh san pham ro",
+    "intent": "Truy van tieng Viet ve dien thoai co anh san pham.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ],
+        [
+          "image_width",
+          "local product image features",
+          "dominant_color"
+        ]
+      ],
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q47_vietnamese_may_den",
+    "query": "dien thoai mau den anh san pham",
+    "intent": "Truy van tieng Viet ve dien thoai mau den co anh.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ],
+        [
+          "black",
+          "dominant_color_gray"
+        ]
+      ],
+      "require_product_image": true
+    }
+  },
+  {
+    "id": "q48_vietnamese_ban_phim",
+    "query": "dien thoai ban phim qwerty",
+    "intent": "Truy van tieng Viet ve dien thoai co ban phim.",
+    "relevance": {
+      "must_any": [
+        [
+          "qwerty",
+          "keyboard"
+        ],
+        [
+          "phone",
+          "blackberry"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q49_vietnamese_chong_nuoc",
+    "query": "dien thoai ben chong nuoc",
+    "intent": "Truy van tieng Viet ve dien thoai ben/chong nuoc.",
+    "relevance": {
+      "must_any": [
+        [
+          "rugged",
+          "waterproof",
+          "anti-shock",
+          "shock"
+        ],
+        [
+          "phone"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "q50_vietnamese_review_anh",
+    "query": "dien thoai co review va anh san pham",
+    "intent": "Truy van tieng Viet yeu cau co review va anh.",
+    "relevance": {
+      "must_any": [
+        [
+          "phone",
+          "smartphone"
+        ]
+      ],
+      "require_review": true,
+      "require_product_image": true
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp cấu hình cơ bản như dung lượng lưu trữ, RAM, pin (dung lượng mAh) và hình ảnh catalog sản phẩm, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\n\nNguồn evidence:\n- Apple iPhone SE 128GB [B072JBVXZW]\n- Ulefone Armor 6 128GB [B07PY26MKK]\n- Nokia 8 Sirocco 128GB [B07B69SLMB]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2788,
+    "candidatesTokenCount": 137,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2925
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 6.642,
+  "worst_case_usd": 0.004665
+}

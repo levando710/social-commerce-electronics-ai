@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Dark Blue\",\n    \"source\": \"own_text\",\n    \"quote\": \"Dark Blue, Silver ASUS\"\n  },\n  \"brand\": {\n    \"value\": \"ASUS\",\n    \"source\": \"own_text\",\n    \"quote\": \"ASUS Chromebook C202 Laptop\"\n  },\n  \"screen_inch\": {\n    \"value\": 11.6,\n    \"source\": \"own_text\",\n    \"quote\": \"11.6\\\" HD 1366x768 anti-glare display\"\n  },\n  \"os\": {\n    \"value\": \"Chrome OS\",\n    \"source\": \"own_text\",\n    \"quote\": \"Chromebook runs on Chrome OS\"\n  },\n  \"storage_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16GB eMMC Storage\"\n  },\n  \"ram_gb\": {\n    \"value\": 4,\n    \"source\": \"own_text\",\n    \"quote\": \"4GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 649,
+    "candidatesTokenCount": 220,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 869
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.114,
+  "worst_case_usd": 0.001168
+}

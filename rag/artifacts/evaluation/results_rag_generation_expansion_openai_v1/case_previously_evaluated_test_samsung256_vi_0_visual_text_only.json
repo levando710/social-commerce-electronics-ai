@@ -1,0 +1,438 @@
+{
+  "case_id": "previously_evaluated_test_samsung256_vi_0_visual_text_only",
+  "pair_id": "previously_evaluated_test_samsung256_vi_0_visual",
+  "source_id": "samsung256_vi_0",
+  "intent_id": "samsung256",
+  "cohort": "previously_evaluated_test",
+  "question_type": "visual",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.",
+  "contexts": [
+    {
+      "doc_id": "B091NDMP7K",
+      "score": 0.01639344262295082,
+      "title": "Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) International Version - Phantom Violet",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B091NDMP7K.img"
+      ],
+      "evidence": "Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) International Version - Phantom Violet Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) International Version - Phantom Violet Storage: 256GB 8GB RAM Display: 120Hz Dynamic AMOLED, 6.2\" Flat FHD+, Corning Gorilla Glass Victus Platform:  Android 11, Qualcomm SM8350, Snapdragon 888, Octa-core, Adreno 660 Camera: 10MP Battery: 4000mAh Features: Fingerprint (under display, ultrasonic), accelerometer, gyro, proximity, compass, barometer Made for the epic in every way. memory storage capacity: 256 gb",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 8,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy s21 5g g991b dual 256gb 8gb ram factory unlocked (gsm only | no cdma - not compatible with verizon/sprint) international version - phantom violet s21",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Snapdragon 888"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "256 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[3]",
+              "quote": "Snapdragon 888"
+            },
+            {
+              "field": "description[0]",
+              "quote": "Snapdragon 888"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 256GB",
+        "query_rewrite": "điện thoại Samsung 256GB phone samsung 256 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B091NDMP7K",
+          "B088FJF1CJ",
+          "B0B783YH4L",
+          "B0B529LWQ3",
+          "B08683JKTM",
+          "B09JJCXC2M",
+          "B0BHNHQGD7",
+          "B097CJXJ37",
+          "B09PMHLVTT",
+          "B0B4V8V68T",
+          "B0B4VCQ7MB",
+          "B08NCFGTJ7",
+          "B08JKZFFK1",
+          "B092SPMKG6",
+          "B096YJS2HZ",
+          "B088FK1TWC"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B088FJF1CJ",
+      "score": 0.015384615384615385,
+      "title": "Samsung Galaxy Note 10, 256GB, Aura Black - for AT&T (Renewed)",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B088FJF1CJ.img"
+      ],
+      "evidence": "Samsung Galaxy Note 10, 256GB, Aura Black - for AT&T (Renewed) memory storage capacity: 256 gb RAM: 8GB, ROM: 256GB, Qualcomm SDM855 Snapdragon 855 (7 nm), Octa-core, Adreno 640, under-display Fingerprint",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256.0,
+        "network": null,
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy note 10, 256gb, aura black - for at&t (renewed) galaxy note 10",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Snapdragon 855"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "256 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[1]",
+              "quote": "Snapdragon 855"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 256GB",
+        "query_rewrite": "điện thoại Samsung 256GB phone samsung 256 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B091NDMP7K",
+          "B088FJF1CJ",
+          "B0B783YH4L",
+          "B0B529LWQ3",
+          "B08683JKTM",
+          "B09JJCXC2M",
+          "B0BHNHQGD7",
+          "B097CJXJ37",
+          "B09PMHLVTT",
+          "B0B4V8V68T",
+          "B0B4VCQ7MB",
+          "B08NCFGTJ7",
+          "B08JKZFFK1",
+          "B092SPMKG6",
+          "B096YJS2HZ",
+          "B088FK1TWC"
+        ]
+      },
+      "feedback": {
+        "query_rank": 5,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0B783YH4L",
+      "score": 0.014925373134328358,
+      "title": "SAMSUNG Galaxy A73 5G Dual A736B 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) – Awesome Mint",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0B783YH4L.img"
+      ],
+      "evidence": "SAMSUNG Galaxy A73 5G Dual A736B 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) – Awesome Mint memory storage capacity: 256 gb SAMSUNG",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 8.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy a73 5g dual a736b 256gb 8gb ram factory unlocked (gsm only | no cdma - not compatible with verizon/sprint) – awesome mint galaxy a73",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Snapdragon 778G"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "256 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "8 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[4]",
+              "quote": "Snapdragon 778G"
+            },
+            {
+              "field": "description[0]",
+              "quote": "Snapdragon 778G"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Samsung 256GB",
+        "query_rewrite": "điện thoại Samsung 256GB phone samsung 256 GB",
+        "constraints": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "samsung"
+          ],
+          "storage_gb": 256,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B091NDMP7K",
+          "B088FJF1CJ",
+          "B0B783YH4L",
+          "B0B529LWQ3",
+          "B08683JKTM",
+          "B09JJCXC2M",
+          "B0BHNHQGD7",
+          "B097CJXJ37",
+          "B09PMHLVTT",
+          "B0B4V8V68T",
+          "B0B4VCQ7MB",
+          "B08NCFGTJ7",
+          "B08JKZFFK1",
+          "B092SPMKG6",
+          "B096YJS2HZ",
+          "B088FK1TWC"
+        ]
+      },
+      "feedback": {
+        "query_rank": 7,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy S21 5G G991B được mô tả rõ màu sắc là \"Phantom Violet\". Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được nêu trong CONTEXT. Các sản phẩm khác chỉ có màu sắc như Aura Black (Galaxy Note 10) và Awesome Mint (Galaxy A73 5G), nhưng cũng không có mô tả vị trí camera rõ ràng.\n\nTóm lại, có thể mô tả màu sắc của Samsung Galaxy S21 5G là Phantom Violet, nhưng vị trí camera chưa được xác minh rõ ràng từ dữ liệu hiện có.\n\nNguồn evidence:  \n- Samsung Galaxy S21 5G Phantom Violet [B091NDMP7K]  \n- Samsung Galaxy Note 10 Aura Black [B088FJF1CJ]  \n- Samsung Galaxy A73 5G Awesome Mint [B0B783YH4L]",
+  "raw_answer": "Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy S21 5G G991B được mô tả rõ màu sắc là \"Phantom Violet\". Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được nêu trong CONTEXT. Các sản phẩm khác chỉ có màu sắc như Aura Black (Galaxy Note 10) và Awesome Mint (Galaxy A73 5G), nhưng cũng không có mô tả vị trí camera rõ ràng.\n\nTóm lại, có thể mô tả màu sắc của Samsung Galaxy S21 5G là Phantom Violet, nhưng vị trí camera chưa được xác minh rõ ràng từ dữ liệu hiện có.\n\nNguồn evidence:  \n- Samsung Galaxy S21 5G Phantom Violet [B091NDMP7K]  \n- Samsung Galaxy Note 10 Aura Black [B088FJF1CJ]  \n- Samsung Galaxy A73 5G Awesome Mint [B0B783YH4L]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1585,
+    "candidatesTokenCount": 199,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1784
+  },
+  "generation_latency_seconds": 2.079,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Samsung Galaxy S21 5G G991B is described with the color Phantom Violet.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) International Version - Phantom Violet",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Samsung Galaxy Note 10 is described with the color Aura Black.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B088FJF1CJ",
+        "quote": "Samsung Galaxy Note 10, 256GB, Aura Black - for AT&T (Renewed)",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Samsung Galaxy A73 5G is described with the color Awesome Mint.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B0B783YH4L",
+        "quote": "SAMSUNG Galaxy A73 5G Dual A736B 256GB 8GB RAM Factory Unlocked (GSM Only | No CDMA - not Compatible with Verizon/Sprint) – Awesome Mint",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "No product description or image explicitly states or shows the position of the camera on any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "No information or image specifically describing camera position is provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "No product description or image explicitly states or shows the position of the camera on Samsung Galaxy Note 10.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B088FJF1CJ",
+        "quote": "No information or image specifically describing camera position is provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "No product description or image explicitly states or shows the position of the camera on Samsung Galaxy A73 5G.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B783YH4L",
+        "quote": "No information or image specifically describing camera position is provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 6,
+      "supported": 3,
+      "unsupported": 0,
+      "unknown": 3,
+      "judge_coverage": 0.5,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1702,
+      "candidatesTokenCount": 520,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 2222
+    },
+    "latency_seconds": 3.783
+  }
+}

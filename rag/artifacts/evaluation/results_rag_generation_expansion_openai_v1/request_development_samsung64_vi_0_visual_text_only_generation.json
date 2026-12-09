@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, chỉ có thông tin màu sắc rõ ràng là Samsung Galaxy S6 SM-G920i với màu đen (Black) [B00U8KSILK]. Tuy nhiên, không có mô tả hoặc hình ảnh cụ thể về vị trí camera trong dữ liệu hiện có. Các sản phẩm khác chỉ ghi màu Orchid Gray (Samsung Galaxy Note 8) hoặc không có màu sắc camera cụ thể, cũng không có mô tả vị trí camera.\n\nTóm lại, dữ liệu chưa đủ để mô tả chính xác vị trí camera hoặc hình dáng camera trên bất kỳ sản phẩm nào.\n\nNguồn evidence:  \n- Samsung Galaxy S6 SM-G920i Black [B00U8KSILK]  \n- Samsung Galaxy Note 8 Orchid Gray [B07JML1XPT]  \n- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1219,
+    "candidatesTokenCount": 192,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1411
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.73,
+  "worst_case_usd": 0.002532
+}

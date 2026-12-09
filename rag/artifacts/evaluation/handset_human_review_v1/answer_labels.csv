@@ -1,0 +1,15 @@
+﻿query_id,query,raw_answer,generation_status,manual_faithfulness,manual_relevance,manual_citation_correctness,reviewer,notes
+samsung128_vi_0,điện thoại Samsung 128GB,,generation_failed,,,,,
+apple128_vi_0,iPhone 128GB,"Dựa trên dữ liệu được cung cấp, có các mẫu iPhone 128GB sau:
+
+*   **Apple iPhone 7 AT&T 128 GB (Jet Black)** [1]: Đây là phiên bản khóa mạng AT&T, màu Jet Black, có bộ nhớ trong 128 GB. Tình trạng được mô tả là ""acceptable condition with medium to heavy scratches or scuffs from use"". Thiết bị này sử dụng chip Apple A10.
+*   **Apple iPhone 7 128 GB Unlocked, Jet Black US Version** [2]: Đây là phiên bản quốc tế (unlocked) dành cho thị trường Mỹ, màu Jet Black, với bộ nhớ trong 128 GB. Dữ liệu cũng ghi nhận RAM là 128 GB.
+*   **Apple iPhone 7 Plus 128 GB Unlocked, Red** [3]: Đây là phiên bản Plus, quốc tế (unlocked), màu đỏ, với bộ nhớ trong 128 GB.
+
+**Nhận xét thực tế:** Các mẫu iPhone 128GB được tìm thấy đều thuộc dòng iPhone 7 và 7 Plus. Với dung lượng 128GB, đây là lựa chọn tốt cho người dùng cần lưu trữ nhiều ảnh, video và ứng dụng mà không quá lo lắng về không gian. Tuy nhiên, cần lưu ý tình trạng của sản phẩm [1] có thể có nhiều vết xước.
+
+**Nguồn evidence:**
+*   Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T [1]
+*   Apple iPhone 7 128 GB Unlocked, Jet Black US Version [2]
+*   Apple iPhone 7 Plus 128 GB Unlocked, Red [3]",judge_failed,,,,,
+battery4000_vi_0,điện thoại pin ít nhất 4000 mAh,,generation_failed,,,,,

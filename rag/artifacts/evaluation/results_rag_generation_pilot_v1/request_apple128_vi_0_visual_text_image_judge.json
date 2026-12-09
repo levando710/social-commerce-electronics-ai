@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T c\u00f3 m\u00e0u Jet Black (\u0111en b\u00f3ng).\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01M9AWZMG\",\n      \"quote\": \"Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"M\u1eb7t tr\u01b0\u1edbc c\u1ee7a Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T c\u00f3 m\u00e0u \u0111en.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B01M9AWZMG\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Camera tr\u01b0\u1edbc c\u1ee7a Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T n\u1eb1m \u1edf ph\u00eda tr\u00ean c\u00f9ng, b\u00ean c\u1ea1nh loa tho\u1ea1i.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B01M9AWZMG\",\n      \"quote\": null,\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Apple iPhone 7 128 GB Unlocked, Jet Black US Version c\u00f3 m\u00e0u Jet Black (\u0111en b\u00f3ng).\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01LYT97PP\",\n      \"quote\": \"Apple iPhone 7 128 GB Unlocked, Jet Black US Version\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"M\u1eb7t tr\u01b0\u1edbc c\u1ee7a Apple iPhone 7 128 GB Unlocked, Jet Black US Version c\u00f3 m\u00e0u \u0111en.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B01LYT97PP\",\n      \"quote\": null,\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"Camera tr\u01b0\u1edbc c\u1ee7a Apple iPhone 7 128 GB Unlocked, Jet Black US Version n\u1eb1m \u1edf ph\u00eda tr\u00ean c\u00f9ng, b\u00ean c\u1ea1nh loa tho\u1ea1i.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B01LYT97PP\",\n      \"quote\": null,\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"Apple iPhone 7 Plus 128 GB Unlocked, Red c\u00f3 m\u00e0u \u0110\u1ecf.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B06XTKMWV9\",\n      \"quote\": \"Apple iPhone 7 Plus 128 GB Unlocked, Red\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Kh\u00f4ng c\u00f3 h\u00ecnh \u1ea3nh \u0111\u01b0\u1ee3c cung c\u1ea5p \u0111\u1ec3 x\u00e1c \u0111\u1ecbnh v\u1ecb tr\u00ed camera c\u1ee7a Apple iPhone 7 Plus 128 GB Unlocked, Red.\",\n      \"supported\": true,\n      \"evidence_type\": \"null\",\n      \"doc_id\": null,\n      \"quote\": null,\n      \"image_id\": null\n    }\n  ]\n}",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 2052,
+    "candidatesTokenCount": 789,
+    "totalTokenCount": 2841,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1536
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 516
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

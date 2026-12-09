@@ -1,0 +1,78 @@
+{
+  "base_method": "graph_multimodal_gcl",
+  "warm_non_inferiority": {
+    "users": 7243,
+    "mean_mapped": 0.004964102937237024,
+    "mean_base": 0.005221650415584507,
+    "tolerance": 0.05,
+    "lower_bound_of_gap": -0.0001425691924652545,
+    "non_inferior": false
+  },
+  "cold_mapping_vs_base": {
+    "users": 4673,
+    "users_differing": 45,
+    "mean_first": 0.0027391397389257438,
+    "mean_second": 0.0017119623368285898,
+    "difference": 0.001027177402097154,
+    "ci95": [
+      -0.00029959340894500326,
+      0.002353948213139311
+    ],
+    "p_permutation": 0.14866851331486686,
+    "effect_size_dz": 0.022032076068094524
+  },
+  "all_targets_vs_base": {
+    "users": 11916,
+    "users_differing": 82,
+    "mean_first": 0.003483722807561261,
+    "mean_second": 0.0035081585077770144,
+    "difference": -2.4435700215752902e-05,
+    "ci95": [
+      -0.00032259572300511754,
+      0.00027065116325829643
+    ],
+    "p_permutation": 0.8738612613873862,
+    "effect_size_dz": -0.001482042760967232
+  },
+  "group_gates_vs_shared_gate": {
+    "phone": {
+      "users": 185,
+      "users_differing": 11,
+      "mean_first": 0.014856435646626665,
+      "mean_second": 0.014319515215668814,
+      "difference": 0.0005369204309578536,
+      "ci95": [
+        -0.0016340478022068572,
+        0.0028206442470724512
+      ],
+      "p_permutation": 0.6443235567644323,
+      "effect_size_dz": 0.0348956260475436
+    },
+    "laptop": {
+      "users": 126,
+      "users_differing": 1,
+      "mean_first": 0.00676485636054431,
+      "mean_second": 0.006446994145468017,
+      "difference": 0.00031786221507629307,
+      "ci95": [
+        0.0,
+        0.0009535866452288792
+      ],
+      "p_permutation": 1.0,
+      "effect_size_dz": 0.0890870806374748
+    },
+    "headphones": {
+      "users": 838,
+      "users_differing": 12,
+      "mean_first": 0.005676817616148392,
+      "mean_second": 0.005230498224732342,
+      "difference": 0.00044631939141605043,
+      "ci95": [
+        -0.0002268975098715324,
+        0.0012525829173323033
+      ],
+      "p_permutation": 0.26534734652653474,
+      "effect_size_dz": 0.040298759135915664
+    }
+  }
+}

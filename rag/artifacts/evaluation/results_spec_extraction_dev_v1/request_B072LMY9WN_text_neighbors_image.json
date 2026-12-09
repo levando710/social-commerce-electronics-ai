@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Vinabty\",\n    \"source\": \"own_text\",\n    \"quote\": \"Vinabty The replaced IR REMOTE fit for Roku 1 2 3 4 HD LT XS XD Express 3900RW 3910RW 4620RW 3700RW 3710RW 3710XB 3900XB 4620XB 4620R 3700R 3900R Premiere 4620XB 4210XB 3900R 2500R 2500r 2700r 2450x 2500x 2400r 2400d 2400eu 2450d 2710x 2710r 2700R 2450XB 3920R 4620x 3930x 3930RW 3920RW 3930R 3940RW 3930X-BDL1 3930XB 3920XB 3920EU 3920EU-GB 3940EU 3930EU 3900EU 4205E Express 4K 3940X RC108 w Channel Shortcut Buttons\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2658,
+    "candidatesTokenCount": 304,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2962
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.983,
+  "worst_case_usd": 0.002652
+}

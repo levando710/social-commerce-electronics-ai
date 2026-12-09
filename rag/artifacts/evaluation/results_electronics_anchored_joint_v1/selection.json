@@ -1,0 +1,11 @@
+{
+  "created_at_utc": "2026-11-07T21:25:59.923809+00:00",
+  "alpha": 0.1,
+  "criterion": "Mean validation composite across all three methods and seeds; smaller alpha on ties",
+  "validation_means": {
+    "0.1": 0.13679307873371035,
+    "0.3": 0.08784804521325011
+  },
+  "training_report_sha256": "8775c6ec80829046df847d9632756d369977b34fd14e066708016b286f392020",
+  "test_evaluated_before_selection": false
+}

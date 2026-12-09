@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Có 3 điện thoại 64GB không khóa mạng (unlocked) trong dữ liệu:\n\n1. Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - phiên bản quốc tế, không khóa mạng [B017JHA7UO].\n2. Samsung Galaxy S6 SM-G920i Unlocked 64GB, phiên bản quốc tế, không khóa mạng [B00U8KSILK].\n3. Rugged Smartphone OUKITEL F150 64GB, không khóa mạng, pin 8000mAh, Android 10, chống sốc IP68 [B09963SWCY].\n\nNhư vậy, bạn có thể chọn các mẫu trên nếu cần điện thoại 64GB không khóa mạng. Các thông số khác như RAM, pin, camera cần xem thêm chi tiết từ nguồn khác hoặc catalog đầy đủ.\n\nNguồn evidence:  \n- Samsung Galaxy Note 5 N920 64GB [B017JHA7UO]  \n- Samsung Galaxy S6 SM-G920i 64GB [B00U8KSILK]  \n- OUKITEL F150 64GB Rugged Smartphone [B09963SWCY]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1258,
+    "candidatesTokenCount": 241,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1499
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.021,
+  "worst_case_usd": 0.002557
+}

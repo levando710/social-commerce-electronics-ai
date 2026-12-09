@@ -1,0 +1,396 @@
+{
+  "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_only",
+  "pair_id": "previously_evaluated_test_unlocked128_vi_0_condition",
+  "source_id": "unlocked128_vi_0",
+  "intent_id": "unlocked128",
+  "cohort": "previously_evaluated_test",
+  "question_type": "condition",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.",
+  "contexts": [
+    {
+      "doc_id": "B072JBVXZW",
+      "score": 0.016129032258064516,
+      "title": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold",
+      "brand": "Apple",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B072JBVXZW.img"
+      ],
+      "evidence": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold memory storage capacity: 128 gb",
+      "catalog_facts": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "apple iphone se 128gb unlocked gsm phone - gold iphone se",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "apple",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 128GB không khóa mạng",
+        "query_rewrite": "điện thoại 128GB không khóa mạng phone 128 GB unlocked",
+        "constraints": {
+          "storage_gb": 128,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "storage_gb": 128,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B072JBVXZW",
+          "B07PY26MKK",
+          "B07B69SLMB",
+          "B08HJHP6Y6",
+          "B0BWHTZQY5",
+          "B07C4LHPPC",
+          "B0BNVP59C2",
+          "B099RCQZ8Z",
+          "B082WQTS39",
+          "B07MVNFHN2",
+          "B079B2K621",
+          "B01MUBFPNJ",
+          "B079ZCYXF6",
+          "B07Z48VH98",
+          "B07WWJB1MN",
+          "B07CK7KB95",
+          "B0C4FC31SQ",
+          "B09QKK5TDC",
+          "B00U8KSFI6",
+          "B098BK2SJ5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B07PY26MKK",
+      "score": 0.015873015873015872,
+      "title": "Rugged Unlocked Cellphone Ulefone Armor 6 IP68 Waterproof Shockproof Dustproof Outdoor Smartphone,6.2\" 19:9 FHD+ 6GB + 128GB 21MP Camera Dual 4G LTE Global Bands Android 8.1 5000mAh Battery(Black)",
+      "brand": "U L E F O N E",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07PY26MKK.img"
+      ],
+      "evidence": "Rugged Unlocked Cellphone Ulefone Armor 6 IP68 Waterproof Shockproof Dustproof Outdoor Smartphone,6.2\" 19:9 FHD+ 6GB + 128GB 21MP Camera Dual 4G LTE Global Bands Android 8.1 5000mAh Battery(Black) memory storage capacity: 128 gb brand: u l e f o n e",
+      "catalog_facts": {
+        "brands": [],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": 5000,
+        "price": null,
+        "price_currency": null,
+        "model_text": "rugged unlocked cellphone ulefone armor 6 ip68 waterproof shockproof dustproof outdoor smartphone,6.2\" 19:9 fhd+ 6gb + 128gb 21mp camera dual 4g lte global bands android 8.1 5000mah battery(black) ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "u l e f o n e",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 128GB không khóa mạng",
+        "query_rewrite": "điện thoại 128GB không khóa mạng phone 128 GB unlocked",
+        "constraints": {
+          "storage_gb": 128,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "storage_gb": 128,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B072JBVXZW",
+          "B07PY26MKK",
+          "B07B69SLMB",
+          "B08HJHP6Y6",
+          "B0BWHTZQY5",
+          "B07C4LHPPC",
+          "B0BNVP59C2",
+          "B099RCQZ8Z",
+          "B082WQTS39",
+          "B07MVNFHN2",
+          "B079B2K621",
+          "B01MUBFPNJ",
+          "B079ZCYXF6",
+          "B07Z48VH98",
+          "B07WWJB1MN",
+          "B07CK7KB95",
+          "B0C4FC31SQ",
+          "B09QKK5TDC",
+          "B00U8KSFI6",
+          "B098BK2SJ5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B07B69SLMB",
+      "score": 0.015625,
+      "title": "Nokia 8 Sirocco Single-SIM 128GB TA-1005 (GSM only, No CDMA) Factory Unlocked 4G Smartphone (Black) - International Version",
+      "brand": "Nokia",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B07B69SLMB.img"
+      ],
+      "evidence": "Nokia 8 Sirocco Single-SIM 128GB TA-1005 (GSM only, No CDMA) Factory Unlocked 4G Smartphone (Black) - International Version 128GB Unlocked Smartphone. memory storage capacity: 128 gb",
+      "catalog_facts": {
+        "brands": [
+          "nokia"
+        ],
+        "storage_gb": 128.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 6.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "nokia 8 sirocco single-sim 128gb ta-1005 (gsm only, no cdma) factory unlocked 4g smartphone (black) - international version nokia 8 sirocco",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "nokia",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "128 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "6 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 128GB không khóa mạng",
+        "query_rewrite": "điện thoại 128GB không khóa mạng phone 128 GB unlocked",
+        "constraints": {
+          "storage_gb": 128,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [
+          "unlocked"
+        ],
+        "reset": false,
+        "filters": {
+          "storage_gb": 128,
+          "network": "unlocked",
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B072JBVXZW",
+          "B07PY26MKK",
+          "B07B69SLMB",
+          "B08HJHP6Y6",
+          "B0BWHTZQY5",
+          "B07C4LHPPC",
+          "B0BNVP59C2",
+          "B099RCQZ8Z",
+          "B082WQTS39",
+          "B07MVNFHN2",
+          "B079B2K621",
+          "B01MUBFPNJ",
+          "B079ZCYXF6",
+          "B07Z48VH98",
+          "B07WWJB1MN",
+          "B07CK7KB95",
+          "B0C4FC31SQ",
+          "B09QKK5TDC",
+          "B00U8KSFI6",
+          "B098BK2SJ5"
+        ]
+      },
+      "feedback": {
+        "query_rank": 4,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin về pin chỉ có dung lượng tổng thể (ví dụ 5000mAh của Ulefone Armor 6) mà không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình. Ngoài ra, không có bằng chứng nào về kiểm định hay bảo hành liên quan đến màn hình trong các tài liệu được cung cấp.\n\nNguồn evidence:  \n- Apple iPhone SE 128GB [B072JBVXZW]  \n- Ulefone Armor 6 128GB 5000mAh [B07PY26MKK]  \n- Nokia 8 Sirocco 128GB 6GB RAM [B07B69SLMB]",
+  "raw_answer": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin về pin chỉ có dung lượng tổng thể (ví dụ 5000mAh của Ulefone Armor 6) mà không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình. Ngoài ra, không có bằng chứng nào về kiểm định hay bảo hành liên quan đến màn hình trong các tài liệu được cung cấp.\n\nNguồn evidence:  \n- Apple iPhone SE 128GB [B072JBVXZW]  \n- Ulefone Armor 6 128GB 5000mAh [B07PY26MKK]  \n- Nokia 8 Sirocco 128GB 6GB RAM [B07B69SLMB]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1321,
+    "candidatesTokenCount": 167,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1488
+  },
+  "generation_latency_seconds": 1.966,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B07PY26MKK",
+        "quote": "Rugged Unlocked Cellphone Ulefone Armor 6 ... 5000mAh Battery(Black) ... no data about battery health or usage history",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B072JBVXZW",
+        "quote": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold ... no information about screen replacement or warranty",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Thông tin về pin chỉ có dung lượng tổng thể, không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07PY26MKK",
+        "quote": "... 5000mAh Battery(Black) ... no data about battery health or usage history",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Không có bằng chứng kiểm định hay bảo hành liên quan đến màn hình trong các tài liệu được cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B072JBVXZW",
+        "quote": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold ... no information about screen replacement or warranty",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 4,
+      "supported": 0,
+      "unsupported": 2,
+      "unknown": 2,
+      "judge_coverage": 0.5,
+      "faithfulness": 0.0,
+      "context_unsupported_rate": 1.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1387,
+      "candidatesTokenCount": 285,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 1672
+    },
+    "latency_seconds": 3.332
+  }
+}

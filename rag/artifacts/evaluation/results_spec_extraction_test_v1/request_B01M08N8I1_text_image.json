@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"teal green\",\n    \"source\": \"own_text\",\n    \"quote\": \"Protective soft-touch material in a teal green quatrefoil pattern.\"\n  },\n  \"brand\": {\n    \"value\": \"PureGear\",\n    \"source\": \"own_text\",\n    \"quote\": \"Puregear 10 inch Tablet Case universal folio and business card holder in teal green quatrefoil pattern PureGear\"\n  },\n  \"screen_inch\": {\n    \"value\": 10,\n    \"source\": \"own_text\",\n    \"quote\": \"Fits 10 inch tablets\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3537,
+    "candidatesTokenCount": 152,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3689
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.079,
+  "worst_case_usd": 0.002071
+}

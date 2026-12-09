@@ -1,0 +1,18 @@
+{
+  "case_id": "development_apple128_vi_0_condition_text_only",
+  "at": 1794382852.6101835,
+  "status": "returned",
+  "questions": [
+    "Chiếc iPhone này còn bao nhiêu phần trăm sức khỏe pin?",
+    "Chiếc iPhone này đã từng thay màn hình chưa?",
+    "Có thông tin chi tiết nào về sức khỏe pin và lịch sử thay màn hình của chiếc iPhone này không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 266,
+    "candidatesTokenCount": 75,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 341
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"ASUS\",\n    \"source\": \"own_text\",\n    \"quote\": \"ASUS X205 11.6 Inch Laptop [OLD VERSION] ASUS Intel-level performance\"\n  },\n  \"screen_inch\": {\n    \"value\": 11.6,\n    \"source\": \"own_text\",\n    \"quote\": \"ASUS X205 11.6 Inch Laptop\"\n  },\n  \"os\": null,\n  \"storage_gb\": {\n    \"value\": 64,\n    \"source\": \"own_text\",\n    \"quote\": \"64GB expandable through microSD\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 302,
+    "candidatesTokenCount": 147,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 449
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.552,
+  "worst_case_usd": 0.000903
+}

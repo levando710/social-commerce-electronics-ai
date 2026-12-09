@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Matte Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"15.6\\\", Matte Black\"\n  },\n  \"brand\": {\n    \"value\": \"Dell\",\n    \"source\": \"own_text\",\n    \"quote\": \"Dell Laptop\"\n  },\n  \"screen_inch\": {\n    \"value\": 15.6,\n    \"source\": \"own_text\",\n    \"quote\": \"15.6\\\" FHD (1920 x 1080) IPS Anti-Glare LED-Backlit Display\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10 is the best for bringing ideas forward and getting things done\"\n  },\n  \"storage_gb\": {\n    \"value\": 1152,\n    \"source\": \"own_text\",\n    \"quote\": \"128GB SSD + 1TB HDD\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8GB Memory\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3472,
+    "candidatesTokenCount": 240,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3712
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.993,
+  "worst_case_usd": 0.002438
+}

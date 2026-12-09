@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B084GZ1V9V\",\"quote\":\"Google Pixel 4 XL is built around Google software you know and love that's always getting better. ... battery_mah: null\"},{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B07WWJB1MN\",\"quote\":\"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"},{\"text\":\"Các nguồn chỉ cung cấp thông tin về model, dung lượng lưu trữ, RAM, màu sắc và một số tính năng chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B07J6MSJ17\",\"quote\":\"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3559,
+    "candidatesTokenCount": 224,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3783
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.224,
+  "worst_case_usd": 0.00804
+}

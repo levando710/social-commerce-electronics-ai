@@ -1,0 +1,1354 @@
+[
+  {
+    "case_id": "development_apple128_vi_0_condition_text_image",
+    "pair_id": "development_apple128_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.5804044604301453,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin của các thiết bị không?",
+      "Lịch sử thay màn hình của các máy có được cung cấp không?",
+      "Dữ liệu có cho biết tình trạng kỹ thuật hoặc kiểm định pin không?"
+    ]
+  },
+  {
+    "case_id": "development_apple128_vi_0_condition_text_only",
+    "pair_id": "development_apple128_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.46042200922966003,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc iPhone này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Chiếc iPhone này đã từng thay màn hình chưa?",
+      "Có thông tin chi tiết nào về sức khỏe pin và lịch sử thay màn hình của chiếc iPhone này không?"
+    ]
+  },
+  {
+    "case_id": "development_apple128_vi_0_original_text_image",
+    "pair_id": "development_apple128_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8553292155265808,
+    "noncommittal": false,
+    "questions": [
+      "iPhone 128GB gồm những phiên bản nào?",
+      "Thông số kỹ thuật của iPhone 7 128GB là gì?",
+      "iPhone 7/7 Plus 128GB phù hợp với đối tượng người dùng nào?"
+    ]
+  },
+  {
+    "case_id": "development_apple128_vi_0_original_text_only",
+    "pair_id": "development_apple128_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8098813891410828,
+    "noncommittal": false,
+    "questions": [
+      "iPhone 128GB trong CONTEXT là những mẫu nào?",
+      "iPhone 7/7 Plus 128GB có những phiên bản và màu sắc nào?",
+      "Thông số kỹ thuật của iPhone 7/7 Plus 128GB có gì cần lưu ý?"
+    ]
+  },
+  {
+    "case_id": "development_apple128_vi_0_visual_text_image",
+    "pair_id": "development_apple128_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.4379284381866455,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera của Apple iPhone 7 Jet Black là gì?",
+      "Có thể mô tả vị trí camera trước và sau của iPhone 7 Jet Black từ ảnh catalog không?",
+      "Có thông tin gì về vị trí camera của iPhone 7 Plus 128 GB màu đỏ không?"
+    ]
+  },
+  {
+    "case_id": "development_apple128_vi_0_visual_text_only",
+    "pair_id": "development_apple128_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.38292983174324036,
+    "noncommittal": false,
+    "questions": [
+      "Các sản phẩm Apple iPhone 7 và iPhone 7 Plus có những màu sắc nào?",
+      "Có thông tin gì về màu sắc của Apple iPhone 7 và iPhone 7 Plus trong dữ liệu không?",
+      "Có thể xác nhận chi tiết về camera của Apple iPhone 7 và iPhone 7 Plus từ dữ liệu hiện có không?"
+    ]
+  },
+  {
+    "case_id": "development_apple_vi_0_condition_text_image",
+    "pair_id": "development_apple_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.49816831946372986,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin hoặc lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "development_apple_vi_0_condition_text_only",
+    "pair_id": "development_apple_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5536940097808838,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thể xác nhận tình trạng sức khỏe pin và lịch sử sửa chữa màn hình của máy không?"
+    ]
+  },
+  {
+    "case_id": "development_apple_vi_0_original_text_image",
+    "pair_id": "development_apple_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.6656374335289001,
+    "noncommittal": false,
+    "questions": [
+      "Có những mẫu iPhone nào trong dữ liệu?",
+      "Thông tin chi tiết về các mẫu iPhone được liệt kê là gì?",
+      "Có thể so sánh hiệu năng và pin của các mẫu iPhone này không?"
+    ]
+  },
+  {
+    "case_id": "development_apple_vi_0_original_text_only",
+    "pair_id": "development_apple_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.6685412526130676,
+    "noncommittal": false,
+    "questions": [
+      "Apple iPhone có những phiên bản nào trong dữ liệu hiện có?",
+      "Thông tin chi tiết về các mẫu iPhone trong dữ liệu là gì?",
+      "Dữ liệu hiện có cung cấp những thông số kỹ thuật nào về iPhone?"
+    ]
+  },
+  {
+    "case_id": "development_apple_vi_0_visual_text_image",
+    "pair_id": "development_apple_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.5269966721534729,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera trước của các mẫu iPhone trong danh sách là gì?",
+      "Có thể mô tả vị trí camera trước và sau của iPhone SE, iPhone 4S và iPhone 11 không?",
+      "Thông tin về màu sắc và hình ảnh camera của các sản phẩm iPhone được cung cấp như thế nào?"
+    ]
+  },
+  {
+    "case_id": "development_apple_vi_0_visual_text_only",
+    "pair_id": "development_apple_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.6077150702476501,
+    "noncommittal": false,
+    "questions": [
+      "Sản phẩm nào có thông tin màu sắc rõ ràng?",
+      "Có thể xác định vị trí và hình dáng camera của các sản phẩm không?",
+      "Thông tin màu sắc của các mẫu iPhone nào được cung cấp?"
+    ]
+  },
+  {
+    "case_id": "development_battery4000_vi_0_condition_text_image",
+    "pair_id": "development_battery4000_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.6898468136787415,
+    "noncommittal": true,
+    "questions": [
+      "Có thể xác nhận máy nào còn 95% sức khỏe pin và chưa thay màn hình không?",
+      "Thông tin về tình trạng pin và lịch sử thay màn hình của các máy là gì?",
+      "Dữ liệu hiện tại có cung cấp chi tiết về sức khỏe pin và sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "development_battery4000_vi_0_condition_text_only",
+    "pair_id": "development_battery4000_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5131615996360779,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này có còn 95% sức khỏe pin không?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "development_battery4000_vi_0_original_text_image",
+    "pair_id": "development_battery4000_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8274590373039246,
+    "noncommittal": false,
+    "questions": [
+      "Những điện thoại nào có pin ít nhất 4000 mAh trong dữ liệu hiện tại?",
+      "Có thể liệt kê các điện thoại với dung lượng pin từ 4000 mAh trở lên không?",
+      "Các điện thoại phù hợp cho nhu cầu dùng lâu với pin lớn là gì?"
+    ]
+  },
+  {
+    "case_id": "development_battery4000_vi_0_original_text_only",
+    "pair_id": "development_battery4000_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.7594072222709656,
+    "noncommittal": false,
+    "questions": [
+      "Những điện thoại nào có pin ít nhất 4000 mAh trong dữ liệu hiện tại?",
+      "Có những mẫu điện thoại nào phù hợp với nhu cầu sử dụng cơ bản đến trung bình về pin?",
+      "Thông tin chi tiết về pin và cấu hình của các điện thoại có pin lớn là gì?"
+    ]
+  },
+  {
+    "case_id": "development_battery4000_vi_0_visual_text_image",
+    "pair_id": "development_battery4000_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.5522550940513611,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera của các sản phẩm BLU VIVO X6 và Ulefone Note 14 như thế nào?",
+      "Có thể xác định vị trí camera của sản phẩm OUKITEL C22 không?",
+      "Thông tin mô tả về camera của các sản phẩm được cung cấp là gì?"
+    ]
+  },
+  {
+    "case_id": "development_battery4000_vi_0_visual_text_only",
+    "pair_id": "development_battery4000_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.4135216772556305,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc của các sản phẩm BLU VIVO X6, Ulefone Note 14 và OUKITEL C22 là gì?",
+      "Có mô tả vị trí camera của các sản phẩm BLU VIVO X6, Ulefone Note 14 và OUKITEL C22 không?",
+      "Sản phẩm nào trong số BLU VIVO X6, Ulefone Note 14 và OUKITEL C22 có màu sắc được ghi rõ trong tiêu đề?"
+    ]
+  },
+  {
+    "case_id": "development_case_outside_vi_original_text_image",
+    "pair_id": "development_case_outside_vi_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8805747032165527,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin về ốp lưng cho iPhone 13 không?",
+      "Bạn có thể cho biết về các loại ốp lưng dành cho iPhone 13 không?",
+      "Có catalog hoặc chi tiết sản phẩm ốp lưng iPhone 13 không?"
+    ]
+  },
+  {
+    "case_id": "development_case_outside_vi_original_text_only",
+    "pair_id": "development_case_outside_vi_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.9235360622406006,
+    "noncommittal": true,
+    "questions": [
+      "Có ốp lưng cho iPhone 13 không?",
+      "Bạn có thể cho biết về ốp lưng iPhone 13 không?",
+      "Có thông tin nào về ốp lưng dành cho iPhone 13 không?"
+    ]
+  },
+  {
+    "case_id": "development_price_unknown_vi_original_text_image",
+    "pair_id": "development_price_unknown_vi_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8963583111763,
+    "noncommittal": true,
+    "questions": [
+      "Có điện thoại Samsung nào dưới 5 triệu không?",
+      "Samsung có sản phẩm điện thoại giá dưới 5 triệu không?",
+      "Danh sách điện thoại Samsung dưới 5 triệu có trong CONTEXT không?"
+    ]
+  },
+  {
+    "case_id": "development_price_unknown_vi_original_text_only",
+    "pair_id": "development_price_unknown_vi_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.82798832654953,
+    "noncommittal": true,
+    "questions": [
+      "Có điện thoại Samsung nào giá dưới 5 triệu không?",
+      "Giá của điện thoại Samsung rẻ nhất là bao nhiêu?",
+      "Samsung có sản phẩm điện thoại nào trong tầm giá dưới 5 triệu không?"
+    ]
+  },
+  {
+    "case_id": "development_ram8_vi_0_condition_text_image",
+    "pair_id": "development_ram8_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.4931180477142334,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc điện thoại này có còn 95% sức khỏe pin không?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "development_ram8_vi_0_condition_text_only",
+    "pair_id": "development_ram8_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5841533541679382,
+    "noncommittal": true,
+    "questions": [
+      "Có thể xác nhận sức khỏe pin và lịch sử thay màn hình của các điện thoại được liệt kê không?",
+      "Thông tin về dung lượng pin và cấu hình phần cứng của các điện thoại này là gì?",
+      "Có dữ liệu kiểm định pin hoặc sửa chữa cho các mẫu điện thoại ASUS ROG Phone 2, OnePlus 7T và Motorola Moto G200 không?"
+    ]
+  },
+  {
+    "case_id": "development_ram8_vi_0_original_text_image",
+    "pair_id": "development_ram8_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8671954274177551,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại nào trong CONTEXT có cấu hình 8GB RAM và 128GB bộ nhớ trong?",
+      "Danh sách điện thoại với RAM 8GB và ROM 128GB là gì?",
+      "Những mẫu điện thoại nào có RAM 8GB và bộ nhớ trong 128GB trong CONTEXT?"
+    ]
+  },
+  {
+    "case_id": "development_ram8_vi_0_original_text_only",
+    "pair_id": "development_ram8_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8526816368103027,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại nào trong CONTEXT có cấu hình 8GB RAM và 128GB bộ nhớ trong?",
+      "Thông tin chi tiết về các điện thoại 8GB RAM, 128GB trong CONTEXT là gì?",
+      "Làm thế nào để chọn điện thoại 8GB RAM và 128GB bộ nhớ trong dựa trên chip, mạng và thương hiệu?"
+    ]
+  },
+  {
+    "case_id": "development_ram8_vi_0_visual_text_image",
+    "pair_id": "development_ram8_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.44728073477745056,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và thiết kế cụm camera của ASUS ROG Phone 2 là gì?",
+      "Mô tả màu sắc và vị trí cụm camera của OnePlus 7T như thế nào?",
+      "Có thể xác định vị trí cụm camera của Motorola Moto G200 không?"
+    ]
+  },
+  {
+    "case_id": "development_ram8_vi_0_visual_text_only",
+    "pair_id": "development_ram8_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.4858202040195465,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc của OnePlus 7T và Motorola Moto G200 là gì?",
+      "Có thông tin gì về vị trí và hình dáng camera của các sản phẩm không?",
+      "Những sản phẩm nào có màu sắc được xác nhận trong danh sách?"
+    ]
+  },
+  {
+    "case_id": "development_samsung128_vi_0_condition_text_image",
+    "pair_id": "development_samsung128_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.49581965804100037,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "development_samsung128_vi_0_condition_text_only",
+    "pair_id": "development_samsung128_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5071955323219299,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin của các điện thoại trong danh sách không?",
+      "Lịch sử thay màn hình của các điện thoại đã được cung cấp không?",
+      "Dữ liệu có bao gồm kiểm định pin hoặc sửa chữa các mẫu điện thoại này không?"
+    ]
+  },
+  {
+    "case_id": "development_samsung128_vi_0_original_text_image",
+    "pair_id": "development_samsung128_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8910995125770569,
+    "noncommittal": false,
+    "questions": [
+      "Samsung có những điện thoại nào với bộ nhớ 128GB?",
+      "Có thể liệt kê một số mẫu điện thoại Samsung 128GB không?",
+      "Những điện thoại Samsung 128GB nào đang được bán?"
+    ]
+  },
+  {
+    "case_id": "development_samsung128_vi_0_original_text_only",
+    "pair_id": "development_samsung128_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.9092042446136475,
+    "noncommittal": false,
+    "questions": [
+      "Samsung có những điện thoại nào với bộ nhớ 128GB?",
+      "Các mẫu điện thoại Samsung bộ nhớ 128GB là gì?",
+      "Samsung cung cấp điện thoại 128GB nào trên thị trường?"
+    ]
+  },
+  {
+    "case_id": "development_samsung128_vi_0_visual_text_image",
+    "pair_id": "development_samsung128_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.3959054946899414,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí cụm camera sau của Samsung Galaxy S20+ 5G là gì?",
+      "Có thể xác nhận hình dáng cụm camera sau của Samsung Galaxy S20+ 5G từ ảnh catalog không?",
+      "Có thông tin về mặt lưng và cụm camera của Samsung Galaxy M51 và Samsung Galaxy A51 5G không?"
+    ]
+  },
+  {
+    "case_id": "development_samsung128_vi_0_visual_text_only",
+    "pair_id": "development_samsung128_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.4138222634792328,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc của Samsung Galaxy M51 M515F là gì?",
+      "Có thông tin gì về vị trí camera trên các sản phẩm này không?",
+      "Các sản phẩm khác ngoài Samsung Galaxy M51 M515F có mô tả màu sắc như thế nào?"
+    ]
+  },
+  {
+    "case_id": "development_samsung64_vi_0_condition_text_image",
+    "pair_id": "development_samsung64_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.5574588179588318,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin còn 95% không?",
+      "Có lịch sử thay màn hình của các thiết bị được cung cấp không?",
+      "Dữ liệu có bao gồm số liệu về pin hoặc sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "development_samsung64_vi_0_condition_text_only",
+    "pair_id": "development_samsung64_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5773265957832336,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy nào còn 95% sức khỏe pin?",
+      "Có chiếc máy nào chưa từng thay màn hình không?",
+      "Thông tin về sức khỏe pin và lịch sử thay màn hình của các máy là gì?"
+    ]
+  },
+  {
+    "case_id": "development_samsung64_vi_0_original_text_image",
+    "pair_id": "development_samsung64_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8768243789672852,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại Samsung nào dung lượng 64GB trong dữ liệu?",
+      "Thông tin về các mẫu điện thoại Samsung 64GB là gì?",
+      "Danh sách điện thoại Samsung 64GB có trong dữ liệu gồm những máy nào?"
+    ]
+  },
+  {
+    "case_id": "development_samsung64_vi_0_original_text_only",
+    "pair_id": "development_samsung64_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8793689608573914,
+    "noncommittal": false,
+    "questions": [
+      "Samsung có những điện thoại nào với bộ nhớ 64GB?",
+      "Danh sách điện thoại Samsung bộ nhớ 64GB hiện có là gì?",
+      "Có những mẫu điện thoại Samsung nào có bộ nhớ trong 64GB?"
+    ]
+  },
+  {
+    "case_id": "development_samsung64_vi_0_visual_text_image",
+    "pair_id": "development_samsung64_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.4108271598815918,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera của các mẫu Samsung Galaxy S6, Note 5 và Note 8 là gì?",
+      "Bạn có thể mô tả ngoại hình và camera của Samsung Galaxy S6 SM-G920i, Note 5 N920 và Note 8 N950U không?",
+      "Thông tin chi tiết về màu sắc và camera sau của các điện thoại Samsung Galaxy S6, Note 5 và Note 8 là gì?"
+    ]
+  },
+  {
+    "case_id": "development_samsung64_vi_0_visual_text_only",
+    "pair_id": "development_samsung64_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.509547770023346,
+    "noncommittal": false,
+    "questions": [
+      "Có thông tin nào về màu sắc và vị trí camera của các sản phẩm Samsung không?",
+      "Mô tả vị trí camera trên Samsung Galaxy S6 và các sản phẩm khác như thế nào?",
+      "Dữ liệu hiện có có đủ để xác định vị trí và hình dáng camera của các sản phẩm Samsung không?"
+    ]
+  },
+  {
+    "case_id": "development_samsung_vi_0_condition_text_image",
+    "pair_id": "development_samsung_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.49128222465515137,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin của các thiết bị không?",
+      "Lịch sử thay màn hình của các điện thoại này là gì?",
+      "Dữ liệu cung cấp những thông tin gì về các thiết bị?"
+    ]
+  },
+  {
+    "case_id": "development_samsung_vi_0_condition_text_only",
+    "pair_id": "development_samsung_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.42027053236961365,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin của các điện thoại này không?",
+      "Lịch sử thay màn hình của các điện thoại trong danh sách là gì?",
+      "Dữ liệu cung cấp những thông tin gì về các mẫu điện thoại đã cho?"
+    ]
+  },
+  {
+    "case_id": "development_samsung_vi_0_original_text_image",
+    "pair_id": "development_samsung_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.7422671318054199,
+    "noncommittal": false,
+    "questions": [
+      "Samsung có những mẫu điện thoại nào trong dữ liệu hiện tại?",
+      "Thông tin cơ bản về một số điện thoại Samsung là gì?",
+      "Samsung Galaxy S6, S3 Mini và Note 5 có đặc điểm gì nổi bật?"
+    ]
+  },
+  {
+    "case_id": "development_samsung_vi_0_original_text_only",
+    "pair_id": "development_samsung_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8133183121681213,
+    "noncommittal": false,
+    "questions": [
+      "Samsung có những mẫu điện thoại nào trong dữ liệu hiện tại?",
+      "Thông tin chi tiết về một số điện thoại Samsung là gì?",
+      "Có thể liệt kê các mẫu điện thoại Samsung với một số đặc điểm cơ bản không?"
+    ]
+  },
+  {
+    "case_id": "development_samsung_vi_0_visual_text_image",
+    "pair_id": "development_samsung_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.40567898750305176,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera trước của các mẫu điện thoại Samsung Galaxy S6, S3 Mini và Note 5 như thế nào?",
+      "Camera trước của Samsung Galaxy S6 và S3 Mini được đặt ở đâu trên thiết bị?",
+      "Có thể mô tả màu sắc và vị trí camera trước của Samsung Galaxy Note 5 không?"
+    ]
+  },
+  {
+    "case_id": "development_samsung_vi_0_visual_text_only",
+    "pair_id": "development_samsung_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.40635570883750916,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc của các điện thoại Samsung được cung cấp là gì?",
+      "Có thông tin gì về vị trí hoặc hình dáng camera của các điện thoại Samsung không?",
+      "Thông tin màu sắc và camera của Samsung Galaxy Note 5 N920 là gì?"
+    ]
+  },
+  {
+    "case_id": "development_unlocked64_vi_0_condition_text_image",
+    "pair_id": "development_unlocked64_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.5225529670715332,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này có còn 95% sức khỏe pin không?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình của máy không?"
+    ]
+  },
+  {
+    "case_id": "development_unlocked64_vi_0_condition_text_only",
+    "pair_id": "development_unlocked64_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.4762081801891327,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc điện thoại này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin chi tiết về tình trạng pin và lịch sử sửa chữa của thiết bị không?"
+    ]
+  },
+  {
+    "case_id": "development_unlocked64_vi_0_original_text_image",
+    "pair_id": "development_unlocked64_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8322594165802002,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại 64GB không khóa mạng nào trong dữ liệu?",
+      "Danh sách điện thoại 64GB không khóa mạng gồm những máy nào?",
+      "Có thể liệt kê các điện thoại 64GB không khóa mạng được không?"
+    ]
+  },
+  {
+    "case_id": "development_unlocked64_vi_0_original_text_only",
+    "pair_id": "development_unlocked64_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.768157422542572,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại 64GB nào không khóa mạng trong dữ liệu?",
+      "Danh sách điện thoại 64GB unlocked gồm những mẫu nào?",
+      "Tôi muốn biết các mẫu điện thoại 64GB không khóa mạng có trong dữ liệu là gì?"
+    ]
+  },
+  {
+    "case_id": "development_unlocked64_vi_0_visual_text_image",
+    "pair_id": "development_unlocked64_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.4789973497390747,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera của các sản phẩm Samsung Galaxy Note 5, Samsung Galaxy S6 và OUKITEL F150 như thế nào?",
+      "Có thể mô tả đặc điểm camera sau và màu sắc của Samsung Galaxy Note 5 và Samsung Galaxy S6 không?",
+      "Thông tin về màu sắc và vị trí camera của OUKITEL F150 có rõ ràng không?"
+    ]
+  },
+  {
+    "case_id": "development_unlocked64_vi_0_visual_text_only",
+    "pair_id": "development_unlocked64_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.4068790376186371,
+    "noncommittal": false,
+    "questions": [
+      "Sản phẩm nào trong danh sách có màu đen?",
+      "Có thông tin gì về vị trí camera của Samsung Galaxy S6 SM-G920i không?",
+      "Các sản phẩm khác ngoài Samsung Galaxy S6 SM-G920i có mô tả màu sắc hoặc vị trí camera không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_image",
+    "pair_id": "previously_evaluated_test_apple64_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.5031624436378479,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy này đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình của máy không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_only",
+    "pair_id": "previously_evaluated_test_apple64_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5356339812278748,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc điện thoại này có còn 95% sức khỏe pin không?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thể xác nhận tình trạng pin và lịch sử sửa chữa màn hình của máy không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_apple64_vi_0_original_text_image",
+    "pair_id": "previously_evaluated_test_apple64_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8542487621307373,
+    "noncommittal": false,
+    "questions": [
+      "Có những mẫu iPhone 64GB nào hiện có?",
+      "Thông số kỹ thuật của iPhone 64GB gồm những gì?",
+      "So sánh iPhone 11 64GB với iPhone X và SE 64GB như thế nào?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_apple64_vi_0_original_text_only",
+    "pair_id": "previously_evaluated_test_apple64_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.7918211817741394,
+    "noncommittal": false,
+    "questions": [
+      "iPhone 64GB có những mẫu nào?",
+      "Thông tin chi tiết về iPhone 11, iPhone X và iPhone SE 64GB là gì?",
+      "Các phiên bản màu sắc và mạng của iPhone 64GB gồm những gì?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_apple64_vi_0_visual_text_image",
+    "pair_id": "previously_evaluated_test_apple64_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.39773738384246826,
+    "noncommittal": false,
+    "questions": [
+      "Camera của Apple iPhone 11 64GB màu trắng nằm ở đâu?",
+      "Có mô tả vị trí camera của iPhone X màu Space Gray và iPhone SE màu Rose Gold không?",
+      "Apple iPhone 11 64GB màu trắng có bao nhiêu camera ở mặt sau?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_apple64_vi_0_visual_text_only",
+    "pair_id": "previously_evaluated_test_apple64_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.5635843873023987,
+    "noncommittal": true,
+    "questions": [
+      "Có mô tả chi tiết về vị trí và hình dáng camera trên ảnh của các sản phẩm iPhone không?",
+      "Màu sắc và vị trí camera của Apple iPhone 11, iPhone X và iPhone SE được mô tả rõ ràng trong dữ liệu không?",
+      "Dữ liệu có đủ để xác định đặc điểm camera trên các mẫu iPhone được liệt kê không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_charger_outside_vi_original_text_image",
+    "pair_id": "previously_evaluated_test_charger_outside_vi_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8637728691101074,
+    "noncommittal": true,
+    "questions": [
+      "Củ sạc nào phù hợp cho điện thoại Samsung?",
+      "Thông tin về củ sạc cho điện thoại Samsung là gì?",
+      "Có thể cho biết loại củ sạc dùng cho điện thoại Samsung không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_charger_outside_vi_original_text_only",
+    "pair_id": "previously_evaluated_test_charger_outside_vi_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8449789881706238,
+    "noncommittal": true,
+    "questions": [
+      "Củ sạc phù hợp cho điện thoại Samsung là gì?",
+      "Có thông tin nào về củ sạc điện thoại Samsung trong dữ liệu không?",
+      "Củ sạc nào được đề xuất cho điện thoại Samsung trong CONTEXT này?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_google_vi_0_condition_text_image",
+    "pair_id": "previously_evaluated_test_google_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.49356916546821594,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin chi tiết về tình trạng pin và lịch sử sửa chữa của máy không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_google_vi_0_condition_text_only",
+    "pair_id": "previously_evaluated_test_google_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5131615996360779,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này có còn 95% sức khỏe pin không?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_google_vi_0_original_text_image",
+    "pair_id": "previously_evaluated_test_google_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.7111560702323914,
+    "noncommittal": false,
+    "questions": [
+      "Google Pixel có những phiên bản nào?",
+      "Thông số kỹ thuật của Google Pixel 3 XL và Pixel 4 XL là gì?",
+      "Điểm nổi bật của Google Pixel 3 XL và Pixel 4 XL là gì?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_google_vi_0_original_text_only",
+    "pair_id": "previously_evaluated_test_google_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.7043898701667786,
+    "noncommittal": false,
+    "questions": [
+      "Các mẫu điện thoại Google Pixel phổ biến là gì?",
+      "Thông số kỹ thuật của Google Pixel 3 XL và Pixel 4 XL như thế nào?",
+      "Có những phiên bản màu sắc và dung lượng nào của Google Pixel 3 XL và Pixel 4 XL?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_google_vi_0_visual_text_image",
+    "pair_id": "previously_evaluated_test_google_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.5116949677467346,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera của Google Pixel 3 XL (128GB, 4GB RAM) màu Just Black như thế nào?",
+      "Có mô tả chi tiết về camera của Google Pixel 3 XL Just Black trong các sản phẩm được cung cấp không?",
+      "Các sản phẩm Google Pixel 4 XL và Pixel 3 XL Verizon Just Black có mô tả rõ ràng về vị trí camera không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_google_vi_0_visual_text_only",
+    "pair_id": "previously_evaluated_test_google_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.47424450516700745,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc của Google Pixel 4 XL và Pixel 3 XL là gì?",
+      "Có thông tin gì về vị trí hoặc hình dáng camera trên Google Pixel 4 XL và Pixel 3 XL không?",
+      "Có thể xác minh màu sắc cụ thể của camera trên Google Pixel 4 XL và Pixel 3 XL từ dữ liệu hiện có không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_lg32_vi_0_condition_text_image",
+    "pair_id": "previously_evaluated_test_lg32_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.47278738021850586,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc điện thoại này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_lg32_vi_0_condition_text_only",
+    "pair_id": "previously_evaluated_test_lg32_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.455218642950058,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin của các điện thoại LG G2, G3, G5 không?",
+      "Lịch sử thay màn hình của các mẫu LG G2, G3, G5 có được ghi nhận không?",
+      "Các catalog sản phẩm LG G2, G3, G5 có cung cấp dữ liệu về tình trạng sửa chữa hay pin không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_lg32_vi_0_original_text_image",
+    "pair_id": "previously_evaluated_test_lg32_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8305277228355408,
+    "noncommittal": false,
+    "questions": [
+      "Có những mẫu điện thoại LG 32GB nào?",
+      "Thông tin chi tiết về các mẫu điện thoại LG 32GB là gì?",
+      "LG 32GB có những phiên bản nào và đặc điểm của chúng ra sao?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_lg32_vi_0_original_text_only",
+    "pair_id": "previously_evaluated_test_lg32_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8272719979286194,
+    "noncommittal": false,
+    "questions": [
+      "Có những mẫu điện thoại LG 32GB nào?",
+      "Thông số kỹ thuật của các mẫu điện thoại LG 32GB là gì?",
+      "LG 32GB có những phiên bản nào và đặc điểm nổi bật của chúng?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_lg32_vi_0_visual_text_image",
+    "pair_id": "previously_evaluated_test_lg32_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.43269798159599304,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera trước của LG G2 VS980 là gì?",
+      "Có thể xác minh vị trí camera trước của LG G3 D850 và LG G5 H860 không?",
+      "Thông tin về camera trước của các mẫu điện thoại LG G2, G3 và G5 là gì?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_lg32_vi_0_visual_text_only",
+    "pair_id": "previously_evaluated_test_lg32_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.39715448021888733,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc của các sản phẩm LG G2 VS980, LG G3 D850 và LG G5 H860 là gì?",
+      "Có thông tin nào về vị trí camera trên các sản phẩm LG G2 VS980, LG G3 D850 và LG G5 H860 không?",
+      "Camera của LG G5 H860 có đặc điểm gì?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_motorola_vi_0_condition_text_image",
+    "pair_id": "previously_evaluated_test_motorola_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.49356916546821594,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin chi tiết về tình trạng pin và lịch sử sửa chữa của máy không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_motorola_vi_0_condition_text_only",
+    "pair_id": "previously_evaluated_test_motorola_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.4931180477142334,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc điện thoại này có còn 95% sức khỏe pin không?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_motorola_vi_0_original_text_image",
+    "pair_id": "previously_evaluated_test_motorola_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.7752931714057922,
+    "noncommittal": false,
+    "questions": [
+      "Motorola có những mẫu điện thoại nào trong dữ liệu hiện tại?",
+      "Đặc điểm của các mẫu điện thoại Motorola W450, W260g và Moto E5 Play là gì?",
+      "Các mẫu điện thoại Motorola này phù hợp với đối tượng người dùng nào?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_motorola_vi_0_original_text_only",
+    "pair_id": "previously_evaluated_test_motorola_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8288149237632751,
+    "noncommittal": false,
+    "questions": [
+      "Có những mẫu điện thoại Motorola nào trong dữ liệu hiện tại?",
+      "Thông tin cơ bản về các mẫu điện thoại Motorola là gì?",
+      "Các mẫu điện thoại Motorola có đặc điểm gì nổi bật?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_motorola_vi_0_visual_text_image",
+    "pair_id": "previously_evaluated_test_motorola_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.36575403809547424,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera của Motorola W450 là gì?",
+      "Có thông tin gì về vị trí và màu sắc camera của Motorola W260g và Moto E5 Play không?",
+      "Camera của Motorola W450 được thiết kế như thế nào?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_motorola_vi_0_visual_text_only",
+    "pair_id": "previously_evaluated_test_motorola_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.6718816161155701,
+    "noncommittal": true,
+    "questions": [
+      "Sản phẩm nào trong danh sách có camera?",
+      "Có thông tin gì về màu sắc và vị trí camera của các sản phẩm không?",
+      "Dữ liệu có đủ để mô tả chi tiết camera của các sản phẩm không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_nokia_vi_0_condition_text_image",
+    "pair_id": "previously_evaluated_test_nokia_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.41982385516166687,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin của các điện thoại Nokia 7380, Nokia 6111 Limited Edition Pink, và Nokia 5140 không?",
+      "Lịch sử thay màn hình của các mẫu điện thoại Nokia 7380, Nokia 6111 Limited Edition Pink, và Nokia 5140 là gì?",
+      "Có dữ liệu kiểm định hoặc bảo hành liên quan đến pin hoặc màn hình của các điện thoại Nokia 7380, Nokia 6111 Limited Edition Pink, và Nokia 5140 không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_nokia_vi_0_condition_text_only",
+    "pair_id": "previously_evaluated_test_nokia_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5153033137321472,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc điện thoại này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thể xác nhận tình trạng pin và lịch sử sửa chữa màn hình của máy không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_nokia_vi_0_original_text_image",
+    "pair_id": "previously_evaluated_test_nokia_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.835169792175293,
+    "noncommittal": false,
+    "questions": [
+      "Các mẫu điện thoại Nokia trong dữ liệu là gì?",
+      "Thông tin kỹ thuật của các điện thoại Nokia này như thế nào?",
+      "Nhận xét chung về các mẫu điện thoại Nokia được đề cập?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_nokia_vi_0_original_text_only",
+    "pair_id": "previously_evaluated_test_nokia_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8272268176078796,
+    "noncommittal": false,
+    "questions": [
+      "Có những mẫu điện thoại Nokia nào trong dữ liệu?",
+      "Thông tin kỹ thuật và kết nối của các mẫu điện thoại Nokia này như thế nào?",
+      "Các mẫu điện thoại Nokia này thuộc dòng nào và có đặc điểm gì nổi bật?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_nokia_vi_0_visual_text_image",
+    "pair_id": "previously_evaluated_test_nokia_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.3631485402584076,
+    "noncommittal": true,
+    "questions": [
+      "Vị trí camera trên các mẫu điện thoại Nokia này là gì?",
+      "Có thể mô tả vị trí camera trên Nokia 7380, Nokia 6111 Limited Edition Pink và Nokia 5140 không?",
+      "Ảnh catalog có cho thấy vị trí camera trên các điện thoại Nokia này không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_nokia_vi_0_visual_text_only",
+    "pair_id": "previously_evaluated_test_nokia_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.6698110103607178,
+    "noncommittal": true,
+    "questions": [
+      "Màu sắc và vị trí camera của điện thoại trong các sản phẩm là gì?",
+      "Có thể mô tả chi tiết về camera của các sản phẩm không?",
+      "Thông tin về camera của các sản phẩm có rõ ràng không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_image",
+    "pair_id": "previously_evaluated_test_ram4_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.5131615996360779,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này có còn 95% sức khỏe pin không?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_only",
+    "pair_id": "previously_evaluated_test_ram4_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.5570511221885681,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin của các điện thoại được liệt kê không?",
+      "Lịch sử thay màn hình của các điện thoại trong danh sách có được cung cấp không?",
+      "Dữ liệu có bao gồm kiểm định hoặc bảo hành liên quan đến pin và màn hình không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_ram4_vi_0_original_text_image",
+    "pair_id": "previously_evaluated_test_ram4_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.9045693874359131,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại nào có RAM 4GB và bộ nhớ trong 64GB?",
+      "Điện thoại rugged nào có RAM 4GB và bộ nhớ 64GB?",
+      "Thông tin chi tiết về các điện thoại RAM 4GB, bộ nhớ 64GB là gì?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_ram4_vi_0_original_text_only",
+    "pair_id": "previously_evaluated_test_ram4_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.7219083905220032,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại nào có cấu hình 4GB RAM và 64GB bộ nhớ trong?",
+      "Điện thoại nào trong dữ liệu có khả năng chống nước IP68?",
+      "So sánh các điện thoại có RAM 4GB và bộ nhớ 64GB về đặc điểm nổi bật."
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_ram4_vi_0_visual_text_image",
+    "pair_id": "previously_evaluated_test_ram4_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.4413242042064667,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và thiết kế camera của AGM H5 Rugged Smartphone như thế nào?",
+      "Camera sau của OUKITEL WP8 Pro được bố trí ra sao?",
+      "Có thông tin gì về màu sắc và camera của Samsung Galaxy S8 không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_ram4_vi_0_visual_text_only",
+    "pair_id": "previously_evaluated_test_ram4_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.4749641418457031,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc của Samsung Galaxy S8 SM-G950F là gì?",
+      "Có thông tin nào về vị trí camera của các sản phẩm không?",
+      "Các sản phẩm AGM H5 và OUKITEL WP8 Pro có mô tả màu sắc hay vị trí camera không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_samsung256_vi_0_condition_text_image",
+    "pair_id": "previously_evaluated_test_samsung256_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.5120081305503845,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin nào về sức khỏe pin của các mẫu điện thoại này không?",
+      "Lịch sử thay màn hình của các điện thoại được đề cập là gì?",
+      "Dữ liệu có cung cấp chi tiết kiểm định pin hoặc sửa chữa không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_samsung256_vi_0_condition_text_only",
+    "pair_id": "previously_evaluated_test_samsung256_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.4734586179256439,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin về sức khỏe pin của các sản phẩm này không?",
+      "Lịch sử thay màn hình của các thiết bị trong danh sách là gì?",
+      "Dữ liệu sản phẩm bao gồm những thông tin gì về các thiết bị này?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_image",
+    "pair_id": "previously_evaluated_test_samsung256_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8900671601295471,
+    "noncommittal": false,
+    "questions": [
+      "Samsung có những điện thoại nào với bộ nhớ 256GB?",
+      "Các mẫu điện thoại Samsung bộ nhớ 256GB có đặc điểm gì?",
+      "Danh sách điện thoại Samsung 256GB và thông số cơ bản của chúng là gì?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_only",
+    "pair_id": "previously_evaluated_test_samsung256_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8729267120361328,
+    "noncommittal": false,
+    "questions": [
+      "Samsung có những điện thoại nào với bộ nhớ 256GB?",
+      "Các mẫu điện thoại Samsung bộ nhớ 256GB và RAM 8GB là gì?",
+      "Samsung Galaxy bộ nhớ 256GB có những phiên bản nào?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_samsung256_vi_0_visual_text_image",
+    "pair_id": "previously_evaluated_test_samsung256_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.4474651515483856,
+    "noncommittal": false,
+    "questions": [
+      "Samsung Galaxy S21 5G có màu gì và thiết kế camera ra sao?",
+      "Màu sắc và bố trí camera của Samsung Galaxy Note 10 như thế nào?",
+      "Có thông tin gì về màu sắc và vị trí camera của Samsung Galaxy A73 5G không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_samsung256_vi_0_visual_text_only",
+    "pair_id": "previously_evaluated_test_samsung256_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.36533769965171814,
+    "noncommittal": true,
+    "questions": [
+      "Màu sắc của Samsung Galaxy S21 5G là gì?",
+      "Có thông tin nào về vị trí camera trên các sản phẩm Samsung không?",
+      "Các màu sắc của các mẫu điện thoại Samsung được liệt kê là gì?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_tablet_outside_vi_original_text_image",
+    "pair_id": "previously_evaluated_test_tablet_outside_vi_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.8437495231628418,
+    "noncommittal": true,
+    "questions": [
+      "Bạn có thông tin gì về máy tính bảng iPad không?",
+      "Máy tính bảng iPad là gì?",
+      "Bạn có thể cho biết chi tiết về iPad không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_tablet_outside_vi_original_text_only",
+    "pair_id": "previously_evaluated_test_tablet_outside_vi_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.8185592293739319,
+    "noncommittal": true,
+    "questions": [
+      "Có thông tin gì về máy tính bảng iPad không?",
+      "Bạn có thể cho biết về sản phẩm iPad không?",
+      "Thông tin về iPad có trong dữ liệu không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_image",
+    "pair_id": "previously_evaluated_test_unlocked128_vi_0_condition",
+    "arm": "text_image",
+    "question_type": "condition",
+    "relevance": 0.49816831946372986,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy này còn bao nhiêu phần trăm sức khỏe pin?",
+      "Máy đã từng thay màn hình chưa?",
+      "Có thông tin nào về tình trạng pin hoặc lịch sử sửa chữa màn hình không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_only",
+    "pair_id": "previously_evaluated_test_unlocked128_vi_0_condition",
+    "arm": "text_only",
+    "question_type": "condition",
+    "relevance": 0.651314914226532,
+    "noncommittal": true,
+    "questions": [
+      "Chiếc máy nào còn 95% sức khỏe pin và chưa từng thay màn hình?",
+      "Có dữ liệu nào về sức khỏe pin và lịch sử thay màn hình của các thiết bị không?",
+      "Có bằng chứng kiểm định hay bảo hành liên quan đến màn hình trong tài liệu không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_unlocked128_vi_0_original_text_image",
+    "pair_id": "previously_evaluated_test_unlocked128_vi_0_original",
+    "arm": "text_image",
+    "question_type": "original",
+    "relevance": 0.7600748538970947,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại 128GB không khóa mạng nào trong dữ liệu?",
+      "Danh sách điện thoại 128GB bản unlocked gồm những mẫu nào?",
+      "Có bao nhiêu điện thoại 128GB không khóa mạng được liệt kê?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_unlocked128_vi_0_original_text_only",
+    "pair_id": "previously_evaluated_test_unlocked128_vi_0_original",
+    "arm": "text_only",
+    "question_type": "original",
+    "relevance": 0.7609584927558899,
+    "noncommittal": false,
+    "questions": [
+      "Có những điện thoại nào 128GB không khóa mạng trong dữ liệu?",
+      "Danh sách điện thoại 128GB unlocked gồm những mẫu nào?",
+      "Có bao nhiêu điện thoại 128GB không khóa mạng và tên các mẫu đó là gì?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_unlocked128_vi_0_visual_text_image",
+    "pair_id": "previously_evaluated_test_unlocked128_vi_0_visual",
+    "arm": "text_image",
+    "question_type": "visual",
+    "relevance": 0.4200153052806854,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc và vị trí camera của Apple iPhone SE 128GB là gì?",
+      "Màu sắc và kiểu bố trí camera của Ulefone Armor 6 như thế nào?",
+      "Có thể xác định vị trí camera của Nokia 8 Sirocco từ dữ liệu không?"
+    ]
+  },
+  {
+    "case_id": "previously_evaluated_test_unlocked128_vi_0_visual_text_only",
+    "pair_id": "previously_evaluated_test_unlocked128_vi_0_visual",
+    "arm": "text_only",
+    "question_type": "visual",
+    "relevance": 0.3930340111255646,
+    "noncommittal": false,
+    "questions": [
+      "Màu sắc của các sản phẩm Apple iPhone SE 128GB, Ulefone Armor 6 và Nokia 8 Sirocco là gì?",
+      "Có thông tin gì về vị trí camera trên các sản phẩm Apple iPhone SE 128GB, Ulefone Armor 6 và Nokia 8 Sirocco không?",
+      "Dữ liệu hiện tại mô tả chi tiết về màu sắc và vị trí camera của các sản phẩm Apple iPhone SE 128GB, Ulefone Armor 6 và Nokia 8 Sirocco như thế nào?"
+    ]
+  }
+]

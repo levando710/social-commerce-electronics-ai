@@ -1,0 +1,42 @@
+{
+  "scope": "Rule-generated target-metadata-conditioned proxy; not public observed dialogue, not human labels or evidence of real preference understanding.",
+  "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+  "feature_manifest_sha256": "b31f92dad58aef20da05565350e9842cb585e3fce0d67ce0eaea088c0e01d137",
+  "proxy_manifest_sha256": "1ae95ad2f3a78641c501beab89af03e5d7edf03f4a0759f1019b95b5d4c3d646",
+  "query_manifest_sha256": "9a4bddbbb5adb4939bdf9eceb38de6c3f21946f1c54ca81fd935d1914e5bb0ab",
+  "source_sha256": {
+    "train_rule_joint.py": "a5fd72c7df630a1fdb26748a4cbecd551ac4796e90da52e15803a56dc0036630",
+    "prepare_rule_conversations.py": "d8724e9676ea8b14d0617e4a3302face5c54c770a8f0d7976f94937431af3704",
+    "train_conversational_joint.py": "422c29832a09b3a3158097bbfbcc06a4d28174b102262278c3fa6bafb780853a",
+    "conversational_joint.py": "8f75a6e253f353c102bc7a31d54ccf1432c408fc229cc591ddbab70f89701c8d",
+    "recsys_models.py": "1915b087109b2557f819e2011abe503a40212bd12a09cf3315c14d3661a90a4b",
+    "recsys_data.py": "8c84cf14044f91a44c5e37ed8ca1aad996ce3ae53ad09e4012d71e8d06dff318",
+    "train_recsys.py": "1fd3357e92d7dc3d169b3fd0146ca3e334e9c5cae68f95780852616a1a87a204",
+    "train_recsys_portable.py": "1c49e85a2fafbcf0184915c029857f5e10b91b9a3ef48ec2d50e5630f6ef682e",
+    "evaluate_connected_retrieval.py": "6762449a54931da5f61e0fb99eda5d4958984847d6c9f752190579eb8fd094c4"
+  },
+  "config": {
+    "dim": 16,
+    "layers": 2,
+    "epochs": 30,
+    "batch_size": 1024,
+    "query_batch_size": 32,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6"
+  },
+  "selection": "Fixed helper: mean validation RecSys/query NDCG@10; no test selection. 30 epochs integration pilot only.",
+  "limitations": [
+    "Two language variants per goal are correlated; user-goal cohorts are disjoint but all train histories are transductive graph context.",
+    "Train query targets are already train-positive edges; query profiles exclude their goal, but graph training legitimately sees the train edge.",
+    "One held-out goal per query is incomplete relevance: many catalog phones satisfy the same brand/storage template.",
+    "Identical generic query texts may occur across cohorts with different target items; no unseen-language-generalization claim.",
+    "No query ASIN/model title, target review, future assistant answer or held-out interaction is inserted into model inputs."
+  ]
+}

@@ -1,0 +1,1080 @@
+{"key": "test-phone-specification-000", "requirements": ["Phone", "32 GB of storage", "6.2-inch screen"]}
+{"key": "test-phone-appearance-000", "requirements": ["Phone", "Black"]}
+{"key": "test-phone-brand-000", "requirements": ["Phone", "Motorola"]}
+{"key": "test-phone-need-000", "requirements": ["Phone", "Works with the shopper's own SIM card"]}
+{"key": "test-phone-specification-001", "requirements": ["Phone", "5-inch screen"]}
+{"key": "test-phone-appearance-001", "requirements": ["Phone", "Black", "128 GB of storage"]}
+{"key": "test-phone-brand-001", "requirements": ["Phone", "Samsung"]}
+{"key": "test-phone-need-001", "requirements": ["Phone", "Can answer spoken weather requests or play music hands-free"]}
+{"key": "test-phone-specification-002", "requirements": ["Phone", "12 GB of RAM", "6.5-inch screen"]}
+{"key": "test-phone-appearance-002", "requirements": ["Phone", "Black"]}
+{"key": "test-phone-brand-002", "requirements": ["Phone", "Motorola"]}
+{"key": "test-phone-need-002", "requirements": ["Phone", "Can take photos and record videos of distant subjects"]}
+{"key": "test-phone-specification-003", "requirements": ["Phone", "128 GB of storage", "Price of US$200 or less"]}
+{"key": "test-phone-appearance-003", "requirements": ["Phone", "Black", "32 GB of storage"]}
+{"key": "test-phone-brand-003", "requirements": ["Phone", "Black", "iRULU"]}
+{"key": "test-phone-need-003", "requirements": ["Phone", "Option to turn off lock screen ads"]}
+{"key": "test-phone-specification-004", "requirements": ["Phone", "6.3-inch screen", "128 GB of storage"]}
+{"key": "test-phone-appearance-004", "requirements": ["Phone", "Black"]}
+{"key": "test-phone-brand-004", "requirements": ["Phone", "Motorola"]}
+{"key": "test-phone-need-004", "requirements": ["Phone", "Can be set up without buying accessories separately"]}
+{"key": "test-phone-specification-005", "requirements": ["Phone", "8 GB of storage", "4.7-inch screen"]}
+{"key": "test-phone-appearance-005", "requirements": ["Phone", "Gray"]}
+{"key": "test-phone-brand-005", "requirements": ["Phone", "Samsung", "White"]}
+{"key": "test-phone-need-005", "requirements": ["Phone", "Unlocked", "Usable at home and during travel abroad"]}
+{"key": "test-phone-specification-006", "requirements": ["Phone", "6 GB of RAM", "128 GB of storage"]}
+{"key": "test-phone-appearance-006", "requirements": ["Phone", "Black"]}
+{"key": "test-phone-brand-006", "requirements": ["Phone", "Black", "Samsung"]}
+{"key": "test-phone-need-006", "requirements": ["Phone", "Supports handwritten notes with a stylus"]}
+{"key": "test-phone-specification-007", "requirements": ["Phone", "2-inch screen", "32 GB of storage"]}
+{"key": "test-phone-appearance-007", "requirements": ["Phone", "Silver"]}
+{"key": "test-phone-brand-007", "requirements": ["Phone", "Samsung"]}
+{"key": "test-phone-need-007", "requirements": ["Phone", "Unlocked", "Works on a non-CDMA network"]}
+{"key": "test-phone-specification-008", "requirements": ["Phone", "Blue", "5.5-inch screen"]}
+{"key": "test-phone-appearance-008", "requirements": ["Phone", "Red"]}
+{"key": "test-phone-brand-008", "requirements": ["Phone", "Huawei"]}
+{"key": "test-phone-need-008", "requirements": ["Phone", "Accepts GSM SIM cards for use at home and abroad"]}
+{"key": "test-phone-specification-009", "requirements": ["Phone", "6.8-inch display"]}
+{"key": "test-phone-appearance-009", "requirements": ["Phone", "Black"]}
+{"key": "test-phone-brand-009", "requirements": ["Phone", "Doogee"]}
+{"key": "test-phone-need-009", "requirements": ["Phone", "Can be set up with a SIM card from the shopper's current carrier"]}
+{"key": "test-phone-specification-010", "requirements": ["phone", "6.8-inch screen", "128 GB of storage"]}
+{"key": "test-phone-appearance-010", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-010", "requirements": ["phone", "OnePlus"]}
+{"key": "test-phone-need-010", "requirements": ["phone", "works on GSM networks across the US"]}
+{"key": "test-phone-specification-011", "requirements": ["phone", "6 GB of RAM", "128 GB of storage"]}
+{"key": "test-phone-appearance-011", "requirements": ["phone", "orange"]}
+{"key": "test-phone-brand-011", "requirements": ["phone", "white", "Xiaomi"]}
+{"key": "test-phone-need-011", "requirements": ["phone", "works with a choice of mobile carriers"]}
+{"key": "test-phone-appearance-012", "requirements": ["phone", "gray"]}
+{"key": "test-phone-brand-012", "requirements": ["phone", "Samsung"]}
+{"key": "test-phone-need-012", "requirements": ["phone", "suitable for outdoor activities", "quick fingerprint unlocking"]}
+{"key": "test-phone-specification-013", "requirements": ["phone", "black", "32 GB of storage"]}
+{"key": "test-phone-appearance-013", "requirements": ["phone", "blue"]}
+{"key": "test-phone-brand-013", "requirements": ["phone", "UMIDIGI", "2 GB of RAM"]}
+{"key": "test-phone-need-013", "requirements": ["phone", "multiple unlock methods"]}
+{"key": "test-phone-specification-014", "requirements": ["phone", "black", "64 GB of storage", "5.5-inch screen"]}
+{"key": "test-phone-appearance-014", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-014", "requirements": ["phone", "AT&T"]}
+{"key": "test-phone-need-014", "requirements": ["phone", "works nationwide with GSM carriers"]}
+{"key": "test-phone-specification-012", "requirements": ["phone", "black", "1 GB of RAM", "4.5-inch screen"]}
+{"key": "test-phone-specification-015", "requirements": ["phone", "5.5-inch screen"]}
+{"key": "test-phone-appearance-015", "requirements": ["phone", "black"]}
+{"key": "test-phone-need-015", "requirements": ["phone", "works with the shopper's GSM SIM card in the US"]}
+{"key": "test-phone-specification-016", "requirements": ["phone", "16 GB of storage", "5.5-inch display"]}
+{"key": "test-phone-appearance-016", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-016", "requirements": ["phone", "Huawei", "US$50 or less"]}
+{"key": "test-phone-need-016", "requirements": ["phone", "can play games while traveling"]}
+{"key": "test-phone-specification-017", "requirements": ["phone", "black", "6.7-inch screen", "128 GB of storage"]}
+{"key": "test-phone-appearance-017", "requirements": ["phone", "black", "5-inch screen"]}
+{"key": "test-phone-brand-017", "requirements": ["phone", "Tracfone"]}
+{"key": "test-phone-need-017", "requirements": ["phone", "includes the accessories needed to use it"]}
+{"key": "test-phone-specification-018", "requirements": ["phone", "5.5-inch display"]}
+{"key": "test-phone-appearance-018", "requirements": ["phone", "green"]}
+{"key": "test-phone-brand-018", "requirements": ["phone", "Samsung", "8 GB of RAM"]}
+{"key": "test-phone-need-018", "requirements": ["phone", "can give directions while on the road"]}
+{"key": "test-phone-specification-019", "requirements": ["phone", "black", "5-inch display", "16 GB of storage"]}
+{"key": "test-phone-appearance-019", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-019", "requirements": ["phone", "black", "LG"]}
+{"key": "test-phone-need-019", "requirements": ["phone", "quick fingerprint unlocking", "keeps the shopper's data private"]}
+{"key": "test-phone-specification-020", "requirements": ["phone", "5-inch screen"]}
+{"key": "test-phone-appearance-020", "requirements": ["phone", "white", "16 GB of storage"]}
+{"key": "test-phone-brand-020", "requirements": ["phone", "Tracfone", "5-inch screen"]}
+{"key": "test-phone-need-020", "requirements": ["phone", "works with a carrier that does not use CDMA"]}
+{"key": "test-phone-specification-021", "requirements": ["phone", "5.7-inch display"]}
+{"key": "test-phone-appearance-021", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-021", "requirements": ["phone", "Alcatel"]}
+{"key": "test-phone-need-021", "requirements": ["phone", "supports wireless charging", "works with magnetic accessories"]}
+{"key": "test-phone-specification-022", "requirements": ["phone", "gray", "5-inch screen", "8 GB of RAM"]}
+{"key": "test-phone-appearance-022", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-022", "requirements": ["phone", "LG"]}
+{"key": "test-phone-need-022", "requirements": ["phone", "carrier-locked", "can be activated with the shopper's carrier"]}
+{"key": "test-phone-specification-023", "requirements": ["phone", "6.4-inch screen", "128 GB of storage"]}
+{"key": "test-phone-appearance-023", "requirements": ["phone", "black", "6.7-inch display"]}
+{"key": "test-phone-brand-023", "requirements": ["phone", "LG"]}
+{"key": "test-phone-need-023", "requirements": ["phone", "can make calls on the shopper's GSM network"]}
+{"key": "test-phone-specification-024", "requirements": ["phone", "64 GB of storage"]}
+{"key": "test-phone-appearance-024", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-024", "requirements": ["phone", "Xiaomi", "4 GB of RAM"]}
+{"key": "test-phone-need-024", "requirements": ["phone", "locked to the shopper's current carrier"]}
+{"key": "test-phone-specification-025", "requirements": ["phone", "6.1-inch screen", "512 GB of storage", "$720 USD or less"]}
+{"key": "test-phone-appearance-025", "requirements": ["phone", "white", "128 GB of storage"]}
+{"key": "test-phone-brand-025", "requirements": ["phone", "TracFone"]}
+{"key": "test-phone-need-025", "requirements": ["phone", "can browse the web over Wi-Fi"]}
+{"key": "test-phone-specification-026", "requirements": ["phone", "black", "4-inch screen", "512 GB of storage"]}
+{"key": "test-phone-appearance-026", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-026", "requirements": ["phone", "Easyfone"]}
+{"key": "test-phone-need-026", "requirements": ["phone", "lets the shopper choose their own carrier"]}
+{"key": "test-phone-specification-027", "requirements": ["phone", "5-inch screen", "16 GB of storage", "$70 USD or less"]}
+{"key": "test-phone-appearance-027", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-027", "requirements": ["phone", "Motorola"]}
+{"key": "test-phone-need-027", "requirements": ["phone", "refurbished", "checked for proper operation"]}
+{"key": "test-phone-specification-028", "requirements": ["phone", "8 GB of storage"]}
+{"key": "test-phone-appearance-028", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-028", "requirements": ["phone", "Xiaomi", "6 GB of RAM"]}
+{"key": "test-phone-need-028", "requirements": ["phone", "works with the shopper's GSM carrier"]}
+{"key": "test-phone-specification-029", "requirements": ["phone", "6.3-inch display", "64 GB of storage"]}
+{"key": "test-phone-brand-015", "requirements": ["phone", "BLU"]}
+{"key": "test-phone-appearance-029", "requirements": ["phone", "black", "5.5-inch screen"]}
+{"key": "test-phone-brand-029", "requirements": ["phone", "TracFone"]}
+{"key": "test-phone-need-029", "requirements": ["phone", "can be activated with the shopper's current carrier"]}
+{"key": "test-phone-specification-030", "requirements": ["phone", "2.4-inch screen", "4 GB of RAM"]}
+{"key": "test-phone-appearance-030", "requirements": ["phone", "gray"]}
+{"key": "test-phone-brand-030", "requirements": ["phone", "MetroPCS", "32 GB of storage"]}
+{"key": "test-phone-need-030", "requirements": ["phone", "works on the shopper's GSM network"]}
+{"key": "test-phone-specification-031", "requirements": ["phone", "3 GB of RAM", "32 GB of storage"]}
+{"key": "test-phone-appearance-031", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-031", "requirements": ["phone", "UMIDIGI brand", "US$300 or less"]}
+{"key": "test-phone-need-031", "requirements": ["phone", "works with the shopper's existing GSM service"]}
+{"key": "test-phone-specification-032", "requirements": ["phone", "128 GB of storage", "6.5-inch screen", "4 GB of RAM"]}
+{"key": "test-phone-appearance-032", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-032", "requirements": ["phone", "Samsung brand"]}
+{"key": "test-phone-need-032", "requirements": ["phone", "plays high-resolution audio"]}
+{"key": "test-phone-specification-033", "requirements": ["phone", "2 GB of RAM"]}
+{"key": "test-phone-appearance-033", "requirements": ["phone", "black", "32 GB of storage"]}
+{"key": "test-phone-brand-033", "requirements": ["phone", "Xiaomi brand", "64 GB of storage"]}
+{"key": "test-phone-need-033", "requirements": ["phone", "unlocked", "works with the shopper's non-CDMA carrier"]}
+{"key": "test-phone-specification-034", "requirements": ["phone", "12 GB of RAM", "6.71-inch screen"]}
+{"key": "test-phone-appearance-034", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-034", "requirements": ["phone", "Motorola brand"]}
+{"key": "test-phone-need-034", "requirements": ["phone", "includes airtime upon activation", "choice of service plans"]}
+{"key": "test-phone-specification-035", "requirements": ["phone", "32 GB of storage"]}
+{"key": "test-phone-appearance-035", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-035", "requirements": ["phone", "ZTE brand", "5-inch screen"]}
+{"key": "test-phone-need-035", "requirements": ["phone", "works over Wi-Fi without cellular activation", "supports GPS navigation without cellular activation"]}
+{"key": "test-phone-specification-036", "requirements": ["phone", "8 GB of storage", "2.5-inch screen"]}
+{"key": "test-phone-appearance-036", "requirements": ["phone", "red", "5.5-inch screen"]}
+{"key": "test-phone-brand-036", "requirements": ["phone", "Google brand", "6-inch screen"]}
+{"key": "test-phone-need-036", "requirements": ["phone", "works with both GSM and CDMA carriers"]}
+{"key": "test-phone-specification-037", "requirements": ["phone", "black", "5.7-inch display"]}
+{"key": "test-phone-appearance-037", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-037", "requirements": ["phone", "blue", "Blackview brand"]}
+{"key": "test-phone-need-037", "requirements": ["phone", "works with the shopper's mobile carrier"]}
+{"key": "test-phone-specification-038", "requirements": ["phone", "8 GB of RAM", "128 GB of storage", "US$260 or less"]}
+{"key": "test-phone-appearance-038", "requirements": ["phone", "white"]}
+{"key": "test-phone-brand-038", "requirements": ["phone", "ASUS brand", "6 GB of RAM"]}
+{"key": "test-phone-need-038", "requirements": ["phone", "ready to use immediately with the shopper's already active SIM"]}
+{"key": "test-phone-specification-039", "requirements": ["phone", "4.5-inch screen", "8 GB of storage"]}
+{"key": "test-phone-appearance-039", "requirements": ["phone", "black", "2.8-inch screen"]}
+{"key": "test-phone-brand-039", "requirements": ["phone", "OnePlus brand"]}
+{"key": "test-phone-need-039", "requirements": ["phone", "usable without being tied to a carrier"]}
+{"key": "test-phone-specification-040", "requirements": ["phone", "6.7-inch screen"]}
+{"key": "test-phone-appearance-040", "requirements": ["phone", "pink"]}
+{"key": "test-phone-brand-040", "requirements": ["phone", "T- brand", "1 GB of storage"]}
+{"key": "test-phone-need-040", "requirements": ["phone", "compatible with a GSM network"]}
+{"key": "test-phone-specification-041", "requirements": ["phone", "64 GB of storage", "5.7-inch screen"]}
+{"key": "test-phone-appearance-041", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-041", "requirements": ["phone", "Unihertz brand"]}
+{"key": "test-phone-need-041", "requirements": ["phone", "compatible with a carrier that does not use CDMA"]}
+{"key": "test-phone-specification-042", "requirements": ["phone", "black", "4 GB of storage", "5.3-inch screen"]}
+{"key": "test-phone-appearance-042", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-042", "requirements": ["phone", "yellow", "BLU brand"]}
+{"key": "test-phone-need-042", "requirements": ["phone", "suitable for gaming", "can stream shows", "charges quickly"]}
+{"key": "test-phone-specification-043", "requirements": ["phone", "6.2-inch screen", "128 GB of storage"]}
+{"key": "test-phone-appearance-043", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-043", "requirements": ["phone", "T- brand"]}
+{"key": "test-phone-need-043", "requirements": ["phone", "works with the shopper's mobile carrier"]}
+{"key": "test-phone-specification-044", "requirements": ["phone", "6.9-inch screen", "12 GB of RAM"]}
+{"key": "test-phone-appearance-044", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-044", "requirements": ["phone", "Sony brand", "8 GB of storage"]}
+{"key": "test-phone-need-044", "requirements": ["phone", "works with the shopper's GSM carrier"]}
+{"key": "test-phone-specification-045", "requirements": ["phone", "gold", "5-inch screen", "64 GB of storage"]}
+{"key": "test-phone-appearance-045", "requirements": ["phone", "pink"]}
+{"key": "test-phone-brand-045", "requirements": ["phone", "Motorola brand", "32 GB of storage"]}
+{"key": "test-phone-need-045", "requirements": ["phone", "locked to a carrier", "usable on the carrier it is locked to"]}
+{"key": "test-phone-specification-046", "requirements": ["phone", "1 GB of RAM", "4.5-inch display"]}
+{"key": "test-phone-appearance-046", "requirements": ["phone", "white", "4-inch screen"]}
+{"key": "test-phone-brand-046", "requirements": ["phone", "Jethro Trading brand", "2.8-inch screen"]}
+{"key": "test-phone-need-046", "requirements": ["phone", "refurbished", "checked to verify it works like new"]}
+{"key": "test-phone-specification-047", "requirements": ["phone", "4.5-inch screen", "4 GB of storage"]}
+{"key": "test-phone-appearance-047", "requirements": ["phone", "black", "4 GB of storage"]}
+{"key": "test-phone-brand-047", "requirements": ["phone", "BLU brand", "5.5-inch screen"]}
+{"key": "test-phone-need-047", "requirements": ["phone", "tested to verify it works like new"]}
+{"key": "test-phone-specification-048", "requirements": ["phone", "1 GB of RAM", "US$60 or less"]}
+{"key": "test-phone-appearance-048", "requirements": ["phone", "gray", "US$330 or less"]}
+{"key": "test-phone-brand-048", "requirements": ["phone", "Lively brand", "16 GB of RAM"]}
+{"key": "test-phone-need-048", "requirements": ["phone", "works with the shopper's current carrier", "works with the shopper's own SIM card"]}
+{"key": "test-phone-specification-049", "requirements": ["phone", "4.5-inch screen", "4 GB of storage"]}
+{"key": "test-phone-appearance-049", "requirements": ["phone", "black", "2.4-inch screen"]}
+{"key": "test-phone-brand-049", "requirements": ["phone", "Kyocera brand"]}
+{"key": "test-phone-need-049", "requirements": ["phone", "can check personal email", "can connect to a hands-free device"]}
+{"key": "test-phone-specification-050", "requirements": ["phone", "2-inch display", "2 GB of storage"]}
+{"key": "test-phone-appearance-050", "requirements": ["cell phone", "black"]}
+{"key": "test-phone-brand-050", "requirements": ["phone", "Motorola brand"]}
+{"key": "test-phone-need-050", "requirements": ["phone", "plays music on request", "makes calls on request"]}
+{"key": "test-phone-specification-051", "requirements": ["phone", "7 GB of RAM"]}
+{"key": "test-phone-appearance-051", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-051", "requirements": ["cell phone", "Samsung brand"]}
+{"key": "test-phone-need-051", "requirements": ["phone", "works with the shopper's GSM carrier"]}
+{"key": "test-phone-specification-052", "requirements": ["phone", "4.5-inch screen"]}
+{"key": "test-phone-appearance-052", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-052", "requirements": ["phone", "LG brand"]}
+{"key": "test-phone-need-052", "requirements": ["phone", "remains usable when switching carriers"]}
+{"key": "test-phone-specification-053", "requirements": ["phone", "gray", "6 GB of storage", "6 GB of RAM"]}
+{"key": "test-phone-appearance-053", "requirements": ["phone", "orange"]}
+{"key": "test-phone-brand-053", "requirements": ["phone", "UMIDIGI brand"]}
+{"key": "test-phone-need-053", "requirements": ["phone", "works with most US carriers"]}
+{"key": "test-phone-specification-054", "requirements": ["phone", "128 GB of storage", "6.4-inch screen"]}
+{"key": "test-phone-appearance-054", "requirements": ["phone", "gray"]}
+{"key": "test-phone-brand-054", "requirements": ["phone", "BLU brand"]}
+{"key": "test-phone-need-054", "requirements": ["phone", "unlocked", "usable with a compatible carrier"]}
+{"key": "test-phone-specification-055", "requirements": ["phone", "2 GB of RAM", "32 GB of storage"]}
+{"key": "test-phone-appearance-055", "requirements": ["phone", "gray", "US$220 or less"]}
+{"key": "test-phone-brand-055", "requirements": ["phone", "TCL brand", "US$170 or less"]}
+{"key": "test-phone-need-055", "requirements": ["phone", "can recharge another device"]}
+{"key": "test-phone-specification-056", "requirements": ["phone", "gray", "4-inch screen", "4 GB of storage"]}
+{"key": "test-phone-appearance-056", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-056", "requirements": ["phone", "gray", "UMIDIGI brand"]}
+{"key": "test-phone-need-056", "requirements": ["phone", "can play FM radio"]}
+{"key": "test-phone-specification-057", "requirements": ["phone", "64 GB of storage"]}
+{"key": "test-phone-appearance-057", "requirements": ["phone", "blue", "6 GB of storage"]}
+{"key": "test-phone-brand-057", "requirements": ["phone", "Blackview brand", "16 GB of storage"]}
+{"key": "test-phone-need-057", "requirements": ["phone", "rugged", "long battery life between charges"]}
+{"key": "test-phone-specification-058", "requirements": ["phone", "5.5-inch screen"]}
+{"key": "test-phone-appearance-058", "requirements": ["phone", "black", "8 GB of storage"]}
+{"key": "test-phone-brand-058", "requirements": ["phone", "Samsung brand"]}
+{"key": "test-phone-need-058", "requirements": ["phone", "can capture more of the scene in photos"]}
+{"key": "test-phone-specification-059", "requirements": ["phone", "8 GB of storage", "3.1-inch screen"]}
+{"key": "test-phone-appearance-059", "requirements": ["phone", "black", "5.2-inch screen"]}
+{"key": "test-phone-brand-059", "requirements": ["phone", "BLU brand"]}
+{"key": "test-phone-need-059", "requirements": ["phone", "unlocked", "works with the shopper's GSM carrier"]}
+{"key": "test-phone-specification-060", "requirements": ["phone", "128 GB of storage", "6.9-inch display"]}
+{"key": "test-phone-appearance-060", "requirements": ["phone", "white"]}
+{"key": "test-phone-brand-060", "requirements": ["phone", "Unihertz brand", "US$140 or less"]}
+{"key": "test-phone-need-060", "requirements": ["phone", "option to turn off lock screen ads"]}
+{"key": "test-phone-appearance-061", "requirements": ["phone", "silver"]}
+{"key": "test-phone-brand-061", "requirements": ["phone", "Sharp brand", "32 GB of storage"]}
+{"key": "test-phone-need-061", "requirements": ["phone", "makes photos and videos look crisp and colorful"]}
+{"key": "test-phone-specification-062", "requirements": ["phone", "white", "16 GB of storage"]}
+{"key": "test-phone-appearance-062", "requirements": ["phone", "blue"]}
+{"key": "test-phone-brand-062", "requirements": ["phone", "LG brand", "8 GB of storage"]}
+{"key": "test-phone-need-062", "requirements": ["phone", "compatible with the shopper's non-CDMA carrier"]}
+{"key": "test-phone-specification-063", "requirements": ["phone", "6-inch screen"]}
+{"key": "test-phone-appearance-063", "requirements": ["phone", "black"]}
+{"key": "test-phone-brand-063", "requirements": ["phone", "black", "BLU brand"]}
+{"key": "test-phone-need-063", "requirements": ["phone", "can take close-up photos"]}
+{"key": "test-phone-specification-064", "requirements": ["phone", "6.3-inch screen"]}
+{"key": "test-phone-appearance-064", "requirements": ["phone", "silver", "3.5-inch screen"]}
+{"key": "test-phone-brand-064", "requirements": ["phone", "Samsung brand"]}
+{"key": "test-phone-need-064", "requirements": ["case", "protects the shopper's phone"]}
+{"key": "test-laptop-specification-000", "requirements": ["laptop", "13.4-inch screen", "512 GB of storage", "16 GB of RAM"]}
+{"key": "test-laptop-appearance-000", "requirements": ["laptop", "silver"]}
+{"key": "test-laptop-brand-000", "requirements": ["laptop", "Dell brand"]}
+{"key": "test-laptop-need-000", "requirements": ["laptop", "easy to carry", "works well for video calls"]}
+{"key": "test-laptop-specification-001", "requirements": ["laptop", "16 GB of RAM", "17.3-inch screen"]}
+{"key": "test-laptop-appearance-001", "requirements": ["laptop", "black", "1 TB of storage"]}
+{"key": "test-laptop-brand-001", "requirements": ["laptop", "Upgrade King brand"]}
+{"key": "test-laptop-need-001", "requirements": ["laptop", "refurbished", "tested to verify it works properly"]}
+{"key": "test-laptop-specification-002", "requirements": ["laptop", "silver", "1 TB of storage"]}
+{"key": "test-laptop-appearance-002", "requirements": ["laptop", "silver", "512 GB of storage"]}
+{"key": "test-laptop-brand-002", "requirements": ["laptop", "ASUS brand"]}
+{"key": "test-laptop-need-002", "requirements": ["laptop", "screen supports taps and swipes"]}
+{"key": "test-laptop-specification-003", "requirements": ["laptop", "black", "4 GB of RAM"]}
+{"key": "test-laptop-appearance-003", "requirements": ["laptop", "purple", "14-inch screen"]}
+{"key": "test-laptop-brand-003", "requirements": ["laptop", "Lenovo brand"]}
+{"key": "test-laptop-need-003", "requirements": ["laptop", "can burn DVDs"]}
+{"key": "test-laptop-specification-004", "requirements": ["laptop", "16 GB of RAM"]}
+{"key": "test-laptop-appearance-004", "requirements": ["laptop", "white"]}
+{"key": "test-laptop-brand-004", "requirements": ["laptop", "Dell brand"]}
+{"key": "test-laptop-need-004", "requirements": ["laptop", "certified refurbished", "checked to verify it works"]}
+{"key": "test-laptop-specification-005", "requirements": ["laptop", "128 GB of storage"]}
+{"key": "test-laptop-appearance-005", "requirements": ["laptop", "red", "1 TB of storage"]}
+{"key": "test-laptop-brand-005", "requirements": ["laptop", "gray", "Lenovo"]}
+{"key": "test-laptop-need-005", "requirements": ["laptop", "suitable for web browsing"]}
+{"key": "test-laptop-specification-006", "requirements": ["laptop", "4 GB of RAM"]}
+{"key": "test-laptop-appearance-006", "requirements": ["laptop", "silver", "128 GB of storage"]}
+{"key": "test-laptop-brand-006", "requirements": ["laptop", "HP"]}
+{"key": "test-laptop-need-006", "requirements": ["laptop", "slim", "lightweight", "easy to carry"]}
+{"key": "test-laptop-specification-007", "requirements": ["laptop", "17.3-inch screen", "500 GB of storage"]}
+{"key": "test-laptop-appearance-007", "requirements": ["laptop", "black", "16 GB of storage"]}
+{"key": "test-laptop-brand-007", "requirements": ["laptop", "Dell"]}
+{"key": "test-laptop-need-007", "requirements": ["laptop", "usable without installing desktop office software"]}
+{"key": "test-laptop-specification-008", "requirements": ["laptop", "blue", "256 GB of storage"]}
+{"key": "test-laptop-appearance-008", "requirements": ["laptop", "black", "15.6-inch screen"]}
+{"key": "test-phone-specification-061", "requirements": ["phone", "256 GB of storage", "6.41-inch screen"]}
+{"key": "test-laptop-brand-008", "requirements": ["laptop", "ASUS", "8 GB of RAM"]}
+{"key": "test-laptop-need-008", "requirements": ["laptop", "refurbished", "checked to verify it works"]}
+{"key": "test-laptop-specification-009", "requirements": ["laptop", "14-inch screen", "32 GB of storage"]}
+{"key": "test-laptop-appearance-009", "requirements": ["laptop", "silver", "16 GB of RAM"]}
+{"key": "test-laptop-brand-009", "requirements": ["laptop", "black", "Dell"]}
+{"key": "test-laptop-need-009", "requirements": ["laptop", "upgraded for better performance"]}
+{"key": "test-laptop-specification-010", "requirements": ["laptop", "12 GB of RAM", "17.3-inch screen"]}
+{"key": "test-laptop-appearance-010", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-010", "requirements": ["laptop", "Acer", "priced at US$2,420 or less"]}
+{"key": "test-laptop-need-010", "requirements": ["laptop", "certified refurbished", "comes with its accessories"]}
+{"key": "test-laptop-specification-011", "requirements": ["laptop", "8 GB of RAM", "15.6-inch display"]}
+{"key": "test-laptop-appearance-011", "requirements": ["laptop", "black", "512 GB of storage"]}
+{"key": "test-laptop-brand-011", "requirements": ["laptop", "Dell"]}
+{"key": "test-laptop-need-011", "requirements": ["laptop", "can open locally stored files while offline"]}
+{"key": "test-laptop-specification-012", "requirements": ["laptop", "silver", "14-inch screen"]}
+{"key": "test-laptop-appearance-012", "requirements": ["laptop", "silver", "320 GB of storage"]}
+{"key": "test-laptop-brand-012", "requirements": ["laptop", "black", "MSI"]}
+{"key": "test-laptop-need-012", "requirements": ["laptop", "certified refurbished", "tested", "inspected"]}
+{"key": "test-laptop-specification-013", "requirements": ["laptop", "4 GB of RAM", "128 GB of storage"]}
+{"key": "test-laptop-appearance-013", "requirements": ["laptop", "black", "1 TB of storage"]}
+{"key": "test-laptop-brand-013", "requirements": ["laptop", "Lenovo"]}
+{"key": "test-laptop-need-013", "requirements": ["laptop", "feels fast when working on the go"]}
+{"key": "test-laptop-specification-014", "requirements": ["laptop", "15.6-inch screen", "512 GB of storage"]}
+{"key": "test-laptop-appearance-014", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-014", "requirements": ["laptop", "Dell"]}
+{"key": "test-laptop-need-014", "requirements": ["laptop", "suitable for photo editing", "suitable for video editing", "smooth switching between apps"]}
+{"key": "test-laptop-specification-015", "requirements": ["laptop", "14-inch screen"]}
+{"key": "test-laptop-appearance-015", "requirements": ["laptop", "black", "14-inch display"]}
+{"key": "test-laptop-brand-015", "requirements": ["laptop", "black", "Acer brand"]}
+{"key": "test-laptop-need-015", "requirements": ["laptop", "suitable for online gaming", "minimal lag", "immersive sound"]}
+{"key": "test-laptop-specification-016", "requirements": ["laptop", "256 GB of storage", "13.3-inch screen"]}
+{"key": "test-laptop-appearance-016", "requirements": ["laptop", "silver", "15.6-inch screen"]}
+{"key": "test-laptop-brand-016", "requirements": ["laptop", "HP brand", "4 GB of RAM"]}
+{"key": "test-laptop-need-016", "requirements": ["laptop", "can install apps from outside its app store"]}
+{"key": "test-laptop-specification-017", "requirements": ["laptop", "1 TB of storage", "8 GB of RAM"]}
+{"key": "test-laptop-appearance-017", "requirements": ["laptop", "gray", "13.3-inch display"]}
+{"key": "test-laptop-brand-017", "requirements": ["laptop", "HP brand"]}
+{"key": "test-laptop-need-017", "requirements": ["laptop", "suitable for schoolwork", "suitable for business tasks", "suitable for everyday use"]}
+{"key": "test-laptop-specification-018", "requirements": ["laptop", "17-inch screen"]}
+{"key": "test-laptop-appearance-018", "requirements": ["laptop", "white"]}
+{"key": "test-laptop-brand-018", "requirements": ["laptop", "silver", "HP brand"]}
+{"key": "test-laptop-need-018", "requirements": ["laptop", "easy on the eyes during hours of reading, watching videos, or chatting"]}
+{"key": "test-laptop-specification-019", "requirements": ["laptop", "4 GB of RAM", "120 GB of storage"]}
+{"key": "test-laptop-appearance-019", "requirements": ["laptop", "silver"]}
+{"key": "test-laptop-brand-019", "requirements": ["laptop", "ASUS brand"]}
+{"key": "test-laptop-need-019", "requirements": ["laptop", "mix of icy blue and iron gray"]}
+{"key": "test-laptop-specification-020", "requirements": ["laptop", "17.3-inch screen", "16 GB of RAM"]}
+{"key": "test-laptop-appearance-020", "requirements": ["laptop", "gray"]}
+{"key": "test-laptop-brand-020", "requirements": ["laptop", "Lenovo brand", "8 GB of RAM"]}
+{"key": "test-laptop-need-020", "requirements": ["laptop", "usable without CDs or DVDs"]}
+{"key": "test-laptop-specification-021", "requirements": ["laptop", "8 GB of RAM", "13.3-inch screen"]}
+{"key": "test-laptop-appearance-021", "requirements": ["laptop", "silver"]}
+{"key": "test-laptop-brand-021", "requirements": ["laptop", "Alienware brand"]}
+{"key": "test-laptop-need-021", "requirements": ["laptop", "certified refurbished", "checked to confirm it works"]}
+{"key": "test-laptop-specification-022", "requirements": ["laptop", "256 GB of storage"]}
+{"key": "test-laptop-appearance-022", "requirements": ["laptop", "yellow", "4 GB of RAM"]}
+{"key": "test-laptop-brand-022", "requirements": ["laptop", "ASUS brand", "500 GB of storage"]}
+{"key": "test-laptop-need-022", "requirements": ["laptop", "certified", "refurbished by the manufacturer", "looks barely used"]}
+{"key": "test-laptop-specification-023", "requirements": ["laptop", "black", "15.6-inch screen", "128 GB of storage"]}
+{"key": "test-laptop-appearance-023", "requirements": ["laptop", "black", "17.3-inch screen"]}
+{"key": "test-laptop-brand-023", "requirements": ["laptop", "Dell brand"]}
+{"key": "test-laptop-need-023", "requirements": ["laptop", "suitable for playing the latest games", "suitable for use on the go"]}
+{"key": "test-laptop-specification-024", "requirements": ["laptop", "black", "15.6-inch display"]}
+{"key": "test-laptop-appearance-024", "requirements": ["laptop", "blue", "410 US dollars or less"]}
+{"key": "test-laptop-brand-024", "requirements": ["laptop", "Acer brand"]}
+{"key": "test-laptop-need-024", "requirements": ["laptop", "screen easy to see from an angle"]}
+{"key": "test-laptop-specification-025", "requirements": ["laptop", "8 GB of RAM"]}
+{"key": "test-laptop-appearance-025", "requirements": ["laptop", "gray"]}
+{"key": "test-laptop-brand-025", "requirements": ["laptop", "Htools brand"]}
+{"key": "test-laptop-need-025", "requirements": ["laptop", "usable for typing in dim lighting"]}
+{"key": "test-laptop-specification-026", "requirements": ["laptop", "512 GB of storage", "20 GB of RAM", "15.6-inch screen"]}
+{"key": "test-laptop-appearance-026", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-026", "requirements": ["laptop", "Lenovo brand", "15.6-inch screen"]}
+{"key": "test-laptop-need-026", "requirements": ["laptop", "supports video calls", "can connect to an external display"]}
+{"key": "test-laptop-specification-027", "requirements": ["laptop", "8 GB of RAM", "512 GB of storage"]}
+{"key": "test-laptop-appearance-027", "requirements": ["laptop", "silver", "15.6-inch display"]}
+{"key": "test-laptop-brand-027", "requirements": ["laptop", "ASUS brand"]}
+{"key": "test-laptop-need-027", "requirements": ["laptop", "can transfer files from a microSD card"]}
+{"key": "test-laptop-specification-028", "requirements": ["laptop", "15.6-inch screen", "4 GB of RAM", "500 GB of storage"]}
+{"key": "test-laptop-appearance-028", "requirements": ["laptop", "black", "8 GB of RAM"]}
+{"key": "test-laptop-brand-028", "requirements": ["laptop", "Coolby brand"]}
+{"key": "test-laptop-need-028", "requirements": ["laptop", "suitable for listening to music", "automatic temperature management"]}
+{"key": "test-laptop-specification-029", "requirements": ["laptop", "16 GB of storage"]}
+{"key": "test-laptop-appearance-029", "requirements": ["laptop", "black", "750 GB of storage"]}
+{"key": "test-laptop-brand-029", "requirements": ["laptop", "Acer brand", "14-inch screen"]}
+{"key": "test-laptop-need-029", "requirements": ["laptop", "IPS display", "screen viewable from an angle"]}
+{"key": "test-laptop-specification-030", "requirements": ["laptop", "40 GB of storage"]}
+{"key": "test-laptop-appearance-030", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-030", "requirements": ["laptop", "Samsung brand"]}
+{"key": "test-laptop-need-030", "requirements": ["laptop", "can be plugged in", "included setup instructions"]}
+{"key": "test-laptop-specification-031", "requirements": ["laptop", "blue", "14-inch screen", "64 GB of storage"]}
+{"key": "test-laptop-appearance-031", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-031", "requirements": ["laptop", "HP brand"]}
+{"key": "test-laptop-need-031", "requirements": ["laptop", "fast startup", "automatic updates", "virus protection"]}
+{"key": "test-laptop-specification-032", "requirements": ["laptop", "13.3-inch display", "256 GB of storage"]}
+{"key": "test-laptop-appearance-032", "requirements": ["laptop", "gray"]}
+{"key": "test-laptop-brand-032", "requirements": ["laptop", "Dell brand", "128 GB of storage"]}
+{"key": "test-laptop-need-032", "requirements": ["laptop", "comfortable to type on in dim light", "fingerprint sign-in"]}
+{"key": "test-laptop-specification-033", "requirements": ["laptop", "180 GB of storage"]}
+{"key": "test-laptop-appearance-033", "requirements": ["laptop", "silver", "16 GB of storage"]}
+{"key": "test-laptop-brand-033", "requirements": ["laptop", "Dell brand", "512 GB of storage"]}
+{"key": "test-laptop-need-033", "requirements": ["laptop", "suitable for streaming", "suitable for browsing", "suitable for getting work done", "can be used without frequent recharging", "enough storage to save files"]}
+{"key": "test-laptop-specification-034", "requirements": ["laptop", "13.3-inch screen", "256 GB of storage"]}
+{"key": "test-laptop-appearance-034", "requirements": ["laptop", "black", "15.6-inch screen"]}
+{"key": "test-laptop-brand-034", "requirements": ["laptop", "black", "Hewlett Packard brand"]}
+{"key": "test-laptop-need-034", "requirements": ["laptop", "certified refurbished", "tested", "in good working order"]}
+{"key": "test-laptop-specification-035", "requirements": ["laptop", "8 GB of RAM"]}
+{"key": "test-laptop-appearance-035", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-035", "requirements": ["laptop", "Samsung", "8 GB of RAM"]}
+{"key": "test-laptop-need-035", "requirements": ["laptop", "refurbished", "tested", "included accessories"]}
+{"key": "test-laptop-specification-036", "requirements": ["laptop", "16-inch screen", "500 GB of storage"]}
+{"key": "test-laptop-appearance-036", "requirements": ["laptop", "blue"]}
+{"key": "test-laptop-brand-036", "requirements": ["laptop", "Lenovo"]}
+{"key": "test-laptop-need-036", "requirements": ["laptop", "suitable for video calls", "can connect to the shopper's Bluetooth devices"]}
+{"key": "test-laptop-specification-037", "requirements": ["laptop", "500 GB of storage"]}
+{"key": "test-laptop-appearance-037", "requirements": ["laptop", "silver"]}
+{"key": "test-laptop-brand-037", "requirements": ["laptop", "Lenovo"]}
+{"key": "test-laptop-need-037", "requirements": ["laptop"]}
+{"key": "test-laptop-specification-038", "requirements": ["laptop", "purple", "250 GB of storage"]}
+{"key": "test-laptop-appearance-038", "requirements": ["laptop", "black", "1 TB of storage"]}
+{"key": "test-laptop-brand-038", "requirements": ["laptop", "Dell"]}
+{"key": "test-laptop-need-038", "requirements": ["laptop", "suitable for gaming on the go"]}
+{"key": "test-laptop-specification-039", "requirements": ["laptop", "8 GB of RAM"]}
+{"key": "test-laptop-appearance-039", "requirements": ["laptop", "black", "250 GB of storage"]}
+{"key": "test-laptop-brand-039", "requirements": ["laptop", "Dell", "120 US dollars or less"]}
+{"key": "test-laptop-need-039", "requirements": ["laptop", "refurbished", "verified to work like new"]}
+{"key": "test-laptop-specification-040", "requirements": ["laptop", "500 GB of storage", "4 GB of RAM"]}
+{"key": "test-laptop-appearance-040", "requirements": ["laptop", "silver"]}
+{"key": "test-laptop-brand-040", "requirements": ["laptop", "Microsoft"]}
+{"key": "test-laptop-need-040", "requirements": ["laptop", "runs newer apps smoothly"]}
+{"key": "test-laptop-specification-041", "requirements": ["laptop", "1 TB of storage"]}
+{"key": "test-laptop-appearance-041", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-041", "requirements": ["laptop", "HP", "1 GB of storage"]}
+{"key": "test-laptop-need-041", "requirements": ["laptop", "fast performance", "suitable for creative projects", "suitable for everyday work"]}
+{"key": "test-laptop-specification-042", "requirements": ["laptop", "17-inch screen", "16 GB of RAM", "16 GB of storage"]}
+{"key": "test-laptop-appearance-042", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-042", "requirements": ["laptop", "Lenovo"]}
+{"key": "test-laptop-need-042", "requirements": ["laptop", "already upgraded for better performance"]}
+{"key": "test-laptop-specification-043", "requirements": ["laptop", "14-inch screen", "4 GB of RAM", "32 GB of storage"]}
+{"key": "test-laptop-appearance-043", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-043", "requirements": ["laptop", "Dell"]}
+{"key": "test-laptop-need-043", "requirements": ["laptop", "quick to respond", "video playback with a sharp picture", "loud sound during video playback"]}
+{"key": "test-laptop-specification-044", "requirements": ["laptop", "200 GB of storage", "15.4-inch screen"]}
+{"key": "test-laptop-appearance-044", "requirements": ["laptop", "silver", "15.6-inch screen"]}
+{"key": "test-laptop-brand-044", "requirements": ["laptop", "Lenovo", "8 GB of RAM"]}
+{"key": "test-laptop-need-044", "requirements": ["laptop", "can read optical discs"]}
+{"key": "test-laptop-specification-045", "requirements": ["laptop", "17.3-inch screen", "4 GB of RAM"]}
+{"key": "test-laptop-appearance-045", "requirements": ["laptop", "black"]}
+{"key": "test-laptop-brand-045", "requirements": ["laptop", "Acer brand"]}
+{"key": "test-laptop-need-045", "requirements": ["laptop", "easy to carry", "feels responsive during use"]}
+{"key": "test-laptop-specification-046", "requirements": ["laptop", "500 GB of storage", "11-inch screen"]}
+{"key": "test-laptop-appearance-046", "requirements": ["laptop", "white", "1000 GB of storage"]}
+{"key": "test-laptop-brand-046", "requirements": ["laptop", "Lenovo brand", "500 GB of storage"]}
+{"key": "test-laptop-need-046", "requirements": ["laptop", "prioritizes the game during online play"]}
+{"key": "test-laptop-specification-047", "requirements": ["laptop", "15-inch screen", "1 TB of storage"]}
+{"key": "test-laptop-appearance-047", "requirements": ["laptop", "gray", "32 GB of storage"]}
+{"key": "test-laptop-brand-047", "requirements": ["laptop", "ASUS brand", "15.6-inch screen"]}
+{"key": "test-laptop-need-047", "requirements": ["laptop", "internet access via a cellular connection"]}
+{"key": "test-laptop-specification-048", "requirements": ["laptop", "500 GB of storage", "23.8-inch screen"]}
+{"key": "test-laptop-appearance-048", "requirements": ["laptop", "black", "15.6-inch screen"]}
+{"key": "test-laptop-brand-048", "requirements": ["laptop", "HP brand", "1 TB of storage"]}
+{"key": "test-laptop-need-048", "requirements": ["laptop", "sturdy", "easy to carry"]}
+{"key": "test-laptop-specification-049", "requirements": ["laptop", "15.6-inch display", "4 GB of RAM"]}
+{"key": "test-laptop-appearance-049", "requirements": ["laptop", "black", "500 GB of storage"]}
+{"key": "test-laptop-brand-049", "requirements": ["laptop", "ASUS brand"]}
+{"key": "test-laptop-need-049", "requirements": ["laptop", "refurbished", "checked to ensure it works properly"]}
+{"key": "test-laptop-specification-050", "requirements": ["laptop", "13.3-inch screen"]}
+{"key": "test-laptop-appearance-050", "requirements": ["laptop", "gray"]}
+{"key": "test-laptop-brand-050", "requirements": ["laptop", "gray", "Acer brand"]}
+{"key": "test-laptop-need-050", "requirements": ["laptop", "mouse included", "charger included", "ready to use right away"]}
+{"key": "test-laptop-specification-051", "requirements": ["laptop", "10.1-inch screen", "250 GB of storage", "1 GB of RAM"]}
+{"key": "test-laptop-appearance-051", "requirements": ["laptop", "white"]}
+{"key": "test-laptop-brand-051", "requirements": ["laptop", "Dell brand", "10.5-inch display"]}
+{"key": "test-laptop-need-051", "requirements": ["laptop", "adjusts its cooling during use"]}
+{"key": "test-laptop-specification-052", "requirements": ["laptop", "silver", "8 GB of RAM", "13.3-inch screen"]}
+{"key": "test-laptop-appearance-052", "requirements": ["laptop", "gray"]}
+{"key": "test-laptop-brand-052", "requirements": ["laptop", "Dell brand", "500 GB of storage"]}
+{"key": "test-laptop-need-052", "requirements": ["laptop", "fast", "easy to carry on the go"]}
+{"key": "test-laptop-specification-053", "requirements": ["laptop", "8 GB of RAM", "15.6-inch screen"]}
+{"key": "test-laptop-appearance-053", "requirements": ["laptop", "blue"]}
+{"key": "test-laptop-brand-053", "requirements": ["laptop", "Lenovo brand", "64 GB of storage"]}
+{"key": "test-laptop-need-053", "requirements": ["laptop", "slim", "can handle demanding tasks"]}
+{"key": "test-laptop-specification-054", "requirements": ["laptop", "500 GB of storage"]}
+{"key": "test-laptop-appearance-054", "requirements": ["laptop", "gray", "750 GB of storage"]}
+{"key": "test-laptop-brand-054", "requirements": ["laptop", "Lenovo brand", "16 GB of storage"]}
+{"key": "test-laptop-need-054", "requirements": ["laptop", "supports office work without installing a desktop office suite"]}
+{"key": "test-laptop-specification-055", "requirements": ["Laptop", "15.6-inch screen"]}
+{"key": "test-laptop-appearance-055", "requirements": ["Laptop", "Black", "4 GB of RAM"]}
+{"key": "test-laptop-brand-055", "requirements": ["Laptop", "Dell brand", "14-inch screen"]}
+{"key": "test-laptop-need-055", "requirements": ["Laptop", "Enough processing power to handle work smoothly"]}
+{"key": "test-laptop-specification-056", "requirements": ["Laptop", "17.3-inch screen", "1 TB of storage"]}
+{"key": "test-laptop-appearance-056", "requirements": ["Laptop", "Black"]}
+{"key": "test-laptop-brand-056", "requirements": ["Laptop", "ASUS brand"]}
+{"key": "test-laptop-need-056", "requirements": ["Laptop", "Supports video meetings", "Supports working on documents, spreadsheets, and presentations", "Secure fingerprint sign-in"]}
+{"key": "test-laptop-specification-057", "requirements": ["Laptop", "250 GB of storage", "15.6-inch screen"]}
+{"key": "test-laptop-appearance-057", "requirements": ["Laptop", "Black", "4 GB of RAM"]}
+{"key": "test-laptop-brand-057", "requirements": ["Laptop", "Lenovo brand"]}
+{"key": "test-laptop-need-057", "requirements": ["Laptop", "Supports using apps online", "Quick startup", "Automatic updates", "Built-in virus protection"]}
+{"key": "test-laptop-specification-058", "requirements": ["Laptop", "2 GB of RAM", "64 GB of storage"]}
+{"key": "test-laptop-appearance-058", "requirements": ["Laptop", "Gold", "8 GB of RAM"]}
+{"key": "test-laptop-brand-058", "requirements": ["Laptop", "Black", "Dell brand"]}
+{"key": "test-laptop-need-058", "requirements": ["Laptop", "Refurbished", "Tested and certified to perform like new"]}
+{"key": "test-laptop-specification-059", "requirements": ["Laptop", "14-inch screen"]}
+{"key": "test-laptop-appearance-059", "requirements": ["Laptop", "Black", "12 GB of RAM"]}
+{"key": "test-laptop-brand-059", "requirements": ["Laptop", "BMAX brand", "8 GB of RAM"]}
+{"key": "test-laptop-need-059", "requirements": ["Laptop", "Low-power operation", "No license required for low-power operation"]}
+{"key": "test-laptop-specification-060", "requirements": ["Laptop", "15.6-inch screen", "8 GB of RAM"]}
+{"key": "test-laptop-appearance-060", "requirements": ["Laptop", "Black", "14-inch display"]}
+{"key": "test-laptop-brand-060", "requirements": ["Laptop", "ASUS brand"]}
+{"key": "test-laptop-need-060", "requirements": ["Laptop", "Reads files from memory cards"]}
+{"key": "test-laptop-specification-061", "requirements": ["Laptop", "8 GB of RAM", "15.6-inch screen"]}
+{"key": "test-laptop-appearance-061", "requirements": ["Laptop", "Black"]}
+{"key": "test-laptop-brand-061", "requirements": ["Laptop", "Toshiba brand", "500 GB of storage"]}
+{"key": "test-laptop-need-061", "requirements": ["Laptop", "Supports both wireless and wired network connections"]}
+{"key": "test-laptop-specification-062", "requirements": ["Laptop", "15.6-inch display", "16 GB of RAM"]}
+{"key": "test-laptop-appearance-062", "requirements": ["Laptop", "Gray", "256 GB of storage"]}
+{"key": "test-laptop-brand-062", "requirements": ["Laptop", "Lenovo brand", "256 GB of storage"]}
+{"key": "test-laptop-need-062", "requirements": ["Laptop", "Quick startup", "Quick wake-up"]}
+{"key": "test-laptop-specification-063", "requirements": ["Laptop", "Black", "16 GB of RAM"]}
+{"key": "test-laptop-appearance-063", "requirements": ["Laptop", "Gold", "32 GB of storage"]}
+{"key": "test-laptop-brand-063", "requirements": ["Laptop", "Acer brand", "14-inch screen"]}
+{"key": "test-laptop-need-063", "requirements": ["Laptop", "Fast", "Easy to use", "Secure"]}
+{"key": "test-laptop-specification-064", "requirements": ["Laptop", "13.3-inch screen", "4 GB of RAM", "320 GB of storage"]}
+{"key": "test-laptop-appearance-064", "requirements": ["Laptop", "Gray"]}
+{"key": "test-laptop-brand-064", "requirements": ["Laptop", "Dell brand", "8 GB of RAM"]}
+{"key": "test-laptop-need-064", "requirements": ["Laptop", "Plenty of storage space for files"]}
+{"key": "test-headphones-specification-000", "requirements": ["headphones", "noise cancelling", "US$410 or less"]}
+{"key": "test-headphones-appearance-000", "requirements": ["headphones", "gray", "in-ear"]}
+{"key": "test-headphones-brand-000", "requirements": ["headphones", "Anroog brand"]}
+{"key": "test-headphones-need-000", "requirements": ["headphones", "over-ear", "cord-free listening"]}
+{"key": "test-headphones-specification-001", "requirements": ["headphones", "wireless", "in-ear"]}
+{"key": "test-headphones-appearance-001", "requirements": ["headphones", "pink", "noise cancelling"]}
+{"key": "test-headphones-brand-001", "requirements": ["headphones", "Samsung brand"]}
+{"key": "test-headphones-need-001", "requirements": ["headphones", "in-ear", "comfortable to wear while listening"]}
+{"key": "test-headphones-specification-002", "requirements": ["headphones", "wireless", "noise cancelling"]}
+{"key": "test-headphones-appearance-002", "requirements": ["headphones", "gold", "in-ear"]}
+{"key": "test-headphones-brand-002", "requirements": ["headphones", "wireless", "Boss Audio Systems brand"]}
+{"key": "test-headphones-need-002", "requirements": ["headphones", "wired", "on-ear", "comfortable for the shopper's child to wear while listening"]}
+{"key": "test-headphones-specification-003", "requirements": ["headphones", "wired", "blue"]}
+{"key": "test-headphones-appearance-003", "requirements": ["headphones", "black", "on-ear", "US$30 or less"]}
+{"key": "test-headphones-brand-003", "requirements": ["headphones", "wired", "Anker brand"]}
+{"key": "test-headphones-need-003", "requirements": ["headphones", "over-ear", "suitable for taking calls"]}
+{"key": "test-headphones-specification-004", "requirements": ["headphones", "wired", "US$20 or less"]}
+{"key": "test-headphones-appearance-004", "requirements": ["headphones", "black", "on-ear"]}
+{"key": "test-headphones-brand-004", "requirements": ["headphones", "Cowon brand"]}
+{"key": "test-headphones-need-004", "requirements": ["headphones", "in-ear", "noise cancelling", "listening with fewer distractions"]}
+{"key": "test-headphones-specification-005", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-005", "requirements": ["headphones", "fit inside the ear"]}
+{"key": "test-headphones-brand-005", "requirements": ["headphones", "PRTUKYT brand"]}
+{"key": "test-headphones-need-005", "requirements": ["headphones", "suitable for listening to rock and electronic dance music"]}
+{"key": "test-headphones-specification-006", "requirements": ["headphones", "on-ear", "wired connection"]}
+{"key": "test-headphones-appearance-006", "requirements": ["headphones", "black", "over-ear", "noise cancelling"]}
+{"key": "test-headphones-brand-006", "requirements": ["headphones", "on-ear", "Relxhome brand"]}
+{"key": "test-headphones-need-006", "requirements": ["headphones", "plug-in connection for listening"]}
+{"key": "test-headphones-specification-007", "requirements": ["headphones", "wired"]}
+{"key": "test-headphones-appearance-007", "requirements": ["headphones", "black", "US$40 or less"]}
+{"key": "test-headphones-brand-007", "requirements": ["headphones", "made by Apple"]}
+{"key": "test-headphones-need-007", "requirements": ["headphones", "in-ear", "wired connection"]}
+{"key": "test-headphones-specification-008", "requirements": ["headphones", "over-ear", "wireless connection"]}
+{"key": "test-headphones-appearance-008", "requirements": ["headphones", "wired", "over-ear"]}
+{"key": "test-headphones-brand-008", "requirements": ["headphones", "Hamgeen brand", "$20 or less"]}
+{"key": "test-headphones-need-008", "requirements": ["headphones", "plug-in connection for listening"]}
+{"key": "test-headphones-specification-009", "requirements": ["headphones", "wired", "noise cancelling"]}
+{"key": "test-headphones-appearance-009", "requirements": ["headphones", "silver", "in-ear"]}
+{"key": "test-headphones-brand-009", "requirements": ["headphones", "Aruind brand"]}
+{"key": "test-headphones-need-009", "requirements": ["headphones", "immersive music listening"]}
+{"key": "test-headphones-specification-010", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-010", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-010", "requirements": ["headphones", "Amazon Basics brand", "in-ear design"]}
+{"key": "test-headphones-need-010", "requirements": ["headphones", "supports taking calls"]}
+{"key": "test-headphones-specification-011", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-011", "requirements": ["headphones", "white", "$90 or less"]}
+{"key": "test-headphones-brand-011", "requirements": ["headphones", "Audiovance brand"]}
+{"key": "test-headphones-need-011", "requirements": ["headphones", "natural-sounding music"]}
+{"key": "test-headphones-specification-012", "requirements": ["headphones", "wireless connection", "in-ear design"]}
+{"key": "test-headphones-appearance-012", "requirements": ["headphones", "in-ear design", "blue"]}
+{"key": "test-headphones-brand-012", "requirements": ["headphones", "wired connection", "SMS Audio brand"]}
+{"key": "test-headphones-need-012", "requirements": ["headphones", "wireless connection", "noise cancellation"]}
+{"key": "test-headphones-specification-013", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-013", "requirements": ["headphones", "in-ear design", "$10 USD or less"]}
+{"key": "test-headphones-brand-013", "requirements": ["headphones", "Keku brand"]}
+{"key": "test-headphones-need-013", "requirements": ["headphones", "natural-sounding music"]}
+{"key": "test-headphones-specification-014", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-014", "requirements": ["headphones", "black", "supports both wireless and wired connections"]}
+{"key": "test-headphones-brand-014", "requirements": ["headphones", "Sony brand"]}
+{"key": "test-headphones-need-014", "requirements": ["headphones", "helps block surrounding noise while listening"]}
+{"key": "test-headphones-specification-015", "requirements": ["headphones", "gray", "wired connection"]}
+{"key": "test-headphones-appearance-015", "requirements": ["headphones", "in-ear design"]}
+{"key": "test-headphones-brand-015", "requirements": ["headphones", "LilGadgets brand", "on-ear design"]}
+{"key": "test-headphones-need-015", "requirements": ["earbuds", "swappable tips", "comfortable fit"]}
+{"key": "test-headphones-specification-016", "requirements": ["headphones", "wireless connection", "noise cancellation", "$90 USD or less"]}
+{"key": "test-headphones-appearance-016", "requirements": ["headphones", "pink"]}
+{"key": "test-headphones-brand-016", "requirements": ["headphones", "Inphic brand", "noise cancellation"]}
+{"key": "test-headphones-need-016", "requirements": ["headphones", "wireless connection", "noise cancellation"]}
+{"key": "test-headphones-specification-017", "requirements": ["headphones", "wireless connection", "$150 USD or less"]}
+{"key": "test-headphones-appearance-017", "requirements": ["headphones", "in-ear design", "$100 USD or less"]}
+{"key": "test-headphones-brand-017", "requirements": ["headphones", "Fulllight Tech brand"]}
+{"key": "test-headphones-need-017", "requirements": ["plays music", "keeps ear canals open while listening"]}
+{"key": "test-headphones-specification-018", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-018", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-018", "requirements": ["headphones", "Xiaomi brand"]}
+{"key": "test-headphones-need-018", "requirements": ["headphones", "comfortable to wear", "supports taking calls"]}
+{"key": "test-headphones-specification-019", "requirements": ["headphones", "noise cancellation"]}
+{"key": "test-headphones-appearance-019", "requirements": ["headphones", "black", "wireless connection"]}
+{"key": "test-headphones-brand-019", "requirements": ["headphones", "Under Armour brand"]}
+{"key": "test-headphones-need-019", "requirements": ["headphones", "wired connection", "supports taking calls on a desk phone"]}
+{"key": "test-headphones-specification-020", "requirements": ["headphones", "wired connection", "costs 100 US dollars or less"]}
+{"key": "test-headphones-appearance-020", "requirements": ["headphones", "wired connection", "over-ear fit"]}
+{"key": "test-headphones-need-020", "requirements": ["headphones", "wireless connection", "suitable for listening to music throughout the day"]}
+{"key": "test-headphones-specification-021", "requirements": ["headphones", "wired connection", "black"]}
+{"key": "test-headphones-appearance-021", "requirements": ["headphones", "white"]}
+{"key": "test-headphones-brand-021", "requirements": ["headphones", "Sony brand"]}
+{"key": "test-headphones-need-021", "requirements": ["headphones", "in-ear fit", "stays in place during workouts"]}
+{"key": "test-headphones-specification-022", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-022", "requirements": ["headphones", "in-ear fit", "noise cancellation"]}
+{"key": "test-headphones-brand-022", "requirements": ["headphones", "Linsoul brand"]}
+{"key": "test-headphones-need-022", "requirements": ["headphones", "wireless connection", "over-ear fit"]}
+{"key": "test-headphones-specification-023", "requirements": ["headphones", "black", "wired connection"]}
+{"key": "test-headphones-appearance-023", "requirements": ["headphones", "black", "wireless connection", "in-ear fit"]}
+{"key": "test-headphones-brand-023", "requirements": ["headphones", "Atune Analog brand", "in-ear fit"]}
+{"key": "test-headphones-need-023", "requirements": ["headphones", "wired connection", "can answer calls without reaching for the phone"]}
+{"key": "test-headphones-specification-024", "requirements": ["headphones", "black", "wireless connection"]}
+{"key": "test-headphones-appearance-024", "requirements": ["headphones", "wired connection", "in-ear fit"]}
+{"key": "test-headphones-brand-024", "requirements": ["headphones", "Xiaomi brand", "black"]}
+{"key": "test-headphones-need-024", "requirements": ["headphones", "lively sound for music"]}
+{"key": "test-headphones-specification-025", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-025", "requirements": ["headphones", "on-ear fit"]}
+{"key": "test-headphones-brand-025", "requirements": ["headphones", "black", "Audio-Technica brand"]}
+{"key": "test-headphones-need-025", "requirements": ["headphones", "can take calls with either earbud on its own"]}
+{"key": "test-headphones-specification-026", "requirements": ["headphones", "wireless connection", "wired connection"]}
+{"key": "test-headphones-appearance-026", "requirements": ["headphones", "white", "in-ear fit", "noise cancellation"]}
+{"key": "test-headphones-brand-026", "requirements": ["headphones", "AfterShokz brand", "white"]}
+{"key": "test-headphones-need-026", "requirements": ["headphones", "suitable for gaming", "sound keeps up with on-screen action"]}
+{"key": "test-headphones-specification-027", "requirements": ["headphones", "in-ear fit", "wired connection"]}
+{"key": "test-headphones-appearance-027", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-027", "requirements": ["headphones", "Amazon Basics brand"]}
+{"key": "test-headphones-need-027", "requirements": ["earbuds", "can hear surroundings while wearing them"]}
+{"key": "test-headphones-specification-028", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-028", "requirements": ["headphones", "black", "on-ear fit"]}
+{"key": "test-headphones-brand-028", "requirements": ["headphones", "wireless connection", "Pyle brand"]}
+{"key": "test-headphones-need-028", "requirements": ["headphones", "wireless connection", "on-ear fit", "supports music playback", "supports taking calls"]}
+{"key": "test-headphones-specification-029", "requirements": ["headphones", "wireless connection", "noise cancellation"]}
+{"key": "test-headphones-appearance-029", "requirements": ["headphones", "on-ear fit", "blue"]}
+{"key": "test-headphones-brand-029", "requirements": ["headphones", "Nouskau brand"]}
+{"key": "test-headphones-need-029", "requirements": ["headphones", "in-ear fit", "supports taking calls"]}
+{"key": "test-headphones-specification-030", "requirements": ["headphones", "over-ear fit", "wired connection"]}
+{"key": "test-headphones-appearance-030", "requirements": ["headphones", "blue"]}
+{"key": "test-headphones-brand-030", "requirements": ["headphones", "JVC brand"]}
+{"key": "test-headphones-need-030", "requirements": ["headphones", "comfortable while listening"]}
+{"key": "test-headphones-specification-031", "requirements": ["headphones", "wireless connection", "in-ear fit"]}
+{"key": "test-headphones-appearance-031", "requirements": ["headphones", "red", "in-ear fit"]}
+{"key": "test-headphones-brand-031", "requirements": ["headphones", "Yamaha Audio brand"]}
+{"key": "test-headphones-need-031", "requirements": ["headphones", "in-ear fit", "rechargeable on the go"]}
+{"key": "test-headphones-specification-032", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-032", "requirements": ["headphones", "white"]}
+{"key": "test-headphones-brand-032", "requirements": ["headphones", "Supnew brand"]}
+{"key": "test-headphones-brand-020", "requirements": ["headphones", "wireless connection", "Wireless Gear brand"]}
+{"key": "test-headphones-need-032", "requirements": ["headphones", "wireless connection", "in-ear fit", "works with the phone\u2019s voice assistant"]}
+{"key": "test-headphones-specification-033", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-033", "requirements": ["headphones", "black", "in-ear fit", "$130 or less"]}
+{"key": "test-headphones-brand-033", "requirements": ["headphones", "iHome brand", "on-ear fit"]}
+{"key": "test-headphones-need-033", "requirements": ["headphones", "track changes without reaching for the device", "volume adjustment without reaching for the device"]}
+{"key": "test-headphones-specification-034", "requirements": ["headphones", "wireless connection", "black"]}
+{"key": "test-headphones-appearance-034", "requirements": ["headphones", "in-ear fit"]}
+{"key": "test-headphones-brand-034", "requirements": ["headphones", "wired connection", "Panasonic brand"]}
+{"key": "test-headphones-need-034", "requirements": ["headphones", "lightweight", "comfortable to wear", "emphasizes bass in music"]}
+{"key": "test-headphones-specification-035", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-035", "requirements": ["headphones", "blue", "over-ear fit"]}
+{"key": "test-headphones-brand-035", "requirements": ["headphones", "Tranya brand"]}
+{"key": "test-headphones-need-035", "requirements": ["headphones", "over-ear fit", "for listening to music on the go"]}
+{"key": "test-headphones-specification-036", "requirements": ["headphones", "black", "wireless connection"]}
+{"key": "test-headphones-appearance-036", "requirements": ["headphones", "over-ear fit", "blue"]}
+{"key": "test-headphones-brand-036", "requirements": ["headphones", "Woostar brand", "$20 or less"]}
+{"key": "test-headphones-need-036", "requirements": ["headphones", "in-ear fit", "works with the shopper\u2019s phone"]}
+{"key": "test-headphones-specification-037", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-037", "requirements": ["earbuds", "black", "wireless connection", "fits inside the ear"]}
+{"key": "test-headphones-brand-037", "requirements": ["headphones", "PL brand", "supports both wireless and wired connections"]}
+{"key": "test-headphones-need-037", "requirements": ["headphones", "wired connection", "in-ear fit", "for listening to music"]}
+{"key": "test-headphones-specification-038", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-038", "requirements": ["headphones", "black", "US$40 or less"]}
+{"key": "test-headphones-brand-038", "requirements": ["headphones", "Earin brand", "US$210 or less"]}
+{"key": "test-headphones-need-038", "requirements": ["headphones", "for listening during workouts", "supports both wireless and wired connections"]}
+{"key": "test-headphones-specification-039", "requirements": ["headphones", "wireless connection", "white"]}
+{"key": "test-headphones-appearance-039", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-039", "requirements": ["headphones", "wired connection", "JVC brand"]}
+{"key": "test-headphones-need-039", "requirements": ["headphones", "on-ear fit", "wireless listening"]}
+{"key": "test-headphones-specification-040", "requirements": ["headphones", "on-ear fit", "wired listening", "wireless listening"]}
+{"key": "test-headphones-appearance-040", "requirements": ["headphones", "in-ear fit", "noise cancelling"]}
+{"key": "test-headphones-brand-040", "requirements": ["headphones", "Amazon Basics brand"]}
+{"key": "test-headphones-need-040", "requirements": ["headphones", "wired connection", "in-ear fit", "can be used to take calls"]}
+{"key": "test-headphones-specification-041", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-041", "requirements": ["headphones", "fit inside the ears"]}
+{"key": "test-headphones-brand-041", "requirements": ["headphones", "Phaiser brand"]}
+{"key": "test-headphones-need-041", "requirements": ["headphones", "can take calls without reaching for the phone"]}
+{"key": "test-headphones-specification-042", "requirements": ["headphones", "on-ear fit", "wired connection"]}
+{"key": "test-headphones-appearance-042", "requirements": ["headphones", "black", "wired connection", "in-ear fit"]}
+{"key": "test-headphones-brand-042", "requirements": ["headphones", "Velodyne brand"]}
+{"key": "test-headphones-need-042", "requirements": ["headphones", "in-ear fit", "suitable for use while training"]}
+{"key": "test-headphones-specification-043", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-043", "requirements": ["headphones", "in-ear fit", "cost US$20 or less"]}
+{"key": "test-headphones-brand-043", "requirements": ["headphones", "Linsoul brand"]}
+{"key": "test-headphones-need-043", "requirements": ["headphones", "reduce background noise while listening to music"]}
+{"key": "test-headphones-specification-044", "requirements": ["headphones", "wired connection", "in-ear fit"]}
+{"key": "test-headphones-appearance-044", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-044", "requirements": ["headphones", "Audio-Technica brand"]}
+{"key": "test-headphones-need-044", "requirements": ["headphones", "over-ear fit", "wired connection", "suitable for close listening to music"]}
+{"key": "test-headphones-specification-045", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-045", "requirements": ["headphones", "silver", "over-ear fit"]}
+{"key": "test-headphones-brand-045", "requirements": ["headphones", "Panasonic brand", "in-ear fit"]}
+{"key": "test-headphones-need-045", "requirements": ["headphones", "can be worn in a headband", "removable from the headband for washing"]}
+{"key": "test-headphones-specification-046", "requirements": ["headphones", "wired connection", "cost US$40 or less"]}
+{"key": "test-headphones-appearance-046", "requirements": ["headphones", "silver"]}
+{"key": "test-headphones-brand-046", "requirements": ["headphones", "Phaiser brand", "wireless connection"]}
+{"key": "test-headphones-need-046", "requirements": ["headphones", "compatible with the shopper's existing audio setup"]}
+{"key": "test-headphones-specification-047", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-047", "requirements": ["headphones", "wireless connection", "black"]}
+{"key": "test-headphones-brand-047", "requirements": ["headphones", "Acnob brand"]}
+{"key": "test-headphones-need-047", "requirements": ["headset", "hands-free phone calls while driving"]}
+{"key": "test-headphones-specification-048", "requirements": ["headphones", "wired connection", "over-ear fit"]}
+{"key": "test-headphones-appearance-048", "requirements": ["headphones", "gray"]}
+{"key": "test-headphones-brand-048", "requirements": ["headphones", "JLab brand"]}
+{"key": "test-headphones-need-048", "requirements": ["headphones", "suitable for safe listening by an older child"]}
+{"key": "test-headphones-specification-049", "requirements": ["headphones", "white", "wireless connection"]}
+{"key": "test-headphones-appearance-049", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-049", "requirements": ["headphones", "Samsung brand"]}
+{"key": "test-headphones-need-049", "requirements": ["headphones", "wireless connection", "in-ear fit", "stay in place during movement"]}
+{"key": "test-headphones-specification-050", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-050", "requirements": ["headphones", "in-ear fit"]}
+{"key": "test-headphones-brand-050", "requirements": ["headphones", "Maxrock brand", "$40 USD or less"]}
+{"key": "test-headphones-need-050", "requirements": ["headphones", "wired connection", "in-ear fit", "for listening to music", "rich sound"]}
+{"key": "test-headphones-specification-051", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-051", "requirements": ["headphones", "wireless connection", "in-ear fit"]}
+{"key": "test-headphones-need-051", "requirements": ["headphones", "wired connection", "in-ear fit", "suitable for wearing while active"]}
+{"key": "test-headphones-specification-052", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-052", "requirements": ["headphones", "on-ear fit"]}
+{"key": "test-headphones-brand-052", "requirements": ["headphones", "wired connection", "Samsung brand"]}
+{"key": "test-headphones-need-052", "requirements": ["headphones", "suitable for sleeping in a bright room with noisy roommates"]}
+{"key": "test-headphones-specification-053", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-053", "requirements": ["headphones", "wireless connection", "pink"]}
+{"key": "test-headphones-brand-053", "requirements": ["headphones", "UrbanX brand"]}
+{"key": "test-headphones-need-053", "requirements": ["headphones", "in-ear fit", "snug fit"]}
+{"key": "test-headphones-specification-054", "requirements": ["headphones", "wired connection", "$20 USD or less"]}
+{"key": "test-headphones-appearance-054", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-054", "requirements": ["headphones", "Focal brand", "black"]}
+{"key": "test-headphones-need-054", "requirements": ["headphones", "wireless connection", "noise cancellation", "for listening to music without distracting background noise"]}
+{"key": "test-headphones-specification-055", "requirements": ["headphones", "wireless connection"]}
+{"key": "test-headphones-appearance-055", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-055", "requirements": ["headphones", "Palm brand"]}
+{"key": "test-headphones-need-055", "requirements": ["headphones", "wireless connection", "allows movement while listening without cord interference"]}
+{"key": "test-headphones-specification-056", "requirements": ["headphones", "black", "wireless connection"]}
+{"key": "test-headphones-appearance-056", "requirements": ["headphones", "white", "in-ear fit"]}
+{"key": "test-headphones-brand-056", "requirements": ["headphones", "Jabra brand", "$120 USD or less"]}
+{"key": "test-headphones-need-056", "requirements": ["headphones", "wired connection", "in-ear fit", "comfortable to wear"]}
+{"key": "test-headphones-specification-057", "requirements": ["headphones", "wireless connection", "noise cancellation"]}
+{"key": "test-headphones-appearance-057", "requirements": ["headphones", "black", "in-ear fit"]}
+{"key": "test-headphones-brand-057", "requirements": ["headphones", "wired connection", "iClever brand"]}
+{"key": "test-headphones-need-057", "requirements": ["headphones", "wired connection for listening"]}
+{"key": "test-headphones-specification-058", "requirements": ["headphones", "wireless connection", "wired connection"]}
+{"key": "test-headphones-appearance-058", "requirements": ["headphones", "black", "$30 USD or less"]}
+{"key": "test-headphones-brand-058", "requirements": ["headphones", "wireless connection", "Fogeek brand"]}
+{"key": "test-headphones-need-058", "requirements": ["headphones", "allows listening without distractions", "allows hearing surroundings when needed"]}
+{"key": "test-headphones-specification-059", "requirements": ["headphones", "wireless connection", "over-ear fit"]}
+{"key": "test-headphones-appearance-059", "requirements": ["headphones", "wireless connection", "in-ear fit"]}
+{"key": "test-headphones-brand-059", "requirements": ["headphones", "Damipow brand"]}
+{"key": "test-headphones-need-059", "requirements": ["headphones", "wireless connection", "can take calls"]}
+{"key": "test-headphones-specification-060", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-060", "requirements": ["headphones", "black"]}
+{"key": "test-headphones-brand-060", "requirements": ["headphones", "Bicboz brand", "noise cancelling"]}
+{"key": "test-headphones-need-060", "requirements": ["headphones", "wireless", "suitable for jogging"]}
+{"key": "test-headphones-specification-061", "requirements": ["headphones", "wired", "in-ear fit"]}
+{"key": "test-headphones-appearance-061", "requirements": ["headphones", "black", "on-ear fit"]}
+{"key": "test-headphones-brand-061", "requirements": ["headphones", "Apple brand", "silver"]}
+{"key": "test-headphones-need-061", "requirements": ["headphones", "wired connection", "over-ear fit"]}
+{"key": "test-headphones-brand-051", "requirements": ["headphones", "Silensys brand", "noise cancelling"]}
+{"key": "test-headphones-specification-062", "requirements": ["headphones", "wireless", "on-ear fit"]}
+{"key": "test-headphones-appearance-062", "requirements": ["headphones", "gray", "wireless", "in-ear fit"]}
+{"key": "test-headphones-brand-062", "requirements": ["headphones", "Sony brand", "noise cancelling"]}
+{"key": "test-headphones-need-062", "requirements": ["headphones", "wireless", "for listening to music"]}
+{"key": "test-headphones-specification-063", "requirements": ["headphones", "wired connection"]}
+{"key": "test-headphones-appearance-063", "requirements": ["headphones", "wired", "black"]}
+{"key": "test-headphones-brand-063", "requirements": ["headphones", "gray", "Audio-Technica brand"]}
+{"key": "test-headphones-need-063", "requirements": ["earbuds", "wireless", "in-ear fit", "for listening while traveling"]}
+{"key": "test-headphones-specification-064", "requirements": ["headphones", "cable connection"]}
+{"key": "test-headphones-appearance-064", "requirements": ["headphones", "wireless", "in-ear fit"]}
+{"key": "test-headphones-brand-064", "requirements": ["headphones", "Comiso brand"]}
+{"key": "test-headphones-need-064", "requirements": ["headphones", "wireless", "for listening while running"]}
+{"key": "validation-phone-specification-000", "requirements": ["phone", "black", "5.5-inch screen"]}
+{"key": "validation-phone-appearance-000", "requirements": ["phone", "black"]}
+{"key": "validation-phone-brand-000", "requirements": ["phone", "Coolpad brand"]}
+{"key": "validation-phone-need-000", "requirements": ["phone", "folds shut to protect the screen"]}
+{"key": "validation-phone-specification-001", "requirements": ["phone", "128 GB of storage", "6.8-inch screen"]}
+{"key": "validation-phone-appearance-001", "requirements": ["phone", "gold"]}
+{"key": "validation-phone-brand-001", "requirements": ["phone", "LG brand", "32 GB of storage"]}
+{"key": "validation-phone-need-001", "requirements": ["phone", "compatible with the shopper's US mobile service"]}
+{"key": "validation-phone-specification-002", "requirements": ["phone", "5.34-inch screen"]}
+{"key": "validation-phone-appearance-002", "requirements": ["phone", "black"]}
+{"key": "validation-phone-brand-002", "requirements": ["phone", "Motorola brand", "2 GB of RAM"]}
+{"key": "validation-phone-need-002", "requirements": ["new phone", "compatible with the shopper's GSM SIM card"]}
+{"key": "validation-phone-specification-003", "requirements": ["phone", "5.5-inch screen"]}
+{"key": "validation-phone-appearance-003", "requirements": ["phone", "black", "32 GB of storage"]}
+{"key": "validation-phone-brand-003", "requirements": ["phone", "8 GB of storage", "unknown brand"]}
+{"key": "validation-phone-need-003", "requirements": ["phone", "compatible with the shopper's GSM carrier"]}
+{"key": "validation-phone-specification-004", "requirements": ["phone", "64 GB of storage", "6.2-inch screen"]}
+{"key": "validation-phone-appearance-004", "requirements": ["phone", "white"]}
+{"key": "validation-phone-brand-004", "requirements": ["phone", "Cubot brand", "4 GB of RAM"]}
+{"key": "validation-phone-need-004", "requirements": ["phone", "for watching movies and TV shows"]}
+{"key": "validation-phone-specification-005", "requirements": ["Phone", "6.3-inch display", "256 GB of storage"]}
+{"key": "validation-phone-appearance-005", "requirements": ["Phone", "Orange", "6.5-inch screen"]}
+{"key": "validation-phone-brand-005", "requirements": ["Phone", "OnePlus brand", "6.55-inch display"]}
+{"key": "validation-phone-need-005", "requirements": ["Phone", "Works on a GSM network"]}
+{"key": "validation-phone-specification-006", "requirements": ["Phone", "6 GB of RAM", "6.53-inch screen"]}
+{"key": "validation-phone-appearance-006", "requirements": ["Phone", "Blue"]}
+{"key": "validation-phone-brand-006", "requirements": ["Phone", "From Amazon Renewed"]}
+{"key": "validation-phone-need-006", "requirements": ["Phone", "Works with the shopper's GSM carrier"]}
+{"key": "validation-phone-specification-007", "requirements": ["Phone", "Purple", "128 GB of storage", "6 GB of RAM"]}
+{"key": "validation-phone-appearance-007", "requirements": ["Phone", "Black", "64 GB of storage"]}
+{"key": "validation-phone-brand-007", "requirements": ["Phone", "LG brand"]}
+{"key": "validation-phone-need-007", "requirements": ["Takes selfies without tapping the shutter at the moment of posing"]}
+{"key": "validation-phone-specification-008", "requirements": ["Phone", "6.8-inch screen", "128 GB of storage", "4 GB of RAM"]}
+{"key": "validation-phone-appearance-008", "requirements": ["Phone", "Blue"]}
+{"key": "validation-phone-brand-008", "requirements": ["Phone", "Google brand"]}
+{"key": "validation-phone-need-008", "requirements": ["Phone", "Allows switching between GSM carriers"]}
+{"key": "validation-phone-specification-009", "requirements": ["Phone", "Black", "2.4-inch screen"]}
+{"key": "validation-phone-appearance-009", "requirements": ["Phone", "Gold"]}
+{"key": "validation-phone-brand-009", "requirements": ["Phone", "LG brand", "6.2-inch screen"]}
+{"key": "validation-phone-need-009", "requirements": ["Phone", "Clear voice calls", "Supports both work and personal lines on the same phone"]}
+{"key": "validation-phone-specification-010", "requirements": ["Phone", "5-inch screen", "8 GB of storage"]}
+{"key": "validation-phone-appearance-010", "requirements": ["Phone", "White"]}
+{"key": "validation-phone-brand-010", "requirements": ["Phone", "Posh brand"]}
+{"key": "validation-phone-need-010", "requirements": ["Smartphone", "Works with the shopper's existing GSM service"]}
+{"key": "validation-phone-specification-011", "requirements": ["Phone", "6.4-inch screen", "64 GB of storage"]}
+{"key": "validation-phone-appearance-011", "requirements": ["Phone", "Black", "2 GB of storage"]}
+{"key": "validation-phone-brand-011", "requirements": ["Phone", "Huawei brand", "5.2-inch screen"]}
+{"key": "validation-phone-need-011", "requirements": ["Phone", "Works with either a GSM or a CDMA carrier"]}
+{"key": "validation-phone-specification-012", "requirements": ["Phone", "Gray", "16 GB of RAM"]}
+{"key": "validation-phone-appearance-012", "requirements": ["Phone", "Black"]}
+{"key": "validation-phone-brand-012", "requirements": ["Phone", "Cat Phone brand"]}
+{"key": "validation-phone-need-012", "requirements": ["Phone", "Takes pictures in low light", "Lasts through the day without recharging"]}
+{"key": "validation-phone-specification-013", "requirements": ["Phone", "256 GB of storage", "6.4-inch display"]}
+{"key": "validation-phone-appearance-013", "requirements": ["Phone", "Black"]}
+{"key": "validation-phone-brand-013", "requirements": ["Phone", "Doogee brand"]}
+{"key": "validation-phone-need-013", "requirements": ["Phone", "Includes airtime at activation"]}
+{"key": "validation-phone-specification-014", "requirements": ["Phone", "5.5-inch display", "64 GB of storage"]}
+{"key": "validation-phone-appearance-014", "requirements": ["Phone", "Black", "US$130 or less"]}
+{"key": "validation-phone-brand-014", "requirements": ["Phone", "Tracfone brand", "US$200 or less"]}
+{"key": "validation-phone-need-014", "requirements": ["Phone", "Works with the shopper's GSM SIM card in the US"]}
+{"key": "validation-phone-specification-015", "requirements": ["Phone", "2.2-inch screen"]}
+{"key": "validation-phone-appearance-015", "requirements": ["Phone", "Black"]}
+{"key": "validation-phone-brand-015", "requirements": ["Phone", "UMIDIGI brand"]}
+{"key": "validation-phone-need-015", "requirements": ["Phone", "Works when switching between GSM and CDMA networks"]}
+{"key": "validation-phone-specification-016", "requirements": ["Phone", "Black", "2.1-inch screen"]}
+{"key": "validation-phone-appearance-016", "requirements": ["Phone", "Black", "32 GB of storage"]}
+{"key": "validation-phone-brand-016", "requirements": ["Phone", "Samsung brand", "Price of US$340 or less"]}
+{"key": "validation-phone-need-016", "requirements": ["Phone", "Charges quickly", "Takes photos", "Records videos"]}
+{"key": "validation-phone-specification-017", "requirements": ["Phone", "6-inch display", "32 GB of storage"]}
+{"key": "validation-phone-appearance-017", "requirements": ["Phone", "Black", "16 GB of storage"]}
+{"key": "validation-phone-brand-017", "requirements": ["Phone", "Samsung brand"]}
+{"key": "validation-phone-need-017", "requirements": ["Phone", "Unlocked", "Supports separate SIMs for work and personal calls"]}
+{"key": "validation-phone-specification-018", "requirements": ["Phone", "Black", "5.08-inch screen", "4 GB of storage"]}
+{"key": "validation-phone-appearance-018", "requirements": ["Phone", "Black", "128 GB of storage"]}
+{"key": "validation-phone-brand-018", "requirements": ["Phone", "Palm brand", "3.3-inch display"]}
+{"key": "validation-phone-need-018", "requirements": ["Phone", "Unlocked", "Works on a GSM network"]}
+{"key": "validation-phone-specification-019", "requirements": ["Phone", "Black", "64 GB of storage"]}
+{"key": "validation-phone-appearance-019", "requirements": ["Phone", "Black"]}
+{"key": "validation-phone-brand-019", "requirements": ["Phone", "BLU brand"]}
+{"key": "validation-phone-need-019", "requirements": ["Phone", "Unlocked", "Keeps personal and work numbers active on a GSM network"]}
+{"key": "validation-phone-specification-020", "requirements": ["Phone", "4 GB of RAM", "5.7-inch screen"]}
+{"key": "validation-phone-appearance-020", "requirements": ["Phone", "Gold"]}
+{"key": "validation-phone-brand-020", "requirements": ["Phone", "Tracfone brand", "16 GB of storage"]}
+{"key": "validation-phone-need-020", "requirements": ["Phone", "Works with both GSM and CDMA networks"]}
+{"key": "validation-phone-specification-021", "requirements": ["Phone", "2.4-inch screen"]}
+{"key": "validation-phone-appearance-021", "requirements": ["Phone", "Red", "6.4-inch screen"]}
+{"key": "validation-phone-brand-021", "requirements": ["Phone", "Oukitel brand", "6.49-inch screen"]}
+{"key": "validation-phone-need-021", "requirements": ["Phone", "New", "Includes its accessories"]}
+{"key": "validation-phone-specification-022", "requirements": ["Phone", "32 GB of storage"]}
+{"key": "validation-phone-appearance-022", "requirements": ["Phone", "Black"]}
+{"key": "validation-phone-brand-022", "requirements": ["Phone", "OnePlus brand", "6.7-inch screen"]}
+{"key": "validation-phone-need-022", "requirements": ["Phone", "Unlocked", "Supports jotting down notes"]}
+{"key": "validation-phone-specification-023", "requirements": ["Phone", "64 GB of storage", "6.3-inch screen"]}
+{"key": "validation-phone-appearance-023", "requirements": ["Phone", "Blue"]}
+{"key": "validation-phone-brand-023", "requirements": ["Phone", "Xiaomi brand"]}
+{"key": "validation-phone-need-023", "requirements": ["Phone", "Refurbished", "Tested", "Includes its accessories"]}
+{"key": "validation-phone-specification-024", "requirements": ["Phone", "5-inch screen", "16 GB of storage"]}
+{"key": "validation-phone-appearance-024", "requirements": ["Phone", "White", "128 GB of storage"]}
+{"key": "validation-phone-brand-024", "requirements": ["Phone", "Alcatel brand", "Black"]}
+{"key": "validation-phone-need-024", "requirements": ["Phone", "Works with the shopper's US carrier"]}
+{"key": "validation-laptop-specification-000", "requirements": ["laptop", "8 GB of RAM", "1 TB of storage"]}
+{"key": "validation-laptop-appearance-000", "requirements": ["laptop", "black", "15.6-inch screen"]}
+{"key": "validation-laptop-brand-000", "requirements": ["laptop", "Dell brand", "2 GB of RAM"]}
+{"key": "validation-laptop-need-000", "requirements": ["laptop", "connects to a display via HDMI"]}
+{"key": "validation-laptop-specification-001", "requirements": ["laptop", "15.6-inch screen", "8 GB of RAM", "750 GB of storage"]}
+{"key": "validation-laptop-appearance-001", "requirements": ["laptop", "silver"]}
+{"key": "validation-laptop-brand-001", "requirements": ["laptop", "HP brand"]}
+{"key": "validation-laptop-need-001", "requirements": ["laptop", "supports office work without installing the usual desktop office suite"]}
+{"key": "validation-laptop-specification-002", "requirements": ["laptop", "10.1-inch screen", "32 GB of storage"]}
+{"key": "validation-laptop-appearance-002", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-002", "requirements": ["laptop", "Samsung brand", "8 GB of RAM"]}
+{"key": "validation-laptop-need-002", "requirements": ["laptop", "free kit available on request from customer support"]}
+{"key": "validation-laptop-specification-003", "requirements": ["laptop", "4 GB of RAM", "500 GB of storage"]}
+{"key": "validation-laptop-appearance-003", "requirements": ["laptop", "silver"]}
+{"key": "validation-laptop-brand-003", "requirements": ["laptop", "HP brand", "330 US dollars or less"]}
+{"key": "validation-laptop-need-003", "requirements": ["laptop", "feels responsive", "displays visuals smoothly", "runs efficiently"]}
+{"key": "validation-laptop-specification-004", "requirements": ["laptop", "8 GB of RAM"]}
+{"key": "validation-laptop-appearance-004", "requirements": ["laptop", "gray", "17.3-inch screen"]}
+{"key": "validation-laptop-brand-004", "requirements": ["laptop", "ASUS brand"]}
+{"key": "validation-laptop-need-004", "requirements": ["laptop", "prevents dust buildup in the cooling system"]}
+{"key": "validation-laptop-specification-005", "requirements": ["laptop", "12.3-inch display", "4 GB of RAM"]}
+{"key": "validation-laptop-appearance-005", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-005", "requirements": ["laptop", "Lenovo brand", "1 TB of storage"]}
+{"key": "validation-laptop-need-005", "requirements": ["laptop", "runs different office apps for work", "stores personal photos"]}
+{"key": "validation-laptop-specification-006", "requirements": ["laptop", "14-inch screen"]}
+{"key": "validation-laptop-appearance-006", "requirements": ["laptop", "silver", "8 GB of RAM"]}
+{"key": "validation-laptop-brand-006", "requirements": ["laptop", "Acer brand"]}
+{"key": "validation-laptop-need-006", "requirements": ["laptop", "certified refurbished", "little to no visible wear"]}
+{"key": "validation-laptop-specification-007", "requirements": ["laptop", "15.6-inch screen", "1000 GB of storage"]}
+{"key": "validation-laptop-appearance-007", "requirements": ["laptop", "blue", "11.6-inch screen"]}
+{"key": "validation-laptop-brand-007", "requirements": ["laptop", "black", "Lenovo brand"]}
+{"key": "validation-laptop-need-007", "requirements": ["laptop", "starts quickly", "transfers files quickly", "supports wireless connectivity"]}
+{"key": "validation-laptop-specification-008", "requirements": ["laptop", "12.5-inch screen", "128 GB of storage"]}
+{"key": "validation-laptop-appearance-008", "requirements": ["laptop", "gray"]}
+{"key": "validation-laptop-brand-008", "requirements": ["laptop", "Acer brand", "520 US dollars or less"]}
+{"key": "validation-laptop-need-008", "requirements": ["laptop", "affordable", "portable", "suitable for work", "suitable for gaming", "supports posting online throughout the day"]}
+{"key": "validation-laptop-specification-009", "requirements": ["laptop", "16 GB of RAM", "15.6-inch screen"]}
+{"key": "validation-laptop-appearance-009", "requirements": ["laptop", "silver"]}
+{"key": "validation-laptop-brand-009", "requirements": ["laptop", "HP brand", "8 GB of RAM"]}
+{"key": "validation-laptop-need-009", "requirements": ["laptop", "supports presenting work on a monitor or projector", "supports a cabled display connection", "supports a wireless display connection"]}
+{"key": "validation-laptop-specification-010", "requirements": ["laptop", "17.3-inch screen", "8 GB of storage"]}
+{"key": "validation-laptop-appearance-010", "requirements": ["laptop", "gray", "15.6-inch screen"]}
+{"key": "validation-laptop-brand-010", "requirements": ["laptop", "Lenovo brand"]}
+{"key": "validation-laptop-need-010", "requirements": ["laptop", "plays familiar favorite games", "plays new games on release day"]}
+{"key": "validation-laptop-specification-011", "requirements": ["laptop", "1 TB of storage", "15.6-inch screen"]}
+{"key": "validation-laptop-appearance-011", "requirements": ["laptop", "black", "16 GB of RAM"]}
+{"key": "validation-laptop-brand-011", "requirements": ["laptop", "Lenovo brand", "2 GB of RAM"]}
+{"key": "validation-laptop-need-011", "requirements": ["laptop", "prioritizes online gaming traffic over other network traffic"]}
+{"key": "validation-laptop-specification-012", "requirements": ["laptop", "160 GB of storage", "1 GB of RAM"]}
+{"key": "validation-laptop-appearance-012", "requirements": ["laptop", "black", "2 GB of RAM"]}
+{"key": "validation-laptop-brand-012", "requirements": ["laptop", "Dell brand", "16 GB of RAM"]}
+{"key": "validation-laptop-need-012", "requirements": ["laptop", "suitable for schoolwork", "suitable for business tasks", "suitable for everyday home use"]}
+{"key": "validation-laptop-specification-013", "requirements": ["laptop", "512 GB of storage", "16 GB of RAM"]}
+{"key": "validation-laptop-appearance-013", "requirements": ["laptop", "black", "15.6-inch display"]}
+{"key": "validation-laptop-brand-013", "requirements": ["laptop", "ASUS brand"]}
+{"key": "validation-laptop-need-013", "requirements": ["laptop", "reads and burns CDs", "reads and burns DVDs", "consistent screen colors when viewed from the side"]}
+{"key": "validation-laptop-specification-014", "requirements": ["laptop", "white", "256 GB of storage", "13.3-inch screen"]}
+{"key": "validation-laptop-appearance-014", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-014", "requirements": ["laptop", "Lenovo brand", "15.6-inch screen"]}
+{"key": "validation-laptop-need-014", "requirements": ["laptop", "supports drawing with a pressure-sensitive pen that requires no charging", "can check app notifications", "can reply to app notifications"]}
+{"key": "validation-laptop-specification-015", "requirements": ["laptop", "black", "4 GB of RAM", "500 GB of storage"]}
+{"key": "validation-laptop-appearance-015", "requirements": ["laptop", "black", "320 GB of storage"]}
+{"key": "validation-laptop-brand-015", "requirements": ["laptop", "HP brand"]}
+{"key": "validation-laptop-need-015", "requirements": ["laptop", "easy Bluetooth pairing with the shopper's phone"]}
+{"key": "validation-laptop-specification-016", "requirements": ["laptop", "1 TB of storage", "6 GB of RAM"]}
+{"key": "validation-laptop-appearance-016", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-016", "requirements": ["laptop", "ASUS brand"]}
+{"key": "validation-laptop-need-016", "requirements": ["laptop", "easy to use", "responsive with several apps open", "lasts all day on a single charge"]}
+{"key": "validation-laptop-specification-017", "requirements": ["laptop", "white", "2 GB of RAM", "2 GB of storage"]}
+{"key": "validation-laptop-appearance-017", "requirements": ["laptop", "blue", "10.1-inch screen"]}
+{"key": "validation-laptop-brand-017", "requirements": ["laptop", "Dell brand"]}
+{"key": "validation-laptop-need-017", "requirements": ["laptop", "slim", "lightweight", "easy to carry", "aluminum body", "comfortable keyboard", "comfortable trackpad"]}
+{"key": "validation-laptop-specification-018", "requirements": ["laptop", "16 GB of RAM", "1000 GB of storage"]}
+{"key": "validation-laptop-appearance-018", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-018", "requirements": ["laptop", "ASUS brand", "10.1-inch screen"]}
+{"key": "validation-laptop-need-018", "requirements": ["laptop", "clear outgoing video on calls", "clear outgoing audio on calls", "built-in speakers for hearing other callers"]}
+{"key": "validation-laptop-specification-019", "requirements": ["laptop", "16 GB of storage", "US$150 or less"]}
+{"key": "validation-laptop-appearance-019", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-019", "requirements": ["laptop", "gray", "ASUS brand"]}
+{"key": "validation-laptop-need-019", "requirements": ["laptop", "runs work apps quickly at home or on the go", "plays casual games smoothly"]}
+{"key": "validation-laptop-specification-020", "requirements": ["laptop", "black", "10.1-inch screen", "250 GB of storage"]}
+{"key": "validation-laptop-appearance-020", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-020", "requirements": ["laptop", "Acer brand"]}
+{"key": "validation-laptop-need-020", "requirements": ["laptop", "suitable for gaming in the dark", "keys that light up in different colors", "registers simultaneous key presses"]}
+{"key": "validation-laptop-specification-021", "requirements": ["laptop", "8 GB of RAM", "1 TB of storage", "17.3-inch screen"]}
+{"key": "validation-laptop-appearance-021", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-021", "requirements": ["laptop", "Toshiba brand", "14-inch screen"]}
+{"key": "validation-laptop-need-021", "requirements": ["laptop", "already upgraded"]}
+{"key": "validation-laptop-specification-022", "requirements": ["laptop", "13.3-inch screen"]}
+{"key": "validation-laptop-appearance-022", "requirements": ["laptop", "black"]}
+{"key": "validation-laptop-brand-022", "requirements": ["laptop", "Lenovo brand", "gray"]}
+{"key": "validation-laptop-need-022", "requirements": ["laptop", "easy to use"]}
+{"key": "validation-laptop-specification-023", "requirements": ["laptop", "1 TB of storage", "15.6-inch screen"]}
+{"key": "validation-laptop-appearance-023", "requirements": ["laptop", "silver"]}
+{"key": "validation-laptop-brand-023", "requirements": ["laptop", "ASUS brand"]}
+{"key": "validation-laptop-need-023", "requirements": ["laptop", "supports working on documents without installing a desktop office suite"]}
+{"key": "validation-laptop-specification-024", "requirements": ["laptop", "black", "6 GB of RAM", "15.6-inch screen"]}
+{"key": "validation-laptop-appearance-024", "requirements": ["laptop", "black", "1 TB of storage"]}
+{"key": "validation-laptop-brand-024", "requirements": ["laptop", "Acer brand"]}
+{"key": "validation-laptop-need-024", "requirements": ["laptop", "supports uninterrupted gaming while streaming and recording simultaneously"]}
+{"key": "validation-headphones-specification-000", "requirements": ["headphones", "noise-cancelling", "US$30 or less"]}
+{"key": "validation-headphones-appearance-000", "requirements": ["headphones", "black", "wired", "over-ear"]}
+{"key": "validation-headphones-brand-000", "requirements": ["headphones", "wireless", "Plantronics brand"]}
+{"key": "validation-headphones-need-000", "requirements": ["earphones", "stay in place", "do not make ears sore"]}
+{"key": "validation-headphones-specification-001", "requirements": ["headphones", "wired"]}
+{"key": "validation-headphones-appearance-001", "requirements": ["headphones", "white", "in-ear"]}
+{"key": "validation-headphones-brand-001", "requirements": ["headphones", "Samson brand"]}
+{"key": "validation-headphones-need-001", "requirements": ["headphones", "in-ear"]}
+{"key": "validation-headphones-specification-002", "requirements": ["headphones", "wired"]}
+{"key": "validation-headphones-appearance-002", "requirements": ["headphones", "black", "in-ear"]}
+{"key": "validation-headphones-brand-002", "requirements": ["headphones", "wired", "Califone brand"]}
+{"key": "validation-headphones-need-002", "requirements": ["headphones", "audio stays in sync with video"]}
+{"key": "validation-headphones-specification-003", "requirements": ["headphones", "black", "wireless"]}
+{"key": "validation-headphones-appearance-003", "requirements": ["headphones", "red", "over-ear", "wired"]}
+{"key": "validation-headphones-brand-003", "requirements": ["headphones", "Jabra brand"]}
+{"key": "validation-headphones-need-003", "requirements": ["headphones", "can be worn while sleeping"]}
+{"key": "validation-headphones-specification-004", "requirements": ["headphones", "wired", "in-ear"]}
+{"key": "validation-headphones-appearance-004", "requirements": ["headphones", "in-ear"]}
+{"key": "validation-headphones-brand-004", "requirements": ["headphones", "over-ear", "Shure brand"]}
+{"key": "validation-headphones-need-004", "requirements": ["headphones", "wireless", "suitable for a child"]}
+{"key": "validation-headphones-specification-005", "requirements": ["headphones", "wireless connection"]}
+{"key": "validation-headphones-appearance-005", "requirements": ["headphones", "available in white"]}
+{"key": "validation-headphones-brand-005", "requirements": ["in-ear headphones", "X-Mini brand"]}
+{"key": "validation-headphones-need-005", "requirements": ["over-ear headphones", "suitable for listening while playing sports"]}
+{"key": "validation-headphones-specification-006", "requirements": ["in-ear headphones", "wireless connection"]}
+{"key": "validation-headphones-appearance-006", "requirements": ["over-ear headphones", "black colour"]}
+{"key": "validation-headphones-brand-006", "requirements": ["over-ear headphones", "Prtukyt brand"]}
+{"key": "validation-headphones-need-006", "requirements": ["headphones", "wired plug-in connection"]}
+{"key": "validation-headphones-specification-007", "requirements": ["headphones", "wireless connection"]}
+{"key": "validation-headphones-appearance-007", "requirements": ["in-ear headphones", "green colour"]}
+{"key": "validation-headphones-brand-007", "requirements": ["headphones", "Sony brand"]}
+{"key": "validation-headphones-need-007", "requirements": ["headphones", "cover the ears while listening"]}
+{"key": "validation-headphones-specification-008", "requirements": ["headphones", "wireless connection"]}
+{"key": "validation-headphones-appearance-008", "requirements": ["in-ear headphones", "black colour", "$70 or less"]}
+{"key": "validation-headphones-brand-008", "requirements": ["headphones", "Gadget Cool brand", "$20 or less"]}
+{"key": "validation-headphones-need-008", "requirements": ["headphones", "wired connection", "suitable for long listening sessions"]}
+{"key": "validation-headphones-specification-009", "requirements": ["headphones", "black colour", "noise cancelling"]}
+{"key": "validation-headphones-appearance-009", "requirements": ["headphones", "wired connection", "fit inside the ears"]}
+{"key": "validation-headphones-brand-009", "requirements": ["headphones", "Ordtop brand"]}
+{"key": "validation-headphones-need-009", "requirements": ["headphones", "suitable as a gift"]}
+{"key": "validation-headphones-specification-010", "requirements": ["in-ear headphones", "usable without a cable"]}
+{"key": "validation-headphones-appearance-010", "requirements": ["headphones", "available in black"]}
+{"key": "validation-headphones-brand-010", "requirements": ["headphones", "Aninuale brand"]}
+{"key": "validation-headphones-need-010", "requirements": ["headphones", "comfortable while listening"]}
+{"key": "validation-headphones-specification-011", "requirements": ["in-ear headphones", "wired connection"]}
+{"key": "validation-headphones-appearance-011", "requirements": ["headphones", "purple colour", "$30 or less"]}
+{"key": "validation-headphones-brand-011", "requirements": ["headphones", "Lakukom brand"]}
+{"key": "validation-headphones-need-011", "requirements": ["headphones", "wireless connection", "noise cancelling", "suitable for workouts"]}
+{"key": "validation-headphones-specification-012", "requirements": ["headphones", "green colour", "wireless connection"]}
+{"key": "validation-headphones-appearance-012", "requirements": ["over-ear headphones", "wireless connection"]}
+{"key": "validation-headphones-brand-012", "requirements": ["headphones", "Yurbuds brand"]}
+{"key": "validation-headphones-need-012", "requirements": ["over-ear headphones", "usable without a cable tether"]}
+{"key": "validation-headphones-specification-013", "requirements": ["headphones", "wireless connection"]}
+{"key": "validation-headphones-appearance-013", "requirements": ["in-ear headphones", "$30 or less"]}
+{"key": "validation-headphones-brand-013", "requirements": ["headphones", "Soundcore brand"]}
+{"key": "validation-headphones-need-013", "requirements": ["in-ear headphones", "plug-in connection for listening"]}
+{"key": "validation-headphones-specification-014", "requirements": ["headphones", "wireless connection"]}
+{"key": "validation-headphones-appearance-014", "requirements": ["in-ear headphones", "black colour"]}
+{"key": "validation-headphones-brand-014", "requirements": ["headphones", "Beyution brand"]}
+{"key": "validation-headphones-need-014", "requirements": ["headphone setup", "keeps cables out of sight"]}
+{"key": "validation-headphones-specification-015", "requirements": ["headphones", "wireless connection"]}
+{"key": "validation-headphones-appearance-015", "requirements": ["headphones", "black", "over-ear", "wireless connection"]}
+{"key": "validation-headphones-brand-015", "requirements": ["headphones", "Plantronics brand"]}
+{"key": "validation-headphones-need-015", "requirements": ["headphones", "rechargeable on the go"]}
+{"key": "validation-headphones-specification-016", "requirements": ["headphones", "wireless connection"]}
+{"key": "validation-headphones-appearance-016", "requirements": ["headphones", "in-ear"]}
+{"key": "validation-headphones-brand-016", "requirements": ["headphones", "Monster brand"]}
+{"key": "validation-headphones-need-016", "requirements": ["headphones", "wireless connection", "suitable for running"]}
+{"key": "validation-headphones-specification-017", "requirements": ["headphones", "wireless connection", "on-ear"]}
+{"key": "validation-headphones-appearance-017", "requirements": ["headphones", "green"]}
+{"key": "validation-headphones-brand-017", "requirements": ["headphones", "Motorola brand"]}
+{"key": "validation-headphones-need-017", "requirements": ["headphones", "wireless connection", "in-ear", "suitable for listening to music on the go"]}
+{"key": "validation-headphones-specification-018", "requirements": ["headphones", "wireless connection", "black"]}
+{"key": "validation-headphones-appearance-018", "requirements": ["headphones", "black", "over-ear"]}
+{"key": "validation-headphones-brand-018", "requirements": ["headphone stand", "AMOVEE brand"]}
+{"key": "validation-headphones-need-018", "requirements": ["headphones", "wireless connection", "suitable for travel"]}
+{"key": "validation-headphones-specification-019", "requirements": ["headphones", "wireless connection", "wired connection"]}
+{"key": "validation-headphones-appearance-019", "requirements": ["headphones", "black"]}
+{"key": "validation-headphones-brand-019", "requirements": ["headphones", "Sennheiser brand"]}
+{"key": "validation-headphones-need-019", "requirements": ["headphones", "reproduce fine details in music"]}
+{"key": "validation-headphones-specification-020", "requirements": ["headphones", "wired connection"]}
+{"key": "validation-headphones-appearance-020", "requirements": ["headphones", "black", "wired connection", "over-ear"]}
+{"key": "validation-headphones-brand-020", "requirements": ["headphones", "Creative brand"]}
+{"key": "validation-headphones-need-020", "requirements": ["headphones", "wireless connection", "on-ear", "suitable for work calls"]}
+{"key": "validation-headphones-specification-021", "requirements": ["headphones", "wireless connection", "in-ear", "noise cancelling"]}
+{"key": "validation-headphones-appearance-021", "requirements": ["headphones", "wired connection", "over-ear"]}
+{"key": "validation-headphones-brand-021", "requirements": ["headphones", "Skullcandy brand"]}
+{"key": "validation-headphones-need-021", "requirements": ["earbuds", "wired connection", "in-ear fit", "reduce background noise"]}
+{"key": "validation-headphones-specification-022", "requirements": ["headphones", "white", "wireless connection"]}
+{"key": "validation-headphones-appearance-022", "requirements": ["headphones", "black", "on-ear"]}
+{"key": "validation-headphones-brand-022", "requirements": ["headphones", "Sony brand"]}
+{"key": "validation-headphones-need-022", "requirements": ["headphones", "easy to carry"]}
+{"key": "validation-headphones-specification-023", "requirements": ["headphones", "wired connection", "in-ear"]}
+{"key": "validation-headphones-appearance-023", "requirements": ["headphones", "black"]}
+{"key": "validation-headphones-brand-023", "requirements": ["headphones", "wired connection", "Bose brand"]}
+{"key": "validation-headphones-need-023", "requirements": ["headphones", "comfortable", "suitable for talking on calls", "foldable"]}
+{"key": "validation-headphones-specification-024", "requirements": ["earbuds", "wired connection", "in-ear"]}
+{"key": "validation-headphones-appearance-024", "requirements": ["headphones", "black", "in-ear", "US$40 or less"]}
+{"key": "validation-headphones-brand-024", "requirements": ["headphones", "Lobkin brand"]}
+{"key": "validation-headphones-need-024", "requirements": ["headphones", "wireless connection", "good sound quality for music"]}

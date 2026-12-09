@@ -1,0 +1,18 @@
+{
+  "case_id": "development_case_outside_vi_original_text_image",
+  "at": 1794382897.3057864,
+  "status": "returned",
+  "questions": [
+    "Có thông tin về ốp lưng cho iPhone 13 không?",
+    "Bạn có thể cho biết về các loại ốp lưng dành cho iPhone 13 không?",
+    "Có catalog hoặc chi tiết sản phẩm ốp lưng iPhone 13 không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 165,
+    "candidatesTokenCount": 70,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 235
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

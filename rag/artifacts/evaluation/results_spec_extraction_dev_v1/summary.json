@@ -1,0 +1,1176 @@
+{
+  "split": "dev",
+  "records": 356,
+  "usable": 356,
+  "matching_rules": "v2: GB/TB tolerate 1000- and 1024-based units (1%); color synonyms; invalid gold excluded at scoring",
+  "invalid_gold_excluded": {
+    "color": 3,
+    "brand": 0,
+    "screen_inch": 0,
+    "os": 0,
+    "storage_gb": 0,
+    "ram_gb": 0
+  },
+  "invalid_or_failed": 0,
+  "summary": {
+    "brand": {
+      "rules": {
+        "n": 89,
+        "correct": 74,
+        "wrong": 15,
+        "absent": 0,
+        "recall": 0.8314606741573034,
+        "precision": 0.8314606741573034,
+        "wrong_rate": 0.16853932584269662,
+        "recall_ci95": [
+          0.7528089887640449,
+          0.898876404494382
+        ],
+        "wrong_rate_ci95": [
+          0.10112359550561797,
+          0.24719101123595505
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 1,
+          "absent": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 1.0
+        },
+        "when_gold_in_own_text": {
+          "n": 88,
+          "correct": 74,
+          "wrong": 14,
+          "absent": 0,
+          "recall": 0.8409090909090909,
+          "precision": 0.8409090909090909,
+          "wrong_rate": 0.1590909090909091
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text": {
+        "n": 89,
+        "correct": 82,
+        "wrong": 2,
+        "absent": 5,
+        "recall": 0.9213483146067416,
+        "precision": 0.9761904761904762,
+        "wrong_rate": 0.02247191011235955,
+        "recall_ci95": [
+          0.8651685393258427,
+          0.9775280898876404
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.056179775280898875
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "absent": 1,
+          "recall": 0.0,
+          "precision": null,
+          "wrong_rate": 0.0
+        },
+        "when_gold_in_own_text": {
+          "n": 88,
+          "correct": 82,
+          "wrong": 2,
+          "absent": 4,
+          "recall": 0.9318181818181818,
+          "precision": 0.9761904761904762,
+          "wrong_rate": 0.022727272727272728
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_image": {
+        "n": 89,
+        "correct": 82,
+        "wrong": 3,
+        "absent": 4,
+        "recall": 0.9213483146067416,
+        "precision": 0.9647058823529412,
+        "wrong_rate": 0.033707865168539325,
+        "recall_ci95": [
+          0.8651685393258427,
+          0.9662921348314607
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.07865168539325842
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "absent": 1,
+          "recall": 0.0,
+          "precision": null,
+          "wrong_rate": 0.0
+        },
+        "when_gold_in_own_text": {
+          "n": 88,
+          "correct": 82,
+          "wrong": 3,
+          "absent": 3,
+          "recall": 0.9318181818181818,
+          "precision": 0.9647058823529412,
+          "wrong_rate": 0.03409090909090909
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors": {
+        "n": 89,
+        "correct": 83,
+        "wrong": 4,
+        "absent": 2,
+        "recall": 0.9325842696629213,
+        "precision": 0.9540229885057471,
+        "wrong_rate": 0.0449438202247191,
+        "recall_ci95": [
+          0.8764044943820225,
+          0.9775280898876404
+        ],
+        "wrong_rate_ci95": [
+          0.011235955056179775,
+          0.0898876404494382
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 1,
+          "absent": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 1.0
+        },
+        "when_gold_in_own_text": {
+          "n": 88,
+          "correct": 83,
+          "wrong": 3,
+          "absent": 2,
+          "recall": 0.9431818181818182,
+          "precision": 0.9651162790697675,
+          "wrong_rate": 0.03409090909090909
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors_image": {
+        "n": 89,
+        "correct": 82,
+        "wrong": 3,
+        "absent": 4,
+        "recall": 0.9213483146067416,
+        "precision": 0.9647058823529412,
+        "wrong_rate": 0.033707865168539325,
+        "recall_ci95": [
+          0.8539325842696629,
+          0.9775280898876404
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.07865168539325842
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "absent": 1,
+          "recall": 0.0,
+          "precision": null,
+          "wrong_rate": 0.0
+        },
+        "when_gold_in_own_text": {
+          "n": 88,
+          "correct": 82,
+          "wrong": 3,
+          "absent": 3,
+          "recall": 0.9318181818181818,
+          "precision": 0.9647058823529412,
+          "wrong_rate": 0.03409090909090909
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      }
+    },
+    "color": {
+      "rules": {
+        "n": 68,
+        "correct": 26,
+        "wrong": 2,
+        "absent": 40,
+        "recall": 0.38235294117647056,
+        "precision": 0.9285714285714286,
+        "wrong_rate": 0.029411764705882353,
+        "recall_ci95": [
+          0.27941176470588236,
+          0.5
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.07352941176470588
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 29,
+          "correct": 0,
+          "wrong": 1,
+          "absent": 28,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 0.034482758620689655
+        },
+        "when_gold_in_own_text": {
+          "n": 39,
+          "correct": 26,
+          "wrong": 1,
+          "absent": 12,
+          "recall": 0.6666666666666666,
+          "precision": 0.9629629629629629,
+          "wrong_rate": 0.02564102564102564
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text": {
+        "n": 68,
+        "correct": 34,
+        "wrong": 3,
+        "absent": 31,
+        "recall": 0.5,
+        "precision": 0.918918918918919,
+        "wrong_rate": 0.04411764705882353,
+        "recall_ci95": [
+          0.38235294117647056,
+          0.6176470588235294
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.08823529411764706
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 29,
+          "correct": 2,
+          "wrong": 2,
+          "absent": 25,
+          "recall": 0.06896551724137931,
+          "precision": 0.5,
+          "wrong_rate": 0.06896551724137931
+        },
+        "when_gold_in_own_text": {
+          "n": 39,
+          "correct": 32,
+          "wrong": 1,
+          "absent": 6,
+          "recall": 0.8205128205128205,
+          "precision": 0.9696969696969697,
+          "wrong_rate": 0.02564102564102564
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_image": {
+        "n": 68,
+        "correct": 52,
+        "wrong": 14,
+        "absent": 2,
+        "recall": 0.7647058823529411,
+        "precision": 0.7878787878787878,
+        "wrong_rate": 0.20588235294117646,
+        "recall_ci95": [
+          0.6617647058823529,
+          0.8676470588235294
+        ],
+        "wrong_rate_ci95": [
+          0.10294117647058823,
+          0.29411764705882354
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 29,
+          "correct": 20,
+          "wrong": 8,
+          "absent": 1,
+          "recall": 0.6896551724137931,
+          "precision": 0.7142857142857143,
+          "wrong_rate": 0.27586206896551724
+        },
+        "when_gold_in_own_text": {
+          "n": 39,
+          "correct": 32,
+          "wrong": 6,
+          "absent": 1,
+          "recall": 0.8205128205128205,
+          "precision": 0.8421052631578947,
+          "wrong_rate": 0.15384615384615385
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 33,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors": {
+        "n": 68,
+        "correct": 34,
+        "wrong": 5,
+        "absent": 29,
+        "recall": 0.5,
+        "precision": 0.8717948717948718,
+        "wrong_rate": 0.07352941176470588,
+        "recall_ci95": [
+          0.38235294117647056,
+          0.6176470588235294
+        ],
+        "wrong_rate_ci95": [
+          0.014705882352941176,
+          0.14705882352941177
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 29,
+          "correct": 2,
+          "wrong": 3,
+          "absent": 24,
+          "recall": 0.06896551724137931,
+          "precision": 0.4,
+          "wrong_rate": 0.10344827586206896
+        },
+        "when_gold_in_own_text": {
+          "n": 39,
+          "correct": 32,
+          "wrong": 2,
+          "absent": 5,
+          "recall": 0.8205128205128205,
+          "precision": 0.9411764705882353,
+          "wrong_rate": 0.05128205128205128
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 1
+      },
+      "text_neighbors_image": {
+        "n": 68,
+        "correct": 51,
+        "wrong": 14,
+        "absent": 3,
+        "recall": 0.75,
+        "precision": 0.7846153846153846,
+        "wrong_rate": 0.20588235294117646,
+        "recall_ci95": [
+          0.6470588235294118,
+          0.8529411764705882
+        ],
+        "wrong_rate_ci95": [
+          0.1172794117647059,
+          0.29411764705882354
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 29,
+          "correct": 19,
+          "wrong": 8,
+          "absent": 2,
+          "recall": 0.6551724137931034,
+          "precision": 0.7037037037037037,
+          "wrong_rate": 0.27586206896551724
+        },
+        "when_gold_in_own_text": {
+          "n": 39,
+          "correct": 32,
+          "wrong": 6,
+          "absent": 1,
+          "recall": 0.8205128205128205,
+          "precision": 0.8421052631578947,
+          "wrong_rate": 0.15384615384615385
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 31,
+        "ungrounded_quotes": 0
+      }
+    },
+    "os": {
+      "rules": {
+        "n": 32,
+        "correct": 16,
+        "wrong": 2,
+        "absent": 14,
+        "recall": 0.5,
+        "precision": 0.8888888888888888,
+        "wrong_rate": 0.0625,
+        "recall_ci95": [
+          0.34375,
+          0.6875
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.15625
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 13,
+          "correct": 0,
+          "wrong": 1,
+          "absent": 12,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 0.07692307692307693
+        },
+        "when_gold_in_own_text": {
+          "n": 19,
+          "correct": 16,
+          "wrong": 1,
+          "absent": 2,
+          "recall": 0.8421052631578947,
+          "precision": 0.9411764705882353,
+          "wrong_rate": 0.05263157894736842
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text": {
+        "n": 32,
+        "correct": 14,
+        "wrong": 3,
+        "absent": 15,
+        "recall": 0.4375,
+        "precision": 0.8235294117647058,
+        "wrong_rate": 0.09375,
+        "recall_ci95": [
+          0.28125,
+          0.59375
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.21875
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 13,
+          "correct": 0,
+          "wrong": 2,
+          "absent": 11,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 0.15384615384615385
+        },
+        "when_gold_in_own_text": {
+          "n": 19,
+          "correct": 14,
+          "wrong": 1,
+          "absent": 4,
+          "recall": 0.7368421052631579,
+          "precision": 0.9333333333333333,
+          "wrong_rate": 0.05263157894736842
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_image": {
+        "n": 32,
+        "correct": 16,
+        "wrong": 4,
+        "absent": 12,
+        "recall": 0.5,
+        "precision": 0.8,
+        "wrong_rate": 0.125,
+        "recall_ci95": [
+          0.34375,
+          0.6570312499999993
+        ],
+        "wrong_rate_ci95": [
+          0.03125,
+          0.25
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 13,
+          "correct": 1,
+          "wrong": 2,
+          "absent": 10,
+          "recall": 0.07692307692307693,
+          "precision": 0.3333333333333333,
+          "wrong_rate": 0.15384615384615385
+        },
+        "when_gold_in_own_text": {
+          "n": 19,
+          "correct": 15,
+          "wrong": 2,
+          "absent": 2,
+          "recall": 0.7894736842105263,
+          "precision": 0.8823529411764706,
+          "wrong_rate": 0.10526315789473684
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 1,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors": {
+        "n": 32,
+        "correct": 14,
+        "wrong": 3,
+        "absent": 15,
+        "recall": 0.4375,
+        "precision": 0.8235294117647058,
+        "wrong_rate": 0.09375,
+        "recall_ci95": [
+          0.28125,
+          0.59375
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.21875
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 13,
+          "correct": 0,
+          "wrong": 2,
+          "absent": 11,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 0.15384615384615385
+        },
+        "when_gold_in_own_text": {
+          "n": 19,
+          "correct": 14,
+          "wrong": 1,
+          "absent": 4,
+          "recall": 0.7368421052631579,
+          "precision": 0.9333333333333333,
+          "wrong_rate": 0.05263157894736842
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors_image": {
+        "n": 32,
+        "correct": 16,
+        "wrong": 3,
+        "absent": 13,
+        "recall": 0.5,
+        "precision": 0.8421052631578947,
+        "wrong_rate": 0.09375,
+        "recall_ci95": [
+          0.34296875000000004,
+          0.65625
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.21875
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 13,
+          "correct": 0,
+          "wrong": 2,
+          "absent": 11,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 0.15384615384615385
+        },
+        "when_gold_in_own_text": {
+          "n": 19,
+          "correct": 16,
+          "wrong": 1,
+          "absent": 2,
+          "recall": 0.8421052631578947,
+          "precision": 0.9411764705882353,
+          "wrong_rate": 0.05263157894736842
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      }
+    },
+    "ram_gb": {
+      "rules": {
+        "n": 25,
+        "correct": 13,
+        "wrong": 0,
+        "absent": 12,
+        "recall": 0.52,
+        "precision": 1.0,
+        "wrong_rate": 0.0,
+        "recall_ci95": [
+          0.32,
+          0.72
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.0
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 2,
+          "correct": 0,
+          "wrong": 0,
+          "absent": 2,
+          "recall": 0.0,
+          "precision": null,
+          "wrong_rate": 0.0
+        },
+        "when_gold_in_own_text": {
+          "n": 23,
+          "correct": 13,
+          "wrong": 0,
+          "absent": 10,
+          "recall": 0.5652173913043478,
+          "precision": 1.0,
+          "wrong_rate": 0.0
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text": {
+        "n": 25,
+        "correct": 16,
+        "wrong": 1,
+        "absent": 8,
+        "recall": 0.64,
+        "precision": 0.9411764705882353,
+        "wrong_rate": 0.04,
+        "recall_ci95": [
+          0.44,
+          0.84
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.12
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 2,
+          "correct": 1,
+          "wrong": 0,
+          "absent": 1,
+          "recall": 0.5,
+          "precision": 1.0,
+          "wrong_rate": 0.0
+        },
+        "when_gold_in_own_text": {
+          "n": 23,
+          "correct": 15,
+          "wrong": 1,
+          "absent": 7,
+          "recall": 0.6521739130434783,
+          "precision": 0.9375,
+          "wrong_rate": 0.043478260869565216
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_image": {
+        "n": 25,
+        "correct": 16,
+        "wrong": 1,
+        "absent": 8,
+        "recall": 0.64,
+        "precision": 0.9411764705882353,
+        "wrong_rate": 0.04,
+        "recall_ci95": [
+          0.44,
+          0.84
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.12
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 2,
+          "correct": 1,
+          "wrong": 0,
+          "absent": 1,
+          "recall": 0.5,
+          "precision": 1.0,
+          "wrong_rate": 0.0
+        },
+        "when_gold_in_own_text": {
+          "n": 23,
+          "correct": 15,
+          "wrong": 1,
+          "absent": 7,
+          "recall": 0.6521739130434783,
+          "precision": 0.9375,
+          "wrong_rate": 0.043478260869565216
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors": {
+        "n": 25,
+        "correct": 16,
+        "wrong": 1,
+        "absent": 8,
+        "recall": 0.64,
+        "precision": 0.9411764705882353,
+        "wrong_rate": 0.04,
+        "recall_ci95": [
+          0.44,
+          0.84
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.12
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 2,
+          "correct": 1,
+          "wrong": 0,
+          "absent": 1,
+          "recall": 0.5,
+          "precision": 1.0,
+          "wrong_rate": 0.0
+        },
+        "when_gold_in_own_text": {
+          "n": 23,
+          "correct": 15,
+          "wrong": 1,
+          "absent": 7,
+          "recall": 0.6521739130434783,
+          "precision": 0.9375,
+          "wrong_rate": 0.043478260869565216
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors_image": {
+        "n": 25,
+        "correct": 16,
+        "wrong": 1,
+        "absent": 8,
+        "recall": 0.64,
+        "precision": 0.9411764705882353,
+        "wrong_rate": 0.04,
+        "recall_ci95": [
+          0.44,
+          0.84
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.12
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 2,
+          "correct": 1,
+          "wrong": 0,
+          "absent": 1,
+          "recall": 0.5,
+          "precision": 1.0,
+          "wrong_rate": 0.0
+        },
+        "when_gold_in_own_text": {
+          "n": 23,
+          "correct": 15,
+          "wrong": 1,
+          "absent": 7,
+          "recall": 0.6521739130434783,
+          "precision": 0.9375,
+          "wrong_rate": 0.043478260869565216
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      }
+    },
+    "screen_inch": {
+      "rules": {
+        "n": 37,
+        "correct": 28,
+        "wrong": 2,
+        "absent": 7,
+        "recall": 0.7567567567567568,
+        "precision": 0.9333333333333333,
+        "wrong_rate": 0.05405405405405406,
+        "recall_ci95": [
+          0.6216216216216216,
+          0.8918918918918919
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.13513513513513514
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 8,
+          "correct": 0,
+          "wrong": 1,
+          "absent": 7,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 0.125
+        },
+        "when_gold_in_own_text": {
+          "n": 29,
+          "correct": 28,
+          "wrong": 1,
+          "absent": 0,
+          "recall": 0.9655172413793104,
+          "precision": 0.9655172413793104,
+          "wrong_rate": 0.034482758620689655
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text": {
+        "n": 37,
+        "correct": 28,
+        "wrong": 2,
+        "absent": 7,
+        "recall": 0.7567567567567568,
+        "precision": 0.9333333333333333,
+        "wrong_rate": 0.05405405405405406,
+        "recall_ci95": [
+          0.6216216216216216,
+          0.8918918918918919
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.13513513513513514
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 8,
+          "correct": 1,
+          "wrong": 1,
+          "absent": 6,
+          "recall": 0.125,
+          "precision": 0.5,
+          "wrong_rate": 0.125
+        },
+        "when_gold_in_own_text": {
+          "n": 29,
+          "correct": 27,
+          "wrong": 1,
+          "absent": 1,
+          "recall": 0.9310344827586207,
+          "precision": 0.9642857142857143,
+          "wrong_rate": 0.034482758620689655
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_image": {
+        "n": 37,
+        "correct": 29,
+        "wrong": 2,
+        "absent": 6,
+        "recall": 0.7837837837837838,
+        "precision": 0.9354838709677419,
+        "wrong_rate": 0.05405405405405406,
+        "recall_ci95": [
+          0.6486486486486487,
+          0.918918918918919
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.13513513513513514
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 8,
+          "correct": 1,
+          "wrong": 1,
+          "absent": 6,
+          "recall": 0.125,
+          "precision": 0.5,
+          "wrong_rate": 0.125
+        },
+        "when_gold_in_own_text": {
+          "n": 29,
+          "correct": 28,
+          "wrong": 1,
+          "absent": 0,
+          "recall": 0.9655172413793104,
+          "precision": 0.9655172413793104,
+          "wrong_rate": 0.034482758620689655
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors": {
+        "n": 37,
+        "correct": 27,
+        "wrong": 3,
+        "absent": 7,
+        "recall": 0.7297297297297297,
+        "precision": 0.9,
+        "wrong_rate": 0.08108108108108109,
+        "recall_ci95": [
+          0.593918918918919,
+          0.8648648648648649
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.16216216216216217
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 8,
+          "correct": 0,
+          "wrong": 2,
+          "absent": 6,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 0.25
+        },
+        "when_gold_in_own_text": {
+          "n": 29,
+          "correct": 27,
+          "wrong": 1,
+          "absent": 1,
+          "recall": 0.9310344827586207,
+          "precision": 0.9642857142857143,
+          "wrong_rate": 0.034482758620689655
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors_image": {
+        "n": 37,
+        "correct": 29,
+        "wrong": 3,
+        "absent": 5,
+        "recall": 0.7837837837837838,
+        "precision": 0.90625,
+        "wrong_rate": 0.08108108108108109,
+        "recall_ci95": [
+          0.6486486486486487,
+          0.918918918918919
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.16216216216216217
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 8,
+          "correct": 1,
+          "wrong": 2,
+          "absent": 5,
+          "recall": 0.125,
+          "precision": 0.3333333333333333,
+          "wrong_rate": 0.25
+        },
+        "when_gold_in_own_text": {
+          "n": 29,
+          "correct": 28,
+          "wrong": 1,
+          "absent": 0,
+          "recall": 0.9655172413793104,
+          "precision": 0.9655172413793104,
+          "wrong_rate": 0.034482758620689655
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 1
+      }
+    },
+    "storage_gb": {
+      "rules": {
+        "n": 39,
+        "correct": 14,
+        "wrong": 3,
+        "absent": 22,
+        "recall": 0.358974358974359,
+        "precision": 0.8235294117647058,
+        "wrong_rate": 0.07692307692307693,
+        "recall_ci95": [
+          0.20512820512820512,
+          0.5128205128205128
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.1794871794871795
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 9,
+          "correct": 0,
+          "wrong": 1,
+          "absent": 8,
+          "recall": 0.0,
+          "precision": 0.0,
+          "wrong_rate": 0.1111111111111111
+        },
+        "when_gold_in_own_text": {
+          "n": 30,
+          "correct": 14,
+          "wrong": 2,
+          "absent": 14,
+          "recall": 0.4666666666666667,
+          "precision": 0.875,
+          "wrong_rate": 0.06666666666666667
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text": {
+        "n": 39,
+        "correct": 29,
+        "wrong": 5,
+        "absent": 5,
+        "recall": 0.7435897435897436,
+        "precision": 0.8529411764705882,
+        "wrong_rate": 0.1282051282051282,
+        "recall_ci95": [
+          0.5897435897435898,
+          0.8717948717948718
+        ],
+        "wrong_rate_ci95": [
+          0.05128205128205128,
+          0.23141025641025584
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 9,
+          "correct": 1,
+          "wrong": 4,
+          "absent": 4,
+          "recall": 0.1111111111111111,
+          "precision": 0.2,
+          "wrong_rate": 0.4444444444444444
+        },
+        "when_gold_in_own_text": {
+          "n": 30,
+          "correct": 28,
+          "wrong": 1,
+          "absent": 1,
+          "recall": 0.9333333333333333,
+          "precision": 0.9655172413793104,
+          "wrong_rate": 0.03333333333333333
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_image": {
+        "n": 39,
+        "correct": 29,
+        "wrong": 5,
+        "absent": 5,
+        "recall": 0.7435897435897436,
+        "precision": 0.8529411764705882,
+        "wrong_rate": 0.1282051282051282,
+        "recall_ci95": [
+          0.5897435897435898,
+          0.8717948717948718
+        ],
+        "wrong_rate_ci95": [
+          0.05128205128205128,
+          0.23141025641025584
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 9,
+          "correct": 1,
+          "wrong": 4,
+          "absent": 4,
+          "recall": 0.1111111111111111,
+          "precision": 0.2,
+          "wrong_rate": 0.4444444444444444
+        },
+        "when_gold_in_own_text": {
+          "n": 30,
+          "correct": 28,
+          "wrong": 1,
+          "absent": 1,
+          "recall": 0.9333333333333333,
+          "precision": 0.9655172413793104,
+          "wrong_rate": 0.03333333333333333
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors": {
+        "n": 39,
+        "correct": 29,
+        "wrong": 4,
+        "absent": 6,
+        "recall": 0.7435897435897436,
+        "precision": 0.8787878787878788,
+        "wrong_rate": 0.10256410256410256,
+        "recall_ci95": [
+          0.5897435897435898,
+          0.8717948717948718
+        ],
+        "wrong_rate_ci95": [
+          0.02564102564102564,
+          0.20512820512820512
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 9,
+          "correct": 1,
+          "wrong": 3,
+          "absent": 5,
+          "recall": 0.1111111111111111,
+          "precision": 0.25,
+          "wrong_rate": 0.3333333333333333
+        },
+        "when_gold_in_own_text": {
+          "n": 30,
+          "correct": 28,
+          "wrong": 1,
+          "absent": 1,
+          "recall": 0.9333333333333333,
+          "precision": 0.9655172413793104,
+          "wrong_rate": 0.03333333333333333
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      },
+      "text_neighbors_image": {
+        "n": 39,
+        "correct": 29,
+        "wrong": 3,
+        "absent": 7,
+        "recall": 0.7435897435897436,
+        "precision": 0.90625,
+        "wrong_rate": 0.07692307692307693,
+        "recall_ci95": [
+          0.5897435897435898,
+          0.8717948717948718
+        ],
+        "wrong_rate_ci95": [
+          0.0,
+          0.1794871794871795
+        ],
+        "when_gold_not_in_own_text": {
+          "n": 9,
+          "correct": 1,
+          "wrong": 2,
+          "absent": 6,
+          "recall": 0.1111111111111111,
+          "precision": 0.3333333333333333,
+          "wrong_rate": 0.2222222222222222
+        },
+        "when_gold_in_own_text": {
+          "n": 30,
+          "correct": 28,
+          "wrong": 1,
+          "absent": 1,
+          "recall": 0.9333333333333333,
+          "precision": 0.9655172413793104,
+          "wrong_rate": 0.03333333333333333
+        },
+        "answers_from_neighbor": 0,
+        "answers_from_image": 0,
+        "ungrounded_quotes": 0
+      }
+    }
+  },
+  "limitations": [
+    "Gold is seller-entered and can itself be wrong or incomplete.",
+    "Lenient matching for color, brand and operating system; see matches().",
+    "Rule baseline is crude by design; it is a floor, not a competitive extractor.",
+    "Neighbors are retrieved by BM25 over listing text and may be unrelated products.",
+    "One model (gpt-4.1-mini); a small designed sample, not the catalog distribution."
+  ]
+}

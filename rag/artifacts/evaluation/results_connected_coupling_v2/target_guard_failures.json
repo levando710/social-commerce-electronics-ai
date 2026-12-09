@@ -1,0 +1,70 @@
+[
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:703",
+    "query": "I'm looking for a brown leather case for my iPhone 6 Plus that has a vintage look, with a card slot and a metal clasp. It should also work as a stand and have a clean, stitched design.",
+    "target": "B00P0IFC8M",
+    "title": "EIGELIU Headphone Jack Adapter Cable Car Charger Dongle AUX Audio Jack Earphone Extender Jack Stereo Cable (White)",
+    "constraints": {
+      "avoid_brands": [],
+      "product_type": "case",
+      "compatibility_brands": [
+        "apple"
+      ],
+      "compatibility_models": [
+        "iphone 6 plus"
+      ]
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": [
+        "compatibility_models",
+        "compatibility_brands"
+      ]
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:707",
+    "query": "I'm looking for a brown leather flip-style case for my iPhone 6 Plus that can also hold a card or two and works as a stand. Something with a vintage look would be perfect.",
+    "target": "B00P0IFC8M",
+    "title": "EIGELIU Headphone Jack Adapter Cable Car Charger Dongle AUX Audio Jack Earphone Extender Jack Stereo Cable (White)",
+    "constraints": {
+      "avoid_brands": [],
+      "product_type": "case",
+      "compatibility_brands": [
+        "apple"
+      ],
+      "compatibility_models": [
+        "iphone 6 plus"
+      ]
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": [
+        "compatibility_models",
+        "compatibility_brands"
+      ]
+    }
+  },
+  {
+    "dialogue_id": "Cell_Phones_and_Accessories:800",
+    "query": "Hi, I'm looking for something like a phone case or cover... not really sure what exactly, but something practical and nice-looking.",
+    "target": "B00J5VRDEQ",
+    "title": "MYBAT MyJacket Wallet with Tray 561 for Samsung i527 Galaxy Mega - Retail Packaging - Black",
+    "constraints": {
+      "product_type": "case"
+    },
+    "target_verdict": {
+      "eligible": false,
+      "violations": [
+        "product_type"
+      ],
+      "unknown": []
+    }
+  }
+]

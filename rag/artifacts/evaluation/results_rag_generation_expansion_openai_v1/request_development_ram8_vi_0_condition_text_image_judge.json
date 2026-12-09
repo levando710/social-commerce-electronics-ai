@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B07X1WL39V\",\"quote\":\"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"},{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B07X1WL39V\",\"quote\":\"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"},{\"text\":\"Ảnh catalog không phải là ảnh kiểm định tình trạng pin hay lịch sử sửa chữa màn hình của máy.\",\"supported\":true,\"evidence_type\":\"image\",\"image_id\":\"image_1\",\"doc_id\":\"B07X1WL39V\"},{\"text\":\"Thông tin trong các nguồn cung cấp chỉ là cấu hình, model, màu sắc và hình ảnh catalog của sản phẩm.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B0874FGXMB\",\"quote\":\"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"},{\"text\":\"Thông tin trong các nguồn cung cấp không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B09Z4C3JZ9\",\"quote\":\"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5824,
+    "candidatesTokenCount": 314,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 6138
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.345,
+  "worst_case_usd": 0.008076
+}

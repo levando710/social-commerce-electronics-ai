@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Sản phẩm Samsung Galaxy S20+ 5G có màu đen, cụm camera sau hình chữ nhật nằm ở góc trên bên trái mặt lưng, gồm nhiều ống kính và đèn flash màu trắng.\",\"supported\":true,\"evidence_type\":\"image\",\"image_id\":\"image_1\",\"doc_id\":\"B08FRT6G9W\",\"quote\":null},{\"text\":\"Sản phẩm Samsung Galaxy M51 không có ảnh mặt lưng hoặc mô tả vị trí camera rõ ràng trong evidence nên chưa xác minh được.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B08WCTYSDF\",\"quote\":\"Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black Samsung has launched two variants, one with 6GB of RAM and 64GB of storage and the other with 8GB RAM and 128GB of storage.\"},{\"text\":\"Sản phẩm Samsung Galaxy A51 5G không có ảnh mặt lưng hoặc mô tả vị trí camera rõ ràng trong evidence nên chưa xác minh được.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B09SZRGR28\",\"quote\":\"Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed) memory storage capacity: 128 gb Super Steady OIS/Mode: Take remarkably smooth video of fast-moving action in crisp, UHD quality; Its top-notch stability makes cell phone photos and videos look super smooth with minimal blur\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4339,
+    "candidatesTokenCount": 339,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4678
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.2,
+  "worst_case_usd": 0.008144
+}

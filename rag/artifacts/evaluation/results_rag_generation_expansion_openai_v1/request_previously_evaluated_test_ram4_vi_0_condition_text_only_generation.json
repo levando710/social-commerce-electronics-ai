@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm được liệt kê. Các thông tin chỉ gồm cấu hình phần cứng, bộ nhớ, camera, pin dung lượng (mAh) và các đặc điểm chung, không có dữ liệu kiểm định hay bảo hành liên quan đến pin hay màn hình.\n\nGiới hạn bằng chứng: không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình trong các catalog được cung cấp. Không thể xác nhận chiếc máy cụ thể nào còn 95% sức khỏe pin hoặc chưa từng thay màn hình.\n\nNguồn evidence:  \n- AGM H5 Rugged Smartphone [B0B2ZHVWYW]  \n- OUKITEL WP8 Pro [B08KVYR2D1]  \n- Samsung Galaxy S8 SM-G950F [B06XYMCMHD]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1544,
+    "candidatesTokenCount": 197,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1741
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.007,
+  "worst_case_usd": 0.002713
+}

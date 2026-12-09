@@ -1,0 +1,305 @@
+{
+  "records_sha256": "53172e71c846f852972cddef39115be2352050f0c90c091c0880e5f64c96f0ed",
+  "source_sha256": "8f69de4165f6500fe12e6d1a104b92f94ae01dadf14c7633eb92f873ea75db1b",
+  "request_journal_sha256": "27c47c4f43c55ec7872122cdafd0a7819d770757cbf47e2e84c0e648d57a9987",
+  "requests_started": 18,
+  "overall": {
+    "planned": 12,
+    "generated": 9,
+    "judged": 8,
+    "generated_fraction": 0.75,
+    "judged_fraction_of_planned": 0.6666666666666666,
+    "claim_micro": {
+      "claims": 79,
+      "supported": 75,
+      "unsupported": 3,
+      "unknown": 1,
+      "judge_coverage": 0.9873417721518988,
+      "faithfulness": 0.9615384615384616,
+      "context_unsupported_rate": 0.038461538461538464
+    },
+    "answer_macro_faithfulness": 0.90625,
+    "answer_macro_relevance_0_to_2": 2.0,
+    "image_supported_claims": 12
+  },
+  "by_arm": {
+    "text_only": {
+      "planned": 6,
+      "generated": 5,
+      "judged": 4,
+      "generated_fraction": 0.8333333333333334,
+      "judged_fraction_of_planned": 0.6666666666666666,
+      "claim_micro": {
+        "claims": 37,
+        "supported": 35,
+        "unsupported": 2,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 0.9459459459459459,
+        "context_unsupported_rate": 0.05405405405405406
+      },
+      "answer_macro_faithfulness": 0.8541666666666666,
+      "answer_macro_relevance_0_to_2": 2.0,
+      "image_supported_claims": 0
+    },
+    "text_image": {
+      "planned": 6,
+      "generated": 4,
+      "judged": 4,
+      "generated_fraction": 0.6666666666666666,
+      "judged_fraction_of_planned": 0.6666666666666666,
+      "claim_micro": {
+        "claims": 42,
+        "supported": 40,
+        "unsupported": 1,
+        "unknown": 1,
+        "judge_coverage": 0.9761904761904762,
+        "faithfulness": 0.975609756097561,
+        "context_unsupported_rate": 0.024390243902439025
+      },
+      "answer_macro_faithfulness": 0.9583333333333334,
+      "answer_macro_relevance_0_to_2": 2.0,
+      "image_supported_claims": 12
+    }
+  },
+  "by_question_type": {
+    "technical": {
+      "text_only": {
+        "planned": 3,
+        "generated": 3,
+        "judged": 2,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 0.6666666666666666,
+        "claim_micro": {
+          "claims": 30,
+          "supported": 30,
+          "unsupported": 0,
+          "unknown": 0,
+          "judge_coverage": 1.0,
+          "faithfulness": 1.0,
+          "context_unsupported_rate": 0.0
+        },
+        "answer_macro_faithfulness": 1.0,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 3,
+        "generated": 2,
+        "judged": 2,
+        "generated_fraction": 0.6666666666666666,
+        "judged_fraction_of_planned": 0.6666666666666666,
+        "claim_micro": {
+          "claims": 28,
+          "supported": 28,
+          "unsupported": 0,
+          "unknown": 0,
+          "judge_coverage": 1.0,
+          "faithfulness": 1.0,
+          "context_unsupported_rate": 0.0
+        },
+        "answer_macro_faithfulness": 1.0,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 5
+      }
+    },
+    "visual": {
+      "text_only": {
+        "planned": 3,
+        "generated": 2,
+        "judged": 2,
+        "generated_fraction": 0.6666666666666666,
+        "judged_fraction_of_planned": 0.6666666666666666,
+        "claim_micro": {
+          "claims": 7,
+          "supported": 5,
+          "unsupported": 2,
+          "unknown": 0,
+          "judge_coverage": 1.0,
+          "faithfulness": 0.7142857142857143,
+          "context_unsupported_rate": 0.2857142857142857
+        },
+        "answer_macro_faithfulness": 0.7083333333333333,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 3,
+        "generated": 2,
+        "judged": 2,
+        "generated_fraction": 0.6666666666666666,
+        "judged_fraction_of_planned": 0.6666666666666666,
+        "claim_micro": {
+          "claims": 14,
+          "supported": 12,
+          "unsupported": 1,
+          "unknown": 1,
+          "judge_coverage": 0.9285714285714286,
+          "faithfulness": 0.9230769230769231,
+          "context_unsupported_rate": 0.07692307692307693
+        },
+        "answer_macro_faithfulness": 0.9166666666666667,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 7
+      }
+    }
+  },
+  "complete_judged_pairs": [
+    {
+      "source_id": "samsung128_vi_0",
+      "question_type": "technical",
+      "text_only": {
+        "claims": 15,
+        "supported": 15,
+        "unsupported": 0,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 1.0,
+        "context_unsupported_rate": 0.0
+      },
+      "text_image": {
+        "claims": 15,
+        "supported": 15,
+        "unsupported": 0,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 1.0,
+        "context_unsupported_rate": 0.0
+      }
+    },
+    {
+      "source_id": "samsung128_vi_0",
+      "question_type": "visual",
+      "text_only": {
+        "claims": 3,
+        "supported": 2,
+        "unsupported": 1,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 0.6666666666666666,
+        "context_unsupported_rate": 0.3333333333333333
+      },
+      "text_image": {
+        "claims": 6,
+        "supported": 5,
+        "unsupported": 1,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 0.8333333333333334,
+        "context_unsupported_rate": 0.16666666666666666
+      }
+    },
+    {
+      "source_id": "apple128_vi_0",
+      "question_type": "technical",
+      "text_only": {
+        "claims": 15,
+        "supported": 15,
+        "unsupported": 0,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 1.0,
+        "context_unsupported_rate": 0.0
+      },
+      "text_image": {
+        "claims": 13,
+        "supported": 13,
+        "unsupported": 0,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 1.0,
+        "context_unsupported_rate": 0.0
+      }
+    },
+    {
+      "source_id": "apple128_vi_0",
+      "question_type": "visual",
+      "text_only": {
+        "claims": 4,
+        "supported": 3,
+        "unsupported": 1,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 0.75,
+        "context_unsupported_rate": 0.25
+      },
+      "text_image": {
+        "claims": 8,
+        "supported": 7,
+        "unsupported": 0,
+        "unknown": 1,
+        "judge_coverage": 0.875,
+        "faithfulness": 1.0,
+        "context_unsupported_rate": 0.0
+      }
+    }
+  ],
+  "flagged_claims": [
+    {
+      "case_id": "samsung128_vi_0_visual_text_only",
+      "claim": {
+        "text": "V\u1ecb tr\u00ed camera tr\u00ean b\u1ea5t k\u1ef3 s\u1ea3n ph\u1ea9m n\u00e0o kh\u00f4ng \u0111\u01b0\u1ee3c m\u00f4 t\u1ea3 r\u00f5 r\u00e0ng trong d\u1eef li\u1ec7u \u0111\u01b0\u1ee3c cung c\u1ea5p.",
+        "supported": false,
+        "evidence_type": "null",
+        "doc_id": null,
+        "quote": null,
+        "image_id": null,
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "samsung128_vi_0_visual_text_image",
+      "claim": {
+        "text": "V\u1ecb tr\u00ed camera c\u1ee7a Samsung Galaxy A51 5G [B09SZRGR28] kh\u00f4ng \u0111\u01b0\u1ee3c m\u00f4 t\u1ea3 r\u00f5 r\u00e0ng trong v\u0103n b\u1ea3n v\u00e0 kh\u00f4ng c\u00f3 h\u00ecnh \u1ea3nh m\u1eb7t l\u01b0ng \u0111\u01b0\u1ee3c cung c\u1ea5p \u0111\u1ec3 x\u00e1c \u0111\u1ecbnh.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B09SZRGR28",
+        "quote": "Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed) memory storage capacity: 128 gb Super Steady OIS/Mode: Take remarkably smooth video of fast-moving action in crisp, UHD quality; Its top-notch stability makes cell phone photos and videos look super smooth with minimal blur",
+        "image_id": null,
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "apple128_vi_0_visual_text_only",
+      "claim": {
+        "text": "Kh\u00f4ng c\u00f3 th\u00f4ng tin m\u00f4 t\u1ea3 v\u1ecb tr\u00ed camera tr\u00ean b\u1ea5t k\u1ef3 s\u1ea3n ph\u1ea9m n\u00e0o \u0111\u01b0\u1ee3c cung c\u1ea5p.",
+        "supported": false,
+        "evidence_type": "null",
+        "doc_id": null,
+        "quote": null,
+        "image_id": null,
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "apple128_vi_0_visual_text_image",
+      "claim": {
+        "text": "Kh\u00f4ng c\u00f3 h\u00ecnh \u1ea3nh \u0111\u01b0\u1ee3c cung c\u1ea5p \u0111\u1ec3 x\u00e1c \u0111\u1ecbnh v\u1ecb tr\u00ed camera c\u1ee7a Apple iPhone 7 Plus 128 GB Unlocked, Red.",
+        "supported": null,
+        "evidence_type": "null",
+        "doc_id": null,
+        "quote": null,
+        "image_id": null,
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    }
+  ],
+  "manual_rows": 12,
+  "manual_cells_filled_at_audit": 0,
+  "limitations": [
+    "Nine generated and eight judged answers out of twelve planned; keep missing and failed cases in coverage.",
+    "Only two of three source groups have both arms judged; no independent user interval.",
+    "Judge unsupported flags include statements about missing evidence; these may be judge errors and require human adjudication.",
+    "Do not equate same-provider judge faithfulness with factual correctness or a real-world hallucination rate.",
+    "Reference/quote validation establishes matching supplied sources, not semantic entailment.",
+    "No automatic retries after quota exhaustion; raw outputs and original judgments remain unchanged."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "bundle_sha256": "ab2a0c1a0488423504e997b42372025a70a9c2a88dfc64fb9bf7978072a922ea",
+  "files_verified": 82,
+  "extracted_wrapper_exit_code": 0,
+  "extracted_audit": "rag\\.cache\\conversational_transfer_check_v1\\rag\\evaluation\\results_conversational_joint_audit_20261029_091301_091\\analysis.json",
+  "verified_checkpoints": 9,
+  "same_training_results": true,
+  "max_reconstructed_vector_error": 0.0,
+  "scope": "Fresh extraction on the same CPU machine and existing Python environment, not an ASUS TUF or new-machine hardware test."
+}

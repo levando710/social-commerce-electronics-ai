@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"ANEWKODI\",\n    \"source\": \"own_text\",\n    \"quote\": \"ANEWKODI 600Mbps Dual Band (2.4G/150Mbps+5G/433Mbps) Wireless USB WiFi Adapter\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows XP/Vista/7/8/8.1/10 (32/64bits), MAC OS\",\n    \"source\": \"own_text\",\n    \"quote\": \"for Windows XP/Vista/7/8/8.1/10 (32/64bits) MAC OS\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1511,
+    "candidatesTokenCount": 184,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1695
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.187,
+  "worst_case_usd": 0.002513
+}

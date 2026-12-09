@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_google_vi_0_original_text_image",
+  "at": 1794383000.1120672,
+  "status": "returned",
+  "questions": [
+    "Google Pixel có những phiên bản nào?",
+    "Thông số kỹ thuật của Google Pixel 3 XL và Pixel 4 XL là gì?",
+    "Điểm nổi bật của Google Pixel 3 XL và Pixel 4 XL là gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 399,
+    "candidatesTokenCount": 68,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 467
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Samsung Galaxy S8 SM-G950F is described with the color 'Midnight Black'.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B06XYMCMHD\",\"quote\":\"Samsung Galaxy S8 SM-G950F Unlocked 64GB - International Version/No Warranty (GSM Only, No CDMA) (Midnight Black)\"},{\"text\":\"No specific description of camera position is provided for Samsung Galaxy S8 SM-G950F.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B06XYMCMHD\",\"quote\":\"No mention of camera position in the provided text.\"},{\"text\":\"AGM H5 Rugged Smartphone has no explicit color description or camera position details in the provided text.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B0B2ZHVWYW\",\"quote\":\"AGM H5 Rugged Smartphone Android 12 Rugged Smartphone Unlocked Dual SIM 4G, 20MP Night Vision Camera, 6.52\\\" HD Screen, 4GB+64GB, 7000mAh Battery Rugged Phone, IP68 Rugged Cell Phone Unlocked\"},{\"text\":\"OUKITEL WP8 Pro has no explicit color description or camera position details in the provided text.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B08KVYR2D1\",\"quote\":\"OUKITEL-WP8-Pro Smartphone Fingerprint Rugged Phones - 6.49”Display, 4/64GB Dual SIM IP68 Waterproof Unlocked Cell Phones, 16MP Triple Camera Face ID GPS NFC,US Version,AT&T,Orange\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1649,
+    "candidatesTokenCount": 348,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1997
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.035,
+  "worst_case_usd": 0.006095
+}

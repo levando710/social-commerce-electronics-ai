@@ -1,0 +1,154 @@
+[
+  {
+    "proposal": "C3_cold_start",
+    "method": "cold_mapping_text_and_image",
+    "baseline": "content_profile_cold",
+    "slice": "cold",
+    "metric": "hr@10",
+    "users": 4673,
+    "users_differing": 41,
+    "mean_first": 0.0027391397389257438,
+    "mean_second": 0.0019259576289321636,
+    "difference": 0.0008131821099935801,
+    "ci95": [
+      -0.0008987802268350097,
+      0.002482345388401455
+    ],
+    "p_permutation": 0.3805761942380576,
+    "effect_size_dz": 0.013709737683789492,
+    "p_holm": 1.0
+  },
+  {
+    "proposal": "C3_cold_start",
+    "method": "cold_mapping_text_and_image",
+    "baseline": "popularity",
+    "slice": "cold",
+    "metric": "hr@10",
+    "users": 4673,
+    "users_differing": 32,
+    "mean_first": 0.0027391397389257438,
+    "mean_second": 0.0,
+    "difference": 0.0027391397389257438,
+    "ci95": [
+      0.001669163278407875,
+      0.003937513374705757
+    ],
+    "p_permutation": 9.99990000099999e-06,
+    "effect_size_dz": 0.06880260197933213,
+    "p_holm": 7.999920000799993e-05
+  },
+  {
+    "proposal": "C5_group_modality_gate",
+    "method": "graph_gated",
+    "baseline": "graph_multimodal",
+    "slice": "phone",
+    "metric": "ndcg@10",
+    "users": 185,
+    "users_differing": 16,
+    "mean_first": 0.014856435646626665,
+    "mean_second": 0.015731190643135225,
+    "difference": -0.000874754996508559,
+    "ci95": [
+      -0.003201787313201332,
+      0.0017396206060417147
+    ],
+    "p_permutation": 0.5009049909500904,
+    "effect_size_dz": -0.051192897913088085,
+    "p_holm": 1.0
+  },
+  {
+    "proposal": "C5_group_modality_gate",
+    "method": "graph_gated",
+    "baseline": "graph_text_only",
+    "slice": "phone",
+    "metric": "ndcg@10",
+    "users": 185,
+    "users_differing": 14,
+    "mean_first": 0.014856435646626665,
+    "mean_second": 0.010947504044274624,
+    "difference": 0.0039089316023520415,
+    "ci95": [
+      -0.002855655778111891,
+      0.010920062014017143
+    ],
+    "p_permutation": 0.27594724052759473,
+    "effect_size_dz": 0.08200232672351856,
+    "p_holm": 1.0
+  },
+  {
+    "proposal": "C5_group_modality_gate",
+    "method": "graph_gated",
+    "baseline": "graph_multimodal",
+    "slice": "laptop",
+    "metric": "ndcg@10",
+    "users": 126,
+    "users_differing": 1,
+    "mean_first": 0.00676485636054431,
+    "mean_second": 0.004969729767573742,
+    "difference": 0.0017951265929705682,
+    "ci95": [
+      0.0,
+      0.005385379778911704
+    ],
+    "p_permutation": 1.0,
+    "effect_size_dz": 0.08908708063747481,
+    "p_holm": 1.0
+  },
+  {
+    "proposal": "C5_group_modality_gate",
+    "method": "graph_gated",
+    "baseline": "graph_text_only",
+    "slice": "laptop",
+    "metric": "ndcg@10",
+    "users": 126,
+    "users_differing": 1,
+    "mean_first": 0.00676485636054431,
+    "mean_second": 0.00117946030848026,
+    "difference": 0.00558539605206405,
+    "ci95": [
+      0.0,
+      0.01675618815619215
+    ],
+    "p_permutation": 1.0,
+    "effect_size_dz": 0.0890870806374748,
+    "p_holm": 1.0
+  },
+  {
+    "proposal": "C5_group_modality_gate",
+    "method": "graph_gated",
+    "baseline": "graph_multimodal",
+    "slice": "headphones",
+    "metric": "ndcg@10",
+    "users": 838,
+    "users_differing": 19,
+    "mean_first": 0.005676817616148392,
+    "mean_second": 0.005996444863943325,
+    "difference": -0.00031962724779493307,
+    "ci95": [
+      -0.0011558173267021516,
+      0.0005392048866247995
+    ],
+    "p_permutation": 0.4760052399476005,
+    "effect_size_dz": -0.02534054775635181,
+    "p_holm": 1.0
+  },
+  {
+    "proposal": "C5_group_modality_gate",
+    "method": "graph_gated",
+    "baseline": "graph_text_only",
+    "slice": "headphones",
+    "metric": "ndcg@10",
+    "users": 838,
+    "users_differing": 23,
+    "mean_first": 0.005676817616148392,
+    "mean_second": 0.006549610739824501,
+    "difference": -0.0008727931236761087,
+    "ci95": [
+      -0.001857555197352832,
+      5.187405258986281e-05
+    ],
+    "p_permutation": 0.07588924110758892,
+    "effect_size_dz": -0.06110025651317114,
+    "p_holm": 0.5312246877531225
+  }
+]

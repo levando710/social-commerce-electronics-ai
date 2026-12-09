@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các nguồn chỉ cung cấp thông số kỹ thuật và mô tả chung về sản phẩm (pin dung lượng, RAM, bộ nhớ, màu sắc, camera), không có thông tin về tình trạng pin thực tế hay lịch sử sửa chữa màn hình của từng máy cụ thể.\n\nNguồn evidence:\n- OUKITEL C22 [B08P891PCB]\n- BLU VIVO X6 [B0843HCT63]\n- Ulefone Note 14 [B0BGPFNML1]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5857,
+    "candidatesTokenCount": 133,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5990
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.061,
+  "worst_case_usd": 0.004916
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"multicolor\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"MEHOFOTO\",\n    \"source\": \"own_text\",\n    \"quote\": \"MEHOFOTO Hip Hop Back to 80s Themed Adult Birthday Party Decorations Banner Photo Studio Booth Background Retro Graffiti Disco Portrait Backdrop Props for Photography 5x7ft MEHOFOTO\"\n  },\n  \"screen_inch\": {\n    \"value\": 5,\n    \"source\": \"own_text\",\n    \"quote\": \"Size: 5ftx7ft (1.5m width x 2.2m height)\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2067,
+    "candidatesTokenCount": 174,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2241
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.129,
+  "worst_case_usd": 0.002282
+}

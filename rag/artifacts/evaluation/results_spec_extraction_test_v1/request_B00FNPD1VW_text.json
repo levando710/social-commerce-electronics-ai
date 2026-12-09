@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Acer\",\n    \"source\": \"own_text\",\n    \"quote\": \"Acer C720 Chromebook\"\n  },\n  \"screen_inch\": {\n    \"value\": 11.6,\n    \"source\": \"own_text\",\n    \"quote\": \"11.6-Inch Anti-Glare Screen\"\n  },\n  \"os\": {\n    \"value\": \"Chrome OS\",\n    \"source\": \"own_text\",\n    \"quote\": \"Chromebook\"\n  },\n  \"storage_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16 GB Solid-State Drive (SSD)\"\n  },\n  \"ram_gb\": {\n    \"value\": 2,\n    \"source\": \"own_text\",\n    \"quote\": \"2GB\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 338,
+    "candidatesTokenCount": 204,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 542
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.005,
+  "worst_case_usd": 0.000926
+}

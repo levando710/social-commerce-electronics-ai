@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B08FRT6G9W\",\"quote\":\"Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) This Samsung Galaxy S20+ 5G cell phone can perform more daily routines efficiently and is packed with power while equipped with an intelligent battery that's big enough to share.\"},{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B08FRT6G9W\",\"quote\":\"Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) ... no data about screen replacement history.\"},{\"text\":\"Các thông tin trong các tài liệu chỉ cung cấp cấu hình cơ bản, model, bộ nhớ, chip xử lý và hình ảnh catalog, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B08FRT6G9W\",\"quote\":\"Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) ... memory storage capacity: 128 gb ... Snapdragon 865 ... no review inference; ambiguous capacities unknown\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4228,
+    "candidatesTokenCount": 290,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4518
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.91,
+  "worst_case_usd": 0.008089
+}

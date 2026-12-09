@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "text": "D\u1ef1a tr\u00ean c\u00e1c b\u1eb1ng ch\u1ee9ng \u0111\u01b0\u1ee3c cung c\u1ea5p:\n\n*   **Samsung Galaxy S20+ 5G (Renewed) [B08FRT6G9W]**: S\u1ea3n ph\u1ea9m n\u00e0y c\u00f3 m\u00e0u \u0111en v\u00e0 c\u1ee5m camera sau \u0111\u01b0\u1ee3c \u0111\u1eb7t \u1edf g\u00f3c tr\u00ean b\u00ean tr\u00e1i c\u1ee7a m\u1eb7t l\u01b0ng \u0111i\u1ec7n tho\u1ea1i, v\u1edbi c\u00e1c \u1ed1ng k\u00ednh \u0111\u01b0\u1ee3c s\u1eafp x\u1ebfp theo chi\u1ec1u d\u1ecdc trong m\u1ed9t m\u00f4-\u0111un h\u00ecnh ch\u1eef nh\u1eadt [1].\n*   **Samsung Galaxy M51 M515F [B08WCTYSDF]**: S\u1ea3n ph\u1ea9m n\u00e0y c\u00f3 m\u00e0u \"Celestial Black\" [2]. Camera tr\u01b0\u1edbc \u0111\u01b0\u1ee3c \u0111\u1eb7t \u1edf v\u1ecb tr\u00ed ch\u00ednh gi\u1eefa ph\u00eda tr\u00ean m\u00e0n h\u00ecnh, d\u1ea1ng \u0111\u1ee5c l\u1ed7 [2].\n*   **Samsung Galaxy A51 5G [B09SZRGR28]**: S\u1ea3n ph\u1ea9m n\u00e0y c\u00f3 m\u00e0u \"Prism Crush Blue\" [3]. V\u1ecb tr\u00ed camera kh\u00f4ng \u0111\u01b0\u1ee3c m\u00f4 t\u1ea3 r\u00f5 r\u00e0ng trong v\u0103n b\u1ea3n v\u00e0 kh\u00f4ng c\u00f3 h\u00ecnh \u1ea3nh m\u1eb7t l\u01b0ng \u0111\u01b0\u1ee3c cung c\u1ea5p \u0111\u1ec3 x\u00e1c \u0111\u1ecbnh.\n\n**Ngu\u1ed3n evidence**:\n*   [1] [B08FRT6G9W] Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed)\n*   [2] [B08WCTYSDF] Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black\n*   [3] [B09SZRGR28] Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed)",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 2020,
+    "candidatesTokenCount": 345,
+    "totalTokenCount": 2365,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1504
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 516
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Sản phẩm Samsung Galaxy S20+ 5G (doc_id: B08FRT6G9W) có màu đen, cụm camera sau hình chữ nhật nằm ở góc trên bên trái mặt lưng, gồm nhiều ống kính và đèn flash màu trắng. Đây là mô tả trực tiếp từ ảnh catalog, không suy ra thông số camera hay tình trạng máy.\n\nCác sản phẩm Samsung Galaxy M51 (B08WCTYSDF) và Samsung Galaxy A51 5G (B09SZRGR28) không có ảnh mặt lưng hoặc mô tả vị trí camera rõ ràng trong CONTEXT nên chưa xác minh được.\n\nNguồn evidence:  \n- Samsung Galaxy S20+ 5G [B08FRT6G9W]  \n- Samsung Galaxy M51 [B08WCTYSDF]  \n- Samsung Galaxy A51 5G [B09SZRGR28]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4234,
+    "candidatesTokenCount": 192,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4426
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.287,
+  "worst_case_usd": 0.004774
+}

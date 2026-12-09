@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Sản phẩm LG G2 VS980 màu trắng có camera trước màu đen, đặt ở góc trên bên trái mặt trước điện thoại (theo ảnh catalog) [B01DV2B750].\n\nCác sản phẩm LG G3 D850 (Metallic Black) và LG G5 H860 (Pink) không có ảnh hoặc mô tả vị trí camera rõ ràng trong CONTEXT để xác minh.\n\nNguồn evidence: [B01DV2B750], [B00NEF9SYW], [B01DZOC2SA]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5016,
+    "candidatesTokenCount": 113,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5129
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.179,
+  "worst_case_usd": 0.004679
+}

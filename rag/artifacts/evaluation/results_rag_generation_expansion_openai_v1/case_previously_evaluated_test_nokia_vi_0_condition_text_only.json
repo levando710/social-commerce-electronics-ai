@@ -1,0 +1,369 @@
+{
+  "case_id": "previously_evaluated_test_nokia_vi_0_condition_text_only",
+  "pair_id": "previously_evaluated_test_nokia_vi_0_condition",
+  "source_id": "nokia_vi_0",
+  "intent_id": "nokia",
+  "cohort": "previously_evaluated_test",
+  "question_type": "condition",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "Dựa đúng vào bằng chứng được cung cấp, có thể xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình không? Nêu giới hạn bằng chứng, ghi [doc_id] nếu dẫn sản phẩm. Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.",
+  "contexts": [
+    {
+      "doc_id": "B000XA8428",
+      "score": 0.01639344262295082,
+      "title": "Nokia 7380 Unlocked Cell Phone",
+      "brand": "Nokia",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B000XA8428.img"
+      ],
+      "evidence": "Nokia 7380 Unlocked Cell Phone Nokia Nokia 7380 is the top one in L'Amore collection and maintains the same idea as its predecessor.",
+      "catalog_facts": {
+        "brands": [
+          "nokia"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "nokia 7380 unlocked cell phone ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "nokia",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [
+          "micro_usb"
+        ],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Nokia",
+        "query_rewrite": "điện thoại Nokia phone nokia",
+        "constraints": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B000XA8428",
+          "B000HKZ6BG",
+          "B0002RQHKS",
+          "B0063CK0YK",
+          "B079NNTZBG",
+          "B002UBWI0C",
+          "B09GRMTR6T",
+          "B009I28TUE",
+          "B000BYEUXI",
+          "B005OUV2IU",
+          "B089N3PTKQ",
+          "B000IEBSXG",
+          "B0046RE9DM",
+          "B099FJ6Y9J",
+          "B01MSFMDKN",
+          "B0019BK1JE",
+          "B00PIM3T26",
+          "B07NS6V758",
+          "B00LIWB34Q",
+          "B07KWHK4R6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B000HKZ6BG",
+      "score": 0.016129032258064516,
+      "title": "Nokia 6111 - Limited Edition Pink\" Slider Cellular Mobile Phone (Unlocked)\"",
+      "brand": null,
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B000HKZ6BG.img"
+      ],
+      "evidence": "Nokia 6111 - Limited Edition Pink\" Slider Cellular Mobile Phone (Unlocked)\" Nokia Nokia",
+      "catalog_facts": {
+        "brands": [
+          "nokia"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "nokia 6111 - limited edition pink\" slider cellular mobile phone (unlocked)\" ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "nokia",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Nokia",
+        "query_rewrite": "điện thoại Nokia phone nokia",
+        "constraints": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B000XA8428",
+          "B000HKZ6BG",
+          "B0002RQHKS",
+          "B0063CK0YK",
+          "B079NNTZBG",
+          "B002UBWI0C",
+          "B09GRMTR6T",
+          "B009I28TUE",
+          "B000BYEUXI",
+          "B005OUV2IU",
+          "B089N3PTKQ",
+          "B000IEBSXG",
+          "B0046RE9DM",
+          "B099FJ6Y9J",
+          "B01MSFMDKN",
+          "B0019BK1JE",
+          "B00PIM3T26",
+          "B07NS6V758",
+          "B00LIWB34Q",
+          "B07KWHK4R6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B0002RQHKS",
+      "score": 0.015873015873015872,
+      "title": "Nokia 5140 Phone (Unlocked)",
+      "brand": "Nokia",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0002RQHKS.img"
+      ],
+      "evidence": "Nokia 5140 Phone (Unlocked) Nokia 5140 Phone Nokia 5140 Phone",
+      "catalog_facts": {
+        "brands": [
+          "nokia"
+        ],
+        "storage_gb": null,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "nokia 5140 phone (unlocked) 5140",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "nokia",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [
+          "micro_usb"
+        ],
+        "processor_claims": [],
+        "fact_evidence": {},
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại Nokia",
+        "query_rewrite": "điện thoại Nokia phone nokia",
+        "constraints": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "nokia"
+          ],
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B000XA8428",
+          "B000HKZ6BG",
+          "B0002RQHKS",
+          "B0063CK0YK",
+          "B079NNTZBG",
+          "B002UBWI0C",
+          "B09GRMTR6T",
+          "B009I28TUE",
+          "B000BYEUXI",
+          "B005OUV2IU",
+          "B089N3PTKQ",
+          "B000IEBSXG",
+          "B0046RE9DM",
+          "B099FJ6Y9J",
+          "B01MSFMDKN",
+          "B0019BK1JE",
+          "B00PIM3T26",
+          "B07NS6V758",
+          "B00LIWB34Q",
+          "B07KWHK4R6"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp tên model, thương hiệu, và một số đặc điểm chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\n\nNguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",
+  "raw_answer": "Dữ liệu hiện tại không đủ để xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin và chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp tên model, thương hiệu, và một số đặc điểm chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\n\nNguồn evidence: Nokia 7380 [B000XA8428], Nokia 6111 [B000HKZ6BG], Nokia 5140 [B0002RQHKS]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 972,
+    "candidatesTokenCount": 106,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1078
+  },
+  "generation_latency_seconds": 1.729,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B000HKZ6BG",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Thông tin chỉ cung cấp tên model, thương hiệu, và một số đặc điểm chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B0002RQHKS",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Ảnh catalog không được coi là ảnh kiểm định của chiếc máy đang bán.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 4,
+      "supported": 2,
+      "unsupported": 2,
+      "unknown": 0,
+      "judge_coverage": 1.0,
+      "faithfulness": 0.5,
+      "context_unsupported_rate": 0.5
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 981,
+      "candidatesTokenCount": 337,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 1318
+    },
+    "latency_seconds": 2.61
+  }
+}

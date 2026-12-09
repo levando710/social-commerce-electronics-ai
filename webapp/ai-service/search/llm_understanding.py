@@ -20,6 +20,7 @@ from assistant.llm import LLMFailure, LLMSettings, provider_options
 from search.catalog import FIELD_LABELS as CATALOG_LABELS
 from search.constraints import BRANDS, BRAND_ALIASES, CATEGORIES, COLORS, OUT_OF_SCOPE, normalize
 from search.needs import expand as expand_needs, need_ids, prompt_lines
+from search.spec_text import SPEC_LABELS
 from store import Store
 
 
@@ -115,6 +116,36 @@ def _known_color(name, text: str):
     return colour if any(re.search(rf"\b{re.escape(word)}\b", text) for word in words) else None
 
 
+SPOKEN_SPECS = dict(SPEC_LABELS)
+
+
+def _stated_words(constraints: list[dict]) -> list[str]:
+    """What the shopper asked for, written as the spec line of a listing writes it ("RAM 12GB", "màu tím").
+
+    The channels compare words with the words of a listing, and a listing's text carries this line. Price is left out
+    (a text vector cannot read "under 8 million") and so is anything the shopper does not want ("not Samsung" would
+    pull Samsung up). Needs are left out too: the shopper did not say those numbers."""
+    words = []
+    for item in constraints:
+        name, operator, value = item["name"], item["operator"], item["value"]
+        if name == "brand" and operator == "eq":
+            words.append(str(value))
+        elif name in SPOKEN_SPECS and operator in ("eq", "gte") and not isinstance(value, bool):
+            words.append(SPOKEN_SPECS[name].format(value))
+    return words
+
+
+def _with_stated_words(search_text: str | None, constraints: list[dict]) -> str | None:
+    """The short phrase the model wrote plus the specs the shopper stated, so that the channels see them too.
+
+    With no phrase the whole message is searched (see main.chat), and that already holds every word."""
+    if not search_text:
+        return None
+    seen = normalize(search_text)
+    extra = [word for word in _stated_words(constraints) if normalize(word) not in seen]
+    return " ".join([search_text, *extra])
+
+
 def build(raw: dict, message: str, indexed_brands=()) -> Understanding:
     """Validate what the model said; whatever fails a check is dropped."""
     text = normalize(message)
@@ -153,6 +184,7 @@ def build(raw: dict, message: str, indexed_brands=()) -> Understanding:
         add("noiseCancelling", "eq", raw["noiseCancelling"])
     if isinstance(raw.get("wireless"), bool):
         add("connectivity", "eq", "wireless" if raw["wireless"] else "wired")
+    stated = list(constraints)
     known = set(need_ids())
     needs = [item for item in dict.fromkeys(raw.get("needs") or []) if isinstance(item, str) and item in known]
     constraints.extend(expand_needs(needs, category, {item["name"] for item in constraints}))
@@ -162,7 +194,7 @@ def build(raw: dict, message: str, indexed_brands=()) -> Understanding:
     drop = frozenset(item for item in (raw.get("dropPrevious") or [])[:12]
                      if isinstance(item, str) and item in droppable)
     intent = raw.get("intent") if raw.get("intent") in ("search", "guide") else None
-    return Understanding(constraints, search_text or None, needs, intent=intent,
+    return Understanding(constraints, _with_stated_words(search_text or None, stated), needs, intent=intent,
                          clear_all=raw.get("clearPrevious") is True, drop=drop)
 
 

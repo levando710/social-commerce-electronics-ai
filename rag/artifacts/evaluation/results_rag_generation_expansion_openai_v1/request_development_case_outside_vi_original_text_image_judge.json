@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có dữ liệu về ốp lưng cho iPhone 13 trong nguồn cung cấp.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"\",\"quote\":\"Dữ liệu hiện tại không cung cấp thông tin về ốp lưng cho iPhone 13. Bạn vui lòng cung cấp thêm catalog hoặc chi tiết sản phẩm liên quan để mình hỗ trợ chính xác hơn.\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 277,
+    "candidatesTokenCount": 92,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 369
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.224,
+  "worst_case_usd": 0.005156
+}

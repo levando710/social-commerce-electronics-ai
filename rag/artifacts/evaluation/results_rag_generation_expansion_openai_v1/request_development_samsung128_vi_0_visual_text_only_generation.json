@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, chỉ có Samsung Galaxy M51 M515F được mô tả rõ màu sắc là \"Celestial Black\" (đen thiên thể). Tuy nhiên, không có thông tin hoặc hình ảnh cụ thể về vị trí camera được nêu trong CONTEXT. Các sản phẩm khác chỉ ghi tên màu hoặc model mà không mô tả trực tiếp vị trí hay hình dáng camera.\n\nTóm lại:  \n- Samsung Galaxy M51 M515F có màu đen (Celestial Black).  \n- Vị trí và hình dáng camera chưa xác minh được từ dữ liệu hiện có.\n\nNguồn evidence:  \n- Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black [B08WCTYSDF]  \n- Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) [B08FRT6G9W]  \n- Samsung Galaxy A51 5G Prism Crush Blue (màu xanh) [B09SZRGR28]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1413,
+    "candidatesTokenCount": 217,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1630
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.908,
+  "worst_case_usd": 0.002681
+}

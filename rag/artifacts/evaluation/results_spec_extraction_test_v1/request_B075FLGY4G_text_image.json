@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Classic Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Classic Black\"\n  },\n  \"brand\": {\n    \"value\": \"HP\",\n    \"source\": \"own_text\",\n    \"quote\": \"HP Lightweight Stream Pro\"\n  },\n  \"screen_inch\": {\n    \"value\": 11.6,\n    \"source\": \"own_text\",\n    \"quote\": \"11.6\\\"\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10Pro\",\n    \"source\": \"own_text\",\n    \"quote\": \"Windows 10Pro\"\n  },\n  \"storage_gb\": {\n    \"value\": 64,\n    \"source\": \"own_text\",\n    \"quote\": \"64GB SSD\"\n  },\n  \"ram_gb\": {\n    \"value\": 4,\n    \"source\": \"own_text\",\n    \"quote\": \"4GB Ram\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1690,
+    "candidatesTokenCount": 202,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1892
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.684,
+  "worst_case_usd": 0.001881
+}

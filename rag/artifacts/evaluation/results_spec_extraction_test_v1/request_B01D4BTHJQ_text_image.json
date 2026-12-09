@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\"value\": \"blue\", \"source\": \"image\", \"quote\": \"\"},\n  \"brand\": {\"value\": \"Memorex\", \"source\": \"own_text\", \"quote\": \"Memorex 120 40X Digital Audio Music CD-R 80min 700MB\"},\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": {\"value\": 0.7, \"source\": \"own_text\", \"quote\": \"700MB\"},\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 485,
+    "candidatesTokenCount": 115,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 600
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.498,
+  "worst_case_usd": 0.0019
+}

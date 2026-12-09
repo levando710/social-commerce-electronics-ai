@@ -1,0 +1,7 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "catalog_sha256": "7602eca99f045d3497166faadac604d0b54a1a93ab5ec04bd7152f90424d99fb",
+  "queries_sha256": "6ef291cb5b72b02ae3f80549dfe8810a6e460daf1a8b4a8d1cd7b86b916915fe",
+  "judges": "one language model; not human labels"
+}

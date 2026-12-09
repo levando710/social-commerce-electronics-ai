@@ -1,0 +1,97 @@
+{
+  "all_passed": true,
+  "api_calls": 0,
+  "training_runs": 0,
+  "device": "cpu",
+  "catalog_items": 1002,
+  "users": 10405,
+  "model_runs_hash_checked": 33,
+  "checks": [
+    {
+      "feature_store": "handset_features_v1",
+      "manifest_sha256": "b31f92dad58aef20da05565350e9842cb585e3fce0d67ce0eaea088c0e01d137"
+    },
+    {
+      "feature_store": "handset_features_ram_quarantine_v2",
+      "manifest_sha256": "cd74dfd37f234fce9df0f10a4640a56619383884ba11688d40e9246bac607cba"
+    },
+    {
+      "experiment": "results_handsets_lightgcn_v1",
+      "runs": 3,
+      "artifact_hashes_match": true
+    },
+    {
+      "experiment": "results_handsets_multimodal_v1",
+      "runs": 15,
+      "artifact_hashes_match": true
+    },
+    {
+      "experiment": "results_handsets_ram_quarantine_v1",
+      "runs": 6,
+      "artifact_hashes_match": true
+    },
+    {
+      "experiment": "results_rule_joint_v1",
+      "runs": 9,
+      "artifact_hashes_match": true
+    },
+    {
+      "train_only_review_opinions": 516
+    }
+  ],
+  "human_review": {
+    "retrieval": {
+      "total": 137,
+      "decided": 0,
+      "uncertain": 0,
+      "blank": 137,
+      "partial": 0
+    },
+    "answers": {
+      "total": 3,
+      "decided": 0,
+      "uncertain": 0,
+      "blank": 3,
+      "partial": 0
+    },
+    "ram": {
+      "total": 118,
+      "decided": 0,
+      "uncertain": 0,
+      "blank": 118,
+      "partial": 0
+    },
+    "catalog": {
+      "total": 1002,
+      "decided": 0,
+      "uncertain": 0,
+      "blank": 1002,
+      "partial": 0
+    }
+  },
+  "scope": "Artifact hashes and data invariants only; numerical checkpoint reconstruction is recorded in experiment verification reports, not rerun here.",
+  "remaining_evidence": [
+    "Human labels",
+    "Observed conversations/user study",
+    "LLM generation/faithfulness evaluation",
+    "Advisor confirmation of phone-only scope"
+  ],
+  "runtime_manifest_sha256": "94fa7b3c1d608cbac53fbd981cc971049413e219d5b001cd015ad695d5d01d52",
+  "review_ui_http_read_only": true,
+  "human_files_unchanged": true,
+  "chat_review_http": true,
+  "host": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel"
+  },
+  "source_sha256": {
+    "review_app.py": "698fffc3f3237306c5c377b24a3c1cfe265a450b8e1cb8ded8da96911f3c6029",
+    "handset_reviews.py": "1e406745add752c4d7ec5184891437ed86034d275ef5b76ed602eddd271b2c1f",
+    "chat_app.py": "a3407bfd04c8e01ef24ff4f9eb569ff18480ba37798830236d99894e366faaa9",
+    "offline_doctor.py": "398e1b1860b7bf1f364bf45001bda7aef40b4ab0b784848ed53abbf628c76ca3",
+    "benchmark_handset_latency.py": "030b3a4bc688c917b4f935643d34d3ec33e0e23a210c5b6918fec4a086ce6123",
+    "audit_rule_joint.py": "b98a09ce3f6c44bf975e07236f7415f7208544e81ca1f8ac3466dfe96e044537",
+    "smoke_offline_handoff.py": "ad4e0b10c3496028a83f8e28257af8c0a7c98dc86030b5429e6d4568248eca0d"
+  }
+}

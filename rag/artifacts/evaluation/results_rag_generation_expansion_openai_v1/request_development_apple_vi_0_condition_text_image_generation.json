@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dựa trên bằng chứng được cung cấp trong CONTEXT, không có thông tin hoặc dữ liệu nào xác nhận được một chiếc máy cụ thể còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các nguồn chỉ cung cấp thông tin về model, dung lượng lưu trữ, màu sắc, hình ảnh catalog và một số đặc điểm cơ bản, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\n\nGiới hạn bằng chứng: Không có dữ liệu về sức khỏe pin hoặc lịch sử thay màn hình trong các tài liệu [B074VCY8P5], [B0062ICRGE], [B08126B44P]. Ảnh catalog không được coi là bằng chứng kiểm định tình trạng máy.\n\nNguồn evidence:  \n- Apple iPhone SE 32GB Rose Gold [B074VCY8P5]  \n- Apple iPhone 4S 16GB White [B0062ICRGE]  \n- Apple iPhone 11 64GB White (Renewed) [B08126B44P]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5331,
+    "candidatesTokenCount": 220,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5551
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.46,
+  "worst_case_usd": 0.00463
+}

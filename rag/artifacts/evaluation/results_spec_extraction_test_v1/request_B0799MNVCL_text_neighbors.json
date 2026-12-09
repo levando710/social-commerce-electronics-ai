@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"ZugGear\",\n    \"source\": \"own_text\",\n    \"quote\": \"ZugGear Car Headrest Mount Holder Strap for Swivel and Flip Style Portable DVD Player\"\n  },\n  \"screen_inch\": {\n    \"value\": 9,\n    \"source\": \"own_text\",\n    \"quote\": \"Zuggear 9 inch to 9.5 inch Portable DVD Player Headrest Mount fits most 9 inch to 9.5 inch Screen Size\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 808,
+    "candidatesTokenCount": 139,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 947
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.569,
+  "worst_case_usd": 0.001332
+}

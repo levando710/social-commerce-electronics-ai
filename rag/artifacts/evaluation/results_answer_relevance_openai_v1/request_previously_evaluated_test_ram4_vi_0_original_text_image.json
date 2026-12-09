@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_ram4_vi_0_original_text_image",
+  "at": 1794383076.334458,
+  "status": "returned",
+  "questions": [
+    "Có những điện thoại nào có RAM 4GB và bộ nhớ trong 64GB?",
+    "Điện thoại rugged nào có RAM 4GB và bộ nhớ 64GB?",
+    "Thông tin chi tiết về các điện thoại RAM 4GB, bộ nhớ 64GB là gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 396,
+    "candidatesTokenCount": 71,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 467
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

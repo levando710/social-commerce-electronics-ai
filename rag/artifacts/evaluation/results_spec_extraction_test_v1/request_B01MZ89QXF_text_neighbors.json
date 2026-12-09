@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Vufine\",\n    \"source\": \"own_text\",\n    \"quote\": \"Vufine VUF-110 Wearable Display\"\n  },\n  \"screen_inch\": {\n    \"value\": 0.195,\n    \"source\": \"own_text\",\n    \"quote\": \"Actual Screen Size: 0.195\\\"\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1038,
+    "candidatesTokenCount": 111,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1149
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.364,
+  "worst_case_usd": 0.001457
+}

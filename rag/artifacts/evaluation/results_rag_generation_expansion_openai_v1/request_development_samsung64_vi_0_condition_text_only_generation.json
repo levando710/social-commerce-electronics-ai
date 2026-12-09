@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Dữ liệu hiện tại không đủ để xác nhận chiếc máy nào còn 95% sức khỏe pin hoặc chưa từng thay màn hình. Các thông tin trong CONTEXT chỉ cung cấp model, dung lượng bộ nhớ, màu sắc và tình trạng trầy xước bên ngoài, không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình.\n\nNguồn evidence:  \n- Samsung Galaxy S6 SM-G920i [B00U8KSILK]  \n- Samsung Galaxy Note 5 N920 [B017JHA7UO]  \n- Samsung Galaxy Note 8 N950U [B07JML1XPT]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1206,
+    "candidatesTokenCount": 130,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1336
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.548,
+  "worst_case_usd": 0.002524
+}

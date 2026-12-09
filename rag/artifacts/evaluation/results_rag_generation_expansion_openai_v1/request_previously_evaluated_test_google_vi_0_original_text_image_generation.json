@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Điện thoại Google Pixel có các phiên bản như Pixel 4 XL và Pixel 3 XL. \n\n- Google Pixel 4 XL (64GB, màu Just Black) nổi bật với camera chụp ảnh tốt và tích hợp Google Assistant, dùng cổng kết nối USB-C. RAM và pin không được cung cấp rõ trong dữ liệu [1].\n\n- Google Pixel 3 XL có hai phiên bản: một bản 128GB, 4GB RAM, chip Snapdragon 845, chống nước IP68, màn hình 6.3\" QHD+ và bản 64GB (RAM chưa rõ, có thể 4GB nhưng cần kiểm tra lại). Cả hai đều hỗ trợ Google Assistant, bản 64GB có sạc không dây và pin dùng cả ngày theo mô tả [2][3].\n\nNhận xét thực tế: Pixel 3 XL có cấu hình mạnh với Snapdragon 845 và RAM 4GB, phù hợp nhu cầu phổ thông đến cao cấp. Pixel 4 XL tập trung vào trải nghiệm camera và phần mềm Google. Tuy nhiên, thông số pin và RAM của Pixel 4 XL chưa rõ ràng trong dữ liệu hiện có.\n\nNguồn evidence: [B084GZ1V9V], [B07WWJB1MN], [B07J6MSJ17]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3438,
+    "candidatesTokenCount": 270,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3708
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.749,
+  "worst_case_usd": 0.004648
+}

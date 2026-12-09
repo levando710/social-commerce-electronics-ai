@@ -1,0 +1,10 @@
+{
+  "source_data": "D:\\DATN\\rag\\data_phone_clean_v2_filtered",
+  "image_base": "D:\\DATN\\rag\\data_phone_clean_v2",
+  "documents": 1136,
+  "documents_with_reviews": 482,
+  "documents_with_product_images": 1043,
+  "documents_with_review_images": 0,
+  "documents_with_visual_evidence": 856,
+  "image_analysis_source": "D:\\DATN\\rag\\multimodal_ready\\image_analysis.jsonl"
+}

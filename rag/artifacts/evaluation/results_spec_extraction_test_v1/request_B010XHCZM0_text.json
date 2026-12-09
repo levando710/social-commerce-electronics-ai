@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Metallic\",\n    \"source\": \"own_text\",\n    \"quote\": \"Metallic color\"\n  },\n  \"brand\": {\n    \"value\": \"ASUS\",\n    \"source\": \"own_text\",\n    \"quote\": \"ASUS ZenPad 10 Z300C-A1-MT\"\n  },\n  \"screen_inch\": {\n    \"value\": 10.1,\n    \"source\": \"own_text\",\n    \"quote\": \"10.1\\\"\"\n  },\n  \"os\": {\n    \"value\": \"Android 5.0 Lollipop\",\n    \"source\": \"own_text\",\n    \"quote\": \"Android 5.0 Lollipop\"\n  },\n  \"storage_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16G Onboard Storage\"\n  },\n  \"ram_gb\": {\n    \"value\": 2,\n    \"source\": \"own_text\",\n    \"quote\": \"2G RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 328,
+    "candidatesTokenCount": 221,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 549
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.981,
+  "worst_case_usd": 0.000896
+}

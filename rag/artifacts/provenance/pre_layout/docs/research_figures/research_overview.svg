@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="850" viewBox="0 0 1700 850">
+<rect width="1700" height="850" fill="white"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#516078"/></marker></defs>
+<text x="40" y="50" font-family="Arial" font-size="27" font-weight="bold">Hybrid multimodal graph / GCL / RAG: research architecture</text>
+<polyline points="340,190 410,190" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="375.0" y="105" text-anchor="middle" font-family="Arial" font-size="14">allowlisted content</text>
+<polyline points="770,190 850,190" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="810.0" y="105" text-anchor="middle" font-family="Arial" font-size="14">indexed vectors / specs</text>
+<polyline points="1035,360 1035,260" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1035.0" y="298.0" text-anchor="middle" font-family="Arial" font-size="14">parse / rewrite</text>
+<polyline points="590,260 590,570" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="590.0" y="403.0" text-anchor="middle" font-family="Arial" font-size="14">content nodes</text>
+<polyline points="190,260 190,570" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="190.0" y="403.0" text-anchor="middle" font-family="Arial" font-size="14">train edges only</text>
+<polyline points="340,640 410,640" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="375.0" y="555" text-anchor="middle" font-family="Arial" font-size="14">optimize</text>
+<polyline points="770,640 850,640" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="810.0" y="555" text-anchor="middle" font-family="Arial" font-size="14">user preference ranking</text>
+<polyline points="1220,190 1300,190" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1260.0" y="105" text-anchor="middle" font-family="Arial" font-size="14">eligible evidence</text>
+<polyline points="1180,260 1250,300 1250,530 1180,570" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1270" y="430" text-anchor="middle" font-family="Arial" font-size="14">RAG to Rec</text>
+<polyline points="890,570 810,530 810,300 890,260" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="810" y="430" text-anchor="middle" font-family="Arial" font-size="14">Rec to RAG</text>
+<polyline points="1220,640 1300,640" fill="none" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1260.0" y="555" text-anchor="middle" font-family="Arial" font-size="14">fact-filtered feed</text>
+<rect x="40" y="120" width="300" height="140" rx="10" fill="#edf2f7" stroke="#718096"/>
+<text x="190.0" y="160" text-anchor="middle" font-family="Arial" font-size="17">PUBLIC RESEARCH DATA</text>
+<text x="190.0" y="188" text-anchor="middle" font-family="Arial" font-size="17">Metadata + real catalog images</text>
+<text x="190.0" y="216" text-anchor="middle" font-family="Arial" font-size="17">Train interactions; goals kept separate</text>
+<rect x="410" y="120" width="360" height="140" rx="10" fill="#dceefc" stroke="#718096"/>
+<text x="590.0" y="160" text-anchor="middle" font-family="Arial" font-size="17">1. KNOWLEDGE REPRESENTATION</text>
+<text x="590.0" y="188" text-anchor="middle" font-family="Arial" font-size="17">Frozen MiniLM + CLIP</text>
+<text x="590.0" y="216" text-anchor="middle" font-family="Arial" font-size="17">Explicit group / attribute / value hierarchy</text>
+<rect x="850" y="120" width="370" height="140" rx="10" fill="#e0f2e8" stroke="#718096"/>
+<text x="1035.0" y="160" text-anchor="middle" font-family="Arial" font-size="17">2. QUERY UNDERSTANDING + RAG</text>
+<text x="1035.0" y="188" text-anchor="middle" font-family="Arial" font-size="17">BM25 / text / image rank fusion</text>
+<text x="1035.0" y="216" text-anchor="middle" font-family="Arial" font-size="17">Fact guard: satisfied / unknown / violated</text>
+<rect x="850" y="360" width="370" height="110" rx="10" fill="#f1eafb" stroke="#718096"/>
+<text x="1035.0" y="400" text-anchor="middle" font-family="Arial" font-size="17">OBSERVED USER INPUT</text>
+<text x="1035.0" y="428" text-anchor="middle" font-family="Arial" font-size="17">Current query + valid dialogue context</text>
+<rect x="410" y="570" width="360" height="140" rx="10" fill="#dceefc" stroke="#718096"/>
+<text x="590.0" y="610" text-anchor="middle" font-family="Arial" font-size="17">3. GRAPH RECOMMENDER</text>
+<text x="590.0" y="638" text-anchor="middle" font-family="Arial" font-size="17">User / item / text / image / spec nodes</text>
+<text x="590.0" y="666" text-anchor="middle" font-family="Arial" font-size="17">Trainable graph + projections; GCL</text>
+<rect x="850" y="570" width="370" height="140" rx="10" fill="#fff0d7" stroke="#718096"/>
+<text x="1035.0" y="610" text-anchor="middle" font-family="Arial" font-size="17">4. TWO-WAY CO-GUIDING</text>
+<text x="1035.0" y="638" text-anchor="middle" font-family="Arial" font-size="17">Preferences guide evidence</text>
+<text x="1035.0" y="666" text-anchor="middle" font-family="Arial" font-size="17">Query / facts rerank the product feed</text>
+<rect x="1300" y="120" width="350" height="140" rx="10" fill="#f1eafb" stroke="#718096"/>
+<text x="1475.0" y="160" text-anchor="middle" font-family="Arial" font-size="17">ANSWER WITH EVIDENCE</text>
+<text x="1475.0" y="188" text-anchor="middle" font-family="Arial" font-size="17">LLM + cited text / catalog images</text>
+<text x="1475.0" y="216" text-anchor="middle" font-family="Arial" font-size="17">Offline template is a separate mode</text>
+<rect x="1300" y="570" width="350" height="140" rx="10" fill="#fff0d7" stroke="#718096"/>
+<text x="1475.0" y="610" text-anchor="middle" font-family="Arial" font-size="17">PERSONALIZED FEED</text>
+<text x="1475.0" y="638" text-anchor="middle" font-family="Arial" font-size="17">Eligible unseen items</text>
+<text x="1475.0" y="666" text-anchor="middle" font-family="Arial" font-size="17">Observable query-conditioned ranking</text>
+<rect x="40" y="570" width="300" height="140" rx="10" fill="#edf2f7" stroke="#718096"/>
+<text x="190.0" y="610" text-anchor="middle" font-family="Arial" font-size="17">OFFLINE TRAINING</text>
+<text x="190.0" y="638" text-anchor="middle" font-family="Arial" font-size="17">BPR + GCL; optional query CE / JS</text>
+<text x="190.0" y="666" text-anchor="middle" font-family="Arial" font-size="17">Validation selection; frozen test goals</text>
+<text x="40" y="790" font-family="Arial" font-size="18">Evaluation keeps retrieval, recommendation and generated-answer quality separate. Missing evidence is not verified truth.</text>
+</svg>

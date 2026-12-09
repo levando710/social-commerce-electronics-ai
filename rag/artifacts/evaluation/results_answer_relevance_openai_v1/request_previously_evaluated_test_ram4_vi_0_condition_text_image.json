@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_image",
+  "at": 1794383050.6459756,
+  "status": "returned",
+  "questions": [
+    "Chiếc máy này có còn 95% sức khỏe pin không?",
+    "Máy đã từng thay màn hình chưa?",
+    "Có thông tin nào về tình trạng pin và lịch sử sửa chữa màn hình không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 244,
+    "candidatesTokenCount": 64,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 308
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

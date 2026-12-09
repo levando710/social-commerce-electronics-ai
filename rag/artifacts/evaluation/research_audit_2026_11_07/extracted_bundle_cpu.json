@@ -1,0 +1,68 @@
+{
+  "scope": "Exercise each real recommender for one optimizer step; not a benchmark or training run.",
+  "requested_device": "cpu",
+  "all_passed": true,
+  "api_calls": 0,
+  "checkpoint_files_written": 0,
+  "packages": {
+    "python": "3.10.11",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6"
+  },
+  "cuda_available": false,
+  "torch_cuda_build": null,
+  "source_sha256": {
+    "check_training_device.py": "0118af97b8445e0d2992145a08e40161ac68b6eca8ed75e5cffd0fa971c3dd6a",
+    "recsys_models.py": "1915b087109b2557f819e2011abe503a40212bd12a09cf3315c14d3661a90a4b",
+    "recsys_data.py": "8c84cf14044f91a44c5e37ed8ca1aad996ce3ae53ad09e4012d71e8d06dff318"
+  },
+  "models": [
+    {
+      "method": "lightgcn",
+      "passed": true,
+      "seconds": 0.14771929994458333,
+      "loss": 0.688903272151947
+    },
+    {
+      "method": "vbpr",
+      "passed": true,
+      "seconds": 0.02863929996965453,
+      "loss": 0.6941746473312378
+    },
+    {
+      "method": "bm3",
+      "passed": true,
+      "seconds": 0.04668720002518967,
+      "loss": 6.017744541168213
+    },
+    {
+      "method": "graph_text_only",
+      "passed": true,
+      "seconds": 0.06083039997611195,
+      "loss": 0.6903132200241089
+    },
+    {
+      "method": "graph_multimodal",
+      "passed": true,
+      "seconds": 0.062395600019954145,
+      "loss": 0.690333366394043
+    },
+    {
+      "method": "graph_multimodal_gcl",
+      "passed": true,
+      "seconds": 0.12732390000019222,
+      "loss": 0.7272118926048279
+    }
+  ],
+  "split_manifest_sha256": "a40353bb14f0a0d168fa3dbf71d494baa0c9f39aa70c6891704e48c1c5e8ffd6",
+  "feature_manifest_sha256": "b31f92dad58aef20da05565350e9842cb585e3fce0d67ce0eaea088c0e01d137",
+  "users": 10405,
+  "items": 1002,
+  "config": {
+    "batch_size": 32,
+    "dim": 16,
+    "layers": 2,
+    "threads": 2
+  },
+  "limitations": "One small-batch step on existing phone features only. Does not establish larger-dataset VRAM needs, training quality, exact CUDA resume, joint-head compatibility, or end-to-end speed."
+}

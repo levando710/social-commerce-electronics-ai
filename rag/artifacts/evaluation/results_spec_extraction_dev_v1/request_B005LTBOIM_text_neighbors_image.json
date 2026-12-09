@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Gun Metal\",\n    \"source\": \"own_text\",\n    \"quote\": \"Metal Gun Shape USB Flash Drive\"\n  },\n  \"brand\": null,\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows 7, Windows XP, Windows Vista, Mac OS 10+, Linux\",\n    \"source\": \"own_text\",\n    \"quote\": \"Compatible with Windows 7, Windows XP, Windows Vista, Mac OS 10+ and Linux\"\n  },\n  \"storage_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"Capacity: 16 GB USB Flash Memory Drive\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1095,
+    "candidatesTokenCount": 160,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1255
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.8,
+  "worst_case_usd": 0.002417
+}

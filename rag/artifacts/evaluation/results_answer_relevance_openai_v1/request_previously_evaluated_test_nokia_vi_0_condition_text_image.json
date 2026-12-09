@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_nokia_vi_0_condition_text_image",
+  "at": 1794383037.6280723,
+  "status": "returned",
+  "questions": [
+    "Có thông tin nào về sức khỏe pin của các điện thoại Nokia 7380, Nokia 6111 Limited Edition Pink, và Nokia 5140 không?",
+    "Lịch sử thay màn hình của các mẫu điện thoại Nokia 7380, Nokia 6111 Limited Edition Pink, và Nokia 5140 là gì?",
+    "Có dữ liệu kiểm định hoặc bảo hành liên quan đến pin hoặc màn hình của các điện thoại Nokia 7380, Nokia 6111 Limited Edition Pink, và Nokia 5140 không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 260,
+    "candidatesTokenCount": 127,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 387
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

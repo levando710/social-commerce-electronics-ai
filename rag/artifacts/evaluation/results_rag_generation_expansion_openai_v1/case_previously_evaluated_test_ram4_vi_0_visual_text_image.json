@@ -1,0 +1,429 @@
+{
+  "case_id": "previously_evaluated_test_ram4_vi_0_visual_text_image",
+  "pair_id": "previously_evaluated_test_ram4_vi_0_visual",
+  "source_id": "ram4_vi_0",
+  "intent_id": "ram4",
+  "cohort": "previously_evaluated_test",
+  "question_type": "visual",
+  "source_kind": "retrieval",
+  "arm": "text_image",
+  "question": "Trong các sản phẩm được cung cấp, hãy mô tả màu sắc và vị trí camera nhìn thấy ở một sản phẩm, nếu có bằng chứng rõ. Ghi [doc_id]. Nếu thiếu ảnh hoặc văn bản mô tả, nói chưa xác minh được. Chỉ mô tả hình dáng trực tiếp; không suy ra chất lượng camera hoặc tình trạng máy từ ảnh catalog.",
+  "contexts": [
+    {
+      "doc_id": "B0B2ZHVWYW",
+      "score": 0.016129032258064516,
+      "title": "AGM H5 Rugged Smartphone Android 12 Rugged Smartphone Unlocked Dual SIM 4G, 20MP Night Vision Camera, 6.52\" HD Screen, 4GB+64GB, 7000mAh Battery Rugged Phone, IP68 Rugged Cell Phone Unlocked",
+      "brand": "AGM",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0B2ZHVWYW.img"
+      ],
+      "evidence": "RUN AT EASE: 4GB RAM+ 64GB ROM, the maximum expansion memory of H5 rugged cell phone is 512GB (MicroSD card not included), large memory brings you smoother running experience. AGM H5 Rugged Smartphone Android 12 Rugged Smartphone Unlocked Dual SIM 4G, 20MP Night Vision Camera, 6.52\" HD Screen, 4GB+64GB, 7000mAh Battery Rugged Phone, IP68 Rugged Cell Phone Unlocked ram: 4 gb",
+      "catalog_facts": {
+        "brands": [],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 4.0,
+        "battery_mah": 7000,
+        "price": null,
+        "price_currency": null,
+        "model_text": "agm h5 rugged smartphone android 12 rugged smartphone unlocked dual sim 4g, 20mp night vision camera, 6.52\" hd screen, 4gb+64gb, 7000mah battery rugged phone, ip68 rugged cell phone unlocked agm h5 4gb+64gb",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "agm",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [
+          "Helio G35"
+        ],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "4 GB"
+            }
+          ],
+          "processor_claims": [
+            {
+              "field": "features[2]",
+              "quote": "Helio G35"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 4GB RAM 64GB",
+        "query_rewrite": "điện thoại 4GB RAM 64GB phone 64 GB 4 GB RAM",
+        "constraints": {
+          "ram_gb": 4,
+          "storage_gb": 64,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "ram_gb": 4,
+          "storage_gb": 64,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B0B2ZHVWYW",
+          "B08KVYR2D1",
+          "B06XYMCMHD",
+          "B08CZJFV8F",
+          "B09RG5FYXS",
+          "B07KWHK4R6",
+          "B08PZ1B839",
+          "B07MK93MVZ",
+          "B01NAZYV40",
+          "B07CJ7DLHL",
+          "B01KVUNUVE",
+          "B08MLBPK4D",
+          "B07C422C8W",
+          "B08VPVMHY4"
+        ]
+      },
+      "feedback": {
+        "query_rank": 2,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B08KVYR2D1",
+      "score": 0.015873015873015872,
+      "title": "OUKITEL-WP8-Pro Smartphone Fingerprint Rugged Phones - 6.49”Display, 4/64GB Dual SIM IP68 Waterproof Unlocked Cell Phones, 16MP Triple Camera Face ID GPS NFC,US Version,AT&T,Orange",
+      "brand": "OUKITEL",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B08KVYR2D1.img"
+      ],
+      "evidence": "✔4GB+64GB--64GB Internal Memory 4GB RAM and 64GB of body memory, and support additional 256GB of memory expansion via SD card, Cortex A53 2.0GHz Octa-core Processor ram: 4 gb OUKITEL-WP8-Pro Smartphone Fingerprint Rugged Phones - 6.49”Display, 4/64GB Dual SIM IP68 Waterproof Unlocked Cell Phones, 16MP Triple Camera Face ID GPS NFC,US Version,AT&T,Orange",
+      "catalog_facts": {
+        "brands": [],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 4.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "oukitel-wp8-pro smartphone fingerprint rugged phones - 6.49”display, 4/64gb dual sim ip68 waterproof unlocked cell phones, 16mp triple camera face id gps nfc,us version,at&t,orange wp8 pro",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "oukitel",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "4 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 4GB RAM 64GB",
+        "query_rewrite": "điện thoại 4GB RAM 64GB phone 64 GB 4 GB RAM",
+        "constraints": {
+          "ram_gb": 4,
+          "storage_gb": 64,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "ram_gb": 4,
+          "storage_gb": 64,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B0B2ZHVWYW",
+          "B08KVYR2D1",
+          "B06XYMCMHD",
+          "B08CZJFV8F",
+          "B09RG5FYXS",
+          "B07KWHK4R6",
+          "B08PZ1B839",
+          "B07MK93MVZ",
+          "B01NAZYV40",
+          "B07CJ7DLHL",
+          "B01KVUNUVE",
+          "B08MLBPK4D",
+          "B07C422C8W",
+          "B08VPVMHY4"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B06XYMCMHD",
+      "score": 0.015151515151515152,
+      "title": "Samsung Galaxy S8 SM-G950F Unlocked 64GB - International Version/No Warranty (GSM Only, No CDMA) (Midnight Black)",
+      "brand": "SAMSUNG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B06XYMCMHD.img"
+      ],
+      "evidence": "Memory: Internal Memory 64 GB, RAM 4GB ram: 4 gb memory storage capacity: 64 gb",
+      "catalog_facts": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 64.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 4.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "samsung galaxy s8 sm-g950f unlocked 64gb - international version/no warranty (gsm only, no cdma) (midnight black) galaxy s8",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "samsung",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "64 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "4 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại 4GB RAM 64GB",
+        "query_rewrite": "điện thoại 4GB RAM 64GB phone 64 GB 4 GB RAM",
+        "constraints": {
+          "ram_gb": 4,
+          "storage_gb": 64,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "ram_gb": 4,
+          "storage_gb": 64,
+          "product_type": "phone",
+          "avoid_brands": [],
+          "brands": []
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B0B2ZHVWYW",
+          "B08KVYR2D1",
+          "B06XYMCMHD",
+          "B08CZJFV8F",
+          "B09RG5FYXS",
+          "B07KWHK4R6",
+          "B08PZ1B839",
+          "B07MK93MVZ",
+          "B01NAZYV40",
+          "B07CJ7DLHL",
+          "B01KVUNUVE",
+          "B08MLBPK4D",
+          "B07C422C8W",
+          "B08VPVMHY4"
+        ]
+      },
+      "feedback": {
+        "query_rank": 6,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [
+    {
+      "image_id": "image_1",
+      "doc_id": "B0B2ZHVWYW",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B0B2ZHVWYW.img",
+      "sha256": "9499eda55c3f8cc7aa391d2f80a80f2b32b2f8385953917f15b5d50a49f5b241",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "image_id": "image_2",
+      "doc_id": "B08KVYR2D1",
+      "path": "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B08KVYR2D1.img",
+      "sha256": "5f4a5f26ca08baf2aea2eed0a836954105d17144dabc7bff97644965e9268627",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "answer": "Sản phẩm AGM H5 Rugged Smartphone có màu đen chủ đạo với các chi tiết màu vàng cam. Camera sau gồm 4 ống kính được bố trí đối xứng quanh một vòng tròn phát sáng nhiều màu ở mặt lưng, cụm camera nằm ở phía trên mặt lưng điện thoại [B0B2ZHVWYW].\n\nSản phẩm OUKITEL WP8 Pro có màu đen với các điểm nhấn màu cam. Camera sau gồm 3 ống kính được đặt trong một cụm hình tròn ở phía trên mặt lưng, giữa cụm camera có đèn flash [B08KVYR2D1].\n\nSản phẩm Samsung Galaxy S8 có màu Midnight Black (đen đậm). Tuy nhiên, trong dữ liệu không có ảnh hoặc mô tả trực tiếp về vị trí camera nên chưa xác minh được chi tiết camera [B06XYMCMHD].\n\nNguồn evidence: AGM H5 Rugged Smartphone [B0B2ZHVWYW], OUKITEL WP8 Pro [B08KVYR2D1], Samsung Galaxy S8 [B06XYMCMHD].",
+  "raw_answer": "Sản phẩm AGM H5 Rugged Smartphone có màu đen chủ đạo với các chi tiết màu vàng cam. Camera sau gồm 4 ống kính được bố trí đối xứng quanh một vòng tròn phát sáng nhiều màu ở mặt lưng, cụm camera nằm ở phía trên mặt lưng điện thoại [B0B2ZHVWYW].\n\nSản phẩm OUKITEL WP8 Pro có màu đen với các điểm nhấn màu cam. Camera sau gồm 3 ống kính được đặt trong một cụm hình tròn ở phía trên mặt lưng, giữa cụm camera có đèn flash [B08KVYR2D1].\n\nSản phẩm Samsung Galaxy S8 có màu Midnight Black (đen đậm). Tuy nhiên, trong dữ liệu không có ảnh hoặc mô tả trực tiếp về vị trí camera nên chưa xác minh được chi tiết camera [B06XYMCMHD].\n\nNguồn evidence: AGM H5 Rugged Smartphone [B0B2ZHVWYW], OUKITEL WP8 Pro [B08KVYR2D1], Samsung Galaxy S8 [B06XYMCMHD].",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 5946,
+    "candidatesTokenCount": 235,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 6181
+  },
+  "generation_latency_seconds": 2.847,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "Sản phẩm AGM H5 Rugged Smartphone có màu đen chủ đạo với các chi tiết màu vàng cam.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": null,
+        "image_id": "image_1",
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Camera sau của AGM H5 Rugged Smartphone gồm 4 ống kính được bố trí đối xứng quanh một vòng tròn phát sáng nhiều màu ở mặt lưng, cụm camera nằm ở phía trên mặt lưng điện thoại.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": null,
+        "image_id": "image_1",
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Sản phẩm OUKITEL WP8 Pro có màu đen với các điểm nhấn màu cam.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B08KVYR2D1",
+        "quote": null,
+        "image_id": "image_2",
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Camera sau của OUKITEL WP8 Pro gồm 3 ống kính được đặt trong một cụm hình tròn ở phía trên mặt lưng, giữa cụm camera có đèn flash.",
+        "supported": true,
+        "evidence_type": "image",
+        "doc_id": "B08KVYR2D1",
+        "quote": null,
+        "image_id": "image_2",
+        "evidence_reference_valid": true,
+        "text_quote_valid": false,
+        "image_reference_valid": true
+      },
+      {
+        "text": "Sản phẩm Samsung Galaxy S8 có màu Midnight Black (đen đậm).",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B06XYMCMHD",
+        "quote": "Samsung Galaxy S8 SM-G950F Unlocked 64GB - International Version/No Warranty (GSM Only, No CDMA) (Midnight Black)",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Không có ảnh hoặc mô tả trực tiếp về vị trí camera của Samsung Galaxy S8 nên chưa xác minh được chi tiết camera.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B06XYMCMHD",
+        "quote": "Trong dữ liệu không có ảnh hoặc mô tả trực tiếp về vị trí camera nên chưa xác minh được chi tiết camera",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 6,
+      "supported": 5,
+      "unsupported": 0,
+      "unknown": 1,
+      "judge_coverage": 0.8333333333333334,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 6082,
+      "candidatesTokenCount": 555,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 6637
+    },
+    "latency_seconds": 4.869
+  }
+}

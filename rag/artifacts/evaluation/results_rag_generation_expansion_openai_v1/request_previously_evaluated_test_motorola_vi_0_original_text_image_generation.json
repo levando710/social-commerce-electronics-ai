@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Motorola có một số mẫu điện thoại trong dữ liệu hiện tại như sau:\n\n- Motorola W450: điện thoại nắp gập, có camera và trình phát video, phiên bản mở khóa dùng ở Mỹ. Thiết kế có màu cam và đen, màn hình trong và ngoài, phím bấm màu cam nổi bật [B003W2BRB4].\n\n- Motorola W260g: điện thoại nắp gập trả trước (prepaid), có biểu tượng đèn ngoài báo tin nhắn mới, cổng kết nối micro USB, màu đen đơn giản [B001B1APM0].\n\n- Motorola Moto E5 Play: smartphone quốc tế, màn hình 5.3 inch, bộ nhớ trong 16GB, hỗ trợ 2 SIM, mạng LTE, màu vàng gold. Thông số RAM chưa được xác nhận rõ [B07GX3T3D9].\n\nNhận xét thực tế: các mẫu W450 và W260g thuộc dòng điện thoại cơ bản, thiết kế nắp gập truyền thống, phù hợp người dùng cần máy đơn giản. Moto E5 Play là smartphone phổ thông, phù hợp nhu cầu cơ bản với bộ nhớ trong 16GB.\n\nNguồn evidence: [B003W2BRB4], [B001B1APM0], [B07GX3T3D9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2127,
+    "candidatesTokenCount": 279,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2406
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.988,
+  "worst_case_usd": 0.004522
+}

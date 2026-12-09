@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"With HDMI (Black)\"\n  },\n  \"brand\": {\n    \"value\": \"Quantum\",\n    \"source\": \"own_text\",\n    \"quote\": \"Quantum Suppliers\"\n  },\n  \"screen_inch\": {\n    \"value\": 7,\n    \"source\": \"own_text\",\n    \"quote\": \"Axis 7\\\" Dual Core\"\n  },\n  \"os\": {\n    \"value\": \"Android 4.1\",\n    \"source\": \"own_text\",\n    \"quote\": \"Android 4.1 Tablet PC\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 672,
+    "candidatesTokenCount": 155,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 827
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.126,
+  "worst_case_usd": 0.001896
+}

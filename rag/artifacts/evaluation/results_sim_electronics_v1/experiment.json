@@ -1,0 +1,1581 @@
+{
+  "benchmark_manifest_sha256": "5ef3d9bfa763dfb0be71d9852638ffb78bd9697e085b57ba9034c395199db524",
+  "source_sha256": {
+    "prepare_sim_benchmark.py": "13b0165b517b5fe3f97b97ebed2ffc2ac27d82b7a8c0a8e0c0e8a9eb37907ffc",
+    "evaluate_sim_benchmark.py": "bb9e282bfc1648895227458bbcdbf5686473c70db33bce0cdd18809eea1e2974",
+    "bm25.py": "a322e1096eb62752717722f287e7735451664924a2f316c2787621645c801881",
+    "recsys_data.py": "8a3411e5ffbf48e5ad80fc2e2dcb12bf149adf27a2f59403364edf4b32a13ce7"
+  },
+  "selection": {
+    "weights": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "chosen_weight": 1.0,
+    "criterion": "validation user-macro NDCG@10, then HR@10, then smaller weight"
+  },
+  "validation": {
+    "bm25": {
+      "users": 38,
+      "queries": 76,
+      "hr@5": 0.27631578947368424,
+      "ndcg@5": 0.24183073259148402,
+      "hr@10": 0.2894736842105263,
+      "ndcg@10": 0.2457916535870627,
+      "hr@20": 0.3157894736842105,
+      "ndcg@20": 0.2520767884383384
+    },
+    "history_tfidf": {
+      "users": 38,
+      "queries": 76,
+      "hr@5": 0.05263157894736842,
+      "ndcg@5": 0.05263157894736842,
+      "hr@10": 0.05263157894736842,
+      "ndcg@10": 0.05263157894736842,
+      "hr@20": 0.10526315789473684,
+      "ndcg@20": 0.06593808073141995
+    },
+    "fusion_0": {
+      "users": 38,
+      "queries": 76,
+      "hr@5": 0.27631578947368424,
+      "ndcg@5": 0.24183073259148402,
+      "hr@10": 0.2894736842105263,
+      "ndcg@10": 0.2457916535870627,
+      "hr@20": 0.3157894736842105,
+      "ndcg@20": 0.2520767884383384
+    },
+    "fusion_0.1": {
+      "users": 38,
+      "queries": 76,
+      "hr@5": 0.27631578947368424,
+      "ndcg@5": 0.24183073259148402,
+      "hr@10": 0.2894736842105263,
+      "ndcg@10": 0.2457916535870627,
+      "hr@20": 0.3157894736842105,
+      "ndcg@20": 0.2521786129734659
+    },
+    "fusion_0.25": {
+      "users": 38,
+      "queries": 76,
+      "hr@5": 0.27631578947368424,
+      "ndcg@5": 0.24125410429097283,
+      "hr@10": 0.2894736842105263,
+      "ndcg@10": 0.24521502528655154,
+      "hr@20": 0.3157894736842105,
+      "ndcg@20": 0.25160198467295464
+    },
+    "fusion_0.5": {
+      "users": 38,
+      "queries": 76,
+      "hr@5": 0.27631578947368424,
+      "ndcg@5": 0.24125410429097283,
+      "hr@10": 0.3026315789473684,
+      "ndcg@10": 0.2499019619590255,
+      "hr@20": 0.34210526315789475,
+      "ndcg@20": 0.25944434853711457
+    },
+    "fusion_1": {
+      "users": 38,
+      "queries": 76,
+      "hr@5": 0.2894736842105263,
+      "ndcg@5": 0.2474975294082392,
+      "hr@10": 0.3026315789473684,
+      "ndcg@10": 0.2514584504038179,
+      "hr@20": 0.35526315789473684,
+      "ndcg@20": 0.26464201118373426
+    }
+  },
+  "test": {
+    "bm25": {
+      "all": {
+        "users": 38,
+        "queries": 76,
+        "hr@5": 0.2631578947368421,
+        "ndcg@5": 0.244231661995327,
+        "hr@10": 0.2631578947368421,
+        "ndcg@10": 0.244231661995327,
+        "hr@20": 0.32894736842105265,
+        "ndcg@20": 0.2608731328388682
+      },
+      "warm_item": {
+        "users": 0,
+        "queries": 0,
+        "hr@5": null,
+        "ndcg@5": null,
+        "hr@10": null,
+        "ndcg@10": null,
+        "hr@20": null,
+        "ndcg@20": null
+      },
+      "cold_item": {
+        "users": 38,
+        "queries": 76,
+        "hr@5": 0.2631578947368421,
+        "ndcg@5": 0.244231661995327,
+        "hr@10": 0.2631578947368421,
+        "ndcg@10": 0.244231661995327,
+        "hr@20": 0.32894736842105265,
+        "ndcg@20": 0.2608731328388682
+      }
+    },
+    "history_tfidf": {
+      "all": {
+        "users": 38,
+        "queries": 76,
+        "hr@5": 0.02631578947368421,
+        "ndcg@5": 0.02631578947368421,
+        "hr@10": 0.02631578947368421,
+        "ndcg@10": 0.02631578947368421,
+        "hr@20": 0.05263157894736842,
+        "ndcg@20": 0.03251076087806942
+      },
+      "warm_item": {
+        "users": 0,
+        "queries": 0,
+        "hr@5": null,
+        "ndcg@5": null,
+        "hr@10": null,
+        "ndcg@10": null,
+        "hr@20": null,
+        "ndcg@20": null
+      },
+      "cold_item": {
+        "users": 38,
+        "queries": 76,
+        "hr@5": 0.02631578947368421,
+        "ndcg@5": 0.02631578947368421,
+        "hr@10": 0.02631578947368421,
+        "ndcg@10": 0.02631578947368421,
+        "hr@20": 0.05263157894736842,
+        "ndcg@20": 0.03251076087806942
+      }
+    },
+    "fusion_1": {
+      "all": {
+        "users": 38,
+        "queries": 76,
+        "hr@5": 0.27631578947368424,
+        "ndcg@5": 0.25681292843165787,
+        "hr@10": 0.2894736842105263,
+        "ndcg@10": 0.2607738494272366,
+        "hr@20": 0.34210526315789475,
+        "ndcg@20": 0.27385054600331266
+      },
+      "warm_item": {
+        "users": 0,
+        "queries": 0,
+        "hr@5": null,
+        "ndcg@5": null,
+        "hr@10": null,
+        "ndcg@10": null,
+        "hr@20": null,
+        "ndcg@20": null
+      },
+      "cold_item": {
+        "users": 38,
+        "queries": 76,
+        "hr@5": 0.27631578947368424,
+        "ndcg@5": 0.25681292843165787,
+        "hr@10": 0.2894736842105263,
+        "ndcg@10": 0.2607738494272366,
+        "hr@20": 0.34210526315789475,
+        "ndcg@20": 0.27385054600331266
+      }
+    }
+  },
+  "test_ranks": {
+    "bm25": [
+      {
+        "user_id": "eb45d72c3f4fce7c54c24fe96bc7615dc604b5ed47faeb2a542a1e627d7c88c2",
+        "dialogue_id": "Electronics:5",
+        "rank": 87,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb45d72c3f4fce7c54c24fe96bc7615dc604b5ed47faeb2a542a1e627d7c88c2",
+        "dialogue_id": "Electronics:18",
+        "rank": 21,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f90dcd075b0163dfde1bb52505ab37175f9f208684f7b8668ea986c66e7ee11c",
+        "dialogue_id": "Electronics:34",
+        "rank": 3412,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f90dcd075b0163dfde1bb52505ab37175f9f208684f7b8668ea986c66e7ee11c",
+        "dialogue_id": "Electronics:42",
+        "rank": 1529,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbb38558e0d70904d7364f0ec546498b8f3531ba32330b71acafb98f2742008b",
+        "dialogue_id": "Electronics:65",
+        "rank": 3,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbb38558e0d70904d7364f0ec546498b8f3531ba32330b71acafb98f2742008b",
+        "dialogue_id": "Electronics:74",
+        "rank": 16,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb8cd6be4ae13acc0cc5f838f51284581213cf0bdd5fb7145d102015735af1dc",
+        "dialogue_id": "Electronics:113",
+        "rank": 28,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f026289e722551b77169ca65e6af7c5e143d723f38226cd181efb6cba3c5c946",
+        "dialogue_id": "Electronics:119",
+        "rank": 1673,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f026289e722551b77169ca65e6af7c5e143d723f38226cd181efb6cba3c5c946",
+        "dialogue_id": "Electronics:124",
+        "rank": 2732,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb8cd6be4ae13acc0cc5f838f51284581213cf0bdd5fb7145d102015735af1dc",
+        "dialogue_id": "Electronics:128",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb626612e444e080e72d2001c1731678ce74c81f79238b24bdfc22344af72147",
+        "dialogue_id": "Electronics:135",
+        "rank": 1344,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb626612e444e080e72d2001c1731678ce74c81f79238b24bdfc22344af72147",
+        "dialogue_id": "Electronics:139",
+        "rank": 2809,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f09e9a2a461daed9e8023be2c045854f8ca796a1cdd83e0e04c9118f97628563",
+        "dialogue_id": "Electronics:168",
+        "rank": 12,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f09e9a2a461daed9e8023be2c045854f8ca796a1cdd83e0e04c9118f97628563",
+        "dialogue_id": "Electronics:185",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f97f8590cba7de34f143570e09ce7c7ec22977b85465e5c7fb41d8e4cfffa231",
+        "dialogue_id": "Electronics:197",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f97f8590cba7de34f143570e09ce7c7ec22977b85465e5c7fb41d8e4cfffa231",
+        "dialogue_id": "Electronics:208",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8397325a58e3aa5549a4210b1ba1cd0f02251db747c42e3dd7c8baa902c83eb",
+        "dialogue_id": "Electronics:223",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f12e4ae5574b4cfbf6a6d1369ce0f048df68009e2e86eec9f0e3ff11d8cae9a3",
+        "dialogue_id": "Electronics:225",
+        "rank": 119,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff4c80f8c3f391b6548709da58c704020fd4df59a97ed2cc936014a58ac380db",
+        "dialogue_id": "Electronics:231",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff4c80f8c3f391b6548709da58c704020fd4df59a97ed2cc936014a58ac380db",
+        "dialogue_id": "Electronics:232",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ebbba5a57192215e4b71fe809bfb3826cb0a16c97140037a273c8bb26791b9a9",
+        "dialogue_id": "Electronics:234",
+        "rank": 180,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f12e4ae5574b4cfbf6a6d1369ce0f048df68009e2e86eec9f0e3ff11d8cae9a3",
+        "dialogue_id": "Electronics:237",
+        "rank": 1207,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8397325a58e3aa5549a4210b1ba1cd0f02251db747c42e3dd7c8baa902c83eb",
+        "dialogue_id": "Electronics:252",
+        "rank": 2,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f19c9dbed676a488d6409a0fb0303a95e54d226eda1a3e1f0692a53204acf98a",
+        "dialogue_id": "Electronics:257",
+        "rank": 4122,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ebbba5a57192215e4b71fe809bfb3826cb0a16c97140037a273c8bb26791b9a9",
+        "dialogue_id": "Electronics:263",
+        "rank": 114,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f19c9dbed676a488d6409a0fb0303a95e54d226eda1a3e1f0692a53204acf98a",
+        "dialogue_id": "Electronics:265",
+        "rank": 678,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f970b3158b771d1538f2bbad31fdaf31017cc2d058913e597ff22d614b6cc00e",
+        "dialogue_id": "Electronics:273",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f970b3158b771d1538f2bbad31fdaf31017cc2d058913e597ff22d614b6cc00e",
+        "dialogue_id": "Electronics:294",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9fa1ca16e13dc25d6b86d15918dae701b0384f325e7a3afd94764c0ee839069",
+        "dialogue_id": "Electronics:315",
+        "rank": 3589,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9fa1ca16e13dc25d6b86d15918dae701b0384f325e7a3afd94764c0ee839069",
+        "dialogue_id": "Electronics:319",
+        "rank": 3041,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb2fb6387ff84c777349fb10b65766a94967a5babdcc28b663e63a1f5033515e",
+        "dialogue_id": "Electronics:331",
+        "rank": 332,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb2fb6387ff84c777349fb10b65766a94967a5babdcc28b663e63a1f5033515e",
+        "dialogue_id": "Electronics:334",
+        "rank": 62,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f6a118f80cbecca3c55a5ea0b7825a21c434bcf18aff9c2b9b3683b924e4fd95",
+        "dialogue_id": "Electronics:368",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f6a118f80cbecca3c55a5ea0b7825a21c434bcf18aff9c2b9b3683b924e4fd95",
+        "dialogue_id": "Electronics:373",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f5d662c802c31b3e3769f49e99a5995c0971027d6e9ea4801fc86e8eee68cdf5",
+        "dialogue_id": "Electronics:377",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f5d662c802c31b3e3769f49e99a5995c0971027d6e9ea4801fc86e8eee68cdf5",
+        "dialogue_id": "Electronics:378",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4789a1eab210ed420b4f67ea0621e76af04276b75a77ffe7092372720edc7c4",
+        "dialogue_id": "Electronics:385",
+        "rank": 28,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4789a1eab210ed420b4f67ea0621e76af04276b75a77ffe7092372720edc7c4",
+        "dialogue_id": "Electronics:386",
+        "rank": 17,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbac05af0d379d1f7ecc6899d47352f2df4993fcbbd4a564e9eeb5651a35c327",
+        "dialogue_id": "Electronics:442",
+        "rank": 122,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbac05af0d379d1f7ecc6899d47352f2df4993fcbbd4a564e9eeb5651a35c327",
+        "dialogue_id": "Electronics:450",
+        "rank": 53,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "faff5df4519b5a1d620f08c9e66fc6c4ed036e8a98d1120f9d492dbb4c44e96b",
+        "dialogue_id": "Electronics:497",
+        "rank": 70,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "faff5df4519b5a1d620f08c9e66fc6c4ed036e8a98d1120f9d492dbb4c44e96b",
+        "dialogue_id": "Electronics:498",
+        "rank": 665,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff5bea31fb39487c9b2a46afbf295c428c37c9c044dcd4d5371aa9042f416bb3",
+        "dialogue_id": "Electronics:507",
+        "rank": 786,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff5bea31fb39487c9b2a46afbf295c428c37c9c044dcd4d5371aa9042f416bb3",
+        "dialogue_id": "Electronics:521",
+        "rank": 60,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb5f563fb52b32bb79cb79e91d4303f53ffacfbd011ff62fbe3c77b525405b9c",
+        "dialogue_id": "Electronics:524",
+        "rank": 1893,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb5f563fb52b32bb79cb79e91d4303f53ffacfbd011ff62fbe3c77b525405b9c",
+        "dialogue_id": "Electronics:527",
+        "rank": 1195,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec9b518f1287738260a875b146b55dcfc2ea2148f1fd9f05c79559a9fc67f733",
+        "dialogue_id": "Electronics:557",
+        "rank": 538,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec9b518f1287738260a875b146b55dcfc2ea2148f1fd9f05c79559a9fc67f733",
+        "dialogue_id": "Electronics:563",
+        "rank": 722,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee85d0d0b88b757f39363e5d9bab128bf09fe2cb490cb1aad11ef7ac0c1c571f",
+        "dialogue_id": "Electronics:572",
+        "rank": 48,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee85d0d0b88b757f39363e5d9bab128bf09fe2cb490cb1aad11ef7ac0c1c571f",
+        "dialogue_id": "Electronics:574",
+        "rank": 26,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f990dca4c470cb9bcb10775d7191921624cfb642a5c2a9f1dbb04a3691352f0f",
+        "dialogue_id": "Electronics:591",
+        "rank": 4689,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f990dca4c470cb9bcb10775d7191921624cfb642a5c2a9f1dbb04a3691352f0f",
+        "dialogue_id": "Electronics:603",
+        "rank": 2887,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4ada45bfc965f562e1c562d2229ee8dcbb40570638ed8d19c3c7942f0127ce9",
+        "dialogue_id": "Electronics:671",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8f4686fe88918be9e010b3db1bcced941849009d997e37e5f23ecd76caadcba",
+        "dialogue_id": "Electronics:682",
+        "rank": 613,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8f4686fe88918be9e010b3db1bcced941849009d997e37e5f23ecd76caadcba",
+        "dialogue_id": "Electronics:683",
+        "rank": 918,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4ada45bfc965f562e1c562d2229ee8dcbb40570638ed8d19c3c7942f0127ce9",
+        "dialogue_id": "Electronics:688",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff3e5993c5bfb61d354b871a22259acbf66575d705d3b5cf95d24b1628df4e81",
+        "dialogue_id": "Electronics:691",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff3e5993c5bfb61d354b871a22259acbf66575d705d3b5cf95d24b1628df4e81",
+        "dialogue_id": "Electronics:696",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eaa98876b62f745919bc1f2172f35edbc12eab41718fce74e4cd3c6679f95c64",
+        "dialogue_id": "Electronics:705",
+        "rank": 387,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eaa98876b62f745919bc1f2172f35edbc12eab41718fce74e4cd3c6679f95c64",
+        "dialogue_id": "Electronics:706",
+        "rank": 181,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f2e300a8a01c97c4c58eb4b83f7128440711a55e9d775dd1797aaa5c0e9ac171",
+        "dialogue_id": "Electronics:732",
+        "rank": 57,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f85a6d287f4dacedb12782379039fdac96edd680286645867521d57a7d0f5ea8",
+        "dialogue_id": "Electronics:734",
+        "rank": 176,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f85a6d287f4dacedb12782379039fdac96edd680286645867521d57a7d0f5ea8",
+        "dialogue_id": "Electronics:738",
+        "rank": 4,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f2e300a8a01c97c4c58eb4b83f7128440711a55e9d775dd1797aaa5c0e9ac171",
+        "dialogue_id": "Electronics:746",
+        "rank": 12,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "e9b6c96b341a20ab0dbf4c657b685b74921eb70bf4d9ff60acb54301462c72f8",
+        "dialogue_id": "Electronics:802",
+        "rank": 307,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "e9b6c96b341a20ab0dbf4c657b685b74921eb70bf4d9ff60acb54301462c72f8",
+        "dialogue_id": "Electronics:813",
+        "rank": 486,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ea1fba8aa1de09fcad16894fb26d029f8a96679958e9a74cf64a9dfa5ed6e2d8",
+        "dialogue_id": "Electronics:816",
+        "rank": 625,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ea1fba8aa1de09fcad16894fb26d029f8a96679958e9a74cf64a9dfa5ed6e2d8",
+        "dialogue_id": "Electronics:818",
+        "rank": 326,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb748f66259d5dc32ff858dd9ed23d85db809d19de7d2055bf6580993ec3f319",
+        "dialogue_id": "Electronics:851",
+        "rank": 17,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb748f66259d5dc32ff858dd9ed23d85db809d19de7d2055bf6580993ec3f319",
+        "dialogue_id": "Electronics:856",
+        "rank": 27,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe6ee457df8336f108828d44913548155181f8b9ff6ada757827e6bfe34adb01",
+        "dialogue_id": "Electronics:884",
+        "rank": 563,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe6ee457df8336f108828d44913548155181f8b9ff6ada757827e6bfe34adb01",
+        "dialogue_id": "Electronics:888",
+        "rank": 56,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef30c181b60d89d89e76ee539d45d8241ab8f4a8d4f728ab610723cab1cfb19b",
+        "dialogue_id": "Electronics:892",
+        "rank": 3653,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef30c181b60d89d89e76ee539d45d8241ab8f4a8d4f728ab610723cab1cfb19b",
+        "dialogue_id": "Electronics:899",
+        "rank": 1599,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fff2eafe4fb61d4ff993ad4540f889760898384934a2db06e5d0c857d448fe17",
+        "dialogue_id": "Electronics:909",
+        "rank": 3357,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fff2eafe4fb61d4ff993ad4540f889760898384934a2db06e5d0c857d448fe17",
+        "dialogue_id": "Electronics:911",
+        "rank": 72,
+        "group": "cold_item"
+      }
+    ],
+    "history_tfidf": [
+      {
+        "user_id": "eb45d72c3f4fce7c54c24fe96bc7615dc604b5ed47faeb2a542a1e627d7c88c2",
+        "dialogue_id": "Electronics:5",
+        "rank": 175,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb45d72c3f4fce7c54c24fe96bc7615dc604b5ed47faeb2a542a1e627d7c88c2",
+        "dialogue_id": "Electronics:18",
+        "rank": 175,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f90dcd075b0163dfde1bb52505ab37175f9f208684f7b8668ea986c66e7ee11c",
+        "dialogue_id": "Electronics:34",
+        "rank": 3731,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f90dcd075b0163dfde1bb52505ab37175f9f208684f7b8668ea986c66e7ee11c",
+        "dialogue_id": "Electronics:42",
+        "rank": 3731,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbb38558e0d70904d7364f0ec546498b8f3531ba32330b71acafb98f2742008b",
+        "dialogue_id": "Electronics:65",
+        "rank": 4442,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbb38558e0d70904d7364f0ec546498b8f3531ba32330b71acafb98f2742008b",
+        "dialogue_id": "Electronics:74",
+        "rank": 4442,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb8cd6be4ae13acc0cc5f838f51284581213cf0bdd5fb7145d102015735af1dc",
+        "dialogue_id": "Electronics:113",
+        "rank": 18,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f026289e722551b77169ca65e6af7c5e143d723f38226cd181efb6cba3c5c946",
+        "dialogue_id": "Electronics:119",
+        "rank": 4009,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f026289e722551b77169ca65e6af7c5e143d723f38226cd181efb6cba3c5c946",
+        "dialogue_id": "Electronics:124",
+        "rank": 4009,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb8cd6be4ae13acc0cc5f838f51284581213cf0bdd5fb7145d102015735af1dc",
+        "dialogue_id": "Electronics:128",
+        "rank": 18,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb626612e444e080e72d2001c1731678ce74c81f79238b24bdfc22344af72147",
+        "dialogue_id": "Electronics:135",
+        "rank": 2496,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb626612e444e080e72d2001c1731678ce74c81f79238b24bdfc22344af72147",
+        "dialogue_id": "Electronics:139",
+        "rank": 2496,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f09e9a2a461daed9e8023be2c045854f8ca796a1cdd83e0e04c9118f97628563",
+        "dialogue_id": "Electronics:168",
+        "rank": 1930,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f09e9a2a461daed9e8023be2c045854f8ca796a1cdd83e0e04c9118f97628563",
+        "dialogue_id": "Electronics:185",
+        "rank": 1930,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f97f8590cba7de34f143570e09ce7c7ec22977b85465e5c7fb41d8e4cfffa231",
+        "dialogue_id": "Electronics:197",
+        "rank": 1431,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f97f8590cba7de34f143570e09ce7c7ec22977b85465e5c7fb41d8e4cfffa231",
+        "dialogue_id": "Electronics:208",
+        "rank": 1431,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8397325a58e3aa5549a4210b1ba1cd0f02251db747c42e3dd7c8baa902c83eb",
+        "dialogue_id": "Electronics:223",
+        "rank": 1773,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f12e4ae5574b4cfbf6a6d1369ce0f048df68009e2e86eec9f0e3ff11d8cae9a3",
+        "dialogue_id": "Electronics:225",
+        "rank": 675,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff4c80f8c3f391b6548709da58c704020fd4df59a97ed2cc936014a58ac380db",
+        "dialogue_id": "Electronics:231",
+        "rank": 38,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff4c80f8c3f391b6548709da58c704020fd4df59a97ed2cc936014a58ac380db",
+        "dialogue_id": "Electronics:232",
+        "rank": 38,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ebbba5a57192215e4b71fe809bfb3826cb0a16c97140037a273c8bb26791b9a9",
+        "dialogue_id": "Electronics:234",
+        "rank": 1598,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f12e4ae5574b4cfbf6a6d1369ce0f048df68009e2e86eec9f0e3ff11d8cae9a3",
+        "dialogue_id": "Electronics:237",
+        "rank": 675,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8397325a58e3aa5549a4210b1ba1cd0f02251db747c42e3dd7c8baa902c83eb",
+        "dialogue_id": "Electronics:252",
+        "rank": 1773,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f19c9dbed676a488d6409a0fb0303a95e54d226eda1a3e1f0692a53204acf98a",
+        "dialogue_id": "Electronics:257",
+        "rank": 2601,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ebbba5a57192215e4b71fe809bfb3826cb0a16c97140037a273c8bb26791b9a9",
+        "dialogue_id": "Electronics:263",
+        "rank": 1598,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f19c9dbed676a488d6409a0fb0303a95e54d226eda1a3e1f0692a53204acf98a",
+        "dialogue_id": "Electronics:265",
+        "rank": 2601,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f970b3158b771d1538f2bbad31fdaf31017cc2d058913e597ff22d614b6cc00e",
+        "dialogue_id": "Electronics:273",
+        "rank": 4301,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f970b3158b771d1538f2bbad31fdaf31017cc2d058913e597ff22d614b6cc00e",
+        "dialogue_id": "Electronics:294",
+        "rank": 4301,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9fa1ca16e13dc25d6b86d15918dae701b0384f325e7a3afd94764c0ee839069",
+        "dialogue_id": "Electronics:315",
+        "rank": 2183,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9fa1ca16e13dc25d6b86d15918dae701b0384f325e7a3afd94764c0ee839069",
+        "dialogue_id": "Electronics:319",
+        "rank": 2183,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb2fb6387ff84c777349fb10b65766a94967a5babdcc28b663e63a1f5033515e",
+        "dialogue_id": "Electronics:331",
+        "rank": 4110,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb2fb6387ff84c777349fb10b65766a94967a5babdcc28b663e63a1f5033515e",
+        "dialogue_id": "Electronics:334",
+        "rank": 4110,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f6a118f80cbecca3c55a5ea0b7825a21c434bcf18aff9c2b9b3683b924e4fd95",
+        "dialogue_id": "Electronics:368",
+        "rank": 3021,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f6a118f80cbecca3c55a5ea0b7825a21c434bcf18aff9c2b9b3683b924e4fd95",
+        "dialogue_id": "Electronics:373",
+        "rank": 3021,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f5d662c802c31b3e3769f49e99a5995c0971027d6e9ea4801fc86e8eee68cdf5",
+        "dialogue_id": "Electronics:377",
+        "rank": 1652,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f5d662c802c31b3e3769f49e99a5995c0971027d6e9ea4801fc86e8eee68cdf5",
+        "dialogue_id": "Electronics:378",
+        "rank": 1652,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4789a1eab210ed420b4f67ea0621e76af04276b75a77ffe7092372720edc7c4",
+        "dialogue_id": "Electronics:385",
+        "rank": 3640,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4789a1eab210ed420b4f67ea0621e76af04276b75a77ffe7092372720edc7c4",
+        "dialogue_id": "Electronics:386",
+        "rank": 3640,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbac05af0d379d1f7ecc6899d47352f2df4993fcbbd4a564e9eeb5651a35c327",
+        "dialogue_id": "Electronics:442",
+        "rank": 1346,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbac05af0d379d1f7ecc6899d47352f2df4993fcbbd4a564e9eeb5651a35c327",
+        "dialogue_id": "Electronics:450",
+        "rank": 1346,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "faff5df4519b5a1d620f08c9e66fc6c4ed036e8a98d1120f9d492dbb4c44e96b",
+        "dialogue_id": "Electronics:497",
+        "rank": 1024,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "faff5df4519b5a1d620f08c9e66fc6c4ed036e8a98d1120f9d492dbb4c44e96b",
+        "dialogue_id": "Electronics:498",
+        "rank": 1024,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff5bea31fb39487c9b2a46afbf295c428c37c9c044dcd4d5371aa9042f416bb3",
+        "dialogue_id": "Electronics:507",
+        "rank": 119,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff5bea31fb39487c9b2a46afbf295c428c37c9c044dcd4d5371aa9042f416bb3",
+        "dialogue_id": "Electronics:521",
+        "rank": 119,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb5f563fb52b32bb79cb79e91d4303f53ffacfbd011ff62fbe3c77b525405b9c",
+        "dialogue_id": "Electronics:524",
+        "rank": 2073,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb5f563fb52b32bb79cb79e91d4303f53ffacfbd011ff62fbe3c77b525405b9c",
+        "dialogue_id": "Electronics:527",
+        "rank": 2073,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec9b518f1287738260a875b146b55dcfc2ea2148f1fd9f05c79559a9fc67f733",
+        "dialogue_id": "Electronics:557",
+        "rank": 117,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec9b518f1287738260a875b146b55dcfc2ea2148f1fd9f05c79559a9fc67f733",
+        "dialogue_id": "Electronics:563",
+        "rank": 117,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee85d0d0b88b757f39363e5d9bab128bf09fe2cb490cb1aad11ef7ac0c1c571f",
+        "dialogue_id": "Electronics:572",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee85d0d0b88b757f39363e5d9bab128bf09fe2cb490cb1aad11ef7ac0c1c571f",
+        "dialogue_id": "Electronics:574",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f990dca4c470cb9bcb10775d7191921624cfb642a5c2a9f1dbb04a3691352f0f",
+        "dialogue_id": "Electronics:591",
+        "rank": 301,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f990dca4c470cb9bcb10775d7191921624cfb642a5c2a9f1dbb04a3691352f0f",
+        "dialogue_id": "Electronics:603",
+        "rank": 301,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4ada45bfc965f562e1c562d2229ee8dcbb40570638ed8d19c3c7942f0127ce9",
+        "dialogue_id": "Electronics:671",
+        "rank": 3427,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8f4686fe88918be9e010b3db1bcced941849009d997e37e5f23ecd76caadcba",
+        "dialogue_id": "Electronics:682",
+        "rank": 137,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8f4686fe88918be9e010b3db1bcced941849009d997e37e5f23ecd76caadcba",
+        "dialogue_id": "Electronics:683",
+        "rank": 137,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4ada45bfc965f562e1c562d2229ee8dcbb40570638ed8d19c3c7942f0127ce9",
+        "dialogue_id": "Electronics:688",
+        "rank": 3427,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff3e5993c5bfb61d354b871a22259acbf66575d705d3b5cf95d24b1628df4e81",
+        "dialogue_id": "Electronics:691",
+        "rank": 502,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff3e5993c5bfb61d354b871a22259acbf66575d705d3b5cf95d24b1628df4e81",
+        "dialogue_id": "Electronics:696",
+        "rank": 502,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eaa98876b62f745919bc1f2172f35edbc12eab41718fce74e4cd3c6679f95c64",
+        "dialogue_id": "Electronics:705",
+        "rank": 1656,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eaa98876b62f745919bc1f2172f35edbc12eab41718fce74e4cd3c6679f95c64",
+        "dialogue_id": "Electronics:706",
+        "rank": 1656,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f2e300a8a01c97c4c58eb4b83f7128440711a55e9d775dd1797aaa5c0e9ac171",
+        "dialogue_id": "Electronics:732",
+        "rank": 2356,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f85a6d287f4dacedb12782379039fdac96edd680286645867521d57a7d0f5ea8",
+        "dialogue_id": "Electronics:734",
+        "rank": 4046,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f85a6d287f4dacedb12782379039fdac96edd680286645867521d57a7d0f5ea8",
+        "dialogue_id": "Electronics:738",
+        "rank": 4046,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f2e300a8a01c97c4c58eb4b83f7128440711a55e9d775dd1797aaa5c0e9ac171",
+        "dialogue_id": "Electronics:746",
+        "rank": 2356,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "e9b6c96b341a20ab0dbf4c657b685b74921eb70bf4d9ff60acb54301462c72f8",
+        "dialogue_id": "Electronics:802",
+        "rank": 1328,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "e9b6c96b341a20ab0dbf4c657b685b74921eb70bf4d9ff60acb54301462c72f8",
+        "dialogue_id": "Electronics:813",
+        "rank": 1328,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ea1fba8aa1de09fcad16894fb26d029f8a96679958e9a74cf64a9dfa5ed6e2d8",
+        "dialogue_id": "Electronics:816",
+        "rank": 1986,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ea1fba8aa1de09fcad16894fb26d029f8a96679958e9a74cf64a9dfa5ed6e2d8",
+        "dialogue_id": "Electronics:818",
+        "rank": 1986,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb748f66259d5dc32ff858dd9ed23d85db809d19de7d2055bf6580993ec3f319",
+        "dialogue_id": "Electronics:851",
+        "rank": 343,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb748f66259d5dc32ff858dd9ed23d85db809d19de7d2055bf6580993ec3f319",
+        "dialogue_id": "Electronics:856",
+        "rank": 343,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe6ee457df8336f108828d44913548155181f8b9ff6ada757827e6bfe34adb01",
+        "dialogue_id": "Electronics:884",
+        "rank": 24,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe6ee457df8336f108828d44913548155181f8b9ff6ada757827e6bfe34adb01",
+        "dialogue_id": "Electronics:888",
+        "rank": 24,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef30c181b60d89d89e76ee539d45d8241ab8f4a8d4f728ab610723cab1cfb19b",
+        "dialogue_id": "Electronics:892",
+        "rank": 2028,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef30c181b60d89d89e76ee539d45d8241ab8f4a8d4f728ab610723cab1cfb19b",
+        "dialogue_id": "Electronics:899",
+        "rank": 2028,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fff2eafe4fb61d4ff993ad4540f889760898384934a2db06e5d0c857d448fe17",
+        "dialogue_id": "Electronics:909",
+        "rank": 3910,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fff2eafe4fb61d4ff993ad4540f889760898384934a2db06e5d0c857d448fe17",
+        "dialogue_id": "Electronics:911",
+        "rank": 3910,
+        "group": "cold_item"
+      }
+    ],
+    "fusion_1": [
+      {
+        "user_id": "eb45d72c3f4fce7c54c24fe96bc7615dc604b5ed47faeb2a542a1e627d7c88c2",
+        "dialogue_id": "Electronics:5",
+        "rank": 78,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb45d72c3f4fce7c54c24fe96bc7615dc604b5ed47faeb2a542a1e627d7c88c2",
+        "dialogue_id": "Electronics:18",
+        "rank": 14,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f90dcd075b0163dfde1bb52505ab37175f9f208684f7b8668ea986c66e7ee11c",
+        "dialogue_id": "Electronics:34",
+        "rank": 3665,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f90dcd075b0163dfde1bb52505ab37175f9f208684f7b8668ea986c66e7ee11c",
+        "dialogue_id": "Electronics:42",
+        "rank": 1774,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbb38558e0d70904d7364f0ec546498b8f3531ba32330b71acafb98f2742008b",
+        "dialogue_id": "Electronics:65",
+        "rank": 5,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbb38558e0d70904d7364f0ec546498b8f3531ba32330b71acafb98f2742008b",
+        "dialogue_id": "Electronics:74",
+        "rank": 32,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb8cd6be4ae13acc0cc5f838f51284581213cf0bdd5fb7145d102015735af1dc",
+        "dialogue_id": "Electronics:113",
+        "rank": 26,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f026289e722551b77169ca65e6af7c5e143d723f38226cd181efb6cba3c5c946",
+        "dialogue_id": "Electronics:119",
+        "rank": 2289,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f026289e722551b77169ca65e6af7c5e143d723f38226cd181efb6cba3c5c946",
+        "dialogue_id": "Electronics:124",
+        "rank": 3187,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb8cd6be4ae13acc0cc5f838f51284581213cf0bdd5fb7145d102015735af1dc",
+        "dialogue_id": "Electronics:128",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb626612e444e080e72d2001c1731678ce74c81f79238b24bdfc22344af72147",
+        "dialogue_id": "Electronics:135",
+        "rank": 1606,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb626612e444e080e72d2001c1731678ce74c81f79238b24bdfc22344af72147",
+        "dialogue_id": "Electronics:139",
+        "rank": 2808,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f09e9a2a461daed9e8023be2c045854f8ca796a1cdd83e0e04c9118f97628563",
+        "dialogue_id": "Electronics:168",
+        "rank": 28,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f09e9a2a461daed9e8023be2c045854f8ca796a1cdd83e0e04c9118f97628563",
+        "dialogue_id": "Electronics:185",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f97f8590cba7de34f143570e09ce7c7ec22977b85465e5c7fb41d8e4cfffa231",
+        "dialogue_id": "Electronics:197",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f97f8590cba7de34f143570e09ce7c7ec22977b85465e5c7fb41d8e4cfffa231",
+        "dialogue_id": "Electronics:208",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8397325a58e3aa5549a4210b1ba1cd0f02251db747c42e3dd7c8baa902c83eb",
+        "dialogue_id": "Electronics:223",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f12e4ae5574b4cfbf6a6d1369ce0f048df68009e2e86eec9f0e3ff11d8cae9a3",
+        "dialogue_id": "Electronics:225",
+        "rank": 100,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff4c80f8c3f391b6548709da58c704020fd4df59a97ed2cc936014a58ac380db",
+        "dialogue_id": "Electronics:231",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff4c80f8c3f391b6548709da58c704020fd4df59a97ed2cc936014a58ac380db",
+        "dialogue_id": "Electronics:232",
+        "rank": 3,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ebbba5a57192215e4b71fe809bfb3826cb0a16c97140037a273c8bb26791b9a9",
+        "dialogue_id": "Electronics:234",
+        "rank": 191,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f12e4ae5574b4cfbf6a6d1369ce0f048df68009e2e86eec9f0e3ff11d8cae9a3",
+        "dialogue_id": "Electronics:237",
+        "rank": 1049,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8397325a58e3aa5549a4210b1ba1cd0f02251db747c42e3dd7c8baa902c83eb",
+        "dialogue_id": "Electronics:252",
+        "rank": 2,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f19c9dbed676a488d6409a0fb0303a95e54d226eda1a3e1f0692a53204acf98a",
+        "dialogue_id": "Electronics:257",
+        "rank": 3398,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ebbba5a57192215e4b71fe809bfb3826cb0a16c97140037a273c8bb26791b9a9",
+        "dialogue_id": "Electronics:263",
+        "rank": 119,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f19c9dbed676a488d6409a0fb0303a95e54d226eda1a3e1f0692a53204acf98a",
+        "dialogue_id": "Electronics:265",
+        "rank": 1043,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f970b3158b771d1538f2bbad31fdaf31017cc2d058913e597ff22d614b6cc00e",
+        "dialogue_id": "Electronics:273",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f970b3158b771d1538f2bbad31fdaf31017cc2d058913e597ff22d614b6cc00e",
+        "dialogue_id": "Electronics:294",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9fa1ca16e13dc25d6b86d15918dae701b0384f325e7a3afd94764c0ee839069",
+        "dialogue_id": "Electronics:315",
+        "rank": 3098,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f9fa1ca16e13dc25d6b86d15918dae701b0384f325e7a3afd94764c0ee839069",
+        "dialogue_id": "Electronics:319",
+        "rank": 2878,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb2fb6387ff84c777349fb10b65766a94967a5babdcc28b663e63a1f5033515e",
+        "dialogue_id": "Electronics:331",
+        "rank": 448,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb2fb6387ff84c777349fb10b65766a94967a5babdcc28b663e63a1f5033515e",
+        "dialogue_id": "Electronics:334",
+        "rank": 88,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f6a118f80cbecca3c55a5ea0b7825a21c434bcf18aff9c2b9b3683b924e4fd95",
+        "dialogue_id": "Electronics:368",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f6a118f80cbecca3c55a5ea0b7825a21c434bcf18aff9c2b9b3683b924e4fd95",
+        "dialogue_id": "Electronics:373",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f5d662c802c31b3e3769f49e99a5995c0971027d6e9ea4801fc86e8eee68cdf5",
+        "dialogue_id": "Electronics:377",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f5d662c802c31b3e3769f49e99a5995c0971027d6e9ea4801fc86e8eee68cdf5",
+        "dialogue_id": "Electronics:378",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4789a1eab210ed420b4f67ea0621e76af04276b75a77ffe7092372720edc7c4",
+        "dialogue_id": "Electronics:385",
+        "rank": 33,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4789a1eab210ed420b4f67ea0621e76af04276b75a77ffe7092372720edc7c4",
+        "dialogue_id": "Electronics:386",
+        "rank": 18,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbac05af0d379d1f7ecc6899d47352f2df4993fcbbd4a564e9eeb5651a35c327",
+        "dialogue_id": "Electronics:442",
+        "rank": 132,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fbac05af0d379d1f7ecc6899d47352f2df4993fcbbd4a564e9eeb5651a35c327",
+        "dialogue_id": "Electronics:450",
+        "rank": 57,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "faff5df4519b5a1d620f08c9e66fc6c4ed036e8a98d1120f9d492dbb4c44e96b",
+        "dialogue_id": "Electronics:497",
+        "rank": 74,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "faff5df4519b5a1d620f08c9e66fc6c4ed036e8a98d1120f9d492dbb4c44e96b",
+        "dialogue_id": "Electronics:498",
+        "rank": 645,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff5bea31fb39487c9b2a46afbf295c428c37c9c044dcd4d5371aa9042f416bb3",
+        "dialogue_id": "Electronics:507",
+        "rank": 396,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff5bea31fb39487c9b2a46afbf295c428c37c9c044dcd4d5371aa9042f416bb3",
+        "dialogue_id": "Electronics:521",
+        "rank": 36,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb5f563fb52b32bb79cb79e91d4303f53ffacfbd011ff62fbe3c77b525405b9c",
+        "dialogue_id": "Electronics:524",
+        "rank": 2003,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eb5f563fb52b32bb79cb79e91d4303f53ffacfbd011ff62fbe3c77b525405b9c",
+        "dialogue_id": "Electronics:527",
+        "rank": 1924,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec9b518f1287738260a875b146b55dcfc2ea2148f1fd9f05c79559a9fc67f733",
+        "dialogue_id": "Electronics:557",
+        "rank": 368,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ec9b518f1287738260a875b146b55dcfc2ea2148f1fd9f05c79559a9fc67f733",
+        "dialogue_id": "Electronics:563",
+        "rank": 496,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee85d0d0b88b757f39363e5d9bab128bf09fe2cb490cb1aad11ef7ac0c1c571f",
+        "dialogue_id": "Electronics:572",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ee85d0d0b88b757f39363e5d9bab128bf09fe2cb490cb1aad11ef7ac0c1c571f",
+        "dialogue_id": "Electronics:574",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f990dca4c470cb9bcb10775d7191921624cfb642a5c2a9f1dbb04a3691352f0f",
+        "dialogue_id": "Electronics:591",
+        "rank": 3195,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f990dca4c470cb9bcb10775d7191921624cfb642a5c2a9f1dbb04a3691352f0f",
+        "dialogue_id": "Electronics:603",
+        "rank": 2118,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4ada45bfc965f562e1c562d2229ee8dcbb40570638ed8d19c3c7942f0127ce9",
+        "dialogue_id": "Electronics:671",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8f4686fe88918be9e010b3db1bcced941849009d997e37e5f23ecd76caadcba",
+        "dialogue_id": "Electronics:682",
+        "rank": 328,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f8f4686fe88918be9e010b3db1bcced941849009d997e37e5f23ecd76caadcba",
+        "dialogue_id": "Electronics:683",
+        "rank": 465,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f4ada45bfc965f562e1c562d2229ee8dcbb40570638ed8d19c3c7942f0127ce9",
+        "dialogue_id": "Electronics:688",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff3e5993c5bfb61d354b871a22259acbf66575d705d3b5cf95d24b1628df4e81",
+        "dialogue_id": "Electronics:691",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ff3e5993c5bfb61d354b871a22259acbf66575d705d3b5cf95d24b1628df4e81",
+        "dialogue_id": "Electronics:696",
+        "rank": 1,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eaa98876b62f745919bc1f2172f35edbc12eab41718fce74e4cd3c6679f95c64",
+        "dialogue_id": "Electronics:705",
+        "rank": 407,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "eaa98876b62f745919bc1f2172f35edbc12eab41718fce74e4cd3c6679f95c64",
+        "dialogue_id": "Electronics:706",
+        "rank": 196,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f2e300a8a01c97c4c58eb4b83f7128440711a55e9d775dd1797aaa5c0e9ac171",
+        "dialogue_id": "Electronics:732",
+        "rank": 70,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f85a6d287f4dacedb12782379039fdac96edd680286645867521d57a7d0f5ea8",
+        "dialogue_id": "Electronics:734",
+        "rank": 472,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f85a6d287f4dacedb12782379039fdac96edd680286645867521d57a7d0f5ea8",
+        "dialogue_id": "Electronics:738",
+        "rank": 9,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "f2e300a8a01c97c4c58eb4b83f7128440711a55e9d775dd1797aaa5c0e9ac171",
+        "dialogue_id": "Electronics:746",
+        "rank": 17,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "e9b6c96b341a20ab0dbf4c657b685b74921eb70bf4d9ff60acb54301462c72f8",
+        "dialogue_id": "Electronics:802",
+        "rank": 330,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "e9b6c96b341a20ab0dbf4c657b685b74921eb70bf4d9ff60acb54301462c72f8",
+        "dialogue_id": "Electronics:813",
+        "rank": 504,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ea1fba8aa1de09fcad16894fb26d029f8a96679958e9a74cf64a9dfa5ed6e2d8",
+        "dialogue_id": "Electronics:816",
+        "rank": 683,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ea1fba8aa1de09fcad16894fb26d029f8a96679958e9a74cf64a9dfa5ed6e2d8",
+        "dialogue_id": "Electronics:818",
+        "rank": 362,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb748f66259d5dc32ff858dd9ed23d85db809d19de7d2055bf6580993ec3f319",
+        "dialogue_id": "Electronics:851",
+        "rank": 23,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fb748f66259d5dc32ff858dd9ed23d85db809d19de7d2055bf6580993ec3f319",
+        "dialogue_id": "Electronics:856",
+        "rank": 34,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe6ee457df8336f108828d44913548155181f8b9ff6ada757827e6bfe34adb01",
+        "dialogue_id": "Electronics:884",
+        "rank": 159,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fe6ee457df8336f108828d44913548155181f8b9ff6ada757827e6bfe34adb01",
+        "dialogue_id": "Electronics:888",
+        "rank": 13,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef30c181b60d89d89e76ee539d45d8241ab8f4a8d4f728ab610723cab1cfb19b",
+        "dialogue_id": "Electronics:892",
+        "rank": 3530,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "ef30c181b60d89d89e76ee539d45d8241ab8f4a8d4f728ab610723cab1cfb19b",
+        "dialogue_id": "Electronics:899",
+        "rank": 1712,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fff2eafe4fb61d4ff993ad4540f889760898384934a2db06e5d0c857d448fe17",
+        "dialogue_id": "Electronics:909",
+        "rank": 3559,
+        "group": "cold_item"
+      },
+      {
+        "user_id": "fff2eafe4fb61d4ff993ad4540f889760898384934a2db06e5d0c857d448fe17",
+        "dialogue_id": "Electronics:911",
+        "rank": 103,
+        "group": "cold_item"
+      }
+    ]
+  },
+  "scoring_seconds_excluding_initialization_and_sorting": {
+    "validation": 1.9351393999531865,
+    "test": 2.185392700135708
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2"
+  },
+  "limitations": [
+    "First-query offline evaluation, not an interactive Co-Guiding experiment.",
+    "Single hidden target labels: HR/NDCG measure target recovery, not precision of all recommendations.",
+    "Two simulated personas per user are averaged within user, then across users.",
+    "Catalog includes accessories; metadata snapshot is not historically time-verified.",
+    "No GNN or LLM training in this experiment; no claim of human user benefit."
+  ]
+}

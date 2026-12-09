@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black Leather Smart Case Cover\"\n  },\n  \"brand\": {\n    \"value\": \"Snugg\",\n    \"source\": \"own_text\",\n    \"quote\": \"Snugg iPad 9.7 (2018/2017) & iPad Air Case\"\n  },\n  \"screen_inch\": {\n    \"value\": 9.7,\n    \"source\": \"own_text\",\n    \"quote\": \"iPad 9.7 (2018/2017)\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4369,
+    "candidatesTokenCount": 150,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4519
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.127,
+  "worst_case_usd": 0.002368
+}

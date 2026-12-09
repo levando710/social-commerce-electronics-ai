@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Seagate\",\n    \"source\": \"own_text\",\n    \"quote\": \"Seagate FireCuda Gaming SSHD 2.5 1TB SATA 6Gb/s Flash Accelerated (8GB) Fast Hard Drive (ST1000LX015)\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"Seagate FireCuda Gaming SSHD 2.5 1TB SATA 6Gb/s Flash Accelerated (8GB) Fast Hard Drive (ST1000LX015)\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"Seagate FireCuda Gaming SSHD 2.5 1TB SATA 6Gb/s Flash Accelerated (8GB)\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 921,
+    "candidatesTokenCount": 267,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1188
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.532,
+  "worst_case_usd": 0.001481
+}

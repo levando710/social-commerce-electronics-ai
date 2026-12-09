@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Space Gray\",\n    \"source\": \"own_text\",\n    \"quote\": \"Space Gray\"\n  },\n  \"brand\": {\n    \"value\": \"Apple\",\n    \"source\": \"own_text\",\n    \"quote\": \"Apple\"\n  },\n  \"screen_inch\": {\n    \"value\": 13,\n    \"source\": \"own_text\",\n    \"quote\": \"Apple 13in MacBook Pro\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 256,\n    \"source\": \"own_text\",\n    \"quote\": \"256GB SSD\"\n  },\n  \"ram_gb\": {\n    \"value\": 8,\n    \"source\": \"own_text\",\n    \"quote\": \"8GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3761,
+    "candidatesTokenCount": 191,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3952
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.735,
+  "worst_case_usd": 0.002095
+}

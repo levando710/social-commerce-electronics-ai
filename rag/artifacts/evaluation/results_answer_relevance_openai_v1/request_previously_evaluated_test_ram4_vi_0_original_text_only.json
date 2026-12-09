@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_ram4_vi_0_original_text_only",
+  "at": 1794383078.9076061,
+  "status": "returned",
+  "questions": [
+    "Có những điện thoại nào có cấu hình 4GB RAM và 64GB bộ nhớ trong?",
+    "Điện thoại nào trong dữ liệu có khả năng chống nước IP68?",
+    "So sánh các điện thoại có RAM 4GB và bộ nhớ 64GB về đặc điểm nổi bật."
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 420,
+    "candidatesTokenCount": 82,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 502
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

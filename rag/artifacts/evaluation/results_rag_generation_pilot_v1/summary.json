@@ -1,0 +1,66 @@
+{
+  "contexts_sha256": "808a2ce54721429ddb7aca1c66b022bdbc1f0a395cd32614a83630ac06c74d8c",
+  "study_plan_sha256": "30fe6e773298e7215454cdc32674d7aef6ac392abece97acf221367aecbfcc8f",
+  "source_sha256": {
+    "evaluate_rag_generation_pilot.py": "f1ea31d1e54df2c9a0f15465c884733bcbbce760031225328c3a29c292ce521f",
+    "gemini_client.py": "023382dfcaefc08a95d46877a4b8bf727baf1e2700ed6df68bea8788ed8283d9",
+    "answer_evaluation.py": "3238e4c707934cd08a12eb7285e03a3c3bf304841aecefd39077504933685a5c"
+  },
+  "source_ids": [
+    "samsung128_vi_0",
+    "apple128_vi_0",
+    "battery4000_vi_0"
+  ],
+  "arms": [
+    "text_only",
+    "text_image"
+  ],
+  "question_types": [
+    "technical",
+    "visual"
+  ],
+  "model": "gemini-2.5-flash",
+  "maximum_requests": 24,
+  "minimum_gap_seconds": 16,
+  "scope": "Designed development pilot, three context groups; not human labels or an independent population benchmark.",
+  "requests_started": 18,
+  "records_sha256": "53172e71c846f852972cddef39115be2352050f0c90c091c0880e5f64c96f0ed",
+  "summary": {
+    "text_only": {
+      "planned": 6,
+      "generated": 5,
+      "judged": 4,
+      "claim_metrics": {
+        "claims": 37,
+        "supported": 35,
+        "unsupported": 2,
+        "unknown": 0,
+        "judge_coverage": 1.0,
+        "faithfulness": 0.9459459459459459,
+        "context_unsupported_rate": 0.05405405405405406
+      },
+      "relevance_mean_0_to_2": 2.0
+    },
+    "text_image": {
+      "planned": 6,
+      "generated": 4,
+      "judged": 4,
+      "claim_metrics": {
+        "claims": 42,
+        "supported": 40,
+        "unsupported": 1,
+        "unknown": 1,
+        "judge_coverage": 0.9761904761904762,
+        "faithfulness": 0.975609756097561,
+        "context_unsupported_rate": 0.024390243902439025
+      },
+      "relevance_mean_0_to_2": 2.0
+    }
+  },
+  "human_labels_filled": 0,
+  "limitations": [
+    "Same-model/provider judge can share generator errors.",
+    "Image/reference IDs and exact quotes validate references only, not semantic support.",
+    "Three groups of designed prompts; no independent user confidence interval or universal hallucination claim."
+  ]
+}

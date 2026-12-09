@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\"value\": \"red\", \"source\": \"image\", \"quote\": \"\"},\n  \"brand\": {\"value\": \"Mediabridge\", \"source\": \"own_text\", \"quote\": \"Mediabridge™ Ethernet Cable\"},\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4000,
+    "candidatesTokenCount": 84,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4084
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.033,
+  "worst_case_usd": 0.002408
+}

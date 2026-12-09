@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy M51 M515F is described with the color 'Celestial Black'.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"Samsung Galaxy M51 M515F 128GB Dual Sim GSM Unlocked Android Smartphone - Celestial Black\"\n    },\n    {\n      \"text\": \"No information or image explicitly describes the camera position or shape for Samsung Galaxy M51 M515F.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"No mention or description of camera position or shape in the provided text.\"\n    },\n    {\n      \"text\": \"Samsung Galaxy S20+ 5G 128GB and Samsung Galaxy A51 5G Prism Crush Blue have no explicit description or image evidence of camera position or shape.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08FRT6G9W\",\n      \"quote\": \"Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) ... no camera position or shape described.\"\n    },\n    {\n      \"text\": \"Samsung Galaxy A51 5G is described with the color 'Prism Crush Blue' but no camera position or shape is described.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B09SZRGR28\",\n      \"quote\": \"Samsung Galaxy A51 5G | A516U | 128GB | Single SIM | Android Smartphone | Prism Crush Blue - Verizon Locked - (Renewed)\"\n    },\n    {\n      \"text\": \"No product image or text explicitly shows or describes camera position or shape for any product.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B08WCTYSDF\",\n      \"quote\": \"No camera position or shape description or depiction found in any product text or image metadata.\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1547,
+    "candidatesTokenCount": 459,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2006
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.334,
+  "worst_case_usd": 0.006084
+}

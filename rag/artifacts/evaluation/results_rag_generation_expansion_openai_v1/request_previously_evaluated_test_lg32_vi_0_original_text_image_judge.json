@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"LG G2 VS980 32GB is a white phone with 2GB RAM, 13MP camera, Verizon Wireless CDMA 4G LTE network, and is certified refurbished.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DV2B750\",\n      \"quote\": \"LG G2 VS980 32GB Verizon Wireless CDMA 4G LTE Quad-Core Android Smartphone w/ 13MP Camera - White (Certified Refurbished) 32 GB White LG G2 32 GBLike new in box with all original accessories included.\"\n    },\n    {\n      \"text\": \"LG G3 D850 32GB is a black metallic phone with 5.5-inch Quad-HD display, carrier unlocked GSM network, and 32GB storage. RAM is listed as 32GB but requires review.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00NEF9SYW\",\n      \"quote\": \"LG G3 D850 32GB Carrier Unlocked GSM Smartphone w/ 5.5-inch Quad-HD Display (Metallic Black) memory storage capacity: 32 gb ram: 32 gb\"\n    },\n    {\n      \"text\": \"LG G5 H860 32GB is a pink phone with 4GB RAM, dual cameras 16MP + 8MP, supports Dual SIM, LTE network, and is factory unlocked.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DZOC2SA\",\n      \"quote\": \"LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK) memory storage capacity: 32 gb\"\n    },\n    {\n      \"text\": \"Information about battery, device condition, or other specifications is not available in the supplied evidence.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DV2B750\",\n      \"quote\": \"battery_mah\\\": null\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5081,
+    "candidatesTokenCount": 475,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5556
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 4.323,
+  "worst_case_usd": 0.007997
+}

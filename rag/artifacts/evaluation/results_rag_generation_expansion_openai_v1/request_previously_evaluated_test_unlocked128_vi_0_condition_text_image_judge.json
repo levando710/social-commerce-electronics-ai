@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.\",\"supported\":false,\"evidence_type\":\"text\",\"doc_id\":\"B072JBVXZW\",\"quote\":\"Apple iPhone SE 128GB Unlocked GSM Phone - Gold memory storage capacity: 128 gb\"},{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.\",\"supported\":false,\"evidence_type\":\"text\",\"doc_id\":\"B072JBVXZW\",\"quote\":\"Apple iPhone SE 128GB Unlocked GSM Phone - Gold memory storage capacity: 128 gb\"},{\"text\":\"Thông tin cung cấp chỉ là cấu hình cơ bản như dung lượng lưu trữ, RAM, pin (dung lượng mAh) và hình ảnh catalog sản phẩm.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B07PY26MKK\",\"quote\":\"Rugged Unlocked Cellphone Ulefone Armor 6 IP68 Waterproof Shockproof Dustproof Outdoor Smartphone,6.2\\\" 19:9 FHD+ 6GB + 128GB 21MP Camera Dual 4G LTE Global Bands Android 8.1 5000mAh Battery(Black) memory storage capacity: 128 gb brand: u l e f o n e\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2821,
+    "candidatesTokenCount": 275,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3096
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.854,
+  "worst_case_usd": 0.007999
+}

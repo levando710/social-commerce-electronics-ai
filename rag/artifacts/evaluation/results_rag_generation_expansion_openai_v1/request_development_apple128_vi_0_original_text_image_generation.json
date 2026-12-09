@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "iPhone 128GB trong dữ liệu chủ yếu là iPhone 7 và iPhone 7 Plus phiên bản 128GB. Các máy này có màu Jet Black hoặc Red, đều là bản unlocked hoặc khóa mạng AT&T. iPhone 7 dùng chip Apple A10. RAM chưa được xác nhận rõ ràng, có cảnh báo cần kiểm tra lại thông số RAM 128GB là không hợp lý. Không có thông tin về pin hay camera chi tiết trong dữ liệu.\n\nNhận xét thực tế: iPhone 7/7 Plus 128GB là dòng máy đã ra mắt lâu, phù hợp với người dùng cần bộ nhớ lớn nhưng không cần cấu hình mới nhất. Máy có thể có trầy xước do đã qua sử dụng.\n\nNguồn evidence:\n- Apple iPhone 7 AT&T 128 GB (Jet Black) [B01M9AWZMG]\n- Apple iPhone 7 128 GB Unlocked, Jet Black US Version [B01LYT97PP]\n- Apple iPhone 7 Plus 128 GB Unlocked, Red [B06XTKMWV9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4762,
+    "candidatesTokenCount": 228,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4990
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.58,
+  "worst_case_usd": 0.004524
+}

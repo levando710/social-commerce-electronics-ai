@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"Lovin Product\",\n    \"source\": \"own_text\",\n    \"quote\": \"Lovin Product\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows 10,8.1/8,7,Vista,XP\",\n    \"source\": \"own_text\",\n    \"quote\": \"support Windows 10,8.1/8,7,Vista,XP,32/64Bit\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3319,
+    "candidatesTokenCount": 148,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3467
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.255,
+  "worst_case_usd": 0.001914
+}

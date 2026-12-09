@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_samsung256_vi_0_visual_text_only",
+  "at": 1794383098.024178,
+  "status": "returned",
+  "questions": [
+    "Màu sắc của Samsung Galaxy S21 5G là gì?",
+    "Có thông tin nào về vị trí camera trên các sản phẩm Samsung không?",
+    "Các màu sắc của các mẫu điện thoại Samsung được liệt kê là gì?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 310,
+    "candidatesTokenCount": 70,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 380
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

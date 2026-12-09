@@ -1,0 +1,79 @@
+{
+  "experiment_sha256": "884e95c2b12aa634463fcdd71c3e84e78afcbd782a09e1bbbd2d6add3b46492f",
+  "source_sha256": "d784058e22a07849d5cc86296c1ed0c5ea651145debf8a384730258791f44e4f",
+  "paired_bootstrap": {
+    "graph_text_only_minus_lightgcn": {
+      "hr@10": {
+        "users": 6000,
+        "mean_delta": 0.0016111111111111113,
+        "percentile_ci95": [
+          -0.0006680555555555551,
+          0.0040013888888888825
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 6000,
+        "mean_delta": 0.0006990828185000201,
+        "percentile_ci95": [
+          -0.0004892132686736858,
+          0.0019272451431296695
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "bm3_minus_lightgcn": {
+      "hr@10": {
+        "users": 6000,
+        "mean_delta": -0.001722222222222222,
+        "percentile_ci95": [
+          -0.0033888888888888888,
+          1.1102230246251566e-19
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 6000,
+        "mean_delta": -0.00015252443713784463,
+        "percentile_ci95": [
+          -0.0012064630676157828,
+          0.0008602108107973479
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    }
+  },
+  "cold_target_hr@10": {
+    "bm3": {
+      "users": 384,
+      "hr@10_mean": 0.0
+    },
+    "graph_text_only": {
+      "users": 384,
+      "hr@10_mean": 0.004340277777777777
+    },
+    "lightgcn": {
+      "users": 384,
+      "hr@10_mean": 0.0
+    }
+  },
+  "popularity": {
+    "all": 0.014333333333333333,
+    "warm_item": 0.015313390313390313,
+    "cold_item": 0.0
+  },
+  "limitations": [
+    "Item-sampled 5-core subset of one category; one held-out target per user.",
+    "Seeds are averaged per user before resampling; the interval describes users, not training randomness.",
+    "A delta whose interval contains 0 is not evidence of a difference.",
+    "RecSys-only: no queries, so retrieval and Co-Guiding are not evaluated on this benchmark."
+  ]
+}

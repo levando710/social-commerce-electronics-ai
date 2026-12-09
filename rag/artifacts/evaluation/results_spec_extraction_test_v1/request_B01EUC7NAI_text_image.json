@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"White\",\n    \"source\": \"own_text\",\n    \"quote\": \"16 GB Wifi Tablet (White)\"\n  },\n  \"brand\": {\n    \"value\": \"SAMSUNG\",\n    \"source\": \"own_text\",\n    \"quote\": \"SAMSUNG\"\n  },\n  \"screen_inch\": {\n    \"value\": 10.1,\n    \"source\": \"own_text\",\n    \"quote\": \"10.1\\\" wuxga Display\"\n  },\n  \"os\": {\n    \"value\": \"android 6.0 Marshmallow\",\n    \"source\": \"own_text\",\n    \"quote\": \"Os: android 6.0 Marshmallow\"\n  },\n  \"storage_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16GB\"\n  },\n  \"ram_gb\": {\n    \"value\": 2,\n    \"source\": \"own_text\",\n    \"quote\": \"2GB of RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2768,
+    "candidatesTokenCount": 217,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2985
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.157,
+  "worst_case_usd": 0.002159
+}

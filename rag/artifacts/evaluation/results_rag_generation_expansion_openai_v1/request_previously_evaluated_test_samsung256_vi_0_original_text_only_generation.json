@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Samsung có nhiều điện thoại bộ nhớ 256GB như sau:\n\n- Samsung Galaxy S21 5G G991B Dual 256GB, RAM 8GB, Snapdragon 888, màn hình 6.2\" Dynamic AMOLED 120Hz, màu Phantom Violet [1].\n- Samsung Galaxy Note 10 256GB, RAM 8GB, Snapdragon 855, màu Aura Black, phiên bản AT&T (Renewed) [2].\n- Samsung Galaxy A73 5G Dual A736B 256GB, RAM 8GB, Snapdragon 778G, màu Awesome Mint [3].\n\nCác máy đều có bộ nhớ trong 256GB và RAM 8GB, khác nhau về chip xử lý và thiết kế. Thông tin pin, camera chi tiết không đủ dữ liệu trong context.\n\nNguồn evidence: [1], [2], [3]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1514,
+    "candidatesTokenCount": 177,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1691
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.682,
+  "worst_case_usd": 0.002714
+}

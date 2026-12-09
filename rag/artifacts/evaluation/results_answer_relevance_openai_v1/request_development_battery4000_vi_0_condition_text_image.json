@@ -1,0 +1,18 @@
+{
+  "case_id": "development_battery4000_vi_0_condition_text_image",
+  "at": 1794382880.9037504,
+  "status": "returned",
+  "questions": [
+    "Có thể xác nhận máy nào còn 95% sức khỏe pin và chưa thay màn hình không?",
+    "Thông tin về tình trạng pin và lịch sử thay màn hình của các máy là gì?",
+    "Dữ liệu hiện tại có cung cấp chi tiết về sức khỏe pin và sửa chữa màn hình không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 244,
+    "candidatesTokenCount": 83,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 327
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

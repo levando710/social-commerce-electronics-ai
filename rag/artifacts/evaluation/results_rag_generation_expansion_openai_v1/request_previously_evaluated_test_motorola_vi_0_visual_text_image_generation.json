@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Sản phẩm Motorola W450 [B003W2BRB4] có màu sắc chủ đạo là đen và trắng, phần bàn phím bên trong có màu cam nổi bật. Camera được đặt ở mặt ngoài của nắp gập, nằm ở góc trên bên phải, có viền màu cam bao quanh ống kính camera.\n\nCác sản phẩm Motorola W260g [B001B1APM0] và Motorola Moto E5 Play [B07GX3T3D9] không có thông tin hoặc hình ảnh rõ ràng về vị trí và màu sắc camera trong CONTEXT được cung cấp.\n\nNguồn evidence:  \n- Motorola W450 [B003W2BRB4]  \n- Motorola W260g [B001B1APM0]  \n- Motorola Moto E5 Play [B07GX3T3D9]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2201,
+    "candidatesTokenCount": 176,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2377
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.354,
+  "worst_case_usd": 0.004576
+}

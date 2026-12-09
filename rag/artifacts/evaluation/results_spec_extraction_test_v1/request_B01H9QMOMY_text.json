@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"ASUS\",\n    \"source\": \"own_text\",\n    \"quote\": \"ASUS PCE-AC88 Dual-Band 4x4 AC3100 WiFi PCIe adapter\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows 10 86x64, Windows 7 86x64\",\n    \"source\": \"own_text\",\n    \"quote\": \"Os support-windows 10 86x64, Windows 7 86x64\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 513,
+    "candidatesTokenCount": 143,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 656
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 1.454,
+  "worst_case_usd": 0.001092
+}

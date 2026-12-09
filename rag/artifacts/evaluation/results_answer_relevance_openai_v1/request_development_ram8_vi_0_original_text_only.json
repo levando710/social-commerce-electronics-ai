@@ -1,0 +1,18 @@
+{
+  "case_id": "development_ram8_vi_0_original_text_only",
+  "at": 1794382913.9800036,
+  "status": "returned",
+  "questions": [
+    "Có những điện thoại nào trong CONTEXT có cấu hình 8GB RAM và 128GB bộ nhớ trong?",
+    "Thông tin chi tiết về các điện thoại 8GB RAM, 128GB trong CONTEXT là gì?",
+    "Làm thế nào để chọn điện thoại 8GB RAM và 128GB bộ nhớ trong dựa trên chip, mạng và thương hiệu?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 346,
+    "candidatesTokenCount": 98,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 444
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

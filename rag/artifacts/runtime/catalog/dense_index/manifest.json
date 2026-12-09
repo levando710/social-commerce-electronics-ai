@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-26T06:22:27.278969+00:00",
+  "corpus_sha256": "5a92e8c174eb30e10ee4fa086e9dfd4fed976b73ec444c3839cfd9be5a52fe33",
+  "documents": 1136,
+  "device": "cpu",
+  "seed": 42,
+  "channels": {
+    "text": {
+      "file": "text.npz",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "vectors": 6805,
+      "dimensions": 384,
+      "chunk_words": 80,
+      "chunk_overlap": 16,
+      "excludes_visual_tags": true,
+      "build_seconds": 545.5477596001001
+    },
+    "clip": {
+      "file": "clip.npz",
+      "model": "sentence-transformers/clip-ViT-B-32",
+      "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f",
+      "vectors": 1043,
+      "documents": 1043,
+      "dimensions": 512,
+      "images_per_doc": 1,
+      "image_errors": [],
+      "build_seconds": 113.37387890007813,
+      "query_language_note": "CLIP text encoder is English-centric; report Vietnamese queries separately."
+    }
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cpu",
+    "sentence-transformers": "5.7.0",
+    "transformers": "5.20.2",
+    "Pillow": "12.3.0"
+  },
+  "search": "exact cosine; max chunk/image score per document"
+}

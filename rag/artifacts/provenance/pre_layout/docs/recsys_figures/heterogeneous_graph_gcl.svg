@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="650" viewBox="0 0 1600 650">
+<rect width="1600" height="650" fill="white"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6" fill="#516078"/></marker></defs>
+<text x="40" y="30" font-family="Arial" font-size="23">Multimodal heterogeneous graph + GCL — implemented RecSys branch</text>
+<line x1="260" y1="195.0" x2="340" y2="195.0" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="300.0" y="187.0" text-anchor="middle" font-family="Arial" font-size="12">train: 1,500</text>
+<line x1="560" y1="195.0" x2="650" y2="75.0" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="605.0" y="127.0" text-anchor="middle" font-family="Arial" font-size="12">item-text</text>
+<line x1="560" y1="195.0" x2="650" y2="195.0" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="605.0" y="187.0" text-anchor="middle" font-family="Arial" font-size="12">item-image</text>
+<line x1="560" y1="195.0" x2="650" y2="315.0" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="605.0" y="247.0" text-anchor="middle" font-family="Arial" font-size="12">item-spec</text>
+<line x1="890" y1="75.0" x2="1000" y2="205.0" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="945.0" y="132.0" text-anchor="middle" font-family="Arial" font-size="12">text projection</text>
+<line x1="890" y1="195.0" x2="1000" y2="205.0" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="945.0" y="192.0" text-anchor="middle" font-family="Arial" font-size="12">image projection</text>
+<line x1="890" y1="315.0" x2="1000" y2="205.0" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="945.0" y="252.0" text-anchor="middle" font-family="Arial" font-size="12">spec embedding</text>
+<line x1="1240" y1="205.0" x2="1320" y2="205.0" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1280.0" y="197.0" text-anchor="middle" font-family="Arial" font-size="12">export vectors</text>
+<line x1="1120.0" y1="260" x2="1120.0" y2="340" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1120.0" y="292.0" text-anchor="middle" font-family="Arial" font-size="12">augmentation</text>
+<line x1="1120.0" y1="420" x2="1120.0" y2="490" stroke="#516078" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1120.0" y="447.0" text-anchor="middle" font-family="Arial" font-size="12">node alignment</text>
+<rect x="40" y="150" width="220" height="90" rx="10" fill="#e8f1ff" stroke="#7e90aa"/>
+<text x="150.0" y="190.0" text-anchor="middle" font-family="Arial" font-size="17">Users: 1,500</text>
+<rect x="340" y="150" width="220" height="90" rx="10" fill="#e8f1ff" stroke="#7e90aa"/>
+<text x="450.0" y="190.0" text-anchor="middle" font-family="Arial" font-size="17">Items: 1,136</text>
+<rect x="650" y="35" width="240" height="80" rx="10" fill="#e5f6ef" stroke="#7e90aa"/>
+<text x="770.0" y="70.0" text-anchor="middle" font-family="Arial" font-size="17">Metadata text: 1,136</text>
+<rect x="650" y="155" width="240" height="80" rx="10" fill="#fff0dc" stroke="#7e90aa"/>
+<text x="770.0" y="190.0" text-anchor="middle" font-family="Arial" font-size="17">CLIP images: 1,043</text>
+<rect x="650" y="275" width="240" height="80" rx="10" fill="#f0eafe" stroke="#7e90aa"/>
+<text x="770.0" y="310.0" text-anchor="middle" font-family="Arial" font-size="17">Spec values: 2,294</text>
+<rect x="1000" y="150" width="240" height="110" rx="10" fill="#e8f1ff" stroke="#7e90aa"/>
+<text x="1120.0" y="200.0" text-anchor="middle" font-family="Arial" font-size="17">Normalized propagation</text>
+<text x="1120.0" y="222.0" text-anchor="middle" font-family="Arial" font-size="17">2 layers</text>
+<rect x="1000" y="340" width="240" height="80" rx="10" fill="#fff0dc" stroke="#7e90aa"/>
+<text x="1120.0" y="375.0" text-anchor="middle" font-family="Arial" font-size="17">Two edge-dropout views</text>
+<rect x="1000" y="490" width="240" height="80" rx="10" fill="#f0eafe" stroke="#7e90aa"/>
+<text x="1120.0" y="525.0" text-anchor="middle" font-family="Arial" font-size="17">BPR + regularization + InfoNCE</text>
+<rect x="1320" y="150" width="220" height="110" rx="10" fill="#e5f6ef" stroke="#7e90aa"/>
+<text x="1430.0" y="200.0" text-anchor="middle" font-family="Arial" font-size="17">User-item scores</text>
+<text x="1430.0" y="222.0" text-anchor="middle" font-family="Arial" font-size="17">full-catalog ranking</text>
+<rect x="40" y="340" width="520" height="100" rx="10" fill="#f5f6f8" stroke="#7e90aa"/>
+<text x="300.0" y="385.0" text-anchor="middle" font-family="Arial" font-size="17">Train edges only</text>
+<text x="300.0" y="407.0" text-anchor="middle" font-family="Arial" font-size="17">metadata without reviews or ratings</text>
+<text x="40" y="610" font-family="Arial" font-size="16">Prototype: static catalog, train-only interactions. RAG/Co-Guiding and full specs hierarchy are not implemented here.</text>
+</svg>

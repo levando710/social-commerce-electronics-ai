@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black\"\n  },\n  \"brand\": {\n    \"value\": \"TP-Link\",\n    \"source\": \"own_text\",\n    \"quote\": \"TP-Link\"\n  },\n  \"screen_inch\": null,\n  \"os\": {\n    \"value\": \"Windows, Mac OS, Linux\",\n    \"source\": \"own_text\",\n    \"quote\": \"Compatibility: Windows (XP/7/8/8.1/10) Mac OS (10.9~10.13) Linux Kernal (2.6.24~4.9.60)\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 529,
+    "candidatesTokenCount": 161,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 690
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.044,
+  "worst_case_usd": 0.001076
+}

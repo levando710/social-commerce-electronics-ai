@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Trong các sản phẩm được cung cấp, chỉ có thông tin màu sắc rõ ràng về điện thoại Samsung Galaxy S6 G920T 32GB T-Mobile là màu Black Sapphire (đen xanh sapphire) [B011AC4U7A]. Tuy nhiên, không có mô tả hoặc hình ảnh cụ thể về vị trí hoặc hình dáng camera trong dữ liệu hiện có. Các sản phẩm khác chỉ ghi màu đỏ (Samsung Korea I8200 S3 Mini VE) nhưng cũng không có mô tả camera.\n\nTóm lại:  \n- Samsung Galaxy S6 G920T có màu Black Sapphire, không có mô tả vị trí hay hình dáng camera rõ ràng.  \n- Samsung Korea I8200 S3 Mini VE có màu đỏ, không có mô tả camera.  \n- Samsung Galaxy Note 5 N920 không có thông tin màu sắc hay camera trong dữ liệu.\n\nNguồn evidence:  \n- Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire [B011AC4U7A]  \n- Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) [B00JEITJ6A]  \n- Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM [B017JHA7UO]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1220,
+    "candidatesTokenCount": 264,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1484
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.2,
+  "worst_case_usd": 0.002546
+}

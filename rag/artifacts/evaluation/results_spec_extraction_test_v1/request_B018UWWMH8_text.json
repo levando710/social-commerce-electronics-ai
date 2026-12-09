@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"SanDisk\",\n    \"source\": \"own_text\",\n    \"quote\": \"SanDisk Extreme 32GB microSDHC UHS-I/V30/U3/Class 10 Card with Adapter (2-Pack) SanDisk\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 32,\n    \"source\": \"own_text\",\n    \"quote\": \"SanDisk Extreme 32GB microSDHC UHS-I/V30/U3/Class 10 Card\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 405,
+    "candidatesTokenCount": 217,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 622
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.004,
+  "worst_case_usd": 0.000956
+}

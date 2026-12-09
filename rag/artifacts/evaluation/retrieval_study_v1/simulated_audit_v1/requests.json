@@ -1,0 +1,1187 @@
+[
+  {
+    "id": "0001",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T11:58:42.116170+00:00",
+    "status": "accepted",
+    "pairs": [
+      [
+        "test-phone-brand-020",
+        "B088N774B2"
+      ],
+      [
+        "test-laptop-need-003",
+        "B0B3JFNRYQ"
+      ],
+      [
+        "test-phone-brand-028",
+        "B08H5HYZ1K"
+      ],
+      [
+        "test-laptop-appearance-046",
+        "B001GIPSA2"
+      ],
+      [
+        "test-phone-need-003",
+        "B075QWLV3J"
+      ],
+      [
+        "test-laptop-brand-025",
+        "B00F0RC5O2"
+      ],
+      [
+        "test-headphones-brand-016",
+        "B0BLG1T9CY"
+      ],
+      [
+        "test-headphones-brand-052",
+        "B00YYTW7YU"
+      ],
+      [
+        "test-laptop-appearance-046",
+        "B071P3Z6G5"
+      ],
+      [
+        "test-headphones-appearance-019",
+        "B08QYZ28WD"
+      ],
+      [
+        "test-headphones-brand-023",
+        "B015R7ADNO"
+      ],
+      [
+        "test-phone-specification-030",
+        "B07VB5HWV2"
+      ],
+      [
+        "test-phone-appearance-059",
+        "B07N9CZ6PD"
+      ],
+      [
+        "test-headphones-specification-058",
+        "B09C1GQ3KL"
+      ],
+      [
+        "test-laptop-brand-038",
+        "B018A60A28"
+      ],
+      [
+        "test-phone-need-034",
+        "B077Y2YPDJ"
+      ],
+      [
+        "test-phone-need-046",
+        "B07HKRCFXR"
+      ],
+      [
+        "test-phone-need-054",
+        "B08TMSTNVK"
+      ],
+      [
+        "test-laptop-appearance-005",
+        "B07BWR832T"
+      ],
+      [
+        "test-phone-specification-021",
+        "B07XRK35M7"
+      ],
+      [
+        "test-headphones-brand-008",
+        "B09KVHV2MF"
+      ],
+      [
+        "test-phone-appearance-007",
+        "B00H0CV9VU"
+      ],
+      [
+        "test-laptop-appearance-010",
+        "B09GYN91J9"
+      ],
+      [
+        "test-laptop-appearance-052",
+        "B09DSXQZ37"
+      ]
+    ],
+    "cost_upper_usd": 0.007842799999999999,
+    "usage": {
+      "promptTokenCount": 8701,
+      "candidatesTokenCount": 2093,
+      "totalTokenCount": 10794,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 8701
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash"
+  },
+  {
+    "id": "0002",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T11:58:51.957655+00:00",
+    "status": "accepted",
+    "pairs": [
+      [
+        "test-phone-brand-028",
+        "B07YDLZTXD"
+      ],
+      [
+        "test-phone-need-048",
+        "B07GBRB55Z"
+      ],
+      [
+        "test-laptop-specification-003",
+        "B00KE7ZBLC"
+      ],
+      [
+        "test-headphones-brand-001",
+        "B08968V1LS"
+      ],
+      [
+        "test-laptop-appearance-005",
+        "B00OBQ6BMK"
+      ],
+      [
+        "test-laptop-brand-034",
+        "B00318CGFK"
+      ],
+      [
+        "test-headphones-specification-040",
+        "B07VD8SLM4"
+      ],
+      [
+        "test-headphones-need-031",
+        "B00D6Y2OP6"
+      ],
+      [
+        "test-phone-need-054",
+        "B07MC98SJZ"
+      ],
+      [
+        "test-laptop-need-022",
+        "B01JHHFGFA"
+      ],
+      [
+        "test-laptop-brand-038",
+        "B004VC3NM0"
+      ],
+      [
+        "test-laptop-appearance-046",
+        "B01NCOS5ZG"
+      ],
+      [
+        "test-headphones-specification-056",
+        "B01HUTTHIE"
+      ],
+      [
+        "test-headphones-brand-004",
+        "B00WU38N6I"
+      ],
+      [
+        "test-laptop-brand-025",
+        "B09P3LSLZC"
+      ],
+      [
+        "test-laptop-appearance-009",
+        "B00LORT4E6"
+      ],
+      [
+        "test-phone-specification-002",
+        "B08T1WZFN7"
+      ],
+      [
+        "test-laptop-specification-045",
+        "B00XQXZM7O"
+      ],
+      [
+        "test-phone-brand-020",
+        "B07SBRNG35"
+      ],
+      [
+        "test-headphones-appearance-055",
+        "B00JB31OUW"
+      ],
+      [
+        "test-laptop-specification-000",
+        "B09FDX7SWW"
+      ],
+      [
+        "test-phone-need-043",
+        "B095JMQVCZ"
+      ],
+      [
+        "test-headphones-specification-036",
+        "B0BD45JY86"
+      ],
+      [
+        "test-laptop-specification-056",
+        "B00K4PAOZC"
+      ]
+    ],
+    "cost_upper_usd": 0.0080795,
+    "usage": {
+      "promptTokenCount": 9465,
+      "candidatesTokenCount": 2096,
+      "totalTokenCount": 11561,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 9465
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash"
+  },
+  {
+    "id": "0003",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T11:59:01.471329+00:00",
+    "status": "invalid_response",
+    "pairs": [
+      [
+        "test-phone-appearance-015",
+        "B07BHGD33F"
+      ],
+      [
+        "test-phone-specification-038",
+        "B08GCW1C9N"
+      ],
+      [
+        "test-phone-brand-027",
+        "B00H0CV9VU"
+      ],
+      [
+        "test-phone-appearance-050",
+        "B001E5BFOA"
+      ],
+      [
+        "test-phone-need-043",
+        "B08TMSTNVK"
+      ],
+      [
+        "test-headphones-brand-023",
+        "B07JG95C6D"
+      ],
+      [
+        "test-phone-specification-046",
+        "B00FX7703A"
+      ],
+      [
+        "test-laptop-need-061",
+        "B00BY5GY2S"
+      ],
+      [
+        "test-phone-specification-032",
+        "B08P278JG3"
+      ],
+      [
+        "test-phone-need-043",
+        "B07BHGD33F"
+      ],
+      [
+        "test-phone-appearance-040",
+        "B07HKRCFXR"
+      ],
+      [
+        "test-headphones-specification-056",
+        "B0026650XS"
+      ],
+      [
+        "test-headphones-appearance-052",
+        "B00JV0NSU4"
+      ],
+      [
+        "test-phone-specification-046",
+        "B00HIRXU9Q"
+      ],
+      [
+        "test-headphones-appearance-019",
+        "B0BTBTBVQD"
+      ],
+      [
+        "test-headphones-specification-026",
+        "B0B887QY83"
+      ],
+      [
+        "test-phone-need-034",
+        "B071FBVPD4"
+      ],
+      [
+        "test-phone-specification-002",
+        "B0889VV6QD"
+      ],
+      [
+        "test-phone-appearance-018",
+        "B00WURQ51O"
+      ],
+      [
+        "test-laptop-brand-025",
+        "B09NBKHZDJ"
+      ],
+      [
+        "test-headphones-need-038",
+        "B0BW8Y9656"
+      ],
+      [
+        "test-laptop-specification-000",
+        "B0BL5WBRNS"
+      ],
+      [
+        "test-laptop-brand-052",
+        "B00XQXZM7O"
+      ],
+      [
+        "test-headphones-need-031",
+        "B0B3JS29Y8"
+      ]
+    ],
+    "cost_upper_usd": 0.0061752,
+    "usage": {
+      "promptTokenCount": 9559,
+      "candidatesTokenCount": 1323,
+      "totalTokenCount": 10882,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 9559
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash",
+    "validation_error": "Invalid annotation fields"
+  },
+  {
+    "id": "0004",
+    "rater": "simulated_rater_1",
+    "attempt": 2,
+    "started_utc": "2026-11-27T11:59:08.341204+00:00",
+    "status": "accepted",
+    "pairs": [
+      [
+        "test-phone-appearance-015",
+        "B07BHGD33F"
+      ],
+      [
+        "test-phone-specification-038",
+        "B08GCW1C9N"
+      ],
+      [
+        "test-phone-brand-027",
+        "B00H0CV9VU"
+      ],
+      [
+        "test-phone-appearance-050",
+        "B001E5BFOA"
+      ],
+      [
+        "test-phone-need-043",
+        "B08TMSTNVK"
+      ],
+      [
+        "test-headphones-brand-023",
+        "B07JG95C6D"
+      ],
+      [
+        "test-phone-specification-046",
+        "B00FX7703A"
+      ],
+      [
+        "test-laptop-need-061",
+        "B00BY5GY2S"
+      ],
+      [
+        "test-phone-specification-032",
+        "B08P278JG3"
+      ],
+      [
+        "test-phone-need-043",
+        "B07BHGD33F"
+      ],
+      [
+        "test-phone-appearance-040",
+        "B07HKRCFXR"
+      ],
+      [
+        "test-headphones-specification-056",
+        "B0026650XS"
+      ],
+      [
+        "test-headphones-appearance-052",
+        "B00JV0NSU4"
+      ],
+      [
+        "test-phone-specification-046",
+        "B00HIRXU9Q"
+      ],
+      [
+        "test-headphones-appearance-019",
+        "B0BTBTBVQD"
+      ],
+      [
+        "test-headphones-specification-026",
+        "B0B887QY83"
+      ],
+      [
+        "test-phone-need-034",
+        "B071FBVPD4"
+      ],
+      [
+        "test-phone-specification-002",
+        "B0889VV6QD"
+      ],
+      [
+        "test-phone-appearance-018",
+        "B00WURQ51O"
+      ],
+      [
+        "test-laptop-brand-025",
+        "B09NBKHZDJ"
+      ],
+      [
+        "test-headphones-need-038",
+        "B0BW8Y9656"
+      ],
+      [
+        "test-laptop-specification-000",
+        "B0BL5WBRNS"
+      ],
+      [
+        "test-laptop-brand-052",
+        "B00XQXZM7O"
+      ],
+      [
+        "test-headphones-need-031",
+        "B0B3JS29Y8"
+      ]
+    ],
+    "cost_upper_usd": 0.0063777,
+    "usage": {
+      "promptTokenCount": 9559,
+      "candidatesTokenCount": 1404,
+      "totalTokenCount": 10963,
+      "cachedContentTokenCount": 9140,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 9559
+        }
+      ],
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 9140
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash"
+  },
+  {
+    "id": "0005",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T11:59:15.359623+00:00",
+    "status": "accepted",
+    "pairs": [
+      [
+        "test-phone-specification-038",
+        "B08VLMQ3KS"
+      ],
+      [
+        "test-phone-appearance-040",
+        "B00BEJOPNO"
+      ],
+      [
+        "test-phone-appearance-050",
+        "B00F0RC5O2"
+      ],
+      [
+        "test-headphones-need-058",
+        "B004K30FDA"
+      ],
+      [
+        "test-phone-need-003",
+        "B07PHTYGY7"
+      ],
+      [
+        "test-phone-specification-040",
+        "B0938CHG8W"
+      ],
+      [
+        "test-headphones-brand-001",
+        "B018SA6F3E"
+      ],
+      [
+        "test-laptop-brand-044",
+        "B00CRXZUCG"
+      ],
+      [
+        "test-phone-brand-027",
+        "B008XAVNNM"
+      ],
+      [
+        "test-phone-need-043",
+        "B005INJ4ZG"
+      ],
+      [
+        "test-headphones-need-058",
+        "B0BGSJDK2N"
+      ],
+      [
+        "test-phone-specification-032",
+        "B0889WPW8P"
+      ],
+      [
+        "test-phone-brand-046",
+        "B00313JXN8"
+      ],
+      [
+        "test-laptop-appearance-046",
+        "B09YDFRZ74"
+      ],
+      [
+        "test-phone-appearance-007",
+        "B00N43BPPO"
+      ],
+      [
+        "test-headphones-need-058",
+        "B06XYPJN4G"
+      ],
+      [
+        "test-headphones-appearance-052",
+        "B00LT4G2TY"
+      ],
+      [
+        "test-headphones-specification-036",
+        "B07XSL4F4C"
+      ],
+      [
+        "test-phone-specification-030",
+        "B010DOD23Y"
+      ],
+      [
+        "test-headphones-appearance-051",
+        "B07P2FZ38X"
+      ],
+      [
+        "test-laptop-specification-045",
+        "B01MRJFFFW"
+      ],
+      [
+        "test-headphones-brand-012",
+        "B07WJ1CGL1"
+      ],
+      [
+        "test-headphones-specification-058",
+        "B00ZFCTVM6"
+      ],
+      [
+        "test-phone-need-064",
+        "B00NOANHNU"
+      ]
+    ],
+    "cost_upper_usd": 0.008167899999999999,
+    "usage": {
+      "promptTokenCount": 9643,
+      "candidatesTokenCount": 2110,
+      "totalTokenCount": 11753,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 9643
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash"
+  },
+  {
+    "id": "0006",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T11:59:25.534647+00:00",
+    "status": "accepted",
+    "pairs": [
+      [
+        "test-phone-specification-002",
+        "B07PW7FWNS"
+      ],
+      [
+        "test-phone-need-046",
+        "B08SHQF55R"
+      ],
+      [
+        "test-phone-need-064",
+        "B09MTFMYFX"
+      ],
+      [
+        "test-headphones-brand-018",
+        "B00CKIDDZ4"
+      ],
+      [
+        "test-phone-need-048",
+        "B06XCZVLYX"
+      ],
+      [
+        "test-laptop-brand-034",
+        "B000W49DJS"
+      ],
+      [
+        "test-phone-specification-027",
+        "B06XPW55Y2"
+      ],
+      [
+        "test-phone-need-058",
+        "B08H89NT8R"
+      ],
+      [
+        "test-phone-brand-026",
+        "B09YDFRZ74"
+      ],
+      [
+        "test-laptop-appearance-046",
+        "B07K8JJWJV"
+      ],
+      [
+        "test-laptop-brand-044",
+        "B00ATANWKG"
+      ],
+      [
+        "test-laptop-specification-000",
+        "B00IAUJF6W"
+      ],
+      [
+        "test-phone-specification-047",
+        "B00HIRZIXW"
+      ],
+      [
+        "test-laptop-brand-000",
+        "B09PQDG725"
+      ],
+      [
+        "test-phone-need-034",
+        "B071FBVP5J"
+      ],
+      [
+        "test-headphones-need-018",
+        "B076149ZB4"
+      ],
+      [
+        "test-headphones-specification-014",
+        "B06XCZVLYX"
+      ],
+      [
+        "test-headphones-specification-056",
+        "B082KRMRRC"
+      ],
+      [
+        "test-laptop-specification-048",
+        "B0CDH6CY63"
+      ],
+      [
+        "test-laptop-specification-000",
+        "B08XBF1269"
+      ],
+      [
+        "test-laptop-brand-025",
+        "B09GYN91J9"
+      ],
+      [
+        "test-phone-specification-038",
+        "B08R61G69Q"
+      ],
+      [
+        "test-headphones-appearance-052",
+        "B08QYZ28WD"
+      ],
+      [
+        "test-phone-brand-028",
+        "B07YJNYRTJ"
+      ]
+    ],
+    "cost_upper_usd": 0.007719,
+    "usage": {
+      "promptTokenCount": 10005,
+      "candidatesTokenCount": 1887,
+      "totalTokenCount": 11892,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 10005
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash"
+  },
+  {
+    "id": "0007",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T11:59:34.473723+00:00",
+    "status": "accepted",
+    "pairs": [
+      [
+        "test-headphones-brand-001",
+        "B005BH3QOY"
+      ],
+      [
+        "test-laptop-specification-000",
+        "B07PBPW2MC"
+      ],
+      [
+        "test-phone-appearance-059",
+        "B0BKTNNCFN"
+      ],
+      [
+        "test-laptop-need-022",
+        "B01446UHF8"
+      ],
+      [
+        "test-headphones-need-042",
+        "B07H7DQN9W"
+      ],
+      [
+        "test-headphones-appearance-040",
+        "B09BZ64R7S"
+      ],
+      [
+        "test-headphones-specification-058",
+        "B00NWXPCPA"
+      ],
+      [
+        "test-headphones-appearance-052",
+        "B00OD2I562"
+      ],
+      [
+        "test-laptop-brand-038",
+        "B07RGJ4PRJ"
+      ],
+      [
+        "test-phone-brand-055",
+        "B09CCQRYXJ"
+      ],
+      [
+        "test-phone-specification-040",
+        "B08Q9K17YJ"
+      ],
+      [
+        "test-headphones-need-018",
+        "B00BM82SWM"
+      ],
+      [
+        "test-phone-appearance-059",
+        "B077VWZ8TP"
+      ],
+      [
+        "test-laptop-need-003",
+        "B00022HXOW"
+      ],
+      [
+        "test-laptop-brand-037",
+        "B00F0RC5O2"
+      ],
+      [
+        "test-laptop-brand-010",
+        "B07ZMBSZ42"
+      ],
+      [
+        "test-headphones-specification-026",
+        "B07P2FZ38X"
+      ],
+      [
+        "test-laptop-appearance-009",
+        "B07HZDWQXV"
+      ],
+      [
+        "test-phone-specification-021",
+        "B079MBRDNN"
+      ],
+      [
+        "test-headphones-need-031",
+        "B07G2XGVQJ"
+      ],
+      [
+        "test-headphones-need-061",
+        "B005INJ4ZG"
+      ],
+      [
+        "test-headphones-brand-001",
+        "B09KMGP16P"
+      ],
+      [
+        "test-phone-appearance-007",
+        "B0B8PD3H1W"
+      ],
+      [
+        "test-laptop-specification-015",
+        "B096X5YYZM"
+      ]
+    ],
+    "cost_upper_usd": 0.0083664,
+    "usage": {
+      "promptTokenCount": 9963,
+      "candidatesTokenCount": 2151,
+      "totalTokenCount": 12114,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 9963
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash"
+  },
+  {
+    "id": "0008",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T11:59:44.777732+00:00",
+    "status": "accepted",
+    "pairs": [
+      [
+        "test-phone-appearance-059",
+        "B07MJR32X5"
+      ],
+      [
+        "test-headphones-appearance-051",
+        "B0BTBTBVQD"
+      ],
+      [
+        "test-phone-brand-055",
+        "B07NSQMPHT"
+      ],
+      [
+        "test-headphones-appearance-055",
+        "B09DYT1PJV"
+      ],
+      [
+        "test-laptop-brand-000",
+        "B015PYYBW8"
+      ],
+      [
+        "test-phone-specification-030",
+        "B0BNM89BY3"
+      ],
+      [
+        "test-headphones-need-039",
+        "B00NWXPCPA"
+      ],
+      [
+        "test-phone-brand-020",
+        "B077Y2YPDJ"
+      ],
+      [
+        "test-phone-brand-025",
+        "B077RM9WJB"
+      ],
+      [
+        "test-laptop-specification-021",
+        "B076V3FM6L"
+      ],
+      [
+        "test-headphones-specification-008",
+        "B09HDYLNRW"
+      ],
+      [
+        "test-laptop-brand-010",
+        "B0BWV4MXQG"
+      ],
+      [
+        "test-laptop-need-025",
+        "B09B782V81"
+      ],
+      [
+        "test-phone-brand-046",
+        "B00SB7HYU8"
+      ],
+      [
+        "test-phone-specification-002",
+        "B0889WPW8P"
+      ],
+      [
+        "test-headphones-specification-052",
+        "B00WUPPBZW"
+      ],
+      [
+        "test-phone-need-064",
+        "B0043O06ZS"
+      ],
+      [
+        "test-phone-brand-055",
+        "B09B79YT3S"
+      ],
+      [
+        "test-phone-specification-002",
+        "B09C42FF4G"
+      ],
+      [
+        "test-laptop-brand-010",
+        "B0C7NG34M3"
+      ],
+      [
+        "test-phone-appearance-007",
+        "B00RBFRY9C"
+      ],
+      [
+        "test-phone-need-024",
+        "B09B32118W"
+      ],
+      [
+        "test-phone-appearance-018",
+        "B088G6RQ6S"
+      ],
+      [
+        "test-phone-need-054",
+        "B07MJHLH72"
+      ]
+    ],
+    "cost_upper_usd": 0.008472700000000001,
+    "usage": {
+      "promptTokenCount": 10559,
+      "candidatesTokenCount": 2122,
+      "totalTokenCount": 12681,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 10559
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash"
+  },
+  {
+    "id": "0009",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T11:59:54.804632+00:00",
+    "status": "accepted",
+    "pairs": [
+      [
+        "test-headphones-appearance-051",
+        "B08GG2SFG9"
+      ],
+      [
+        "test-headphones-appearance-052",
+        "B00O15EGPA"
+      ],
+      [
+        "test-phone-need-003",
+        "B06XCZVLYX"
+      ],
+      [
+        "test-laptop-appearance-005",
+        "B017TAWAVA"
+      ],
+      [
+        "test-laptop-specification-062",
+        "B00SIJGGGC"
+      ],
+      [
+        "test-headphones-appearance-051",
+        "B01GVDRH1O"
+      ],
+      [
+        "test-headphones-brand-042",
+        "B07VP5GR58"
+      ],
+      [
+        "test-phone-brand-027",
+        "B07PHTYGY7"
+      ],
+      [
+        "test-phone-specification-047",
+        "B00KR0VGAG"
+      ],
+      [
+        "test-headphones-specification-052",
+        "B0026650XS"
+      ],
+      [
+        "test-phone-specification-027",
+        "B07B4K42RP"
+      ],
+      [
+        "test-headphones-need-049",
+        "B07QBY16VR"
+      ],
+      [
+        "test-headphones-brand-052",
+        "B009381N2E"
+      ],
+      [
+        "test-phone-appearance-007",
+        "B00LUZ8WE0"
+      ],
+      [
+        "test-headphones-specification-036",
+        "B0BG8RMC6H"
+      ],
+      [
+        "test-headphones-specification-036",
+        "B004LLI09M"
+      ],
+      [
+        "test-laptop-specification-030",
+        "B0BLGTMM81"
+      ],
+      [
+        "test-headphones-appearance-019",
+        "B07HJGG1SY"
+      ],
+      [
+        "test-laptop-specification-061",
+        "B00XK1SHGK"
+      ],
+      [
+        "test-headphones-need-042",
+        "B0C7ZQKMX7"
+      ],
+      [
+        "test-headphones-appearance-055",
+        "B0018Z7EIM"
+      ],
+      [
+        "test-laptop-brand-037",
+        "B0BYZ8N57S"
+      ],
+      [
+        "test-headphones-brand-018",
+        "B07YDZB5GR"
+      ],
+      [
+        "test-headphones-brand-023",
+        "B007136DU0"
+      ]
+    ],
+    "cost_upper_usd": 0.0063602,
+    "usage": {
+      "promptTokenCount": 9109,
+      "candidatesTokenCount": 1451,
+      "totalTokenCount": 10560,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 9109
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model_version": "gemini-2.5-flash"
+  },
+  {
+    "id": "0010",
+    "rater": "simulated_rater_1",
+    "attempt": 1,
+    "started_utc": "2026-11-27T12:00:01.953920+00:00",
+    "status": "started",
+    "pairs": [
+      [
+        "test-phone-specification-032",
+        "B07ZS1B6ZJ"
+      ],
+      [
+        "test-laptop-appearance-009",
+        "B07N1FWHYX"
+      ],
+      [
+        "test-laptop-brand-010",
+        "B00CU2K6MS"
+      ],
+      [
+        "test-headphones-specification-040",
+        "B0B5FYNZSJ"
+      ],
+      [
+        "test-phone-brand-028",
+        "B07YDZB5GR"
+      ],
+      [
+        "test-phone-need-003",
+        "B07BHGD33F"
+      ],
+      [
+        "test-phone-specification-047",
+        "B07T4HGF79"
+      ],
+      [
+        "test-laptop-appearance-052",
+        "B07S3TWPV9"
+      ],
+      [
+        "test-headphones-need-039",
+        "B00503KPYS"
+      ],
+      [
+        "test-phone-specification-038",
+        "B09ZC59V5J"
+      ],
+      [
+        "test-laptop-brand-025",
+        "B01N3S2JI7"
+      ],
+      [
+        "test-phone-brand-003",
+        "B005BH3QOY"
+      ],
+      [
+        "test-phone-brand-020",
+        "B01AUT97JA"
+      ],
+      [
+        "test-headphones-need-039",
+        "B01N9864GM"
+      ],
+      [
+        "test-phone-need-054",
+        "B08R61G69Q"
+      ],
+      [
+        "test-laptop-specification-061",
+        "B09GLR8VXZ"
+      ],
+      [
+        "test-headphones-brand-008",
+        "B00D8HPYXA"
+      ],
+      [
+        "test-headphones-need-031",
+        "B098WBQ9SS"
+      ],
+      [
+        "test-phone-need-003",
+        "B08GG2SFG9"
+      ],
+      [
+        "test-phone-appearance-015",
+        "B01B8XEG7U"
+      ],
+      [
+        "test-laptop-need-025",
+        "B01M8JTJ5A"
+      ],
+      [
+        "test-headphones-need-038",
+        "B0BNM4WTRZ"
+      ],
+      [
+        "test-headphones-appearance-051",
+        "B06XGZZCY2"
+      ],
+      [
+        "test-laptop-appearance-010",
+        "B06XNP29BR"
+      ]
+    ],
+    "cost_upper_usd": 0.022189
+  }
+]

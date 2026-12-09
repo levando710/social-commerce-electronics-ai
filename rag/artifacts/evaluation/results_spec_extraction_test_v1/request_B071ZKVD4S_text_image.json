@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"AUTO-VOX\",\n    \"source\": \"own_text\",\n    \"quote\": \"AUTO-VOX D6 Pro 1080p WiFi Dash Cam\"\n  },\n  \"screen_inch\": null,\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3387,
+    "candidatesTokenCount": 104,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3491
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.13,
+  "worst_case_usd": 0.002113
+}

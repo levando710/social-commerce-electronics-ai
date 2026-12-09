@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"LG G2 VS980 32GB has 2GB RAM, 13MP camera, white color, and is a certified refurbished model.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DV2B750\",\n      \"quote\": \"LG G2 VS980 32GB Verizon Wireless CDMA 4G LTE Quad-Core Android Smartphone w/ 13MP Camera - White (Certified Refurbished) 32 GB White LG G2 32 GBLike new in box with all original accessories included.\"\n    },\n    {\n      \"text\": \"LG G3 D850 32GB has 32GB storage and is carrier unlocked GSM smartphone with 5.5-inch Quad-HD display in metallic black color.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00NEF9SYW\",\n      \"quote\": \"LG G3 D850 32GB Carrier Unlocked GSM Smartphone w/ 5.5-inch Quad-HD Display (Metallic Black) memory storage capacity: 32 gb ram: 32 gb\"\n    },\n    {\n      \"text\": \"The RAM capacity claim of 32GB for LG G3 D850 32GB is flagged as needing review and is ambiguous.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00NEF9SYW\",\n      \"quote\": \"\\\"ram_capacity_requires_review\\\"\"\n    },\n    {\n      \"text\": \"LG G5 H860 32GB has 4GB RAM, dual cameras 16MP + 8MP, supports Dual SIM, is factory unlocked, and pink color.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DZOC2SA\",\n      \"quote\": \"LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK) memory storage capacity: 32 gb\"\n    },\n    {\n      \"text\": \"Information about battery or other detailed specs for these LG 32GB phones is not available in the supplied evidence.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01DV2B750\",\n      \"quote\": \"battery_mah\\\": null\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1375,
+    "candidatesTokenCount": 529,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1904
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.697,
+  "worst_case_usd": 0.005889
+}

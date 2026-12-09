@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "Có 3 điện thoại trong dữ liệu có cấu hình 4GB RAM và 64GB bộ nhớ trong:\n\n1. AGM H5 Rugged Smartphone: RAM 4GB, bộ nhớ 64GB, pin 7000mAh, camera 20MP Night Vision, màn hình 6.52\" HD, chống nước IP68, chạy Android 12, chip Helio G35 [B0B2ZHVWYW].\n\n2. OUKITEL WP8 Pro: RAM 4GB, bộ nhớ 64GB, màn hình 6.49\", camera 16MP triple, chống nước IP68, hỗ trợ mở rộng thẻ nhớ 256GB [B08KVYR2D1].\n\n3. Samsung Galaxy S8 SM-G950F: RAM 4GB, bộ nhớ 64GB, màu Midnight Black, phiên bản quốc tế, không kèm bảo hành [B06XYMCMHD].\n\nNhận xét thực tế: Các máy đều có RAM và bộ nhớ phù hợp nhu cầu cơ bản, AGM H5 và OUKITEL WP8 Pro có ưu điểm bền bỉ, chống nước IP68, phù hợp dùng ngoài trời hoặc môi trường khắc nghiệt. Samsung Galaxy S8 là máy cũ, thiết kế cao cấp hơn nhưng không có thông tin về pin hay camera trong dữ liệu.\n\nNguồn evidence: [B0B2ZHVWYW], [B08KVYR2D1], [B06XYMCMHD]",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1489,
+    "candidatesTokenCount": 309,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1798
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.567,
+  "worst_case_usd": 0.002668
+}

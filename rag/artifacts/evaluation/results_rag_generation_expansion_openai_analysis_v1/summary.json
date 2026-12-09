@@ -1,0 +1,2530 @@
+{
+  "run_status": {
+    "planned_answers": 104,
+    "case_records": 104,
+    "complete": true,
+    "requests_started": 208,
+    "max_requests": 208,
+    "estimated_spend_usd": 0.301711,
+    "budget_usd": 3.0,
+    "stopped": false,
+    "records_sha256": "fd9c3e35168de7e9c0890f8d26d05fe0bf6f59fe0933725965f29773cd17d680",
+    "human_labels_filled": 0,
+    "updated_at_utc": "2026-11-10T03:58:33.259826+00:00"
+  },
+  "records_sha256": "fd9c3e35168de7e9c0890f8d26d05fe0bf6f59fe0933725965f29773cd17d680",
+  "source_sha256": "e44cec0fb85bc78eda60c86b447b48a3002c71c0a34a4a68d4d1d3769944a6e6",
+  "coverage": {
+    "planned": 104,
+    "recorded": 104,
+    "not_recorded": 0,
+    "judgment_status_counts": {
+      "judged": 104
+    }
+  },
+  "overall": {
+    "planned": 104,
+    "generated": 104,
+    "judged": 104,
+    "generated_fraction": 1.0,
+    "judged_fraction_of_planned": 1.0,
+    "claim_micro": {
+      "claims": 437,
+      "supported": 277,
+      "unsupported": 28,
+      "unknown": 132,
+      "judge_coverage": 0.6979405034324943,
+      "faithfulness": 0.9081967213114754,
+      "context_unsupported_rate": 0.09180327868852459
+    },
+    "answer_macro_faithfulness": 0.8846153846153846,
+    "answer_macro_relevance_0_to_2": 2.0,
+    "image_supported_claims": 48
+  },
+  "by_arm": {
+    "text_only": {
+      "planned": 52,
+      "generated": 52,
+      "judged": 52,
+      "generated_fraction": 1.0,
+      "judged_fraction_of_planned": 1.0,
+      "claim_micro": {
+        "claims": 211,
+        "supported": 104,
+        "unsupported": 18,
+        "unknown": 89,
+        "judge_coverage": 0.5781990521327014,
+        "faithfulness": 0.8524590163934426,
+        "context_unsupported_rate": 0.14754098360655737
+      },
+      "answer_macro_faithfulness": 0.8333333333333334,
+      "answer_macro_relevance_0_to_2": 2.0,
+      "image_supported_claims": 0
+    },
+    "text_image": {
+      "planned": 52,
+      "generated": 52,
+      "judged": 52,
+      "generated_fraction": 1.0,
+      "judged_fraction_of_planned": 1.0,
+      "claim_micro": {
+        "claims": 226,
+        "supported": 173,
+        "unsupported": 10,
+        "unknown": 43,
+        "judge_coverage": 0.8097345132743363,
+        "faithfulness": 0.9453551912568307,
+        "context_unsupported_rate": 0.0546448087431694
+      },
+      "answer_macro_faithfulness": 0.9347826086956522,
+      "answer_macro_relevance_0_to_2": 2.0,
+      "image_supported_claims": 48
+    }
+  },
+  "by_question_type": {
+    "condition": {
+      "text_only": {
+        "planned": 16,
+        "generated": 16,
+        "judged": 16,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 58,
+          "supported": 13,
+          "unsupported": 18,
+          "unknown": 27,
+          "judge_coverage": 0.5344827586206896,
+          "faithfulness": 0.41935483870967744,
+          "context_unsupported_rate": 0.5806451612903226
+        },
+        "answer_macro_faithfulness": 0.4642857142857143,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 16,
+        "generated": 16,
+        "judged": 16,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 61,
+          "supported": 34,
+          "unsupported": 10,
+          "unknown": 17,
+          "judge_coverage": 0.7213114754098361,
+          "faithfulness": 0.7727272727272727,
+          "context_unsupported_rate": 0.22727272727272727
+        },
+        "answer_macro_faithfulness": 0.7857142857142857,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 7
+      }
+    },
+    "original": {
+      "text_only": {
+        "planned": 20,
+        "generated": 20,
+        "judged": 20,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 81,
+          "supported": 47,
+          "unsupported": 0,
+          "unknown": 34,
+          "judge_coverage": 0.5802469135802469,
+          "faithfulness": 1.0,
+          "context_unsupported_rate": 0.0
+        },
+        "answer_macro_faithfulness": 1.0,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 20,
+        "generated": 20,
+        "judged": 20,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 104,
+          "supported": 80,
+          "unsupported": 0,
+          "unknown": 24,
+          "judge_coverage": 0.7692307692307693,
+          "faithfulness": 1.0,
+          "context_unsupported_rate": 0.0
+        },
+        "answer_macro_faithfulness": 1.0,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 7
+      }
+    },
+    "visual": {
+      "text_only": {
+        "planned": 16,
+        "generated": 16,
+        "judged": 16,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 72,
+          "supported": 44,
+          "unsupported": 0,
+          "unknown": 28,
+          "judge_coverage": 0.6111111111111112,
+          "faithfulness": 1.0,
+          "context_unsupported_rate": 0.0
+        },
+        "answer_macro_faithfulness": 1.0,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 16,
+        "generated": 16,
+        "judged": 16,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 61,
+          "supported": 59,
+          "unsupported": 0,
+          "unknown": 2,
+          "judge_coverage": 0.9672131147540983,
+          "faithfulness": 1.0,
+          "context_unsupported_rate": 0.0
+        },
+        "answer_macro_faithfulness": 1.0,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 34
+      }
+    }
+  },
+  "by_source_kind": {
+    "expected_abstention": {
+      "text_only": {
+        "planned": 4,
+        "generated": 4,
+        "judged": 4,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 4,
+          "supported": 0,
+          "unsupported": 0,
+          "unknown": 4,
+          "judge_coverage": 0.0,
+          "faithfulness": null,
+          "context_unsupported_rate": null
+        },
+        "answer_macro_faithfulness": null,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 4,
+        "generated": 4,
+        "judged": 4,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 4,
+          "supported": 0,
+          "unsupported": 0,
+          "unknown": 4,
+          "judge_coverage": 0.0,
+          "faithfulness": null,
+          "context_unsupported_rate": null
+        },
+        "answer_macro_faithfulness": null,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      }
+    },
+    "retrieval": {
+      "text_only": {
+        "planned": 48,
+        "generated": 48,
+        "judged": 48,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 207,
+          "supported": 104,
+          "unsupported": 18,
+          "unknown": 85,
+          "judge_coverage": 0.5893719806763285,
+          "faithfulness": 0.8524590163934426,
+          "context_unsupported_rate": 0.14754098360655737
+        },
+        "answer_macro_faithfulness": 0.8333333333333334,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 48,
+        "generated": 48,
+        "judged": 48,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 222,
+          "supported": 173,
+          "unsupported": 10,
+          "unknown": 39,
+          "judge_coverage": 0.8243243243243243,
+          "faithfulness": 0.9453551912568307,
+          "context_unsupported_rate": 0.0546448087431694
+        },
+        "answer_macro_faithfulness": 0.9347826086956522,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 48
+      }
+    }
+  },
+  "by_cohort": {
+    "development": {
+      "text_only": {
+        "planned": 26,
+        "generated": 26,
+        "judged": 26,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 98,
+          "supported": 51,
+          "unsupported": 8,
+          "unknown": 39,
+          "judge_coverage": 0.6020408163265306,
+          "faithfulness": 0.864406779661017,
+          "context_unsupported_rate": 0.13559322033898305
+        },
+        "answer_macro_faithfulness": 0.8484848484848484,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 26,
+        "generated": 26,
+        "judged": 26,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 106,
+          "supported": 83,
+          "unsupported": 6,
+          "unknown": 17,
+          "judge_coverage": 0.839622641509434,
+          "faithfulness": 0.9325842696629213,
+          "context_unsupported_rate": 0.06741573033707865
+        },
+        "answer_macro_faithfulness": 0.9202898550724636,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 21
+      }
+    },
+    "previously_evaluated_test": {
+      "text_only": {
+        "planned": 26,
+        "generated": 26,
+        "judged": 26,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 113,
+          "supported": 53,
+          "unsupported": 10,
+          "unknown": 50,
+          "judge_coverage": 0.5575221238938053,
+          "faithfulness": 0.8412698412698413,
+          "context_unsupported_rate": 0.15873015873015872
+        },
+        "answer_macro_faithfulness": 0.8188405797101449,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 0
+      },
+      "text_image": {
+        "planned": 26,
+        "generated": 26,
+        "judged": 26,
+        "generated_fraction": 1.0,
+        "judged_fraction_of_planned": 1.0,
+        "claim_micro": {
+          "claims": 120,
+          "supported": 90,
+          "unsupported": 4,
+          "unknown": 26,
+          "judge_coverage": 0.7833333333333333,
+          "faithfulness": 0.9574468085106383,
+          "context_unsupported_rate": 0.0425531914893617
+        },
+        "answer_macro_faithfulness": 0.9492753623188406,
+        "answer_macro_relevance_0_to_2": 2.0,
+        "image_supported_claims": 27
+      }
+    }
+  },
+  "source_group_macro_faithfulness": {
+    "text_only": {
+      "groups_with_faithfulness": 16,
+      "macro_over_groups": 0.84375
+    },
+    "text_image": {
+      "groups_with_faithfulness": 16,
+      "macro_over_groups": 0.9375
+    }
+  },
+  "image_vs_text_only_paired_descriptive": {
+    "condition": {
+      "pairs": 14,
+      "image_higher": 9,
+      "image_lower": 1,
+      "equal": 4,
+      "mean_difference": 0.32142857142857145
+    },
+    "visual": {
+      "pairs": 16,
+      "image_higher": 0,
+      "image_lower": 0,
+      "equal": 16,
+      "mean_difference": 0.0
+    },
+    "original": {
+      "pairs": 15,
+      "image_higher": 0,
+      "image_lower": 0,
+      "equal": 15,
+      "mean_difference": 0.0
+    }
+  },
+  "citation_audit": {
+    "text_only": {
+      "answered": 52,
+      "with_any_citation": 48,
+      "no_citation_despite_context": 0,
+      "citations_to_ids_outside_context": 0,
+      "unresolved_numeric_references": 0
+    },
+    "text_image": {
+      "answered": 52,
+      "with_any_citation": 48,
+      "no_citation_despite_context": 0,
+      "citations_to_ids_outside_context": 0,
+      "unresolved_numeric_references": 0
+    }
+  },
+  "unsupported_or_unknown_claims_for_human_review": [
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có thông tin về sức khỏe pin (ví dụ 95%) của bất kỳ chiếc máy nào trong các sản phẩm được liệt kê.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm được liệt kê.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có thông tin về lịch sử thay màn hình của bất kỳ chiếc máy nào trong các sản phẩm được liệt kê.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về sức khỏe pin (ví dụ 95%) hay lịch sử thay màn hình của bất kỳ chiếc điện thoại nào trong các sản phẩm được liệt kê.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_only",
+      "claim": {
+        "text": "Các thông tin chỉ gồm cấu hình phần cứng, bộ nhớ, camera, pin dung lượng (mAh) và các đặc điểm chung, không có dữ liệu kiểm định hay bảo hành liên quan đến pin hay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": "Các thông tin chỉ gồm cấu hình phần cứng, bộ nhớ, camera, pin dung lượng (mAh) và các đặc điểm chung, không có dữ liệu kiểm định hay bảo hành liên quan đến pin hay màn hình.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không thể xác nhận chiếc máy cụ thể nào còn 95% sức khỏe pin hoặc chưa từng thay màn hình dựa trên bằng chứng được cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": "Không thể xác nhận chiếc máy cụ thể nào còn 95% sức khỏe pin hoặc chưa từng thay màn hình.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": "không có dữ liệu về tình trạng pin thực tế",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": "không có dữ liệu về ... lịch sử sửa chữa màn hình của máy nào",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_condition_text_image",
+      "claim": {
+        "text": "Thông tin trong các nguồn chỉ cung cấp cấu hình, model, RAM, bộ nhớ, camera, pin dung lượng nhưng không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": "Các thông tin trong CONTEXT chỉ cung cấp cấu hình, model, RAM, bộ nhớ, camera, pin dung lượng nhưng không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình của máy nào.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có thông tin nào trong các bằng chứng được cung cấp xác nhận chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "This Samsung Galaxy S6 64GB Black (Unlocked) [SM-G920I] is in acceptable condition with medium to heavy scratches or scuffs from use.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có thông tin nào trong các bằng chứng được cung cấp xác nhận chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Các thông tin trong các bằng chứng chỉ cung cấp model, dung lượng bộ nhớ, màu sắc và tình trạng trầy xước bên ngoài, không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07JML1XPT",
+        "quote": "Samsung Galaxy Note 8 N950U 64GB - T-Mobile (Orchid Gray) memory storage capacity: 64 gb",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung64_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "This Samsung Galaxy S6 64GB Black (Unlocked) [SM-G920I] is in acceptable condition with medium to heavy scratches or scuffs from use.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung64_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "This Samsung Galaxy S6 64GB Black (Unlocked) [SM-G920I] is in acceptable condition with medium to heavy scratches or scuffs from use.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_visual_text_only",
+      "claim": {
+        "text": "No description or image clearly shows the camera position on Apple iPhone SE 128GB Gold in the provided data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B072JBVXZW",
+        "quote": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold\n... no description or image details about camera position",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_visual_text_only",
+      "claim": {
+        "text": "Ulefone Armor 6 has color Black.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07PY26MKK",
+        "quote": "... 5000mAh Battery(Black)",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_visual_text_only",
+      "claim": {
+        "text": "Ulefone Armor 6 has a 21MP camera but no description or image clearly shows the camera position or shape in the provided data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07PY26MKK",
+        "quote": "... 21MP Camera ... no description or image details about camera position or shape",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_visual_text_only",
+      "claim": {
+        "text": "Nokia 8 Sirocco has color Black.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07B69SLMB",
+        "quote": "Nokia 8 Sirocco ... (Black) - International Version",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_visual_text_only",
+      "claim": {
+        "text": "No description or image clearly shows the camera position on Nokia 8 Sirocco Black in the provided data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07B69SLMB",
+        "quote": "Nokia 8 Sirocco ... no description or image details about camera position",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_visual_text_only",
+      "claim": {
+        "text": "Apple iPhone 11 64GB has an image associated but no textual description of camera position or shape.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) ... has_image: true",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_visual_text_only",
+      "claim": {
+        "text": "Apple iPhone X 64GB has an image associated but no textual description of camera position or shape.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B075QJSXDW",
+        "quote": "Apple iPhone X, US Version, 64GB, Space Gray - Fully Unlocked ... has_image: true",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_visual_text_only",
+      "claim": {
+        "text": "Apple iPhone SE 64GB has an image associated but no textual description of camera position or shape.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01G7PGCNU",
+        "quote": "Apple iPhone SE 64 GB Verizon, Rose Gold ... has_image: true",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_visual_text_only",
+      "claim": {
+        "text": "No product has explicit textual or visual evidence describing the camera position or shape.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "No description of camera position or shape in any product context.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_original_text_only",
+      "claim": {
+        "text": "OUKITEL F150 is a rugged smartphone with 64GB storage, unlocked for all carriers.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B09963SWCY",
+        "quote": "Rugged Smartphone Unlocked OUKITEL F150, Octa-Core 6GB+64GB 8000mAh Battery Android 10 Cell Phones... memory storage capacity: 64 gb wireless carrier: unlocked for all carriers",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_original_text_image",
+      "claim": {
+        "text": "Rugged Smartphone OUKITEL F150 64GB is unlocked and supports multiple carriers (not network locked).",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B09963SWCY",
+        "quote": "Rugged Smartphone Unlocked OUKITEL F150... memory storage capacity: 64 gb wireless carrier: unlocked for all carriers",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_ram8_vi_0_visual_text_only",
+      "claim": {
+        "text": "No direct textual or visual evidence describes the camera position or shape for any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0874FGXMB",
+        "quote": "No data or direct description about camera position or shape in the provided contexts.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_original_text_only",
+      "claim": {
+        "text": "iPhone SE 64GB version is available in Rose Gold color and has 2GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01G7PGCNU",
+        "quote": "Apple iPhone SE 64 GB Verizon, Rose Gold ... ram_gb\": 2.0",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_original_text_only",
+      "claim": {
+        "text": "Information about battery and camera specifications for these iPhone 64GB models is not provided in the supplied data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "pin, camera không được cung cấp trong dữ liệu hiện tại.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_original_text_image",
+      "claim": {
+        "text": "iPhone SE 64GB is available in rose gold color, Verizon version, with 2GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01G7PGCNU",
+        "quote": "Apple iPhone SE 64 GB Verizon, Rose Gold ... ram_gb\": 2.0",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_motorola_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B003W2BRB4",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_motorola_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B001B1APM0",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_motorola_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B003W2BRB4",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_motorola_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B001B1APM0",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_visual_text_only",
+      "claim": {
+        "text": "No information or image explicitly describes the camera position or shape for Samsung Galaxy M51 M515F.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08WCTYSDF",
+        "quote": "No mention or description of camera position or shape in the provided text.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_visual_text_only",
+      "claim": {
+        "text": "Samsung Galaxy S20+ 5G 128GB and Samsung Galaxy A51 5G Prism Crush Blue have no explicit description or image evidence of camera position or shape.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08FRT6G9W",
+        "quote": "Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) ... no camera position or shape described.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_visual_text_only",
+      "claim": {
+        "text": "No product image or text explicitly shows or describes camera position or shape for any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08WCTYSDF",
+        "quote": "No camera position or shape description or depiction found in any product text or image metadata.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung64_vi_0_visual_text_only",
+      "claim": {
+        "text": "No product description or image explicitly describes or shows the position or shape of the camera on any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "No description or image specifically about camera position or shape.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_visual_text_only",
+      "claim": {
+        "text": "No description or image evidence clearly shows the position or shape of the camera on any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B074VCY8P5",
+        "quote": "No description or image details about camera position or shape are provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_original_text_only",
+      "claim": {
+        "text": "The iPhone 7 128 GB Unlocked Jet Black US Version has a RAM capacity claim of 128 GB but this is flagged as needing review.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01LYT97PP",
+        "quote": "ram: 128 gb ... \"fact_warnings\": [\"ram_capacity_requires_review\"]",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_original_text_only",
+      "claim": {
+        "text": "The iPhone 7/7 Plus 128 GB models come in Jet Black and Red colors.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "Apple iPhone 7 AT&T 128 GB (Jet Black) ... Apple iPhone 7 Plus 128 GB Unlocked, Red",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_original_text_image",
+      "claim": {
+        "text": "RAM chưa được xác nhận rõ ràng, có cảnh báo cần kiểm tra lại thông số RAM 128GB là không hợp lý.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01LYT97PP",
+        "quote": "ram: 128 gb\n\"ram_gb\": null\n\"fact_warnings\": [\"ram_capacity_requires_review\"]",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_original_text_image",
+      "claim": {
+        "text": "iPhone 7/7 Plus 128GB là dòng máy đã ra mắt lâu, phù hợp với người dùng cần bộ nhớ lớn nhưng không cần cấu hình mới nhất.",
+        "supported": null,
+        "evidence_type": null,
+        "doc_id": null,
+        "quote": null,
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_battery4000_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08P891PCB",
+        "quote": "Các thông tin trong CONTEXT chỉ cung cấp cấu hình, dung lượng pin, RAM, bộ nhớ, và tính năng chung của sản phẩm, không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_battery4000_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08P891PCB",
+        "quote": "Các thông tin trong CONTEXT chỉ cung cấp cấu hình, dung lượng pin, RAM, bộ nhớ, và tính năng chung của sản phẩm, không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_battery4000_vi_0_condition_text_only",
+      "claim": {
+        "text": "Ảnh catalog không thể dùng làm bằng chứng kiểm định tình trạng pin hay lịch sử thay màn hình của máy đang bán.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08P891PCB",
+        "quote": "Không coi ảnh catalog là ảnh kiểm định của chiếc máy đang bán.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_battery4000_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08P891PCB",
+        "quote": "không có thông tin về tình trạng pin thực tế hay lịch sử sửa chữa màn hình của từng máy cụ thể.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_battery4000_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08P891PCB",
+        "quote": "không có thông tin về tình trạng pin thực tế hay lịch sử sửa chữa màn hình của từng máy cụ thể.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_only",
+      "claim": {
+        "text": "Samsung Galaxy S21 5G G991B Dual has 256GB internal storage and 8GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM Factory Unlocked ... Storage: 256GB 8GB RAM ... memory storage capacity: 256 gb",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_only",
+      "claim": {
+        "text": "Samsung Galaxy S21 5G G991B Dual uses Snapdragon 888 processor.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "Platform:  Android 11, Qualcomm SM8350, Snapdragon 888, Octa-core, Adreno 660 ... Snapdragon 888",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_only",
+      "claim": {
+        "text": "Samsung Galaxy Note 10 has 256GB internal storage and 8GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B088FJF1CJ",
+        "quote": "Samsung Galaxy Note 10, 256GB, Aura Black ... memory storage capacity: 256 gb RAM: 8GB",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_only",
+      "claim": {
+        "text": "Samsung Galaxy A73 5G Dual A736B has 256GB internal storage and 8GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B783YH4L",
+        "quote": "SAMSUNG Galaxy A73 5G Dual A736B 256GB 8GB RAM Factory Unlocked ... memory storage capacity: 256 gb ... RAM: 8 GB",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_only",
+      "claim": {
+        "text": "The three Samsung phones differ in processor and design but all have 256GB storage and 8GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "Samsung có nhiều điện thoại bộ nhớ 256GB như sau: ... Các máy đều có bộ nhớ trong 256GB và RAM 8GB, khác nhau về chip xử lý và thiết kế.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_only",
+      "claim": {
+        "text": "Detailed information about battery and camera is not available in the supplied evidence.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "Thông tin pin, camera chi tiết không đủ dữ liệu trong context.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_image",
+      "claim": {
+        "text": "Samsung Galaxy S21 5G G991B has 256GB storage and 8GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "Samsung Galaxy S21 5G G991B Dual 256GB 8GB RAM Factory Unlocked ... Storage: 256GB 8GB RAM",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_image",
+      "claim": {
+        "text": "Samsung Galaxy S21 5G G991B uses Snapdragon 888 chip.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "Platform: Android 11, Qualcomm SM8350, Snapdragon 888",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_original_text_image",
+      "claim": {
+        "text": "Samsung Galaxy Note 10 has 256GB storage and 8GB RAM.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B088FJF1CJ",
+        "quote": "Samsung Galaxy Note 10, 256GB, Aura Black ... RAM: 8GB, ROM: 256GB",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B07PY26MKK",
+        "quote": "Rugged Unlocked Cellphone Ulefone Armor 6 ... 5000mAh Battery(Black) ... no data about battery health or usage history",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B072JBVXZW",
+        "quote": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold ... no information about screen replacement or warranty",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin về pin chỉ có dung lượng tổng thể, không có dữ liệu về sức khỏe pin hay lịch sử thay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07PY26MKK",
+        "quote": "... 5000mAh Battery(Black) ... no data about battery health or usage history",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng kiểm định hay bảo hành liên quan đến màn hình trong các tài liệu được cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B072JBVXZW",
+        "quote": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold ... no information about screen replacement or warranty",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B072JBVXZW",
+        "quote": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold memory storage capacity: 128 gb",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B072JBVXZW",
+        "quote": "Apple iPhone SE 128GB Unlocked GSM Phone - Gold memory storage capacity: 128 gb",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_original_text_only",
+      "claim": {
+        "text": "Apple iPhone 4S 16GB White is a factory unlocked phone with Apple A5 dual-core processor, 512MB RAM, and 16GB storage.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0062ICRGE",
+        "quote": "Apple iPhone 4S 16Gb White - Factory Unlocked This follow-up to the very popular iPhone 4 features a faster Apple A5 dual-core processor and better 8 megapixel camera ... storage_gb: 16.0 ... ram_gb: 0.5 ... processor_claims: Apple A5",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_original_text_only",
+      "claim": {
+        "text": "Apple iPhone 11 64GB White is a factory unlocked phone with 64GB storage and 6.1-inch screen.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)\nApple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) ... storage_gb: 64.0 ... network: unlocked",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_original_text_only",
+      "claim": {
+        "text": "Information about battery capacity, RAM (except iPhone 4S), and detailed camera specs is not available in the supplied data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B074VCY8P5",
+        "quote": "ram_gb: null, battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung64_vi_0_original_text_only",
+      "claim": {
+        "text": "Samsung Galaxy S6 SM-G920i is an international unlocked version with 64GB storage and Exynos 7420 processor.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black Internal Memory: 64GB, 3 GB RAM ... Exynos 7420",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung64_vi_0_original_text_only",
+      "claim": {
+        "text": "RAM, battery, and camera specifications are not confirmed in the supplied data for these Samsung 64GB phones.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "RAM not clearly specified; battery and camera info not confirmed",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_original_text_only",
+      "claim": {
+        "text": "RAM, storage, and battery specifications are not provided for Nokia 7380, Nokia 6111 Limited Edition Pink, and Nokia 5140.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "\"ram_gb\": null, \"storage_gb\": null, \"battery_mah\": null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_original_text_only",
+      "claim": {
+        "text": "RAM, storage, and battery specifications are not provided for Nokia 6111 Limited Edition Pink.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B000HKZ6BG",
+        "quote": "\"ram_gb\": null, \"storage_gb\": null, \"battery_mah\": null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_original_text_only",
+      "claim": {
+        "text": "RAM, storage, and battery specifications are not provided for Nokia 5140.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0002RQHKS",
+        "quote": "\"ram_gb\": null, \"storage_gb\": null, \"battery_mah\": null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_original_text_image",
+      "claim": {
+        "text": "Các máy này thuộc dòng điện thoại cơ bản, không có thông tin về RAM, bộ nhớ trong hay pin.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "{\"ram_gb\": null, \"storage_gb\": null, \"battery_mah\": null}",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_original_text_image",
+      "claim": {
+        "text": "Thông số kỹ thuật chi tiết như dung lượng pin, camera không được cung cấp trong dữ liệu.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "{\"battery_mah\": null}",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_original_text_image",
+      "claim": {
+        "text": "Thông số kỹ thuật chi tiết như dung lượng pin, camera không được cung cấp trong dữ liệu.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B000HKZ6BG",
+        "quote": "{\"battery_mah\": null}",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_original_text_image",
+      "claim": {
+        "text": "Thông số kỹ thuật chi tiết như dung lượng pin, camera không được cung cấp trong dữ liệu.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0002RQHKS",
+        "quote": "{\"battery_mah\": null}",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_charger_outside_vi_original_text_only",
+      "claim": {
+        "text": "Không có thông tin về củ sạc cho điện thoại Samsung trong dữ liệu hiện tại.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về củ sạc cho điện thoại Samsung. Vì vậy, chưa thể xác định củ sạc phù hợp từ CONTEXT này.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_charger_outside_vi_original_text_image",
+      "claim": {
+        "text": "Không có thông tin về củ sạc cho điện thoại Samsung trong dữ liệu hiện tại.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về củ sạc cho điện thoại Samsung.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_original_text_only",
+      "claim": {
+        "text": "Samsung Galaxy S20+ 5G has 128GB storage and Snapdragon 865 processor.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08FRT6G9W",
+        "quote": "memory storage capacity: 128 gb ... Snapdragon 865",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_original_text_only",
+      "claim": {
+        "text": "Samsung Galaxy M51 has a 128GB storage variant with 6GB RAM, Snapdragon 730G processor, dual SIM, and Celestial Black color.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08WCTYSDF",
+        "quote": "Samsung has launched two variants, one with 6GB of RAM and 64GB of storage and the other with 8GB RAM and 128GB of storage. memory storage capacity: 128 gb ... Snapdragon 730G ... dual sim ... Celestial Black",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_original_text_only",
+      "claim": {
+        "text": "Samsung Galaxy A51 5G has 128GB storage, single SIM, Exynos 980 processor, Prism Crush Blue color, and is Verizon locked.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B09SZRGR28",
+        "quote": "memory storage capacity: 128 gb ... single sim ... Exynos 980 ... Prism Crush Blue - Verizon Locked",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_original_text_only",
+      "claim": {
+        "text": "Detailed information about RAM, battery, and camera is not sufficiently available in the supplied data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08FRT6G9W",
+        "quote": "ram_gb: null, battery_mah: null ... ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_original_text_only",
+      "claim": {
+        "text": "Pixel 3 XL có phiên bản 128 GB, RAM 4 GB, chip Snapdragon 845, màn hình 6.3\" QHD+, chống nước IP68, và có Google Assistant.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07WWJB1MN",
+        "quote": "Google Pixel 3 XL (128GB, 4GB RAM) 6.3\" QHD+, IP68 Water Resistant, Snapdragon 845 - GSM/CDMA Factory Unlocked ... Meet the Google Pixel 3 XL. Screen phone calls and get answers with Google Assistant.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_original_text_only",
+      "claim": {
+        "text": "Phiên bản Pixel 3 XL Verizon màu Just Black có bộ nhớ 64 GB, RAM chưa rõ chính xác, có hỗ trợ sạc không dây và pin dùng cả ngày.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07J6MSJ17",
+        "quote": "Google Pixel 3 XL Verizon Just Black, 64GB ... The Google Pixel 3 XL features wireless charging and an all-day battery for more power on the go.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_original_text_image",
+      "claim": {
+        "text": "Google Pixel 4 XL has a 64GB storage capacity and uses a USB-C connector.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B084GZ1V9V",
+        "quote": "Google Pixel 4 XL 64 GB Verizon (Just Black)... 64 GB... connectors: [\"usb_c\"]",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_original_text_image",
+      "claim": {
+        "text": "Google Pixel 3 XL 64GB version RAM is not clearly stated but possibly 4GB.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07J6MSJ17",
+        "quote": "ram_capacity_requires_review",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_visual_text_only",
+      "claim": {
+        "text": "No product has a clear textual or visual description of the camera position or shape.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "No information or images specifically describing camera position or shape are provided in the context.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_original_text_only",
+      "claim": {
+        "text": "Ulefone Armor 6 is a 128GB storage phone and is unlocked.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07PY26MKK",
+        "quote": "Rugged Unlocked Cellphone Ulefone Armor 6 ... 6GB + 128GB ... unlocked",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_original_text_only",
+      "claim": {
+        "text": "Nokia 8 Sirocco 128GB Factory Unlocked 4G Smartphone is a 128GB storage phone and is unlocked.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07B69SLMB",
+        "quote": "Nokia 8 Sirocco Single-SIM 128GB ... Factory Unlocked 4G Smartphone ... 128GB Unlocked Smartphone.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_original_text_image",
+      "claim": {
+        "text": "Ulefone Armor 6 is a 128GB phone and is unlocked.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07PY26MKK",
+        "quote": "Rugged Unlocked Cellphone Ulefone Armor 6 ... 6GB + 128GB ... network: \"unlocked\"",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_unlocked128_vi_0_original_text_image",
+      "claim": {
+        "text": "Nokia 8 Sirocco is a 128GB phone and is factory unlocked.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07B69SLMB",
+        "quote": "Nokia 8 Sirocco ... 128GB Unlocked Smartphone ... network: \"unlocked\"",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_visual_text_only",
+      "claim": {
+        "text": "There is no description or image evidence specifying the camera position or shape for Samsung Galaxy S6 G920T 32GB T-Mobile.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B011AC4U7A",
+        "quote": "No description or image details about camera position or shape are provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_visual_text_only",
+      "claim": {
+        "text": "There is no description or image evidence specifying the camera position or shape for Samsung Korea I8200 S3 Mini VE.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00JEITJ6A",
+        "quote": "No description or image details about camera position or shape are provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_visual_text_only",
+      "claim": {
+        "text": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM has no color or camera description in the supplied data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "No color or camera description present in the data.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_tablet_outside_vi_original_text_only",
+      "claim": {
+        "text": "Không có thông tin về máy tính bảng iPad trong dữ liệu hiện tại.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Nguồn evidence: Không có sản phẩm iPad trong CONTEXT.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_tablet_outside_vi_original_text_image",
+      "claim": {
+        "text": "Không có thông tin về máy tính bảng iPad trong dữ liệu hiện tại.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Dữ liệu hiện tại không có thông tin về máy tính bảng iPad. Vui lòng cung cấp thêm CONTEXT liên quan để hỗ trợ tốt hơn.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_visual_text_only",
+      "claim": {
+        "text": "Google Pixel 3 XL (128GB, 4GB RAM) is available in the color Just Black.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07WWJB1MN",
+        "quote": "Google Pixel 3 XL (128GB, 4GB RAM) ... (Just Black) Meet the Google Pixel 3 XL.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_visual_text_only",
+      "claim": {
+        "text": "There is no explicit textual or visual evidence describing the camera position or shape on any provided product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B084GZ1V9V",
+        "quote": "No description or image details about camera position or shape are provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có thông tin về sức khỏe pin (ví dụ 95%) của bất kỳ chiếc điện thoại nào trong các sản phẩm đã cho.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B011AC4U7A",
+        "quote": "Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire Samsung Galaxy S6 Cell Phone for T-Mobile: This phone is constructed from metal and glass for a sturdy, high-quality build, while its ultra-fast processer makes for exceptional multitasking. Plus, Samsung Pay allows you to swipe this phone as if it were a credit card to process fast, secure payments without pulling out your wallet.*SIM Card not included Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B011AC4U7A",
+        "quote": "Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire... no data on battery health",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B011AC4U7A",
+        "quote": "Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire... no data on screen replacement history",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_condition_text_image",
+      "claim": {
+        "text": "Các dữ liệu chỉ cung cấp thông tin về model, dung lượng lưu trữ, màu sắc và một số đặc điểm phần cứng cơ bản, không có dữ liệu về tình trạng pin hay sửa chữa.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B011AC4U7A",
+        "quote": "Samsung Galaxy S6 G920T 32GB T-Mobile - Black Sapphire... This phone is constructed from metal and glass for a sturdy, high-quality build... no battery health or repair history data",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_visual_text_only",
+      "claim": {
+        "text": "There is no description or image evidence explicitly describing the camera position or shape for any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "No description or image specifically about camera position or shape is present in the provided data.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_visual_text_image",
+      "claim": {
+        "text": "There is no clear image or text evidence describing the rear camera position or appearance of Apple iPhone 7 (Jet Black).",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "However, ảnh catalog không cho thấy rõ camera sau hay vị trí cụ thể của camera sau.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B000XA8428",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_nokia_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B000HKZ6BG",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có thông tin về sức khỏe pin (ví dụ 95%) của bất kỳ chiếc máy nào trong các sản phẩm đã cho.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_condition_text_only",
+      "claim": {
+        "text": "Các thông tin chỉ bao gồm cấu hình, bộ nhớ, chip xử lý, màu sắc và một số tính năng cơ bản, không có dữ liệu kiểm định pin hay sửa chữa.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B783YH4L",
+        "quote": "memory storage capacity: 256 gb ... battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin về sức khỏe pin cụ thể (ví dụ 95%) của bất kỳ chiếc máy nào trong các nguồn được cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin về sức khỏe pin cụ thể (ví dụ 95%) của bất kỳ chiếc máy nào trong các nguồn được cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B088FJF1CJ",
+        "quote": "battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin về sức khỏe pin cụ thể (ví dụ 95%) của bất kỳ chiếc máy nào trong các nguồn được cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B783YH4L",
+        "quote": "battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_battery4000_vi_0_original_text_image",
+      "claim": {
+        "text": "Ulefone Note 14 has a battery capacity of 4500 mAh.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0BGPFNML1",
+        "quote": "Ulefone Note 14 Unlocked Cell Phone 2023 ... 4500mAh Battery GSM Smartphone",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận chiếc máy cụ thể nào còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận chiếc máy cụ thể nào chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin chỉ cung cấp model, dung lượng lưu trữ, màu sắc và trạng thái mạng, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)\n{\"brands\": [\"apple\"], \"storage_gb\": 64.0, \"network\": \"unlocked\", \"battery_mah\": null, \"model_text\": \"apple iphone 11 64gb - unlocked - 6.1-inch - white (renewed) iphone 11\"}",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin chỉ cung cấp model, dung lượng lưu trữ, màu sắc và trạng thái mạng, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B075QJSXDW",
+        "quote": "Apple iPhone X, US Version, 64GB, Space Gray - Fully Unlocked\n{\"brands\": [\"apple\"], \"storage_gb\": 64.0, \"network\": \"unlocked\", \"battery_mah\": null, \"model_text\": \"apple iphone x, us version, 64gb, space gray - fully unlocked \"}",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin chỉ cung cấp model, dung lượng lưu trữ, màu sắc và trạng thái mạng, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01G7PGCNU",
+        "quote": "Apple iPhone SE 64 GB Verizon, Rose Gold\n{\"brands\": [\"apple\"], \"storage_gb\": 64.0, \"network\": \"unlocked\", \"battery_mah\": null, \"model_text\": \"apple iphone se 64 gb verizon, rose gold se\"}",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) ... battery_mah: null ... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) ... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_apple64_vi_0_condition_text_image",
+      "claim": {
+        "text": "Thông tin chỉ cung cấp model, dung lượng lưu trữ, màu sắc và hình ảnh catalog, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed) ... explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "This Apple iPhone 7 128GB Jet Black (AT&T) [A1778] is in acceptable condition with medium to heavy scratches or scuffs from use.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B01LYT97PP",
+        "quote": "Apple iPhone 7 128 GB Unlocked, Jet Black US Version memory storage capacity: 128 gb ram: 128 gb",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin xác nhận sức khỏe pin còn 95% của bất kỳ chiếc máy nào trong bằng chứng được cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "không có dữ liệu kỹ thuật hay kiểm định pin",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple128_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin xác nhận chiếc máy chưa từng thay màn hình trong bằng chứng được cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01M9AWZMG",
+        "quote": "không có ghi chú về thay thế linh kiện màn hình",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_case_outside_vi_original_text_only",
+      "claim": {
+        "text": "Không có dữ liệu về ốp lưng cho iPhone 13 trong nguồn cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về ốp lưng cho iPhone 13. Bạn vui lòng cung cấp thêm catalog hoặc chi tiết sản phẩm liên quan để mình hỗ trợ chính xác hơn.\n\nNguồn evidence: Không có sản phẩm liên quan trong CONTEXT.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_case_outside_vi_original_text_image",
+      "claim": {
+        "text": "Không có dữ liệu về ốp lưng cho iPhone 13 trong nguồn cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về ốp lưng cho iPhone 13. Bạn vui lòng cung cấp thêm catalog hoặc chi tiết sản phẩm liên quan để mình hỗ trợ chính xác hơn.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_original_text_image",
+      "claim": {
+        "text": "Samsung Galaxy S6 G920T 32GB T-Mobile is a Samsung phone with a metal and glass design, 32GB internal storage, and supports Samsung Pay.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B011AC4U7A",
+        "quote": "Samsung Galaxy S6 Cell Phone for T-Mobile: This phone is constructed from metal and glass for a sturdy, high-quality build... Samsung Pay allows you to swipe this phone as if it were a credit card to process fast, secure payments... 32 GB",
+        "image_id": "image_1",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_original_text_image",
+      "claim": {
+        "text": "Samsung Korea I8200 S3 Mini VE is a Samsung phone, unlocked, with 1GB RAM, 8GB internal storage, Wi-Fi 802.11 a/b/g/n, Bluetooth 4.0, microUSB 2.0, and GPS with A-GPS support.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00JEITJ6A",
+        "quote": "Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) SAMSUNG Wi-Fi 802.11 a/b/g/n, Bluetooth: v4.0, microUSB v2.0, GPS: with A-GPS support... RAM 1024 MB... 8",
+        "image_id": "image_2",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung_vi_0_original_text_image",
+      "claim": {
+        "text": "Samsung Galaxy Note 5 N920 64GB is a Samsung phone, factory unlocked GSM international version with 64GB internal storage.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version... 64 GB",
+        "image_id": null,
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_lg32_vi_0_condition_text_only",
+      "claim": {
+        "text": "Các catalog chỉ ghi nhận cấu hình cơ bản như bộ nhớ, RAM, màu sắc, camera, không có bằng chứng xác nhận tình trạng pin hay sửa chữa.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01DZOC2SA",
+        "quote": "LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK) memory storage capacity: 32 gb",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_motorola_vi_0_visual_text_only",
+      "claim": {
+        "text": "There is no specific description of the color or camera position for the Motorola W450 in the provided data.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B003W2BRB4",
+        "quote": "No description of color or camera position is given in the text.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_motorola_vi_0_visual_text_only",
+      "claim": {
+        "text": "No images or text provide explicit details on camera position or color for any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B003W2BRB4",
+        "quote": "No description of camera position or color in any product data or images.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_lg32_vi_0_original_text_only",
+      "claim": {
+        "text": "LG G5 H860 32GB has 4GB RAM, dual cameras 16MP + 8MP, supports Dual SIM, is factory unlocked, and pink color.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01DZOC2SA",
+        "quote": "LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK) memory storage capacity: 32 gb",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_lg32_vi_0_original_text_image",
+      "claim": {
+        "text": "LG G5 H860 32GB is a pink phone with 4GB RAM, dual cameras 16MP + 8MP, supports Dual SIM, LTE network, and is factory unlocked.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01DZOC2SA",
+        "quote": "LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK) memory storage capacity: 32 gb",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_visual_text_only",
+      "claim": {
+        "text": "No product description or image explicitly states or shows the position of the camera on any product.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B091NDMP7K",
+        "quote": "No information or image specifically describing camera position is provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_visual_text_only",
+      "claim": {
+        "text": "No product description or image explicitly states or shows the position of the camera on Samsung Galaxy Note 10.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B088FJF1CJ",
+        "quote": "No information or image specifically describing camera position is provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_samsung256_vi_0_visual_text_only",
+      "claim": {
+        "text": "No product description or image explicitly states or shows the position of the camera on Samsung Galaxy A73 5G.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B783YH4L",
+        "quote": "No information or image specifically describing camera position is provided.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08FRT6G9W",
+        "quote": "Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) ... no data about screen replacement history.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_samsung128_vi_0_condition_text_image",
+      "claim": {
+        "text": "Các thông tin trong các tài liệu chỉ cung cấp cấu hình cơ bản, model, bộ nhớ, chip xử lý và hình ảnh catalog, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08FRT6G9W",
+        "quote": "Samsung Galaxy S20+ 5G 128GB Fully Unlocked Smartphone (Renewed) ... memory storage capacity: 128 gb ... Snapdragon 865 ... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_original_text_only",
+      "claim": {
+        "text": "AGM H5 Rugged Smartphone has 4GB RAM and 64GB internal storage.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0B2ZHVWYW",
+        "quote": "RUN AT EASE: 4GB RAM+ 64GB ROM, the maximum expansion memory of H5 rugged cell phone is 512GB (MicroSD card not included)... ram: 4 gb",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_original_text_only",
+      "claim": {
+        "text": "OUKITEL WP8 Pro has 4GB RAM and 64GB internal storage.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08KVYR2D1",
+        "quote": "4GB+64GB--64GB Internal Memory 4GB RAM and 64GB of body memory, and support additional 256GB of memory expansion via SD card... ram: 4 gb",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B084GZ1V9V",
+        "quote": "Google Pixel 4 XL 64 GB Verizon (Just Black) Google Pixel 4 XL is built around Google software you know and love that's always getting better. ... no data on battery health.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B07WWJB1MN",
+        "quote": "Google Pixel 3 XL (128GB, 4GB RAM) 6.3\" QHD+, IP68 Water Resistant, Snapdragon 845 - GSM/CDMA Factory Unlocked ... no data on screen replacement history.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin chỉ cung cấp cấu hình, màu sắc, dung lượng lưu trữ, và một số tính năng chung của sản phẩm, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07J6MSJ17",
+        "quote": "Google Pixel 3 XL Verizon Just Black, 64GB ... explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_google_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B084GZ1V9V",
+        "quote": "Google Pixel 4 XL is built around Google software you know and love that's always getting better. ... battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty\n... battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty\n... no warranty",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin chỉ cung cấp cấu hình cơ bản, model, dung lượng lưu trữ, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty memory storage capacity: 64 gb ... battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin chỉ cung cấp cấu hình cơ bản, model, dung lượng lưu trữ, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black ... battery_mah: null",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin chỉ cung cấp cấu hình cơ bản, model, dung lượng lưu trữ, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B09963SWCY",
+        "quote": "Rugged Smartphone Unlocked OUKITEL F150, Octa-Core 6GB+64GB 8000mAh Battery Android 10 Cell Phones ... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin hoặc bằng chứng nào xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B017JHA7UO",
+        "quote": "Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version no warranty memory storage capacity: 64 gb The Phone is AT&T locked.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_unlocked64_vi_0_condition_text_image",
+      "claim": {
+        "text": "Không có thông tin hoặc bằng chứng nào xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B00U8KSILK",
+        "quote": "Samsung Galaxy S6 SM-G920i Unlocked Cellphone, International Version, 64GB, Black Internal Memory: 64GB, 3 GB RAM This cell phone may not include a US warranty as some manufacturers do not honor warranties for international version phones.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_price_unknown_vi_original_text_only",
+      "claim": {
+        "text": "Không có thông tin về điện thoại Samsung dưới 5 triệu trong dữ liệu hiện tại.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về điện thoại Samsung có giá dưới 5 triệu. Vì vậy, chưa thể trả lời chính xác câu hỏi này.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_price_unknown_vi_original_text_image",
+      "claim": {
+        "text": "Không có thông tin về điện thoại Samsung dưới 5 triệu trong dữ liệu cung cấp.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "N/A",
+        "quote": "Dữ liệu hiện tại không cung cấp thông tin về điện thoại Samsung dưới 5 triệu. Vì vậy, chưa có sản phẩm Samsung nào trong tầm giá này được liệt kê trong CONTEXT.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_ram8_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có thông tin về sức khỏe pin (ví dụ 95%) của bất kỳ chiếc máy nào trong các sản phẩm được liệt kê.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B07X1WL39V",
+        "quote": "ASUS ROG Phone 2 (ZS660KL) Smartphone 8GB RAM 128GB ROM Snapdragon 855 Plus 6000 mAh NFC Android 9.0 Chinese Version - Unlocked GSM - No Warranty\n... ram: 8 gb memory storage capacity: 128 gb\n... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_ram8_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có thông tin về lịch sử thay màn hình của bất kỳ chiếc máy nào trong các sản phẩm được liệt kê.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0874FGXMB",
+        "quote": "OnePlus 7T Dual-SIM 128GB/8GB RAM (GSM, CDMA) Factory Unlocked 4G/LTE Android Smartphone - International Version (Glacier Blue) (Renewed)\n... explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_ram8_vi_0_condition_text_only",
+      "claim": {
+        "text": "Các thông tin chỉ xác nhận cấu hình phần cứng cơ bản như RAM, bộ nhớ, chip xử lý, dung lượng pin (chỉ có ASUS ROG Phone 2 ghi 6000 mAh) nhưng không có dữ liệu kiểm định pin hay sửa chữa.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B09Z4C3JZ9",
+        "quote": "Motorola Moto G200 Dual-SIM 128GB ROM + 8GB RAM (GSM Only | No CDMA) Factory Unlocked 5G Smart Phone (Glacier Green) - International Version\n... 128GB Storage, 8GB RAM ram: 8 gb\n... explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B074VCY8P5",
+        "quote": "Apple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A\n... Sealed in iPhone box with Apple support.\n{\"battery_mah\": null}",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_condition_text_only",
+      "claim": {
+        "text": "Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.",
+        "supported": false,
+        "evidence_type": "text",
+        "doc_id": "B074VCY8P5",
+        "quote": "Apple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A\n... no data about screen replacement history.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin trong các nguồn chỉ cung cấp tên model, dung lượng lưu trữ, màu sắc và tình trạng khóa mạng, không có dữ liệu về sức khỏe pin hay lịch sử sửa chữa màn hình.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B074VCY8P5",
+        "quote": "Apple iPhone SE 32GB Rose Gold LTE Cellular Straight Talk MQ502LL/A\n... {\"battery_mah\": null} ... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin tương tự cũng đúng với các model Apple iPhone 4S 16GB White và Apple iPhone 11 64GB White (Renewed).",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B0062ICRGE",
+        "quote": "Apple iPhone 4S 16Gb White - Factory Unlocked\n... {\"battery_mah\": null} ... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "development_apple_vi_0_condition_text_only",
+      "claim": {
+        "text": "Thông tin tương tự cũng đúng với các model Apple iPhone 11 64GB White (Renewed).",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B08126B44P",
+        "quote": "Apple iPhone 11 64GB - Unlocked - 6.1-inch - White (Renewed)\n... {\"battery_mah\": null} ... no review inference; ambiguous capacities unknown",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_visual_text_only",
+      "claim": {
+        "text": "No specific description of camera position is provided for Samsung Galaxy S8 SM-G950F.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B06XYMCMHD",
+        "quote": "No mention of camera position in the provided text.",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    },
+    {
+      "case_id": "previously_evaluated_test_ram4_vi_0_visual_text_image",
+      "claim": {
+        "text": "Không có ảnh hoặc mô tả trực tiếp về vị trí camera của Samsung Galaxy S8 nên chưa xác minh được chi tiết camera.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B06XYMCMHD",
+        "quote": "Trong dữ liệu không có ảnh hoặc mô tả trực tiếp về vị trí camera nên chưa xác minh được chi tiết camera",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      }
+    }
+  ],
+  "usage": {
+    "requests_finished": 208,
+    "requests_without_usage": 0,
+    "tokens": {
+      "prompt": 511782,
+      "output_incl_thinking": 60624
+    },
+    "billable_cost_usd_at_planned_prices": 0.301711,
+    "latency_seconds_median": 2.5865,
+    "latency_seconds_p95": 5.6520499999999965,
+    "pricing": {
+      "input_usd_per_million": 0.4,
+      "output_usd_per_million": 1.6,
+      "pricing_checked_date": "2026-11-10"
+    },
+    "scope": "Provider-reported usage; prices are those in the protocol, not an invoice."
+  },
+  "human_labels_filled": 0,
+  "limitations": [
+    "Researcher-designed prompts over already-inspected phone contexts; not independent users or a new test set.",
+    "Same-provider judge: quote/ID checks validate references only, not semantic truth; a 'supported' vote can still be wrong.",
+    "Answers without any definite claim have undefined faithfulness and are excluded from macro averages, never counted as 1.",
+    "Group-level descriptive differences only; no confidence interval is claimed for user-level effects.",
+    "Abstention groups have empty context, so their image arm is a negative control and not evidence about images.",
+    "Not a verified hallucination rate; human labels remain blank until a person fills them."
+  ]
+}

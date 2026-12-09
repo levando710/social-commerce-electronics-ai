@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"LG Electronics\",\n    \"source\": \"own_text\",\n    \"quote\": \"LG Electronics 24LM530S-PU\"\n  },\n  \"screen_inch\": {\n    \"value\": 24,\n    \"source\": \"own_text\",\n    \"quote\": \"24-Inch\"\n  },\n  \"os\": {\n    \"value\": \"webOS 3.5\",\n    \"source\": \"own_text\",\n    \"quote\": \"webOS 3.5 Smart TV\"\n  },\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3060,
+    "candidatesTokenCount": 156,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3216
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.392,
+  "worst_case_usd": 0.002096
+}

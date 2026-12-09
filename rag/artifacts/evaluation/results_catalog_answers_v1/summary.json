@@ -1,0 +1,13 @@
+{
+  "cases": 72,
+  "cohort_source_sha256": {
+    "dev": "808a2ce54721429ddb7aca1c66b022bdbc1f0a395cd32614a83630ac06c74d8c",
+    "test": "4f4acfe6c0ee7eff82da257bd2b1c22ee09e6c99a64e85745b70a037d57f68f5"
+  },
+  "source_sha256": "9494908dc45acb5e4cd44d324fd7008ea58824d305483874f63ae0c9814e237d",
+  "api_calls": 0,
+  "llm_generated_answers": 0,
+  "citation_identity_checks_passed": 72,
+  "abstentions": 8,
+  "scope": "Template output and citation-identity checks only; not an LLM faithfulness benchmark, human evaluation or replacement for the blocked generation study."
+}

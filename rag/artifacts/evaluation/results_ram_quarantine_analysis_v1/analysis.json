@@ -1,0 +1,78 @@
+{
+  "source_sha256": "ac5e88cb791eecd26bc8add19993b7041079624e248813e5ec0fd4b650093b07",
+  "raw_experiment_sha256": "e35a35f3d46f58e8a223b26f8bf389fd50f55f7ea2751ca94dc7a9f8617f48ad",
+  "quarantine_experiment_sha256": "ff519efefcb1e49f6ca101c80293810136a91f925088abde86e0336f9c619c82",
+  "comparisons": {
+    "graph_multimodal": {
+      "hr@10": {
+        "raw": 0.12719298245614027,
+        "quarantine": 0.12061403508771924,
+        "paired": {
+          "users": 152,
+          "mean_delta": -0.006578947368421052,
+          "percentile_ci95": [
+            -0.024122807017543862,
+            0.010964912280701754
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      },
+      "ndcg@10": {
+        "raw": 0.06614698404002442,
+        "quarantine": 0.06597473357183378,
+        "paired": {
+          "users": 152,
+          "mean_delta": -0.00017225046819062688,
+          "percentile_ci95": [
+            -0.007560297245087913,
+            0.007247474958123516
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    "graph_multimodal_gcl": {
+      "hr@10": {
+        "raw": 0.15789473684210523,
+        "quarantine": 0.15131578947368415,
+        "paired": {
+          "users": 152,
+          "mean_delta": -0.006578947368421052,
+          "percentile_ci95": [
+            -0.028508771929824567,
+            0.017543859649122803
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      },
+      "ndcg@10": {
+        "raw": 0.08327588317441732,
+        "quarantine": 0.07412012593564044,
+        "paired": {
+          "users": 152,
+          "mean_delta": -0.009155757238776874,
+          "percentile_ci95": [
+            -0.022890419279873484,
+            0.003535334374765131
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Exploratory after observing raw benchmark and suspicious metadata, not an unseen confirmatory test.",
+    "Quarantine is a conservative heuristic, not human-confirmed corrected RAM. Free-text descriptions remain unchanged.",
+    "Same nominal seeds/config; changed spec-node count can alter random initialization/augmentation streams.",
+    "Paired-user intervals conditional on existing seeds; no training-data uncertainty or multiple-testing correction.",
+    "No automatic production model replacement based on test results; no API calls or LLM-quality inference."
+  ]
+}

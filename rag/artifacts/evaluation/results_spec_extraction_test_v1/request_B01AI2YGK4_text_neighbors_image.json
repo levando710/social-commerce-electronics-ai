@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"black\",\n    \"source\": \"image\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"NB North Bayou\",\n    \"source\": \"own_text\",\n    \"quote\": \"NB North Bayou Monitor Desk Mount Stand Full Motion Swivel Monitor Arm with Gas Spring for 17-30''Computer Monitors(Within 4.4lbs to 19.8lbs) F80 NB North Bayou\"\n  },\n  \"screen_inch\": {\n    \"value\": 30,\n    \"source\": \"own_text\",\n    \"quote\": \"Fits Most 17'' - 30'' Monitor\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2923,
+    "candidatesTokenCount": 167,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3090
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.101,
+  "worst_case_usd": 0.002648
+}

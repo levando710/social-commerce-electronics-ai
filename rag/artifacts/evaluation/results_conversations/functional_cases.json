@@ -1,0 +1,221 @@
+{
+  "created_at_utc": "2026-10-26T07:39:44.188070+00:00",
+  "scope": "8 researcher-authored functional cases; no LLM calls, not observed user dialogs, not a training set",
+  "passed": 8,
+  "cases": [
+    {
+      "query": "Samsung 128GB unlocked",
+      "expected_state": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 128,
+        "network": "unlocked"
+      },
+      "actual_state": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 128,
+        "network": "unlocked",
+        "avoid_brands": []
+      },
+      "verified_result_ids": [
+        "B079ZCYXF6",
+        "B07KQN45MB",
+        "B00U8KSFI6"
+      ],
+      "feed_ids": [
+        "B079ZCYXF6",
+        "B07KQN45MB",
+        "B00U8KSFI6"
+      ],
+      "abstention": false,
+      "passed": true
+    },
+    {
+      "query": "con 256GB thi sao",
+      "expected_state": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256,
+        "network": "unlocked"
+      },
+      "actual_state": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256,
+        "network": "unlocked",
+        "avoid_brands": []
+      },
+      "verified_result_ids": [
+        "B0B529LWQ3",
+        "B08XJNC8ZT",
+        "B091NDMP7K"
+      ],
+      "feed_ids": [
+        "B0B529LWQ3",
+        "B08XJNC8ZT",
+        "B091NDMP7K"
+      ],
+      "abstention": false,
+      "passed": true
+    },
+    {
+      "query": "first one battery",
+      "expected_state": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256
+      },
+      "actual_state": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 256,
+        "network": "unlocked",
+        "avoid_brands": []
+      },
+      "verified_result_ids": [
+        "B0B529LWQ3"
+      ],
+      "feed_ids": [
+        "B0B529LWQ3",
+        "B08XJNC8ZT",
+        "B088FK1TWC"
+      ],
+      "abstention": false,
+      "passed": true
+    },
+    {
+      "query": "new search iphone 13 128GB",
+      "expected_state": {
+        "brands": [
+          "apple"
+        ],
+        "storage_gb": 128,
+        "model_terms": "iphone 13"
+      },
+      "actual_state": {
+        "brands": [
+          "apple"
+        ],
+        "model_terms": "iphone 13",
+        "storage_gb": 128,
+        "avoid_brands": []
+      },
+      "verified_result_ids": [
+        "B0BGYC7HYQ",
+        "B09LPJQ9B2",
+        "B09LP9P1FM"
+      ],
+      "feed_ids": [
+        "B0BGYC7HYQ",
+        "B09LPJQ9B2",
+        "B09LP9P1FM"
+      ],
+      "abstention": false,
+      "passed": true
+    },
+    {
+      "query": "Samsung",
+      "expected_state": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 128
+      },
+      "actual_state": {
+        "brands": [
+          "samsung"
+        ],
+        "storage_gb": 128,
+        "avoid_brands": []
+      },
+      "verified_result_ids": [
+        "B00U8KSFI6",
+        "B09SZRGR28",
+        "B07YBVVZQJ"
+      ],
+      "feed_ids": [
+        "B00U8KSFI6",
+        "B09SZRGR28",
+        "B07YBVVZQJ"
+      ],
+      "abstention": false,
+      "passed": true
+    },
+    {
+      "query": "new search nokia",
+      "expected_state": {
+        "brands": [
+          "nokia"
+        ]
+      },
+      "actual_state": {
+        "brands": [
+          "nokia"
+        ],
+        "avoid_brands": []
+      },
+      "verified_result_ids": [
+        "B00K89G4GM",
+        "B004P8JL76",
+        "B0065VOIB0"
+      ],
+      "feed_ids": [
+        "B00K89G4GM",
+        "B004P8JL76",
+        "B0065VOIB0"
+      ],
+      "abstention": false,
+      "passed": true
+    },
+    {
+      "query": "new search Samsung duoi 5 trieu",
+      "expected_state": {
+        "brands": [
+          "samsung"
+        ],
+        "max_price": 5000000
+      },
+      "actual_state": {
+        "brands": [
+          "samsung"
+        ],
+        "max_price": 5000000.0,
+        "price_currency": "VND",
+        "avoid_brands": []
+      },
+      "verified_result_ids": [],
+      "feed_ids": [],
+      "abstention": true,
+      "passed": true
+    },
+    {
+      "query": "new search Samsung 8GB RAM 128GB",
+      "expected_state": {
+        "brands": [
+          "samsung"
+        ],
+        "ram_gb": 8,
+        "storage_gb": 128
+      },
+      "actual_state": {
+        "brands": [
+          "samsung"
+        ],
+        "ram_gb": 8,
+        "storage_gb": 128,
+        "avoid_brands": []
+      },
+      "verified_result_ids": [],
+      "feed_ids": [],
+      "abstention": true,
+      "passed": true
+    }
+  ]
+}

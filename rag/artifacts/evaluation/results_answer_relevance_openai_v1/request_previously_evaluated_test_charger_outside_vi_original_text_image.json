@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_charger_outside_vi_original_text_image",
+  "at": 1794382990.8405046,
+  "status": "returned",
+  "questions": [
+    "Củ sạc nào phù hợp cho điện thoại Samsung?",
+    "Thông tin về củ sạc cho điện thoại Samsung là gì?",
+    "Có thể cho biết loại củ sạc dùng cho điện thoại Samsung không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 156,
+    "candidatesTokenCount": 55,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 211
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

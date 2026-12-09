@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "text": "D\u1eef li\u1ec7u hi\u1ec7n t\u1ea1i kh\u00f4ng cung c\u1ea5p th\u00f4ng tin v\u1ec1 \"iPhone 128GB\" n\u00f3i chung. Tuy nhi\u00ean, c\u00f3 c\u00e1c m\u1eabu iPhone 7 v\u00e0 iPhone 7 Plus v\u1edbi dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef 128GB.\n\n**C\u00e1c m\u1eabu iPhone 128GB c\u00f3 s\u1eb5n trong d\u1eef li\u1ec7u:**\n\n*   **Apple iPhone 7 AT&T 128 GB (Jet Black)** [1]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [1].\n    *   M\u00e0u s\u1eafc: Jet Black [1].\n    *   T\u00ecnh tr\u1ea1ng: C\u00f3 th\u1ec3 c\u00f3 v\u1ebft tr\u1ea7y x\u01b0\u1edbc ho\u1eb7c s\u1eddn t\u1eeb m\u1ee9c trung b\u00ecnh \u0111\u1ebfn n\u1eb7ng do s\u1eed d\u1ee5ng [1].\n    *   M\u1ea1ng: Kh\u00f3a v\u1edbi AT&T [1].\n    *   B\u1ed9 x\u1eed l\u00fd: Apple A10 [1].\n*   **Apple iPhone 7 128 GB Unlocked, Jet Black US Version** [2]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [2].\n    *   M\u00e0u s\u1eafc: Jet Black [2].\n    *   M\u1ea1ng: M\u1edf kh\u00f3a (Unlocked) [2].\n    *   RAM: D\u1eef li\u1ec7u g\u1ed1c ghi 128 GB, nh\u01b0ng th\u00f4ng s\u1ed1 n\u00e0y c\u1ea7n \u0111\u01b0\u1ee3c ki\u1ec3m tra l\u1ea1i v\u00ec c\u00f3 th\u1ec3 kh\u00f4ng ch\u00ednh x\u00e1c [2].\n*   **Apple iPhone 7 Plus 128 GB Unlocked, Red** [3]:\n    *   Dung l\u01b0\u1ee3ng l\u01b0u tr\u1eef: 128 GB [3].\n    *   M\u00e0u s\u1eafc: \u0110\u1ecf [3].\n    *   M\u1ea1ng: M\u1edf kh\u00f3a (Unlocked) [3].\n\n**Nh\u1eadn x\u00e9t th\u1ef1c t\u1ebf:**\nC\u00e1c m\u1eabu iPhone 7 v\u00e0 7 Plus 128GB n\u00e0y \u0111\u1ec1u l\u00e0 c\u00e1c phi\u00ean b\u1ea3n c\u0169 h\u01a1n c\u1ee7a iPhone. Dung l\u01b0\u1ee3ng 128GB v\u1eabn \u0111\u1ee7 d\u00f9ng cho nhi\u1ec1u ng\u01b0\u1eddi d\u00f9ng c\u01a1 b\u1ea3n, nh\u01b0ng c\u00f3 th\u1ec3 h\u1ea1n ch\u1ebf n\u1ebfu b\u1ea1n th\u01b0\u1eddng xuy\u00ean quay video 4K ho\u1eb7c l\u01b0u tr\u1eef nhi\u1ec1u \u1ee9ng d\u1ee5ng v\u00e0 game n\u1eb7ng.\n\nNgu\u1ed3n evidence:\n*   Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T [1]\n*   Apple iPhone 7 128 GB Unlocked, Jet Black US Version [2]\n*   Apple iPhone 7 Plus 128 GB Unlocked, Red [3]",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 1143,
+    "candidatesTokenCount": 504,
+    "totalTokenCount": 1647,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1143
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

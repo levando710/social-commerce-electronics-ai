@@ -1,0 +1,18 @@
+{
+  "case_id": "development_apple_vi_0_original_text_image",
+  "at": 1794382871.5470002,
+  "status": "returned",
+  "questions": [
+    "Có những mẫu iPhone nào trong dữ liệu?",
+    "Thông tin chi tiết về các mẫu iPhone được liệt kê là gì?",
+    "Có thể so sánh hiệu năng và pin của các mẫu iPhone này không?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 381,
+    "candidatesTokenCount": 58,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 439
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

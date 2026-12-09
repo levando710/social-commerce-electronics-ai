@@ -1,0 +1,18 @@
+{
+  "case_id": "development_samsung64_vi_0_visual_text_image",
+  "at": 1794382944.3999429,
+  "status": "returned",
+  "questions": [
+    "Màu sắc và vị trí camera của các mẫu Samsung Galaxy S6, Note 5 và Note 8 là gì?",
+    "Bạn có thể mô tả ngoại hình và camera của Samsung Galaxy S6 SM-G920i, Note 5 N920 và Note 8 N950U không?",
+    "Thông tin chi tiết về màu sắc và camera sau của các điện thoại Samsung Galaxy S6, Note 5 và Note 8 là gì?"
+  ],
+  "noncommittal": false,
+  "usage": {
+    "promptTokenCount": 339,
+    "candidatesTokenCount": 113,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 452
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Dell\",\n    \"source\": \"own_text\",\n    \"quote\": \"Dell Inspiron 15 5000 Laptop\"\n  },\n  \"screen_inch\": {\n    \"value\": 15.6,\n    \"source\": \"own_text\",\n    \"quote\": \"15.6-inch TrueLife HD LED-Backlit Screen\"\n  },\n  \"os\": {\n    \"value\": \"Windows 10 Home\",\n    \"source\": \"own_text\",\n    \"quote\": \"Operating System: Windows 10 Home Edition\"\n  },\n  \"storage_gb\": {\n    \"value\": 1000,\n    \"source\": \"own_text\",\n    \"quote\": \"1TB 5400RPM Hard Disk Drive\"\n  },\n  \"ram_gb\": {\n    \"value\": 12,\n    \"source\": \"own_text\",\n    \"quote\": \"12GB DDR4 RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2016,
+    "candidatesTokenCount": 203,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2219
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.165,
+  "worst_case_usd": 0.002666
+}

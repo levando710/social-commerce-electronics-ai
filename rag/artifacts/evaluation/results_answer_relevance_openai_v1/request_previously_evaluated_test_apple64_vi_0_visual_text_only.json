@@ -1,0 +1,18 @@
+{
+  "case_id": "previously_evaluated_test_apple64_vi_0_visual_text_only",
+  "at": 1794382988.6865485,
+  "status": "returned",
+  "questions": [
+    "Có mô tả chi tiết về vị trí và hình dáng camera trên ảnh của các sản phẩm iPhone không?",
+    "Màu sắc và vị trí camera của Apple iPhone 11, iPhone X và iPhone SE được mô tả rõ ràng trong dữ liệu không?",
+    "Dữ liệu có đủ để xác định đặc điểm camera trên các mẫu iPhone được liệt kê không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 352,
+    "candidatesTokenCount": 104,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 456
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

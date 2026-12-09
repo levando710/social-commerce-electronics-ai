@@ -1,0 +1,5623 @@
+{
+  "created_at_utc": "2026-11-08T03:19:34.184466+00:00",
+  "selected_beta": 0.0,
+  "validation_scores": {
+    "0.0": {
+      "frozen_text": 0.2813178217811096,
+      "residual_detached": 0.27049881180660823,
+      "residual_joint": 0.21946293991176805,
+      "residual_bidirectional": 0.21938456948831364
+    },
+    "0.1": {
+      "frozen_text": 0.27855313900315254,
+      "residual_detached": 0.26283247114711966,
+      "residual_joint": 0.21287082222273512,
+      "residual_bidirectional": 0.2152706969180119
+    },
+    "0.3": {
+      "frozen_text": 0.24982263675025887,
+      "residual_detached": 0.2254927057312872,
+      "residual_joint": 0.18612312792473942,
+      "residual_bidirectional": 0.1882636315679583
+    }
+  },
+  "validation_means": {
+    "0.0": 0.24766603574694987,
+    "0.1": 0.2423817823227548,
+    "0.3": 0.21242552549356095
+  },
+  "anchored_selection_sha256": "4d63fad367268298ea7fc3d962fddf53669e3420899ba7b201da924577a61f61",
+  "plan_sha256": "2f654e588f7b61cb23f503d7c00162d54ce6b92b4fa560538077ce04c183335e",
+  "source_sha256": "9c0db334065a246ba1fc00e7d29d2e000d2af59116f3566a85be8c1238bd4c00",
+  "embeddings_sha256": {
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_detached\\seed_42\\embeddings.npz": "01854162b8f47ffa14b1d78efa0b3c6656246d8dcbac5919fc2d410e6789981a",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_detached\\seed_43\\embeddings.npz": "835f394c3e7f1f188ee3ca95053e0ecb039f131cee53109e08226ce6ea93367c",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_detached\\seed_44\\embeddings.npz": "2923470ced3c166de9cf52bd7ee7ba951380d69dfe30c2660741f1c602bdaebb",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_joint\\seed_42\\embeddings.npz": "12726158b40ba16298c6a9175982500b2a8a088c29af35da860fdc2184e4bb32",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_joint\\seed_43\\embeddings.npz": "85eeffcffe2a97a97c4bc73ac175eff4f74631e14a57ee7cdcf61001aee87aad",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_joint\\seed_44\\embeddings.npz": "c58336218b6d209845a3c4481dcf97cc80b296a6c73130779243d099d1972a5c",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_bidirectional\\seed_42\\embeddings.npz": "6a82a2abeb5316d39022a70a186acbe6206ef15c67ae9306f6ce22cd283512b7",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_bidirectional\\seed_43\\embeddings.npz": "5163efc5343e629d111150fbc8b04ee522ccede41883aceeb6b4c5d6c9899ce9",
+    "recsys_joint_models\\electronics_anchored_v1\\alpha_010\\residual_bidirectional\\seed_44\\embeddings.npz": "ce28a5235f927960793dc43f05b1cf6d764d744f2fc367b6712e4bcb24707574"
+  },
+  "split_manifest_sha256": "3be9871575998e8d4ac998072c8dac60f6c14b1a38b55260d941c1ab674512b4",
+  "test_evaluated_before_selection": false,
+  "selection_sha256": "714ad35ff3c72e17d4fe3b300ca56df077eda23dfaa616147989baf27bba5a0d",
+  "arms": {
+    "frozen_text": {
+      "0.0": {
+        "runs": [
+          {
+            "seed": null,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.27631578947368424,
+              "ndcg@10": 0.17760012029188282
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 7
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 5
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 2285
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2032
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 34
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 179
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 29
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 231
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 51
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 5
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2075
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2369
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 82
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 8
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 4
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 5
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 1
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 1638
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 2
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 7
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 1477
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 1447
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 1
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 553
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 1307
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 204
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 12
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 18
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 229
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 581
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 44
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 137
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 1
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 4
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 3
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 46
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 15
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 60
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1356
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 1748
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 70
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 1551
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 589
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 2375
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 543
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 1272
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 2
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 76
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 198
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 12
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4739
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4777
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 4
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 343
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 977
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 1581
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 168
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 87
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 9
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 140
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 157
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 38
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 42
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 35
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 128
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 75
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 34
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1309
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 2171
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 3285
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 469
+              }
+            ]
+          }
+        ],
+        "mean": {
+          "hr@10": 0.27631578947368424,
+          "ndcg@10": 0.17760012029188282
+        }
+      }
+    },
+    "residual_detached": {
+      "0.0": {
+        "runs": [
+          {
+            "seed": 42,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.25,
+              "ndcg@10": 0.14926830396732219
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 7
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 5
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 3096
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 3142
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 14
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 56
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 68
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 277
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 72
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 10
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 966
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2564
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 69
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 14
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 7
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 13
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 5
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 1775
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 5
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 15
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 1540
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 1431
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 5
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 638
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 1737
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 205
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 18
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 33
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 295
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 420
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 26
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 151
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 2
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 3
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 2
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 200
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 79
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 70
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1026
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 2000
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 74
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 1743
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 193
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 3056
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 916
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 767
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 2
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 38
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 184
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 4
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4747
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4778
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 2
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 372
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 1307
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 1143
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 312
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 390
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 5
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 122
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 151
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 42
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 53
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 48
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 185
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 38
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 24
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1844
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 2967
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 4074
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 769
+              }
+            ]
+          },
+          {
+            "seed": 43,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.25,
+              "ndcg@10": 0.16134120573126284
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 4
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 5
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 3017
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2728
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 58
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 323
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 22
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 221
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 38
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 4
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2183
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2724
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 136
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 17
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 3
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 3
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 1
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 1953
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 2
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 11
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 1035
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 1453
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 1
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 468
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 944
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 228
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 12
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 10
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 150
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 353
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 90
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 240
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 2
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 6
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 5
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 32
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 19
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 85
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 910
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 1802
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 93
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 1527
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 949
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 3048
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 1316
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 1631
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 4
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 38
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 87
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 15
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4678
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4776
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 10
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 186
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 377
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 2484
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 79
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 39
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 33
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 86
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 49
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 33
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 19
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 47
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 187
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 86
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 32
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1811
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 1613
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 2311
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 525
+              }
+            ]
+          },
+          {
+            "seed": 44,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.2631578947368421,
+              "ndcg@10": 0.17104443061598032
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 4
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 3
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 1302
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2723
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 39
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 130
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 43
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 327
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 146
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 13
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2660
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 1534
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 123
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 9
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 3
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 3
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 1
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 2197
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 7
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 10
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 617
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 2174
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 1
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 504
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 437
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 241
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 41
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 41
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 174
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 547
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 92
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 101
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 1
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 3
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 3
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 15
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 10
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 62
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1214
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 1577
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 96
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 1067
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 445
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 3441
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 1011
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 747
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 3
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 22
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 48
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 19
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4753
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4776
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 6
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 142
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 378
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 1519
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 194
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 98
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 18
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 190
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 86
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 20
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 79
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 85
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 197
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 85
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 46
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 980
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 1809
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 3393
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 431
+              }
+            ]
+          }
+        ],
+        "mean": {
+          "hr@10": 0.25438596491228066,
+          "ndcg@10": 0.16055131343818843
+        }
+      }
+    },
+    "residual_joint": {
+      "0.0": {
+        "runs": [
+          {
+            "seed": 42,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.19736842105263158,
+              "ndcg@10": 0.14159643230558835
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 16
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 10
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 3098
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2926
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 38
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 192
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 61
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 495
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 122
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 22
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2840
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2569
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 107
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 25
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 8
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 11
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 1
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 1138
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 7
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 14
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 1216
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 898
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 1
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 648
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 1354
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 221
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 29
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 28
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 309
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 663
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 94
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 250
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 2
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 3
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 2
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 99
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 54
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 136
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1860
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 1526
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 92
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 1800
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 626
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 2716
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 894
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 1602
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 2
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 70
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 321
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 24
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4730
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4780
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 15
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 586
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 1519
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 665
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 317
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 227
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 4
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 84
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 159
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 53
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 83
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 57
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 168
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 136
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 72
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1690
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 2942
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 3188
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 485
+              }
+            ]
+          },
+          {
+            "seed": 43,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.19736842105263158,
+              "ndcg@10": 0.1248678153742833
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 20
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 10
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 2843
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2783
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 78
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 324
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 38
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 619
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 131
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 11
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2840
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2768
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 120
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 25
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 9
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 12
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 2
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 863
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 7
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 14
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 945
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 1193
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 2
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 560
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 808
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 257
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 27
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 40
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 349
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 595
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 125
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 240
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 2
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 6
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 4
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 90
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 42
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 124
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1877
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 2673
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 58
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 2014
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 932
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 2708
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 805
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 1903
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 3
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 220
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 380
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 15
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4739
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4778
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 5
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 573
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 1264
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 1665
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 187
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 102
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 15
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 39
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 26
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 51
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 63
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 65
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 178
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 118
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 55
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1586
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 2656
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 2991
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 691
+              }
+            ]
+          },
+          {
+            "seed": 44,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.19736842105263158,
+              "ndcg@10": 0.13704882927675585
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 12
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 8
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 2743
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2650
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 41
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 222
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 62
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 636
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 198
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 22
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2904
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2530
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 119
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 19
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 10
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 14
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 1
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 1339
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 7
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 13
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 858
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 1130
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 1
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 555
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 682
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 267
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 32
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 37
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 261
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 815
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 99
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 207
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 1
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 8
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 4
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 69
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 30
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 105
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1901
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 1843
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 89
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 1755
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 736
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 2649
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 797
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 1936
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 4
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 157
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 301
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 22
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4737
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4777
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 9
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 617
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 1390
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 1255
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 188
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 124
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 19
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 38
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 37
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 41
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 71
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 48
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 166
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 150
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 60
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1417
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 2665
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 3689
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 811
+              }
+            ]
+          }
+        ],
+        "mean": {
+          "hr@10": 0.19736842105263155,
+          "ndcg@10": 0.1345043589855425
+        }
+      }
+    },
+    "residual_bidirectional": {
+      "0.0": {
+        "runs": [
+          {
+            "seed": 42,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.19736842105263158,
+              "ndcg@10": 0.14250858285725423
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 17
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 10
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 3121
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2953
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 42
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 206
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 54
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 510
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 121
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 22
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2864
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2632
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 100
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 25
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 8
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 11
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 1
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 1124
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 7
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 14
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 1220
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 886
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 1
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 661
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 1377
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 222
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 29
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 28
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 314
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 672
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 94
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 243
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 2
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 3
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 2
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 92
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 49
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 123
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1839
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 1513
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 90
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 1758
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 673
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 2687
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 865
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 1635
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 2
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 69
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 314
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 24
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4736
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4779
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 13
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 542
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 1414
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 701
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 292
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 211
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 3
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 87
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 161
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 51
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 79
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 60
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 167
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 137
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 64
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1666
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 2865
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 3052
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 491
+              }
+            ]
+          },
+          {
+            "seed": 43,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.18421052631578946,
+              "ndcg@10": 0.1204877025169578
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 23
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 11
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 2833
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2744
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 75
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 304
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 37
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 582
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 129
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 12
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2870
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2809
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 108
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 23
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 9
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 12
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 2
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 863
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 7
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 14
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 1009
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 1175
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 2
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 577
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 871
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 241
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 24
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 38
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 325
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 603
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 115
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 227
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 2
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 6
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 5
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 77
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 37
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 120
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1861
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 2651
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 55
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 2042
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 884
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 2688
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 804
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 1868
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 3
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 219
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 381
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 18
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4745
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4779
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 5
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 549
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 1238
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 1780
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 192
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 107
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 15
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 34
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 26
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 50
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 62
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 64
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 173
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 123
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 59
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1625
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 2570
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 2999
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 690
+              }
+            ]
+          },
+          {
+            "seed": 44,
+            "metrics": {
+              "users": 38,
+              "queries": 76,
+              "hr@10": 0.19736842105263158,
+              "ndcg@10": 0.13747387319345786
+            },
+            "ranks": [
+              {
+                "query_index": 5,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:5",
+                "rank": 12
+              },
+              {
+                "query_index": 16,
+                "user_index": 2346,
+                "item_index": 4713,
+                "dialogue_id": "Electronics:18",
+                "rank": 8
+              },
+              {
+                "query_index": 32,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:34",
+                "rank": 2787
+              },
+              {
+                "query_index": 38,
+                "user_index": 2365,
+                "item_index": 920,
+                "dialogue_id": "Electronics:42",
+                "rank": 2612
+              },
+              {
+                "query_index": 56,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:65",
+                "rank": 43
+              },
+              {
+                "query_index": 61,
+                "user_index": 2374,
+                "item_index": 2398,
+                "dialogue_id": "Electronics:74",
+                "rank": 234
+              },
+              {
+                "query_index": 87,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:113",
+                "rank": 57
+              },
+              {
+                "query_index": 93,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:119",
+                "rank": 576
+              },
+              {
+                "query_index": 98,
+                "user_index": 2353,
+                "item_index": 2632,
+                "dialogue_id": "Electronics:124",
+                "rank": 167
+              },
+              {
+                "query_index": 102,
+                "user_index": 2372,
+                "item_index": 4764,
+                "dialogue_id": "Electronics:128",
+                "rank": 22
+              },
+              {
+                "query_index": 108,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:135",
+                "rank": 2901
+              },
+              {
+                "query_index": 111,
+                "user_index": 2348,
+                "item_index": 3809,
+                "dialogue_id": "Electronics:139",
+                "rank": 2591
+              },
+              {
+                "query_index": 133,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:168",
+                "rank": 117
+              },
+              {
+                "query_index": 149,
+                "user_index": 2354,
+                "item_index": 2352,
+                "dialogue_id": "Electronics:185",
+                "rank": 18
+              },
+              {
+                "query_index": 156,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:197",
+                "rank": 10
+              },
+              {
+                "query_index": 165,
+                "user_index": 2367,
+                "item_index": 3317,
+                "dialogue_id": "Electronics:208",
+                "rank": 14
+              },
+              {
+                "query_index": 177,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:223",
+                "rank": 1
+              },
+              {
+                "query_index": 179,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:225",
+                "rank": 1367
+              },
+              {
+                "query_index": 183,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:231",
+                "rank": 7
+              },
+              {
+                "query_index": 184,
+                "user_index": 2377,
+                "item_index": 3981,
+                "dialogue_id": "Electronics:232",
+                "rank": 12
+              },
+              {
+                "query_index": 186,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:234",
+                "rank": 841
+              },
+              {
+                "query_index": 189,
+                "user_index": 2355,
+                "item_index": 1550,
+                "dialogue_id": "Electronics:237",
+                "rank": 1106
+              },
+              {
+                "query_index": 202,
+                "user_index": 2362,
+                "item_index": 4759,
+                "dialogue_id": "Electronics:252",
+                "rank": 1
+              },
+              {
+                "query_index": 205,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:257",
+                "rank": 594
+              },
+              {
+                "query_index": 211,
+                "user_index": 2349,
+                "item_index": 2487,
+                "dialogue_id": "Electronics:263",
+                "rank": 657
+              },
+              {
+                "query_index": 213,
+                "user_index": 2356,
+                "item_index": 3524,
+                "dialogue_id": "Electronics:265",
+                "rank": 263
+              },
+              {
+                "query_index": 219,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:273",
+                "rank": 30
+              },
+              {
+                "query_index": 239,
+                "user_index": 2366,
+                "item_index": 4262,
+                "dialogue_id": "Electronics:294",
+                "rank": 37
+              },
+              {
+                "query_index": 258,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:315",
+                "rank": 280
+              },
+              {
+                "query_index": 262,
+                "user_index": 2369,
+                "item_index": 4520,
+                "dialogue_id": "Electronics:319",
+                "rank": 807
+              },
+              {
+                "query_index": 274,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:331",
+                "rank": 94
+              },
+              {
+                "query_index": 277,
+                "user_index": 2345,
+                "item_index": 3232,
+                "dialogue_id": "Electronics:334",
+                "rank": 211
+              },
+              {
+                "query_index": 309,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:368",
+                "rank": 1
+              },
+              {
+                "query_index": 314,
+                "user_index": 2361,
+                "item_index": 4746,
+                "dialogue_id": "Electronics:373",
+                "rank": 1
+              },
+              {
+                "query_index": 318,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:377",
+                "rank": 1
+              },
+              {
+                "query_index": 319,
+                "user_index": 2360,
+                "item_index": 3594,
+                "dialogue_id": "Electronics:378",
+                "rank": 1
+              },
+              {
+                "query_index": 326,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:385",
+                "rank": 8
+              },
+              {
+                "query_index": 327,
+                "user_index": 2358,
+                "item_index": 2383,
+                "dialogue_id": "Electronics:386",
+                "rank": 4
+              },
+              {
+                "query_index": 370,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:442",
+                "rank": 64
+              },
+              {
+                "query_index": 377,
+                "user_index": 2373,
+                "item_index": 3303,
+                "dialogue_id": "Electronics:450",
+                "rank": 28
+              },
+              {
+                "query_index": 417,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:497",
+                "rank": 107
+              },
+              {
+                "query_index": 418,
+                "user_index": 2370,
+                "item_index": 4659,
+                "dialogue_id": "Electronics:498",
+                "rank": 1858
+              },
+              {
+                "query_index": 427,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:507",
+                "rank": 1819
+              },
+              {
+                "query_index": 440,
+                "user_index": 2378,
+                "item_index": 4233,
+                "dialogue_id": "Electronics:521",
+                "rank": 79
+              },
+              {
+                "query_index": 442,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:524",
+                "rank": 1677
+              },
+              {
+                "query_index": 444,
+                "user_index": 2347,
+                "item_index": 4137,
+                "dialogue_id": "Electronics:527",
+                "rank": 772
+              },
+              {
+                "query_index": 469,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:557",
+                "rank": 2703
+              },
+              {
+                "query_index": 474,
+                "user_index": 2350,
+                "item_index": 4244,
+                "dialogue_id": "Electronics:563",
+                "rank": 832
+              },
+              {
+                "query_index": 482,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:572",
+                "rank": 1871
+              },
+              {
+                "query_index": 484,
+                "user_index": 2351,
+                "item_index": 3013,
+                "dialogue_id": "Electronics:574",
+                "rank": 4
+              },
+              {
+                "query_index": 501,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:591",
+                "rank": 152
+              },
+              {
+                "query_index": 513,
+                "user_index": 2368,
+                "item_index": 819,
+                "dialogue_id": "Electronics:603",
+                "rank": 289
+              },
+              {
+                "query_index": 564,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:671",
+                "rank": 20
+              },
+              {
+                "query_index": 572,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:682",
+                "rank": 4736
+              },
+              {
+                "query_index": 573,
+                "user_index": 2364,
+                "item_index": 4089,
+                "dialogue_id": "Electronics:683",
+                "rank": 4777
+              },
+              {
+                "query_index": 578,
+                "user_index": 2359,
+                "item_index": 3229,
+                "dialogue_id": "Electronics:688",
+                "rank": 7
+              },
+              {
+                "query_index": 581,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:691",
+                "rank": 1
+              },
+              {
+                "query_index": 585,
+                "user_index": 2376,
+                "item_index": 4674,
+                "dialogue_id": "Electronics:696",
+                "rank": 1
+              },
+              {
+                "query_index": 592,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:705",
+                "rank": 606
+              },
+              {
+                "query_index": 593,
+                "user_index": 2344,
+                "item_index": 2845,
+                "dialogue_id": "Electronics:706",
+                "rank": 1407
+              },
+              {
+                "query_index": 614,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:732",
+                "rank": 1241
+              },
+              {
+                "query_index": 616,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:734",
+                "rank": 200
+              },
+              {
+                "query_index": 620,
+                "user_index": 2363,
+                "item_index": 4778,
+                "dialogue_id": "Electronics:738",
+                "rank": 130
+              },
+              {
+                "query_index": 626,
+                "user_index": 2357,
+                "item_index": 2859,
+                "dialogue_id": "Electronics:746",
+                "rank": 17
+              },
+              {
+                "query_index": 674,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:802",
+                "rank": 38
+              },
+              {
+                "query_index": 685,
+                "user_index": 2342,
+                "item_index": 2709,
+                "dialogue_id": "Electronics:813",
+                "rank": 36
+              },
+              {
+                "query_index": 688,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:816",
+                "rank": 41
+              },
+              {
+                "query_index": 690,
+                "user_index": 2343,
+                "item_index": 4601,
+                "dialogue_id": "Electronics:818",
+                "rank": 65
+              },
+              {
+                "query_index": 713,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:851",
+                "rank": 48
+              },
+              {
+                "query_index": 715,
+                "user_index": 2371,
+                "item_index": 4295,
+                "dialogue_id": "Electronics:856",
+                "rank": 166
+              },
+              {
+                "query_index": 735,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:884",
+                "rank": 139
+              },
+              {
+                "query_index": 738,
+                "user_index": 2375,
+                "item_index": 2681,
+                "dialogue_id": "Electronics:888",
+                "rank": 55
+              },
+              {
+                "query_index": 742,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:892",
+                "rank": 1441
+              },
+              {
+                "query_index": 748,
+                "user_index": 2352,
+                "item_index": 2328,
+                "dialogue_id": "Electronics:899",
+                "rank": 2631
+              },
+              {
+                "query_index": 757,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:909",
+                "rank": 3731
+              },
+              {
+                "query_index": 759,
+                "user_index": 2379,
+                "item_index": 3028,
+                "dialogue_id": "Electronics:911",
+                "rank": 758
+              }
+            ]
+          }
+        ],
+        "mean": {
+          "hr@10": 0.1929824561403509,
+          "ndcg@10": 0.13349005285588997
+        }
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "frozen_text": {
+      "hr@10": {
+        "users": 38,
+        "mean_delta": 0.0,
+        "percentile_ci95": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 38,
+        "mean_delta": 0.0,
+        "percentile_ci95": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "residual_detached": {
+      "hr@10": {
+        "users": 38,
+        "mean_delta": 0.0,
+        "percentile_ci95": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 38,
+        "mean_delta": 0.0,
+        "percentile_ci95": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "residual_joint": {
+      "hr@10": {
+        "users": 38,
+        "mean_delta": 0.0,
+        "percentile_ci95": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 38,
+        "mean_delta": 0.0,
+        "percentile_ci95": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    },
+    "residual_bidirectional": {
+      "hr@10": {
+        "users": 38,
+        "mean_delta": 0.0,
+        "percentile_ci95": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      },
+      "ndcg@10": {
+        "users": 38,
+        "mean_delta": 0.0,
+        "percentile_ci95": [
+          0.0,
+          0.0
+        ],
+        "repetitions": 2000,
+        "seed": 20261028,
+        "unit": "paired user; average over existing training seeds/personas before resampling"
+      }
+    }
+  },
+  "limitations": [
+    "Train-positive-review content profiles are proxies, not live visitors' interaction histories.",
+    "Common beta chosen by validation; four ranker types weighted equally, seeds averaged within type.",
+    "Test cohort previously inspected; exploratory follow-up, no multiple-testing correction.",
+    "A positive history prior may hurt explicit current intentions; no adaptive gate tuned using test.",
+    "User bootstrap conditional on existing model seeds; no user study or generated-answer metric."
+  ]
+}

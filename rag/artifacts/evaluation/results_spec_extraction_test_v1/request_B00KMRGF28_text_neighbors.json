@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black Dell Intel Celeron N2830 Processor 4 GB DDR3 500 GB Hard Drive 15.6-Inch Screen\"\n  },\n  \"brand\": {\n    \"value\": \"Dell\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black Dell Intel Celeron N2830 Processor 4 GB DDR3 500 GB Hard Drive 15.6-Inch Screen\"\n  },\n  \"screen_inch\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"16\\\" LED-lit Screen\"\n  },\n  \"os\": {\n    \"value\": \"Windows 8\",\n    \"source\": \"own_text\",\n    \"quote\": \"Dell Inspiron i3531-1200BK Laptop (Windows 8, Intel Celeron N2830, 16\\\" LED-lit Screen, Storage: 500 GB, RAM: 4 GB)\"\n  },\n  \"storage_gb\": {\n    \"value\": 500,\n    \"source\": \"own_text\",\n    \"quote\": \"Storage: 500 GB\"\n  },\n  \"ram_gb\": {\n    \"value\": 4,\n    \"source\": \"own_text\",\n    \"quote\": \"RAM: 4 GB\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 709,
+    "candidatesTokenCount": 289,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 998
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.573,
+  "worst_case_usd": 0.001164
+}

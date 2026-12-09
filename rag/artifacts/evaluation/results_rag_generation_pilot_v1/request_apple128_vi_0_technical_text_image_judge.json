@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Apple iPhone 7 AT&T 128 GB (Jet Black) has 128GB storage capacity.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01M9AWZMG\",\n      \"quote\": \"memory storage capacity: 128 gb\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Apple iPhone 7 AT&T 128 GB (Jet Black) is locked to AT&T.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01M9AWZMG\",\n      \"quote\": \"Apple iPhone 7 AT&T 128 GB (Jet Black) Locked to AT&T\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Apple iPhone 7 AT&T 128 GB (Jet Black) is in acceptable condition with medium to heavy scratches or scuffs from use.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01M9AWZMG\",\n      \"quote\": \"This Apple iPhone 7 128GB Jet Black (AT&T) [A1778] is in acceptable condition with medium to heavy scratches or scuffs from use.\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Apple iPhone 7 AT&T 128 GB (Jet Black) uses an Apple A10 processor.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01M9AWZMG\",\n      \"quote\": \"Apple A10\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"The image for Apple iPhone 7 AT&T 128 GB (Jet Black) shows a black iPhone with iOS app icons displayed on the screen.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B01M9AWZMG\",\n      \"quote\": null,\n      \"image_id\": \"image_1\",\n      \"visual_observation\": \"The image displays a black iPhone with a screen showing various iOS application icons.\"\n    },\n    {\n      \"text\": \"Apple iPhone 7 128 GB Unlocked, Jet Black US Version has 128GB storage capacity.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01LYT97PP\",\n      \"quote\": \"memory storage capacity: 128 gb\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Apple iPhone 7 128 GB Unlocked, Jet Black US Version is unlocked.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01LYT97PP\",\n      \"quote\": \"Apple iPhone 7 128 GB Unlocked, Jet Black US Version\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Apple iPhone 7 128 GB Unlocked, Jet Black US Version is Jet Black.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01LYT97PP\",\n      \"quote\": \"Apple iPhone 7 128 GB Unlocked, Jet Black US Version\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Apple iPhone 7 128 GB Unlocked, Jet Black US Version has 128GB RAM.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B01LYT97PP\",\n      \"quote\": \"ram: 128 gb\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"The image for Apple iPhone 7 128 GB Unlocked, Jet Black US Version shows a black iPhone with iOS app icons displayed on the screen.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B01LYT97PP\",\n      \"quote\": null,\n      \"image_id\": \"image_2\",\n      \"visual_observation\": \"The image displays a black iPhone with a screen showing various iOS application icons.\"\n    },\n    {\n      \"text\": \"Apple iPhone 7 Plus 128 GB Unlocked, Red has 128GB storage capacity.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B06XTKMWV9\",\n      \"quote\": \"memory storage capacity: 128 gb\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Apple iPhone 7 Plus 128 GB Unlocked, Red is unlocked.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B06XTKMWV9\",\n      \"quote\": \"Apple iPhone 7 Plus 128 GB Unlocked, Red\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Apple iPhone 7 Plus 128 GB Unlocked, Red is red.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B06XTKMWV9\",\n      \"quote\": \"Apple iPhone 7 Plus 128 GB Unlocked, Red\",\n      \"image_id\": null\n    }\n  ]\n}",
+  "error": null,
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "promptTokenCount": 2253,
+    "candidatesTokenCount": 1337,
+    "totalTokenCount": 3590,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1737
+      },
+      {
+        "modality": "IMAGE",
+        "tokenCount": 516
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "status": "returned"
+}

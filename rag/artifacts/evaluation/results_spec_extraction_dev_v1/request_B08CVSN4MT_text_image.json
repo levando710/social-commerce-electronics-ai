@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Black\",\n    \"source\": \"own_text\",\n    \"quote\": \"Black CHESONA\"\n  },\n  \"brand\": {\n    \"value\": \"CHESONA\",\n    \"source\": \"own_text\",\n    \"quote\": \"CHESONA iPad Pro 12.9 Case 2020 with Keyboard\"\n  },\n  \"screen_inch\": {\n    \"value\": 12.9,\n    \"source\": \"own_text\",\n    \"quote\": \"iPad Pro 12.9 inch 4th Generation 2020\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4170,
+    "candidatesTokenCount": 149,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 4319
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 3.117,
+  "worst_case_usd": 0.002382
+}

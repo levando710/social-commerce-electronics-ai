@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Iron Gray\",\n    \"source\": \"own_text\",\n    \"quote\": \"Iron Gray\"\n  },\n  \"brand\": {\n    \"value\": \"acer\",\n    \"source\": \"own_text\",\n    \"quote\": \"acer\"\n  },\n  \"screen_inch\": {\n    \"value\": 11.6,\n    \"source\": \"own_text\",\n    \"quote\": \"11.6-Inch Screen\"\n  },\n  \"os\": {\n    \"value\": \"Chrome OS\",\n    \"source\": \"own_text\",\n    \"quote\": \"Chrome OS\"\n  },\n  \"storage_gb\": {\n    \"value\": 320,\n    \"source\": \"own_text\",\n    \"quote\": \"320GB HDD\"\n  },\n  \"ram_gb\": {\n    \"value\": 4,\n    \"source\": \"own_text\",\n    \"quote\": \"4GB DDR3\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1567,
+    "candidatesTokenCount": 198,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1765
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.146,
+  "worst_case_usd": 0.002263
+}

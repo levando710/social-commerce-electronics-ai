@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Samsung Galaxy S6 G920T 32GB T-Mobile is a Samsung phone with a metal and glass design, 32GB internal storage, and supports Samsung Pay.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B011AC4U7A\",\n      \"quote\": \"Samsung Galaxy S6 Cell Phone for T-Mobile: This phone is constructed from metal and glass for a sturdy, high-quality build... Samsung Pay allows you to swipe this phone as if it were a credit card to process fast, secure payments... 32 GB\",\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Samsung Korea I8200 S3 Mini VE is a Samsung phone, unlocked, with 1GB RAM, 8GB internal storage, Wi-Fi 802.11 a/b/g/n, Bluetooth 4.0, microUSB 2.0, and GPS with A-GPS support.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B00JEITJ6A\",\n      \"quote\": \"Samsung Korea I8200 S3 Mini VE Unlocked Cell Phone (Red) SAMSUNG Wi-Fi 802.11 a/b/g/n, Bluetooth: v4.0, microUSB v2.0, GPS: with A-GPS support... RAM 1024 MB... 8\",\n      \"image_id\": \"image_2\"\n    },\n    {\n      \"text\": \"Samsung Galaxy Note 5 N920 64GB is a Samsung phone, factory unlocked GSM international version with 64GB internal storage.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B017JHA7UO\",\n      \"quote\": \"Samsung Galaxy Note 5 N920 64GB Factory Unlocked GSM - International Version... 64 GB\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"There is no specific information about RAM or battery capacity for Samsung Galaxy S6 G920T and Samsung Galaxy Note 5 N920 in the supplied data.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B011AC4U7A\",\n      \"quote\": \"ram_gb\\\": null, \\\"battery_mah\\\": null\",\n      \"image_id\": null\n    },\n    {\n      \"text\": \"Samsung Galaxy S6 G920T 32GB T-Mobile phone is shown in the image with a front view displaying Samsung branding and a home button.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B011AC4U7A\",\n      \"image_id\": \"image_1\"\n    },\n    {\n      \"text\": \"Samsung Korea I8200 S3 Mini VE phone is shown in the image with a front view in red color displaying Samsung branding and a home button.\",\n      \"supported\": true,\n      \"evidence_type\": \"image\",\n      \"doc_id\": \"B00JEITJ6A\",\n      \"image_id\": \"image_2\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 4944,
+    "candidatesTokenCount": 679,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 5623
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 5.165,
+  "worst_case_usd": 0.008007
+}

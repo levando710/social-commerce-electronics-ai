@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"Dark Grey and Brown\",\n    \"source\": \"own_text\",\n    \"quote\": \"Dark Grey and Brown\"\n  },\n  \"brand\": {\n    \"value\": \"GMYLE\",\n    \"source\": \"own_text\",\n    \"quote\": \"GMYLE Soft Sleeve for MacBook Air/Pro/Retina 13 inch\"\n  },\n  \"screen_inch\": {\n    \"value\": 13,\n    \"source\": \"own_text\",\n    \"quote\": \"Compatible with 13-13.3 inch Laptops\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"ram_gb\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 413,
+    "candidatesTokenCount": 205,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 618
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.048,
+  "worst_case_usd": 0.000978
+}

@@ -1,0 +1,4 @@
+[
+  {"id":"c000","states":["satisfied","satisfied","violated","violated"],"relevance":1},
+  {"id":"c001","states":["satisfied","satisfied"],"relevance":2}
+]

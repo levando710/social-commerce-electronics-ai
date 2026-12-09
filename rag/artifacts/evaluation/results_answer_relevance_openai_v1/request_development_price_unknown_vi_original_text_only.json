@@ -1,0 +1,18 @@
+{
+  "case_id": "development_price_unknown_vi_original_text_only",
+  "at": 1794382904.1981852,
+  "status": "returned",
+  "questions": [
+    "Có điện thoại Samsung nào giá dưới 5 triệu không?",
+    "Giá của điện thoại Samsung rẻ nhất là bao nhiêu?",
+    "Samsung có sản phẩm điện thoại nào trong tầm giá dưới 5 triệu không?"
+  ],
+  "noncommittal": true,
+  "usage": {
+    "promptTokenCount": 162,
+    "candidatesTokenCount": 58,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 220
+  },
+  "model": "gpt-4.1-mini-2025-04-14"
+}

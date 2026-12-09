@@ -1,0 +1,422 @@
+{
+  "case_id": "previously_evaluated_test_lg32_vi_0_original_text_only",
+  "pair_id": "previously_evaluated_test_lg32_vi_0_original",
+  "source_id": "lg32_vi_0",
+  "intent_id": "lg32",
+  "cohort": "previously_evaluated_test",
+  "question_type": "original",
+  "source_kind": "retrieval",
+  "arm": "text_only",
+  "question": "điện thoại LG 32GB",
+  "contexts": [
+    {
+      "doc_id": "B01DV2B750",
+      "score": 0.01639344262295082,
+      "title": "LG G2 VS980 32GB Verizon Wireless CDMA 4G LTE Quad-Core Android Smartphone w/ 13MP Camera - White (Certified Refurbished)",
+      "brand": "LG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B01DV2B750.img"
+      ],
+      "evidence": "LG G2 VS980 32GB Verizon Wireless CDMA 4G LTE Quad-Core Android Smartphone w/ 13MP Camera - White (Certified Refurbished) 32 GB White LG G2 32 GBLike new in box with all original accessories included.",
+      "catalog_facts": {
+        "brands": [
+          "lg"
+        ],
+        "storage_gb": 32.0,
+        "network": null,
+        "has_image": true,
+        "ram_gb": 2.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "lg g2 vs980 32gb verizon wireless cdma 4g lte quad-core android smartphone w/ 13mp camera - white (certified refurbished) ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "lg",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "32 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "2 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại LG 32GB",
+        "query_rewrite": "điện thoại LG 32GB phone lg 32 GB",
+        "constraints": {
+          "brands": [
+            "lg"
+          ],
+          "storage_gb": 32,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "lg"
+          ],
+          "storage_gb": 32,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B01DV2B750",
+          "B00NEF9SYW",
+          "B01DZOC2SA",
+          "B08MV9MRLN",
+          "B09J6KMZ85",
+          "B07CV2JZPX",
+          "B087N63YGN",
+          "B07N4BF1Y7",
+          "B08FRNCQHQ",
+          "B083JJGXQK",
+          "B00O8ULX9A",
+          "B07CV5NYK5",
+          "B06WLNYK8M",
+          "B00GC1JU1Q",
+          "B07215XFYG",
+          "B00DV8458G",
+          "B07MBJJHK6",
+          "B07YJ34MVF",
+          "B073WWKM76",
+          "B07VR8FG99"
+        ]
+      },
+      "feedback": {
+        "query_rank": 1,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B00NEF9SYW",
+      "score": 0.015873015873015872,
+      "title": "LG G3 D850 32GB Carrier Unlocked GSM Smartphone w/ 5.5-inch Quad-HD Display (Metallic Black)",
+      "brand": "LG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B00NEF9SYW.img"
+      ],
+      "evidence": "LG G3 D850 32GB Carrier Unlocked GSM Smartphone w/ 5.5-inch Quad-HD Display (Metallic Black) memory storage capacity: 32 gb ram: 32 gb",
+      "catalog_facts": {
+        "brands": [
+          "lg"
+        ],
+        "storage_gb": 32.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": null,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "lg g3 d850 32gb carrier unlocked gsm smartphone w/ 5.5-inch quad-hd display (metallic black) lg g3",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "lg",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "32 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "32 GB"
+            }
+          ]
+        },
+        "fact_warnings": [
+          "ram_capacity_requires_review"
+        ]
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại LG 32GB",
+        "query_rewrite": "điện thoại LG 32GB phone lg 32 GB",
+        "constraints": {
+          "brands": [
+            "lg"
+          ],
+          "storage_gb": 32,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "lg"
+          ],
+          "storage_gb": 32,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B01DV2B750",
+          "B00NEF9SYW",
+          "B01DZOC2SA",
+          "B08MV9MRLN",
+          "B09J6KMZ85",
+          "B07CV2JZPX",
+          "B087N63YGN",
+          "B07N4BF1Y7",
+          "B08FRNCQHQ",
+          "B083JJGXQK",
+          "B00O8ULX9A",
+          "B07CV5NYK5",
+          "B06WLNYK8M",
+          "B00GC1JU1Q",
+          "B07215XFYG",
+          "B00DV8458G",
+          "B07MBJJHK6",
+          "B07YJ34MVF",
+          "B073WWKM76",
+          "B07VR8FG99"
+        ]
+      },
+      "feedback": {
+        "query_rank": 3,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    },
+    {
+      "doc_id": "B01DZOC2SA",
+      "score": 0.014925373134328358,
+      "title": "LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK)",
+      "brand": "LG",
+      "average_rating": null,
+      "review_count": null,
+      "product_images": [
+        "D:\\DATN\\rag\\.cache\\handset_feature_work_v1\\images\\B01DZOC2SA.img"
+      ],
+      "evidence": "LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK) I will ship the phone on the same day of payment if possible! memory storage capacity: 32 gb",
+      "catalog_facts": {
+        "brands": [
+          "lg"
+        ],
+        "storage_gb": 32.0,
+        "network": "unlocked",
+        "has_image": true,
+        "ram_gb": 4.0,
+        "battery_mah": null,
+        "price": null,
+        "price_currency": null,
+        "model_text": "lg g5 h860 32gb 5.3-inch 16mp + 8mp dual sim lte factory unlocked smartphone - international stock no warranty (pink) ",
+        "source": "explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown",
+        "manufacturer_name": "lg",
+        "product_types": [
+          "phone"
+        ],
+        "compatibility_models": [],
+        "compatibility_brands": [],
+        "connectors": [],
+        "processor_claims": [],
+        "fact_evidence": {
+          "storage_gb": [
+            {
+              "field": "details.Memory Storage Capacity",
+              "quote": "32 GB"
+            }
+          ],
+          "ram_gb": [
+            {
+              "field": "details.RAM",
+              "quote": "4 GB"
+            }
+          ]
+        },
+        "fact_warnings": []
+      },
+      "constraint_check": {
+        "eligible": true,
+        "violations": [],
+        "unknown": []
+      },
+      "query_plan": {
+        "source": "handset_dialogue_v1",
+        "original_query": "điện thoại LG 32GB",
+        "query_rewrite": "điện thoại LG 32GB phone lg 32 GB",
+        "constraints": {
+          "brands": [
+            "lg"
+          ],
+          "storage_gb": 32,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "tags": [],
+        "reset": false,
+        "filters": {
+          "brands": [
+            "lg"
+          ],
+          "storage_gb": 32,
+          "avoid_brands": [],
+          "product_type": "phone"
+        },
+        "focus_doc_ids": [],
+        "preferences": [],
+        "last_result_ids": [
+          "B01DV2B750",
+          "B00NEF9SYW",
+          "B01DZOC2SA",
+          "B08MV9MRLN",
+          "B09J6KMZ85",
+          "B07CV2JZPX",
+          "B087N63YGN",
+          "B07N4BF1Y7",
+          "B08FRNCQHQ",
+          "B083JJGXQK",
+          "B00O8ULX9A",
+          "B07CV5NYK5",
+          "B06WLNYK8M",
+          "B00GC1JU1Q",
+          "B07215XFYG",
+          "B00DV8458G",
+          "B07MBJJHK6",
+          "B07YJ34MVF",
+          "B073WWKM76",
+          "B07VR8FG99"
+        ]
+      },
+      "feedback": {
+        "query_rank": 7,
+        "joint_query_rank": null,
+        "preference_rank": null
+      }
+    }
+  ],
+  "images": [],
+  "answer": "Điện thoại LG 32GB có một số mẫu như sau:\n\n- LG G2 VS980 32GB: RAM 2GB, camera 13MP, màu trắng, bản tân trang (refurbished) [B01DV2B750].\n- LG G3 D850 32GB: RAM ghi là 32GB nhưng cần kiểm tra lại vì có cảnh báo về dung lượng RAM không rõ ràng, màn hình 5.5 inch Quad-HD, màu đen [B00NEF9SYW].\n- LG G5 H860 32GB: RAM 4GB, camera kép 16MP + 8MP, hỗ trợ Dual SIM, màu hồng [B01DZOC2SA].\n\nThông tin về pin hoặc các chi tiết khác chưa đủ dữ liệu để xác nhận.\n\nNguồn evidence: [B01DV2B750], [B00NEF9SYW], [B01DZOC2SA]",
+  "raw_answer": "Điện thoại LG 32GB có một số mẫu như sau:\n\n- LG G2 VS980 32GB: RAM 2GB, camera 13MP, màu trắng, bản tân trang (refurbished) [B01DV2B750].\n- LG G3 D850 32GB: RAM ghi là 32GB nhưng cần kiểm tra lại vì có cảnh báo về dung lượng RAM không rõ ràng, màn hình 5.5 inch Quad-HD, màu đen [B00NEF9SYW].\n- LG G5 H860 32GB: RAM 4GB, camera kép 16MP + 8MP, hỗ trợ Dual SIM, màu hồng [B01DZOC2SA].\n\nThông tin về pin hoặc các chi tiết khác chưa đủ dữ liệu để xác nhận.\n\nNguồn evidence: [B01DV2B750], [B00NEF9SYW], [B01DZOC2SA]",
+  "citation_audit": {
+    "normalized": 0,
+    "unresolved_numeric": []
+  },
+  "generation_status": "returned",
+  "generation_error": null,
+  "generator_usage": {
+    "promptTokenCount": 1264,
+    "candidatesTokenCount": 197,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1461
+  },
+  "generation_latency_seconds": 2.035,
+  "judgment": {
+    "status": "judged",
+    "claims": [
+      {
+        "text": "LG G2 VS980 32GB has 2GB RAM, 13MP camera, white color, and is a certified refurbished model.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01DV2B750",
+        "quote": "LG G2 VS980 32GB Verizon Wireless CDMA 4G LTE Quad-Core Android Smartphone w/ 13MP Camera - White (Certified Refurbished) 32 GB White LG G2 32 GBLike new in box with all original accessories included.",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "LG G3 D850 32GB has 32GB storage and is carrier unlocked GSM smartphone with 5.5-inch Quad-HD display in metallic black color.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B00NEF9SYW",
+        "quote": "LG G3 D850 32GB Carrier Unlocked GSM Smartphone w/ 5.5-inch Quad-HD Display (Metallic Black) memory storage capacity: 32 gb ram: 32 gb",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "The RAM capacity claim of 32GB for LG G3 D850 32GB is flagged as needing review and is ambiguous.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B00NEF9SYW",
+        "quote": "\"ram_capacity_requires_review\"",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      },
+      {
+        "text": "LG G5 H860 32GB has 4GB RAM, dual cameras 16MP + 8MP, supports Dual SIM, is factory unlocked, and pink color.",
+        "supported": null,
+        "evidence_type": "text",
+        "doc_id": "B01DZOC2SA",
+        "quote": "LG G5 H860 32GB 5.3-Inch 16MP + 8MP Dual SIM LTE FACTORY UNLOCKED Smartphone - International Stock No Warranty (PINK) memory storage capacity: 32 gb",
+        "evidence_reference_valid": false,
+        "text_quote_valid": false,
+        "image_reference_valid": false
+      },
+      {
+        "text": "Information about battery or other detailed specs for these LG 32GB phones is not available in the supplied evidence.",
+        "supported": true,
+        "evidence_type": "text",
+        "doc_id": "B01DV2B750",
+        "quote": "battery_mah\": null",
+        "evidence_reference_valid": true,
+        "text_quote_valid": true,
+        "image_reference_valid": false
+      }
+    ],
+    "relevance": 2,
+    "metrics": {
+      "claims": 5,
+      "supported": 4,
+      "unsupported": 0,
+      "unknown": 1,
+      "judge_coverage": 0.8,
+      "faithfulness": 1.0,
+      "context_unsupported_rate": 0.0
+    },
+    "scope": "Same-provider multimodal judge; reference checks do not establish semantic truth or human agreement.",
+    "usage": {
+      "promptTokenCount": 1375,
+      "candidatesTokenCount": 529,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 1904
+    },
+    "latency_seconds": 3.697
+  }
+}

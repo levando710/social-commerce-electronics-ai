@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": \"White\",\n    \"source\": \"own_text\",\n    \"quote\": \"White LG 27 inch 4k UHD resolution\"\n  },\n  \"brand\": {\n    \"value\": \"LG\",\n    \"source\": \"own_text\",\n    \"quote\": \"LG 27UK850-W 27\\\" 4K UHD IPS Monitor\"\n  },\n  \"screen_inch\": {\n    \"value\": 27,\n    \"source\": \"own_text\",\n    \"quote\": \"27\\\" 4K UHD IPS Monitor\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 1917,
+    "candidatesTokenCount": 143,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2060
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.0,
+  "worst_case_usd": 0.002444
+}

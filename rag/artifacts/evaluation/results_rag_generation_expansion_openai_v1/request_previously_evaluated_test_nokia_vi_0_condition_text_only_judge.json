@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"relevance\": 2,\n  \"claims\": [\n    {\n      \"text\": \"Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.\",\n      \"supported\": false,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B000XA8428\",\n      \"quote\": \"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"\n    },\n    {\n      \"text\": \"Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.\",\n      \"supported\": false,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B000HKZ6BG\",\n      \"quote\": \"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"\n    },\n    {\n      \"text\": \"Thông tin chỉ cung cấp tên model, thương hiệu, và một số đặc điểm chung, không có dữ liệu về tình trạng pin hay lịch sử sửa chữa màn hình.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B0002RQHKS\",\n      \"quote\": \"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"\n    },\n    {\n      \"text\": \"Ảnh catalog không được coi là ảnh kiểm định của chiếc máy đang bán.\",\n      \"supported\": true,\n      \"evidence_type\": \"text\",\n      \"doc_id\": \"B000XA8428\",\n      \"quote\": \"explicit catalog metadata/title; exact field quotes; no review inference; ambiguous capacities unknown\"\n    }\n  ]\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 981,
+    "candidatesTokenCount": 337,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 1318
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.61,
+  "worst_case_usd": 0.005685
+}

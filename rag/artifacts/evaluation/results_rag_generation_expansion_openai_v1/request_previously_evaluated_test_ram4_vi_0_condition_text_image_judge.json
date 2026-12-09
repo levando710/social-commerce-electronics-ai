@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\"relevance\":2,\"claims\":[{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể còn 95% sức khỏe pin.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B0B2ZHVWYW\",\"quote\":\"không có dữ liệu về tình trạng pin thực tế\"},{\"text\":\"Không có bằng chứng xác nhận một chiếc máy cụ thể chưa từng thay màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B0B2ZHVWYW\",\"quote\":\"không có dữ liệu về ... lịch sử sửa chữa màn hình của máy nào\"},{\"text\":\"Thông tin trong các nguồn chỉ cung cấp cấu hình, model, RAM, bộ nhớ, camera, pin dung lượng nhưng không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình.\",\"supported\":true,\"evidence_type\":\"text\",\"doc_id\":\"B0B2ZHVWYW\",\"quote\":\"Các thông tin trong CONTEXT chỉ cung cấp cấu hình, model, RAM, bộ nhớ, camera, pin dung lượng nhưng không có dữ liệu về tình trạng pin thực tế hay lịch sử sửa chữa màn hình của máy nào.\"}]}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 5965,
+    "candidatesTokenCount": 242,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 6207
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.998,
+  "worst_case_usd": 0.008146
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"brand\": {\n    \"value\": \"CanaKit\",\n    \"source\": \"own_text\",\n    \"quote\": \"CanaKit Raspberry Pi 3 Complete Starter Kit - 32 GB Edition CanaKit Raspberry Pi 3 (RPi3) Model B Quad-Core 1.2 GHz 1 GB RAM On-board WiFi and Bluetooth Connectivity\"\n  },\n  \"screen_inch\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"os\": {\n    \"value\": null,\n    \"source\": \"own_text\",\n    \"quote\": \"\"\n  },\n  \"storage_gb\": {\n    \"value\": 32,\n    \"source\": \"own_text\",\n    \"quote\": \"32 GB Micro SD Card (Class 10) - Raspberry Pi Recommended Micro SD Card pre-loaded with NOOBS\"\n  },\n  \"ram_gb\": {\n    \"value\": 1,\n    \"source\": \"own_text\",\n    \"quote\": \"1 GB RAM\"\n  }\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 744,
+    "candidatesTokenCount": 243,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 987
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.276,
+  "worst_case_usd": 0.001288
+}

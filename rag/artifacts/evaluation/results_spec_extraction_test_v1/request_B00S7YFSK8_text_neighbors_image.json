@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Dell\",\n    \"source\": \"own_text\",\n    \"quote\": \"Dell Venue 8 7000 Android Tablet\"\n  },\n  \"screen_inch\": {\n    \"value\": 8.4,\n    \"source\": \"own_text\",\n    \"quote\": \"8.4\\\" OLED infinity display\"\n  },\n  \"os\": {\n    \"value\": \"Android 4.4 KitKat\",\n    \"source\": \"own_text\",\n    \"quote\": \"Android 4.4 KitKat operating system\"\n  },\n  \"storage_gb\": {\n    \"value\": 16,\n    \"source\": \"own_text\",\n    \"quote\": \"Dell Venue 8 7000 Android Tablet (16GB)\"\n  },\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 2482,
+    "candidatesTokenCount": 177,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 2659
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.433,
+  "worst_case_usd": 0.002084
+}

@@ -1,0 +1,596 @@
+{
+  "experiment_sha256": "2adc66e7ad81f9ffa42e1ad2c1410cea40be1bb5383c932b71bca4ef5257d8fc",
+  "source_sha256": "69f8225a50a4a51e10d19b77f8a9048d0dc7ac02fb857819befacd14bafc4e16",
+  "full_reference_sha256": "1bb9df834e881bd2c6719bd76edebc1516f55c346e55b304e2e369a81ddcdace",
+  "cell_experiment_sha256": {
+    "evaluation\\results_electronics_keep25_mask20261108_v1\\experiment.json": "101b3ea7bcf7cc59c1be9edf2e0528217d0fa6f550c14bd159a5cf7104717abe",
+    "evaluation\\results_electronics_keep25_mask20261109_v1\\experiment.json": "b38992c6389e8ec3f2ce6b2632015b3de62217d5d5d67790ef42cf40cf8ac285",
+    "evaluation\\results_electronics_sparse50_v1\\experiment.json": "e6356eac87c465034621d9e4effe748c16daeba149839f3aafca1e7ff2589740",
+    "evaluation\\results_electronics_keep50_mask20261109_v1\\experiment.json": "056dbc88fe6cbebda190b74cef5852775644e4305b55283c55d7ad0ee76252b5",
+    "evaluation\\results_electronics_keep75_mask20261108_v1\\experiment.json": "e390cc9a28f7c4aa492202c5382493b7df311bf15bc5ff21bed820210e7ac50d",
+    "evaluation\\results_electronics_keep75_mask20261109_v1\\experiment.json": "05eabc0a2fa0dafc66eea90dbb900ca48181af199cad9db7ef923aa7bdf83865"
+  },
+  "cells": [
+    {
+      "fraction": 0.25,
+      "mask_seed": 20261108,
+      "actual_retain_fraction": 0.3134920634920635,
+      "train_events": 3160,
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.023552502453385676,
+          "ndcg@10": 0.012014289380391069
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.03205757278377494,
+          "ndcg@10": 0.01577555209285741
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": 0.00850507033038927,
+          "percentile_ci95": [
+            0.0040848871442590775,
+            0.013084723585214262
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": 0.0037612627124663394,
+          "percentile_ci95": [
+            0.0016025410927302738,
+            0.005980469940252412
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    {
+      "fraction": 0.25,
+      "mask_seed": 20261109,
+      "actual_retain_fraction": 0.3134920634920635,
+      "train_events": 3160,
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.02666012430487406,
+          "ndcg@10": 0.013471402387795524
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.030421982335623158,
+          "ndcg@10": 0.014403932518403691
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": 0.0037618580307491,
+          "percentile_ci95": [
+            -0.0014720314033366047,
+            0.008832188420019628
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": 0.0009325301306081696,
+          "percentile_ci95": [
+            -0.0016689448979537531,
+            0.0035869146404907837
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    {
+      "fraction": 0.5,
+      "mask_seed": 20261108,
+      "actual_retain_fraction": 0.5766865079365079,
+      "train_events": 5813,
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.038927052666012436,
+          "ndcg@10": 0.01723565912830669
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.04497873732417403,
+          "ndcg@10": 0.023147240215631294
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": 0.006051684658161595,
+          "percentile_ci95": [
+            -0.0011449133137062485,
+            0.012594046450768726
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": 0.005911581087324609,
+          "percentile_ci95": [
+            0.0023007155829034257,
+            0.00955859823374957
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    {
+      "fraction": 0.5,
+      "mask_seed": 20261109,
+      "actual_retain_fraction": 0.5766865079365079,
+      "train_events": 5813,
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.03925417075564278,
+          "ndcg@10": 0.019344505276782494
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.03909061171082761,
+          "ndcg@10": 0.01860581320974451
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": -0.00016355904481517856,
+          "percentile_ci95": [
+            -0.0070330389270526665,
+            0.006378802747791952
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": -0.0007386920670379968,
+          "percentile_ci95": [
+            -0.004612437365921893,
+            0.0028876077394483965
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    {
+      "fraction": 0.75,
+      "mask_seed": 20261108,
+      "actual_retain_fraction": 0.8589285714285714,
+      "train_events": 8658,
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.05168465816159634,
+          "ndcg@10": 0.022804413599006052
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.04317958783120707,
+          "ndcg@10": 0.021641187876925472
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": -0.008505070330389271,
+          "percentile_ci95": [
+            -0.01701014066077854,
+            -0.0006542361792607142
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": -0.001163225722080583,
+          "percentile_ci95": [
+            -0.00569696507181079,
+            0.0028349832427781076
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    {
+      "fraction": 0.75,
+      "mask_seed": 20261109,
+      "actual_retain_fraction": 0.8589285714285714,
+      "train_events": 8658,
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.04874059535492312,
+          "ndcg@10": 0.021681180514848727
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.04170755642787046,
+          "ndcg@10": 0.02167543450778002
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": -0.007033038927052667,
+          "percentile_ci95": [
+            -0.015538109257441935,
+            0.0008218842001962487
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": -5.7460070687168e-06,
+          "percentile_ci95": [
+            -0.004241596202276032,
+            0.0040849969760468835
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    }
+  ],
+  "aggregated": {
+    "0.25": {
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.02510631337912986,
+          "ndcg@10": 0.012742845884093294
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.03123977755969905,
+          "ndcg@10": 0.015089742305630548
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": 0.0061334641805691845,
+          "percentile_ci95": [
+            0.0024513411841674843,
+            0.009977101733725872
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": 0.0023468964215372545,
+          "percentile_ci95": [
+            0.00048303613239477554,
+            0.004267768171229518
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      },
+      "sparse_minus_full": {
+        "graph_multimodal": {
+          "hr@10": {
+            "users": 2038,
+            "mean_delta": -0.02870461236506379,
+            "percentile_ci95": [
+              -0.0377003598298986,
+              -0.020363101079489694
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          },
+          "ndcg@10": {
+            "users": 2038,
+            "mean_delta": -0.010564896723742891,
+            "percentile_ci95": [
+              -0.014788362961901348,
+              -0.006569806421070596
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          }
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": {
+            "users": 2038,
+            "mean_delta": -0.015374550212626755,
+            "percentile_ci95": [
+              -0.021753352960418713,
+              -0.008911923454367037
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          },
+          "ndcg@10": {
+            "users": 2038,
+            "mean_delta": -0.009719436608576573,
+            "percentile_ci95": [
+              -0.013621711847781477,
+              -0.005870559272548033
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          }
+        }
+      },
+      "relative_change_in_GCL_advantage": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": 0.013330062152437032,
+          "percentile_ci95": [
+            0.0038436375531566906,
+            0.023227428851815498
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": 0.0008454601151663201,
+          "percentile_ci95": [
+            -0.0038665725985225726,
+            0.005803193579642988
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    "0.5": {
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.0390906117108276,
+          "ndcg@10": 0.01829008220254459
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.042034674517500814,
+          "ndcg@10": 0.0208765267126879
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": 0.002944062806673208,
+          "percentile_ci95": [
+            -0.0027805037618580312,
+            0.008345600261694449
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": 0.0025864445101433063,
+          "percentile_ci95": [
+            -0.0005318021674071268,
+            0.005616401979697621
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      },
+      "sparse_minus_full": {
+        "graph_multimodal": {
+          "hr@10": {
+            "users": 2038,
+            "mean_delta": -0.014720314033366046,
+            "percentile_ci95": [
+              -0.022736751717369972,
+              -0.007030994438992488
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          },
+          "ndcg@10": {
+            "users": 2038,
+            "mean_delta": -0.005017660405291593,
+            "percentile_ci95": [
+              -0.00865286445302172,
+              -0.0015165175636520306
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          }
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": {
+            "users": 2038,
+            "mean_delta": -0.004579653254824991,
+            "percentile_ci95": [
+              -0.009979146221786065,
+              0.0007380601897284804
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          },
+          "ndcg@10": {
+            "users": 2038,
+            "mean_delta": -0.003932652201519221,
+            "percentile_ci95": [
+              -0.007460507621180008,
+              -0.000704680583848412
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          }
+        }
+      },
+      "relative_change_in_GCL_advantage": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": 0.010140660778541054,
+          "percentile_ci95": [
+            0.0008157507360157014,
+            0.01897489368662086
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": 0.001085008203772371,
+          "percentile_ci95": [
+            -0.0034479007391327214,
+            0.00562186181451081
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    },
+    "0.75": {
+      "methods": {
+        "graph_multimodal": {
+          "hr@10": 0.05021262675825972,
+          "ndcg@10": 0.022242797056927395
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": 0.04244357212953876,
+          "ndcg@10": 0.021658311192352744
+        }
+      },
+      "GCL_minus_MM": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": -0.0077690546287209694,
+          "percentile_ci95": [
+            -0.015701668302257114,
+            -0.0006521916912005356
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": -0.0005844858645746497,
+          "percentile_ci95": [
+            -0.004694335078542114,
+            0.0032212935203983465
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      },
+      "sparse_minus_full": {
+        "graph_multimodal": {
+          "hr@10": {
+            "users": 2038,
+            "mean_delta": -0.0035982989859339215,
+            "percentile_ci95": [
+              -0.007198642459928034,
+              0.0001635590448151788
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          },
+          "ndcg@10": {
+            "users": 2038,
+            "mean_delta": -0.0010649455509087896,
+            "percentile_ci95": [
+              -0.0028352215470455497,
+              0.000617887292179326
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          }
+        },
+        "graph_multimodal_gcl": {
+          "hr@10": {
+            "users": 2038,
+            "mean_delta": -0.004170755642787046,
+            "percentile_ci95": [
+              -0.008100261694471705,
+              -0.0004068531239777664
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          },
+          "ndcg@10": {
+            "users": 2038,
+            "mean_delta": -0.0031508677218543744,
+            "percentile_ci95": [
+              -0.005256593872862132,
+              -0.0010942877664943287
+            ],
+            "repetitions": 2000,
+            "seed": 20261028,
+            "unit": "paired user; average over existing training seeds/personas before resampling"
+          }
+        }
+      },
+      "relative_change_in_GCL_advantage": {
+        "hr@10": {
+          "users": 2038,
+          "mean_delta": -0.0005724566568531239,
+          "percentile_ci95": [
+            -0.005888125613346418,
+            0.004418138698069993
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        },
+        "ndcg@10": {
+          "users": 2038,
+          "mean_delta": -0.0020859221709455845,
+          "percentile_ci95": [
+            -0.004619154068859419,
+            0.0003486500655270677
+          ],
+          "repetitions": 2000,
+          "seed": 20261028,
+          "unit": "paired user; average over existing training seeds/personas before resampling"
+        }
+      }
+    }
+  },
+  "total_runs_including_reused": 36,
+  "limitations": [
+    "Two fixed masks and three fixed training seeds; user bootstrap does not resample masks or training data.",
+    "All fractions share the same catalog, users and heldout events; not independent test populations.",
+    "Per-user ceiling changes actual retention; report actual values, not just nominal percentages.",
+    "Masks at different retain fractions are not required to be nested subsets of each other.",
+    "Follow-up exploratory robustness after the first sparse result was inspected; no multiple-testing correction.",
+    "Missing-feedback sensitivity does not establish denoising of real social relations or arbitrary robustness."
+  ]
+}

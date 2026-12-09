@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "text": "{\n  \"color\": null,\n  \"brand\": {\n    \"value\": \"Ailun\",\n    \"source\": \"own_text\",\n    \"quote\": \"Ailun Screen Protector Compatible with iPad Pro 12.9 Inch 2015 and 2017 Model\"\n  },\n  \"screen_inch\": {\n    \"value\": 12.9,\n    \"source\": \"own_text\",\n    \"quote\": \"iPad Pro 12.9 Inch\"\n  },\n  \"os\": null,\n  \"storage_gb\": null,\n  \"ram_gb\": null\n}",
+  "model": "gpt-4.1-mini",
+  "model_version": "gpt-4.1-mini-2025-04-14",
+  "finish_reason": "stop",
+  "usage": {
+    "promptTokenCount": 3830,
+    "candidatesTokenCount": 123,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 3953
+  },
+  "error": null,
+  "status": "returned",
+  "latency_seconds": 2.594,
+  "worst_case_usd": 0.0019
+}

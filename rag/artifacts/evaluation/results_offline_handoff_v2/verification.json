@@ -1,0 +1,26 @@
+{
+  "unittest": {
+    "command": "rag/.venv/Scripts/python.exe -B -m unittest discover -s rag/tests -q",
+    "tests": 124,
+    "seconds": 24.044,
+    "passed": true
+  },
+  "javascript_syntax": {
+    "command": "node --check",
+    "files": [
+      "chat_ui.js",
+      "review_ui.js"
+    ],
+    "passed": true
+  },
+  "api_calls": 0,
+  "gpu_used": false,
+  "documents_sha256": {
+    "rag/docs/THESIS_DRAFT.md": "eda8a8354bba04d47396e7d18ed008000eb6f583c6dfe1bde21c15f8af09d2ca",
+    "rag/docs/REQUIREMENTS_STATUS.md": "4b20ab710364290eff6cece023625b110de13e95e686b73fef740bbcfe2c823e",
+    "rag/docs/OFFLINE_WORKFLOW.md": "1be60c39d3ae62ac455eee009d3c5b6b38bacf47406697ff49fe5cb9e8d5c5e5",
+    "rag/docs/CPU_LATENCY.md": "422b217bac73cd3faea5cbbd3679eb0e3acb2d84d11a860f51ec8ecaf8a353fb",
+    "rag/data_discovery/OFFLINE_HANDOFF_2026_10_29.md": "c03c2c533e84f28dfc4e9e721a080164df06d35f6298c2a7440dfbf25b6f9857",
+    "rag/RESEARCH_PROGRESS.md": "f9329bc27786cda53f5fbe55fb7e81e23b8627d115f05fb489fd09e5c357ce6c"
+  }
+}
