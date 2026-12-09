@@ -1,6 +1,6 @@
 {
   "name": "web_vi_study_v1",
-  "status": "DRAFT: not frozen. Freeze (set the date here and commit) before any query is generated and before any weight setting is evaluated",
+  "status": "FROZEN 2026-12-09: protocol fixed before any query is generated and before any weight setting is evaluated; changes after this date are logged as deviations",
   "purpose": "choose the channel weights the web uses, on Vietnamese queries over the web's own listings, and measure how often an unguarded ranking breaks the shopper's stated conditions",
   "claim_scope": "known-item retrieval with queries written for the purpose, on the demo catalog of the web; not queries from real users",
 
