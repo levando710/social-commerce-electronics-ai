@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Vẽ sơ đồ "Pipeline tổng thể" của phần AI theo mã hiện tại (webapp/ai-service), rồi chụp thành PNG.
 
-Chạy:  python -X utf8 docs/so_do/ve_pipeline_tong_the.py
+Chạy:  python -X utf8 docs/hinh/so_do/ve_pipeline_tong_the.py
 Nét đứt là đường phụ (đọc tài liệu, vòng phản hồi).
 """
 import textwrap

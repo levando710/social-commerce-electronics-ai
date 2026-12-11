@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Vẽ sơ đồ pipeline các tính năng AI trên web: sinh SVG rồi chụp thành PNG bằng Chrome/Edge có sẵn.
 
-Chạy:  python -X utf8 docs/so_do/ve_so_do.py
+Chạy:  python -X utf8 docs/hinh/so_do/ve_so_do.py
 """
 import shutil
 import subprocess

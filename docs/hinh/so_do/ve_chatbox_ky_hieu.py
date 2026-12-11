@@ -60,10 +60,10 @@ bus = y6 + max(h6, 150) + 70
 chy = bus + 44
 xs, chw = [60, 440, 820, 1200], 360
 hc = row(chy, [
-    ("c1", "proc", xs[0], chw, "BM25Retriever", ["khớp từ khóa; trọng số 1"], False, None),
-    ("c2", "model", xs[1], chw, "VectorRetriever · text", ["MiniLM, vector chữ; trọng số 1"], False, None),
-    ("c3", "model", xs[2], chw, "VectorRetriever · image", ["CLIP, chữ tìm ảnh; trọng số 0,5"], False, None),
-    ("c4", "model", xs[3], chw, "VectorRetriever · photo", ["CLIP, ảnh người mua gửi; trọng số 1"], True, None),
+    ("c1", "proc", xs[0], chw, "BM25Retriever", ["khớp từ khóa; trọng số 2"], False, None),
+    ("c2", "model", xs[1], chw, "VectorRetriever · text", ["MiniLM, vector chữ; trọng số 0,25"], False, None),
+    ("c3", "model", xs[2], chw, "VectorRetriever · image", ["CLIP, chữ tìm ảnh; trọng số 0,25"], False, None),
+    ("c4", "model", xs[3], chw, "VectorRetriever · photo", ["CLIP, ảnh người mua gửi; trọng số 4"], True, None),
     ("b6", "proc", 1640, 380, "Knowledge passages (BM25)", ["tìm đoạn tài liệu; LLM diễn giải kèm nguồn, hoặc trích nguyên đoạn"], False,
      "Store: đọc tài liệu, đoạn; đếm lượt LLM")])
 bx = edge("b5", "b")[0]
