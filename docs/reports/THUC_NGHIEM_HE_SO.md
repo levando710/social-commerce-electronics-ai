@@ -122,7 +122,7 @@ Test có hai nhóm mà mô hình thua mốc đoán. Mỗi nhóm chỉ có một 
 | `channel_depth` | 100 | 100 | Độ sâu cũ cũng dùng trong `retrieval_study_v1`. S2 chọn lại 100. |
 | `weights.bm25` | 1.0 | 2.0 | Cũ đặt tay. Mới do S2 chọn trong bộ trọng số. |
 | `weights.text` | 1.0 | 0.25 | Cũ đặt tay. Mới do S2 chọn trong bộ trọng số. |
-| `weights.image` · ảnh theo chữ | 0.5 | 0.0 | Cũ đặt tay. Mới do S2 chọn trong bộ trọng số. |
+| `weights.image` · ảnh theo chữ | 0.5 | 0.0 | Cũ đặt tay. Mới do S2 chọn trong bộ trọng số. Web 1.12.0 dùng 0.25, xem mục 8. |
 | `weights.photo` · ảnh chụp | 1.0 | 4.0 | Cũ đặt tay. S4 chọn 4 và phép test ảnh đạt. |
 | C1 `a` · cộng điểm khi thỏa | 0.2 | 0.8 | Cũ từ validation của `retrieval_study_v1`. Mới do S3 chọn. |
 | C1 `b` · trừ điểm khi chưa rõ | 0.1 | 0.2 | Cũ từ validation của `retrieval_study_v1`. Mới do S3 chọn. |
@@ -209,7 +209,22 @@ Nguồn các giới hạn. [Tích hợp web](../../webapp/docs/AI_INTEGRATION.md
 
 Toàn bộ 162 bài kiểm thử `ai-service` đạt với `python -m unittest discover -s tests`. Môi trường notebook thiếu `pytest`. Lần chạy dùng thư viện CatBoost từ môi trường pricing. Kiểm tra thêm ba mô hình giá thật với tin thiếu thông tin cho thấy cả ba đều trả giá và cảnh báo.
 
-## 8. Hạn chế
+## 8. Điều chỉnh sau thực nghiệm: giữ kênh ảnh theo chữ
+
+Protocol chọn `weights.image = 0`. Với mức 0, câu hỏi chỉ có chữ không xét ảnh tin đăng và không có ảnh trích dẫn. Trong khi đó, màu, vết trầy hay kiểu dáng thường chỉ thấy trong ảnh khi người bán không ghi ra. Web 1.12.0 vì vậy đặt `weights.image = 0.25`, giữ nguyên mọi hệ số khác. Đây là lựa chọn thiết kế, không phải kết quả của protocol, và không thuộc họ Holm.
+
+Phân tích bổ sung dùng lại câu hỏi, vector và chỉ số của thực nghiệm, sau khi test đã chạy. Bảng so mức 0.25 với bộ đã chọn (mức 0). CI95 bootstrap cặp, p hoán vị dấu hai phía, chưa hiệu chỉnh.
+
+| Tập | Số câu | NDCG@10 mức 0 | NDCG@10 mức 0.25 | Chênh lệch [CI95] | p | Recall@10 |
+|---|---:|---:|---:|---|---:|---|
+| Validation tiếng Việt | 300 | 0.2085 | 0.2124 | +0.0038 [−0.0087, +0.0170] | 0.56 | 0.3233 → 0.3433 |
+| Test tiếng Việt | 780 | 0.2272 | 0.2217 | −0.0055 [−0.0121, +0.0013] | 0.12 | 0.3462 → 0.3474 |
+| Test tiếng Anh | 780 | 0.1442 | 0.1462 | +0.0019 [−0.0033, +0.0076] | 0.50 | 0.2282 → 0.2282 |
+| Test ảnh tiếng Việt | 735 | 0.3994 | 0.3981 | −0.0013 [−0.0059, +0.0032] | 0.57 | 0.5810 → 0.5823 |
+
+Không phép so nào có khác biệt có ý nghĩa, và CI95 đều chứa 0. Trên test tiếng Việt, mức 0.25 có thể kém mức 0 tối đa khoảng 0.012 NDCG@10. Với câu hỏi về màu và ngoại hình trên test tiếng Việt, NDCG@10 gần như không đổi (0.2051 → 0.2004 và 0.1278 → 0.1294). Dữ liệu thử có ô màu ở 77% tin nên chưa đo được trường hợp người bán không ghi màu. [Kết quả](../../rag/artifacts/evaluation/web_coefficients_v1_posthoc_image/summary.md) · [Script](../../tools/web_coefficients/search/posthoc_image_weight.py).
+
+## 9. Hạn chế
 
 - Tin đăng và câu hỏi tiếng Việt là bản dịch tổng hợp. Claude dịch tay 3 tin vì Codex dịch lệch số. Giá Amazon giữ đơn vị gốc, trong khi web so ngân sách theo VND. [Ba tin sửa tay](../../tools/web_coefficients/search/manual_listings.json) · [Báo cáo tìm kiếm](../../rag/artifacts/evaluation/web_coefficients_v1/search/summary.md).
 - Ảnh người mua được mô phỏng bằng ảnh phụ của chính sản phẩm. Mỗi tin trong thực nghiệm chỉ có một ảnh chính trong chỉ mục. Web có thể giữ nhiều ảnh hơn. Các chỉ số chính chỉ có một đích cho mỗi câu hỏi hoặc người dùng. [Báo cáo tìm kiếm](../../rag/artifacts/evaluation/web_coefficients_v1/search/summary.md).

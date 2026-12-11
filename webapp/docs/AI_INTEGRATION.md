@@ -121,14 +121,17 @@ Cảnh báo không ảnh hưởng điểm hay trạng thái ràng buộc. Câu t
 Danh mục là bộ lọc cứng. Khi truy vấn có ràng buộc danh mục, chỉ xét bài thuộc đúng danh mục. Các ràng buộc còn lại là ràng buộc mềm.
 
 Bộ tìm kiếm của `web_coefficients_v1` đạt trên test tiếng Việt sau hiệu chỉnh Holm và qua phép kiểm tra tiếng Anh.
-Phiên bản `1.11.0` dùng BM25 với `k1 = 1,2`, `b = 0,9` và C1 với `a = 0,8`, `b = 0,2`, `c = 3,2`.
+Phiên bản `1.12.0` dùng BM25 với `k1 = 1,2`, `b = 0,9` và C1 với `a = 0,8`, `b = 0,2`, `c = 3,2`.
 
 RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. Cấu hình dùng `k0 = 100` và lấy tối đa 100 bài mỗi kênh.
-Trọng số BM25 là 2, văn bản là 0,25 và ảnh theo chữ là 0. Kênh có trọng số 0 được bỏ qua khi xếp hạng.
+Trọng số BM25 là 2, văn bản là 0,25 và ảnh theo chữ là 0,25. Kênh có trọng số 0 được bỏ qua khi xếp hạng.
+Thực nghiệm chọn ảnh theo chữ bằng 0. Sàn giữ 0,25 để câu hỏi bằng chữ vẫn xét được ảnh tin đăng (màu, ngoại hình)
+và có ảnh trích dẫn. Phân tích bổ sung không thấy khác biệt có ý nghĩa so với mức 0
+([kết quả](../../rag/artifacts/evaluation/web_coefficients_v1_posthoc_image/summary.md)).
 Kênh `photo` có trọng số 4 và chỉ có hạng khi dùng được ảnh người mua gửi. Kết quả test ảnh mô phỏng đạt sau hiệu chỉnh Holm.
 [Báo cáo thực nghiệm hệ số](../../docs/reports/THUC_NGHIEM_HE_SO.md).
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.
-Khi bật, kênh ảnh theo chữ mã hóa truy vấn vào cùng không gian với ảnh bài đăng và lấy ảnh có độ tương đồng cao nhất.
+Kênh ảnh theo chữ mã hóa truy vấn vào cùng không gian với ảnh bài đăng và lấy ảnh có độ tương đồng cao nhất.
 
 ### Hội thoại (SSE)
 
