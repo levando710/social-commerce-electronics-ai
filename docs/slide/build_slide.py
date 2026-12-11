@@ -206,7 +206,7 @@ table(s, 0.6, 1.5, 12.1, ["Cụm từ", "Nghĩa trong đề tài này"], [
     ["Nền tảng mạng xã hội thương mại", "**Xã hội:** tài khoản, theo dõi, nhóm, bình luận, nhắn tin. **Thương mại:** đăng bán, lưu bài, đánh dấu đã bán, định giá"],
     ["Đồ điện tử", "Điện thoại, laptop, tai nghe (hàng cũ); mỗi bài có **chữ**, **bảng thông số** và **ảnh**"],
     ["Multimodal", "Xử lý nhiều loại dữ liệu cùng lúc: chữ, ảnh (và thông số dạng bảng)"],
-    ["RAG", "Tìm tài liệu **trước**, đưa cho mô hình ngôn ngữ làm căn cứ, **rồi** sinh câu trả lời; dùng **simple RAG**: một lượt tìm, một lượt sinh"],
+    ["RAG", "Tìm tài liệu **trước**, đưa cho mô hình ngôn ngữ làm căn cứ, **rồi** sinh câu trả lời; dùng **RAG nâng cao** (hiểu câu hỏi, tìm nhiều kênh, xếp hạng lại, kiểm câu trả lời) nhưng chỉ **một lượt tìm, một lượt sinh**"],
     ["Hệ gợi ý", "Chủ động đưa bài hợp **sở thích lâu dài**, không cần người dùng gõ câu hỏi"],
 ], widths=[2.6, 9.5], size=18, row_h=0.75, bold_first=True)
 # 3
@@ -255,9 +255,9 @@ picture(s, "bao_cao/chuong1/phat_bieu_bai_toan.png", 7.7, 1.4, 5.2, 5.4)
 s = base("Hướng tiếp cận liên quan và năm thách thức", 7)
 text(s, 0.6, 1.45, 5.8, 0.4, "Ba hướng liên quan", size=20, bold=True, color=TEAL)
 bullets(s, 0.6, 1.95, 5.8, 4.8, [
-    "**Truy hồi đa phương thức:** BM25, Sentence-BERT",
-    "**RAG đa phương thức:** RAG, khung tách truy hồi - ngữ cảnh - sinh, VisRAG, M3DocRAG",
-    "**Gợi ý đa phương thức:** LightGCN, VBPR, SGL, BM3",
+    "**Truy hồi:** từ khóa (BM25) và vector chữ, vector ảnh",
+    "**RAG đa phương thức:** tìm tài liệu (chữ, ảnh) rồi mới sinh câu trả lời",
+    "**Gợi ý đa phương thức:** gợi ý theo đồ thị và theo nội dung (chữ, ảnh)",
 ], size=18)
 text(s, 6.9, 1.45, 5.8, 0.4, "Năm thách thức", size=20, bold=True, color=TEAL)
 bullets(s, 6.9, 1.95, 5.9, 4.8, [
@@ -268,13 +268,11 @@ bullets(s, 6.9, 1.95, 5.9, 4.8, [
     "**Đánh giá vòng tròn** và rò rỉ dữ liệu",
 ], size=18)
 s = base("Mục tiêu, câu hỏi nghiên cứu và giả thuyết", 8)
-table(s, 0.5, 1.4, 12.3, ["Câu hỏi", "Giả thuyết", "Độ đo chính"], [
-    ["**RQ1** Làm sao kết quả thỏa điều kiện mà không giảm khả năng tìm đúng?", "**H1 (C1):** chấm ràng buộc mềm cho tỷ lệ vị trí thỏa cao hơn BM25 và hybrid không kiểm, Recall@10 không giảm quá 0,03", "Tỷ lệ vị trí thỏa"],
-    ["", "**H2 (C2):** trọng số hợp nhất theo đặc trưng câu hỏi hơn baseline mạnh nhất", "NDCG@10"],
-    ["**RQ2** Chữ và ảnh giúp gì cho sản phẩm chưa có tương tác?", "**H3 (C3):** ánh xạ nội dung sang vector đồ thị hơn baseline trên sản phẩm mới, sản phẩm cũ không giảm quá 5%", "HR@10 sản phẩm mới"],
-    ["", "**H4 (C5):** cổng trọng số theo ngành hơn đồ thị đa phương thức", "NDCG@10 theo ngành"],
+table(s, 0.5, 1.4, 12.3, ["Câu hỏi", "Hướng thử", "Cách đo"], [
+    ["**RQ1** Làm sao kết quả thỏa điều kiện người mua mà vẫn tìm đúng?", "**C1:** chấm điểm điều kiện mềm sau khi gộp các kênh tìm; **C2:** thử học trọng số các kênh theo câu hỏi", "Tỷ lệ vị trí đầu thỏa yêu cầu"],
+    ["**RQ2** Chữ và ảnh giúp gì cho gợi ý sản phẩm chưa có tương tác?", "**C3, C5:** thử mô hình đồ thị (nghiên cứu); kết quả không đạt nên web dùng hồ sơ nội dung", "Tỷ lệ gợi ý đúng"],
     ["**RQ3** Tích hợp thế nào để người dùng kiểm chứng được, giữ quyền xem bài, đáp ứng nhanh?", "Trả lời bằng thiết kế, kiểm thử chức năng và đo hiệu năng", "Thời gian, kiểm thử"],
-], widths=[4.3, 6.0, 2.0], size=16, row_h=0.95)
+], widths=[4.8, 5.5, 2.0], size=17, row_h=1.1)
 s = base("Phạm vi và đóng góp", None, notes="Phạm vi theo trao đổi với cô: bỏ máy tính bảng, thu hẹp về ba nhóm hàng. Dữ liệu Amazon Reviews 2023 và truy vấn mô phỏng, không có dữ liệu người dùng thật.")
 text(s, 0.6, 1.45, 5.9, 0.4, "Phạm vi", size=20, bold=True, color=TEAL)
 bullets(s, 0.6, 1.95, 5.9, 4.8, [
@@ -285,7 +283,7 @@ bullets(s, 0.6, 1.95, 5.9, 4.8, [
 ], size=21)
 text(s, 6.9, 1.45, 5.9, 0.4, "Đóng góp", size=20, bold=True, color=TEAL)
 bullets(s, 6.9, 1.95, 5.9, 4.8, [
-    "Giao thức đánh giá **ghi trước**, so ghép cặp, hiệu chỉnh Holm",
+    "Giao thức đánh giá **ghi trước**, so ghép cặp có kiểm định thống kê",
     "Một đề xuất đạt (**C1**); các kết quả âm kèm nguyên nhân",
     "Nền tảng chạy được tích hợp các thành phần",
     "Danh mục **189 mẫu máy** và **58 nhu cầu**",
@@ -294,9 +292,40 @@ bullets(s, 6.9, 1.95, 5.9, 4.8, [
 # ------------------------------------------------------------------ CHƯƠNG 2
 divider("Chương 2. Mô hình và thực nghiệm", "Kiến trúc, truy hồi, kiểm ràng buộc, gợi ý, kết quả C1 đến C5")
 section_name[0] = "Chương 2"
+s = base("Pipeline chatbox: từ câu hỏi đến câu trả lời", 30, notes="Đi theo thao tác của người mua: gõ câu hỏi (có thể kèm ảnh), mô hình đọc câu (Understanding), định tuyến hướng dẫn hay tìm hàng, bốn kênh truy hồi, RRF, chấm điều kiện C1 ra results, rồi mô hình viết câu trả lời và mã kiểm lại. Nét đứt là dự phòng. Tên thẻ là tên kỹ thuật, nhãn mũi tên là kiểu dữ liệu trả về.")
+picture(s, "so_do/6a_pipeline_chatbox_ky_hieu.png", 0.3, 1.3, 7.2, 5.8)
+bullets(s, 7.7, 1.5, 5.3, 5.4, [
+    "**Lập chỉ mục (chạy riêng):** người bán đăng bài, quản trị thêm tài liệu → **Encoders** / tách đoạn → ghi vào **Store**; bài ẩn, đã bán, nhóm kín thì bị xóa",
+    "**Hiểu câu hỏi:** **Small talk** (luật) → **Nạp bài đăng và vector** (đọc **Store** một lần) → **LLM Understanding** → **Intent router**",
+    "**guide:** **Knowledge passages** trả lời từ tài liệu kèm nguồn; **search:** **Session context** gộp điều kiện, rồi bốn kênh truy hồi",
+    "**Xếp hạng:** **RRF** rồi **C1** chấm mọi bài đúng loại hàng, ra **results** (10 bài kèm bằng chứng, cảnh báo)",
+    "**Trả lời:** **LLM Generate** viết, **Answer validation** kiểm; lỗi thì câu mẫu. Thẻ bài hiện trước, câu trả lời hiện sau",
+    "**Store** còn ghi phiên chat, lịch sử tìm (cho hệ gợi ý) và đếm lượt LLM",
+], size=15, gap=7)
+s = base("Pipeline gợi ý: gợi ý bài và gợi ý giá", None, notes="Hai luồng gợi ý, đều đi từ thao tác của người dùng. Gợi ý bài cho người mua: hành vi xem, thích, lưu, nhắn người bán và các lần tìm tạo Interest profile; chấm điểm bài chưa xem, đa dạng hóa, mỗi mẫu máy một bài trước, ra danh sách (post_id, score, reason). Gợi ý giá cho người bán: điền form, trích đặc trưng, kiểm đủ thông tin, mô hình giá ra PriceEstimate hoặc báo thiếu thông tin.")
+picture(s, "so_do/6b_pipeline_goi_y_ky_hieu.png", 0.3, 1.3, 7.2, 5.8)
+bullets(s, 7.7, 1.5, 5.3, 5.4, [
+    "**Gợi ý bài (người mua) là content-based:** dựa trên nội dung bài đăng và hành vi của chính người dùng, không dùng hành vi người khác",
+    "Sự kiện và lịch sử tìm ghi vào **Store**; khi người mua tải trang đầu của **bảng tin**, **Nạp dữ liệu** đọc một lần",
+    "**Trọng số hành vi** → **Hồ sơ sở thích** (vector nội dung MiniLM, CLIP) → **Chấm điểm nội dung** → **MMR** → mỗi mẫu máy một bài → trộn vào bảng tin (mỗi trang 4 bài theo thời gian, 6 bài gợi ý)",
+    "Bài mới có nội dung là được gợi ý ngay; người chưa có lịch sử thì xem bài mới nhất",
+    "**Gợi ý giá (người bán):** form → trích đặc trưng → kiểm đủ thông tin → **Mô hình giá** đã huấn luyện sẵn; không qua Store",
+], size=15, gap=7)
+s = base("Luồng của trợ lý (RAG nâng cao) từ câu hỏi đến câu trả lời", None, notes="Tám bước: hiểu câu hỏi, định tuyến, nhu cầu thành điều kiện, bốn kênh, RRF, kiểm điều kiện C1 có danh mục mẫu máy, xếp hạng lấy 10 bài, mô hình viết câu trả lời rồi mã kiểm lại. Một lượt tìm, một lượt sinh, không vòng lặp tự quyết (không phải agentic RAG).")
+picture(s, "so_do/2_tro_ly.png", 0.4, 1.2, 7.4, 5.9)
+bullets(s, 8.0, 1.5, 5.0, 5.4, [
+    "**1** Mô hình đọc câu, mã kiểm lại (luật dự phòng)",
+    "**2** Định tuyến: chào hỏi, hướng dẫn, tìm hàng",
+    "**3** Nhu cầu thành điều kiện; giữ đúng loại hàng",
+    "**4** Bốn kênh xếp hạng riêng",
+    "**5** RRF gộp thứ hạng",
+    "**6** Kiểm điều kiện (C1) + danh mục mẫu máy",
+    "**7** Xếp hạng, lấy 10 bài kèm bằng chứng",
+    "**8** Mô hình viết câu trả lời, mã kiểm lại",
+], size=17, gap=8)
 s = base("Kiến trúc tổng quát: offline và phục vụ", 9)
 bullets(s, 0.6, 1.5, 6.4, 5.3, [
-    "**Chuẩn bị trước:** mã hóa chữ (384) và ảnh (512), lập chỉ mục; (nghiên cứu) dựng đồ thị rồi học embedding",
+    "**Chuẩn bị trước:** mã hóa chữ (384) và ảnh (512), lập chỉ mục; lập chỉ mục từ khóa",
     "**Một lượt phục vụ:** câu hỏi → ràng buộc → ba kênh truy hồi → hợp nhất, kiểm ràng buộc → bằng chứng → câu trả lời",
     "**Tách huấn luyện và suy luận:** lúc suy luận tham số cố định, truy vấn chỉ đổi ứng viên và thứ hạng",
     "Chỉ mục cập nhật khi danh mục đổi, không huấn luyện lại bộ mã hóa",
@@ -317,7 +346,7 @@ bullets(s, 0.6, 1.5, 6.1, 5.3, [
     "**Tìm ảnh bằng chữ:** dùng bộ mã hóa chữ của CLIP đa ngữ, cùng không gian với ảnh",
     "**Thông số:** ba tầng (nhóm, thuộc tính, giá trị); trên web thành **dòng thông số** đặt trước mô tả vì MiniLM chỉ đọc khoảng 128 từ đầu",
 ], size=17)
-picture(s, "so_do/1_lap_chi_muc.png", 6.9, 1.9, 6.1, 3.2)
+picture(s, "so_do/1_lap_chi_muc.png", 6.8, 1.6, 6.3, 5.0)
 s = base("Truy hồi lai và hợp nhất thứ hạng (RRF)", 12)
 bullets(s, 0.6, 1.5, 12.1, 3.4, [
     "**Kênh từ khóa:** BM25 (k1 = 1,2; b = 0,75)",
@@ -325,64 +354,65 @@ bullets(s, 0.6, 1.5, 12.1, 3.4, [
     "Mỗi kênh cho một bảng xếp hạng riêng; **RRF** gộp lại, không cần đưa điểm về cùng thang",
     "Trọng số trên web: BM25 1, chữ 1, ảnh từ chữ 0,5, ảnh gửi 1",
 ], size=21)
-callout(s, 0.6, 5.0, 12.1, 1.2, "điểm(i) = Σ trọng số kênh / (60 + hạng kênh(i))", size=26, color=NAVY)
-s = base("Hiểu truy vấn, kiểm ràng buộc và đề xuất C1", 13)
+callout(s, 0.6, 5.0, 12.1, 1.2, "Bài hạng càng cao trong một kênh thì điểm càng lớn; cộng điểm các kênh lại (kênh quan trọng hơn thì nhân nặng hơn)", size=20, color=NAVY)
+s = base("Kiểm ràng buộc và đề xuất C1", 13)
 bullets(s, 0.6, 1.5, 12.1, 3.6, [
-    "**Hiểu truy vấn:** câu hỏi thành ý định, ràng buộc cứng (hãng, dung lượng, loại), nhu cầu mềm, câu truy vấn viết lại; trạng thái cập nhật khi đổi hãng, thay dung lượng, tìm lại",
     "**Ba trạng thái** mỗi cặp (ràng buộc, sản phẩm): **thỏa**, **vi phạm**, **chưa rõ**; thiếu trường thì chưa rõ, không coi là thỏa",
     "Trạng thái \"thỏa\" chỉ xác nhận nhất quán với nguồn dữ liệu, **không** xác lập sự thật độc lập về thiết bị",
-], size=18)
-callout(s, 0.6, 5.2, 12.1, 1.2, "C1:  điểm = RRF/RRFmax + 0,2 × (thỏa) − 0,1 × (chưa rõ) − 0,8 × (vi phạm)", size=22, color=NAVY)
+    "Loại hàng là ràng buộc cứng; hãng, màu, giá, thông số là ràng buộc mềm",
+], size=20)
+callout(s, 0.6, 5.2, 12.1, 1.2, "C1: điểm cuối = điểm gộp kênh + thưởng nhỏ cho mỗi điều kiện thỏa − phạt nhẹ khi chưa rõ − phạt nặng khi vi phạm", size=20, color=NAVY)
 text(s, 0.6, 6.5, 12.1, 0.5, "Bài thiếu thông tin không bị loại mà bị xếp thấp hơn; không đủ bằng chứng thì nói rõ giới hạn thay vì bịa.", size=15, color=MUTED)
-s = base("Luồng của trợ lý (simple RAG) từ câu hỏi đến câu trả lời", None, notes="Tám bước: hiểu câu hỏi, định tuyến, nhu cầu thành điều kiện, bốn kênh, RRF, kiểm điều kiện C1 có danh mục mẫu máy, xếp hạng lấy 10 bài, mô hình viết câu trả lời rồi mã kiểm lại. Một lượt tìm, một lượt sinh, không vòng lặp tự quyết.")
-picture(s, "so_do/2_tro_ly.png", 0.4, 1.2, 7.4, 5.9)
-bullets(s, 8.0, 1.5, 5.0, 5.4, [
-    "**1** Mô hình đọc câu, mã kiểm lại (luật dự phòng)",
-    "**2** Định tuyến: chào hỏi, hướng dẫn, tìm hàng",
-    "**3** Nhu cầu thành điều kiện; giữ đúng loại hàng",
-    "**4** Bốn kênh xếp hạng riêng",
-    "**5** RRF gộp thứ hạng",
-    "**6** Kiểm điều kiện (C1) + danh mục mẫu máy",
-    "**7** Xếp hạng, lấy 10 bài kèm bằng chứng",
-    "**8** Mô hình viết câu trả lời, mã kiểm lại",
-], size=17, gap=8)
-s = base("Sinh câu trả lời có viện dẫn", 14)
+s = base("Hiểu truy vấn: mô hình đọc, mã kiểm lại", None, notes="Câu hỏi được mô hình ngôn ngữ đọc trước thành JSON; mã kiểm lại từng trường (hãng, màu phải có trong câu, số trong giới hạn); lỗi hoặc quá giờ thì quay về luật. Trạng thái cập nhật khi đổi hãng, thay dung lượng, tìm lại.")
+bullets(s, 0.6, 1.5, 12.1, 4.6, [
+    "**Mô hình đọc câu** thành ý định (tìm hàng hay hướng dẫn), ràng buộc cứng (hãng, dung lượng, loại), nhu cầu mềm và cụm chữ để tìm",
+    "**Mã kiểm lại từng trường:** hãng và màu phải có trong câu; số trong giới hạn; nhu cầu thuộc danh sách",
+    "Mô hình lỗi, quá giờ hoặc hết hạn mức → **quay về luật** tách điều kiện",
+    "**Phiên chat:** điều kiện cộng dồn; đổi hãng, thay dung lượng hoặc \"tôi đổi ý\" thì cập nhật",
+], size=20, gap=10)
+callout(s, 0.6, 6.0, 12.1, 0.9, "Mô hình chỉ đề xuất, mã quyết định giữ phần nào", size=20, color=PURPLE)
+s = base("Sinh câu trả lời có kiểm tra", 14)
 bullets(s, 0.6, 1.5, 12.1, 5.2, [
-    "**Đầu vào bộ sinh:** câu hỏi, lịch sử liên quan, đoạn metadata, thông số có trạng thái xác minh, ảnh chọn",
-    "**Luồng:** lập ngữ cảnh → mô hình sinh → lưu câu gốc → chuẩn hóa trích dẫn → kiểm mã nguồn",
-    "Kiểm citation chỉ xác nhận mã thuộc nguồn được phép; hỗ trợ ngữ nghĩa đánh giá riêng",
-    "**Thí nghiệm sinh (nghiên cứu):** Gemini 2.5 Flash, temperature 0, giới hạn 1.024 token",
-    "**Trên web:** DeepSeek; chỉ nhắc bài đang hiển thị, không có đường dẫn; không đạt thì **câu mẫu** và cảnh báo",
+    "**Đầu vào:** câu hỏi và các bài đã xếp hạng, kèm bằng chứng đối chiếu từng điều kiện",
+    "**Mô hình ngôn ngữ (DeepSeek)** viết câu trả lời dựa trên các bài này",
+    "**Mã kiểm lại:** chỉ được nhắc bài đang hiển thị, không có đường dẫn",
+    "Không qua kiểm tra hoặc nhà cung cấp lỗi → dùng **câu mẫu** từ dữ kiện của bài, kèm cảnh báo",
+    "Đo 40 câu: **33/33** câu có kết quả đều qua kiểm tra; phép kiểm chưa đo câu chữ có đúng nghĩa với thông số",
 ], size=22, gap=12)
-s = base("Hệ gợi ý nghiên cứu và Co-Guiding (đã thử, không đưa lên web)", 15, tag="Chương 2 · nghiên cứu")
-bullets(s, 0.6, 1.5, 12.1, 5.3, [
-    "**Đồ thị dị thể:** nút là người dùng, sản phẩm, chữ, ảnh, giá trị, thuộc tính, nhóm thông số; chỉ cạnh người dùng - sản phẩm huấn luyện mang giám sát",
-    "**Lan truyền kiểu LightGCN**, điểm là tích vô hướng, huấn luyện BPR, kèm học tương phản (GCL)",
-    "**Co-Guiding hai chiều:** RAG → RecSys thưởng ứng viên theo bằng chứng (0,03); RecSys → RAG đưa tối đa 40 sản phẩm gợi ý vào ứng viên (η = 0,2)",
-    "**Baseline:** Popularity, LightGCN, VBPR, BM3",
-    "**Quyết định:** bỏ khỏi web vì sàn đồ cũ mỗi món bán một lần và đo không hơn rõ ràng; web dùng hồ sơ nội dung",
-], size=21, gap=10)
-s = base("Dữ liệu và thiết lập thực nghiệm", 16)
-table(s, 0.6, 1.4, 7.2, ["Nhóm", "Sản phẩm", "Có 4 sao+", "Lượt tích cực", "Người dùng"], [
-    ["Điện thoại", "7.609", "1.177", "18.987", "15.585"],
-    ["Laptop", "32.945", "5.739", "90.526", "79.997"],
-    ["Tai nghe", "56.048", "16.475", "632.779", "440.833"],
-], widths=[1.6, 1.4, 1.4, 1.6, 1.4], size=16, row_h=0.55, bold_first=True)
-bullets(s, 0.6, 3.4, 7.2, 3.6, [
-    "Nguồn: Amazon Reviews 2023; hội thoại mô phỏng (SWAP/UNIBA); VOGUE ngoài miền; Baby_Products, MIND-small",
-    "Ba nhóm gán theo đường dẫn danh mục, không theo tiêu đề",
-    "Chia leave-last-out theo người dùng; loại trùng; 380 người dùng nguồn hội thoại bị loại khỏi tương tác bổ sung",
-], size=17, gap=6)
-bullets(s, 8.1, 1.4, 4.8, 5.5, [
-    "**Huấn luyện:** 3 seed (42, 43, 44), 100 epoch, chiều 16",
-    "**Độ đo:** Precision, Recall, MRR, NDCG@10, HR@10, bao phủ",
-    "**Người chấm là mô hình ngôn ngữ**; cần hai người chấm đối chiếu 100 câu (chưa xong)",
-], size=18, gap=10)
+s = base("Dữ liệu cho thực nghiệm tìm kiếm (C1)", 16)
+table(s, 0.6, 1.35, 7.2, ["Nguồn Amazon 2023", "Sản phẩm", "Có 4 sao+"], [
+    ["Điện thoại", "7.609", "1.177"],
+    ["Laptop", "32.945", "5.739"],
+    ["Tai nghe", "56.048", "16.475"],
+], widths=[2.8, 2.2, 2.2], size=14, row_h=0.42, bold_first=True)
+table(s, 0.6, 3.3, 7.2, ["Thí nghiệm", "Dữ liệu dùng"], [
+    ["So sánh các kênh tìm", "Electronics: 76 truy vấn của 38 người dùng; mỗi truy vấn có 1 bài đúng"],
+    ["Đề xuất C1", "8.856 sản phẩm (980 điện thoại, 2.587 laptop, 5.289 tai nghe); 780 câu hỏi test, 4 loại bằng nhau (thông số, ngoại hình, thương hiệu, nhu cầu); chỉ số chính đo trên 200 câu"],
+    ["Ngoài miền (VOGUE)", "36 sản phẩm thời trang, 60 hội thoại; chỉ để kiểm kênh ảnh"],
+], widths=[2.2, 5.0], size=12, row_h=0.62, bold_first=True)
+bullets(s, 0.6, 5.85, 7.2, 1.3, [
+    "Ba nhóm gán theo đường dẫn danh mục; loại trùng trước khi chia",
+    "Chia theo người dùng: hai tương tác cuối cho validation và test",
+    "Dữ liệu tương tác chỉ dùng cho thử nghiệm gợi ý, không lên web",
+], size=13, gap=3)
+bullets(s, 8.1, 1.4, 4.8, 1.5, [
+    "**Câu hỏi thử** do mô hình ngôn ngữ viết; mô hình chấm trước, rồi **hai thành viên chấm lại 100 câu** (1.306 cặp câu hỏi - sản phẩm)",
+], size=15, gap=6)
+table(s, 8.1, 3.0, 4.8, ["Cặp so sánh", "Kappa", "Đồng ý"], [
+    ["A - B", "0,68", "71%"],
+    ["A - mô hình", "0,65", "65%"],
+    ["B - mô hình", "0,90", "88%"],
+], widths=[2.2, 1.2, 1.4], size=14, row_h=0.45, bold_first=True)
+bullets(s, 8.1, 4.8, 4.8, 2.3, [
+    "A: Lê Trà My; B: Trương Nam Khánh; chấm riêng, độc lập",
+    "Kappa theo từng yêu cầu của A - B: 0,62 (đồng ý 81%); 658 cặp bất đồng",
+    "**Độ đo:** tỷ lệ tìm lại trong 10 bài đầu, NDCG, tỷ lệ vị trí thỏa yêu cầu",
+], size=13, gap=4)
 s = base("Quy tắc thực nghiệm: ghi trước, test một lần", None, notes="Điểm quan trọng nhất về phương pháp là giao thức ghi trước: giả thuyết, baseline, độ đo và tiêu chí thành công được ghi thành tệp trước khi chạy, test chỉ chấm một lần.")
 bullets(s, 0.6, 1.5, 12.1, 5.3, [
     "Tập dữ liệu, độ đo chính, baseline, lưới tham số và tiêu chí thành công **ghi thành tệp trước khi chạy**",
     "Tham số **chỉ chọn trên validation**; test chấm **một lần**",
-    "Chênh lệch **ghép cặp** theo đơn vị quan sát; bootstrap 95% (10.000 lần); kiểm định hoán vị (100.000 lần); hiệu chỉnh **Holm**",
+    "So hai phương pháp **trên cùng một nhóm người**, kèm khoảng tin cậy và kiểm định thống kê",
     "Mô hình tinh chỉnh với **cùng ngân sách**, vì nhiều tiến bộ công bố thua phương pháp đơn giản được tinh chỉnh tốt",
     "**Một đề xuất không đạt vẫn được báo cáo**",
     "Nhãn do mô hình ngôn ngữ chấm được ghi rõ; cần người chấm đối chiếu",
@@ -395,18 +425,17 @@ table(s, 0.6, 1.4, 12.1, ["Phương pháp", "P@10", "R@10", "NDCG@10", "MRR@10",
     ["**Hybrid**", "0,0355", "0,3553", "0,2659", "0,2367", "0,0899"],
 ], widths=[3.2, 1.7, 1.7, 1.9, 1.8, 2.0], size=18, row_h=0.58, bold_first=False)
 bullets(s, 0.6, 4.2, 12.1, 2.8, [
-    "Hybrid hơn BM25 về số quan sát, nhưng NDCG@10 chênh +0,0257, khoảng 95% **[−0,0325; 0,0928] chứa 0**: **chưa xác nhận ưu thế** (chỉ 38 người)",
-    "**VOGUE (ngoài miền)** Recall@10: BM25 0,3667; chữ 0,4333; CLIP 0,4528; hybrid 0,4556",
+    "Hybrid nhỉnh hơn BM25 một chút, nhưng chỉ có 38 người nên **chưa đủ chắc để khẳng định** hybrid hơn",
+    "**VOGUE (ngoài miền)**, tỷ lệ tìm lại: BM25 0,37; chữ 0,43; CLIP 0,45; hybrid 0,46",
     "Visual tags thô (màu, độ sáng) **không đổi** kết quả so với BM25",
 ], size=19, gap=8)
 s = base("C1: tỷ lệ vị trí top-10 thỏa mọi yêu cầu", 18)
 picture(s, "c1_ty_le_thoa.png", 0.5, 1.4, 7.4, 5.4)
 bullets(s, 8.1, 1.5, 4.8, 5.4, [
     "8.856 sản phẩm Amazon; **780 câu test** do mô hình viết; chỉ số chính trên 200 câu",
-    "a = 0,2; b = 0,1; c = 0,8 chọn trên validation",
-    "**C1 − BM25 = +0,124** [0,098; 0,151], p < 0,001",
-    "**C1 − hybrid = +0,117** [0,091; 0,144], p < 0,001",
-    "C1 − lọc cứng chặt = −0,004 [−0,013; 0,004], p = 0,41",
+    "Ba mức thưởng/phạt (0,2; 0,1; 0,8) **chọn trên tập validation**, không chọn trên test",
+    "Hơn BM25 **+0,124** và hơn hybrid **+0,117**, có ý nghĩa thống kê",
+    "Ngang lọc cứng chặt (chênh −0,004, không có ý nghĩa)",
 ], size=16, gap=8)
 s = base("C1: kết quả đầy đủ và kết luận được phép nói", None, notes="C1 đạt tiêu chí đặt trước. Theo giao thức, em không được nói C1 hơn baseline mạnh nhất (lọc cứng chặt). Giá trị của C1 là không bỏ trống vị trí nào.")
 table(s, 0.5, 1.4, 12.3, ["Hệ", "Thỏa mọi yêu cầu", "Vi phạm", "Bỏ trống", "Recall@10", "NDCG@10"], [
@@ -421,22 +450,14 @@ bullets(s, 0.5, 5.7, 12.3, 1.5, [
     "**Không** chứng minh hơn lọc cứng chặt; nhưng C1 luôn trả đủ 10 vị trí, bộ lọc kia bỏ trống 8,6%",
     "**Hạn chế:** câu hỏi tổng hợp tiếng Anh; một mô hình ngôn ngữ chấm; chưa có nhãn người; ba hệ số ở mép lưới",
 ], size=16, gap=4)
-s = base("C1 theo ngành, loại câu hỏi và bỏ từng thành phần", None, notes="Câu hỏi theo nhu cầu được lợi ít nhất (0,360). Thay bộ tách ràng buộc bằng yêu cầu đúng của bộ sinh truy vấn được 0,156, nên bộ tách không phải điểm nghẽn chính.")
-picture(s, "bao_cao/thuc_nghiem/c1_loai_cau.png", 0.5, 1.4, 7.4, 3.8)
-bullets(s, 8.1, 1.5, 4.8, 5.3, [
-    "**Theo ngành:** điện thoại 0,384; laptop 0,609; tai nghe 0,588",
-    "**Theo loại câu:** thông số 0,571; ngoại hình 0,584; thương hiệu 0,590; **nhu cầu 0,360** (lợi ít nhất)",
-    "**Bỏ từng thành phần (NDCG@10):** đầy đủ 0,153; bỏ a 0,148; bỏ b 0,151; bỏ c 0,146; không kiểm 0,112",
-    "Bộ tách ràng buộc **không phải điểm nghẽn** (0,156 khi dùng yêu cầu đúng)",
-], size=15, gap=8)
-s = base("C2: hợp nhất thích ứng không đạt; từng kênh đứng riêng", 19)
+s = base("Trọng số các kênh: học trọng số không hơn trọng số cố định", 19)
 picture(s, "c2_tung_kenh.png", 0.5, 1.4, 6.4, 4.2)
 bullets(s, 7.1, 1.5, 5.8, 5.4, [
-    "Bộ chọn trọng số học được **0,108** NDCG@10 validation, thấp hơn trọng số cố định **0,123** → dùng trọng số cố định; **C2 không đạt**",
-    "Trọng số cố định tốt nhất: BM25 : chữ : ảnh = **2 : 0 : 0,25**",
-    "Nhạy với k0: 10, 30, 60, 100 cho 0,119; 0,121; 0,123; 0,117",
-    "**Cần nói thẳng:** web dùng 1 : 1 : 0,5 : 1 do nhóm đặt cho bài tiếng Việt, khác tập Amazon tiếng Anh; chưa đo riêng",
-], size=15, gap=8)
+    "Thử **học trọng số theo từng câu hỏi** (C2): kém hơn trọng số cố định (0,108 so với 0,123) → **không đạt**, dùng trọng số cố định",
+    "Trên tập Amazon tiếng Anh, trọng số tốt nhất thiên hẳn về BM25 (2 : 0 : 0,25)",
+    "Hệ số 60 của RRF ít nhạy: thử 10, 30, 60, 100 cho kết quả gần nhau (0,117 đến 0,123)",
+    "**Cần nói thẳng:** web dùng 1 : 1 : 0,5 : 1 do nhóm đặt cho bài tiếng Việt; chưa đo riêng",
+], size=16, gap=8)
 s = base("Truy vấn tiếng Việt: điểm thấp hơn nhiều", None, notes="780 câu test được mô hình viết lại bằng tiếng Việt, báo cáo phụ, không dùng để chọn gì. Danh mục viết bằng tiếng Anh, bộ tách ràng buộc cũng viết cho tiếng Anh.")
 picture(s, "tieng_viet_so_voi_tieng_anh.png", 0.5, 1.4, 7.0, 4.8)
 bullets(s, 7.7, 1.5, 5.2, 5.0, [
@@ -445,57 +466,6 @@ bullets(s, 7.7, 1.5, 5.2, 5.0, [
     "NDCG@10 của C1: 0,153 → 0,088",
     "Nguyên nhân: danh mục tiếng Anh; bộ tách và bộ kiểm viết cho tiếng Anh",
 ], size=17, gap=10)
-s = base("Kết quả gợi ý trên Electronics (3 seed, trung bình)", 20)
-table(s, 0.6, 1.4, 6.3, ["Mô hình", "HR@10", "NDCG@10"], [
-    ["Popularity", "0,0466", "0,0205"], ["LightGCN", "0,0540", "0,0235"], ["VBPR", "0,0355", "0,0169"],
-    ["BM3", "0,0468", "0,0198"], ["Đồ thị chỉ chữ", "0,0561", "0,0246"], ["Đồ thị đa phương thức", "0,0538", "0,0233"],
-    ["Đa phương thức + GCL", "0,0466", "0,0248"],
-], widths=[3.2, 1.5, 1.6], size=14, row_h=0.42)
-bullets(s, 7.2, 1.4, 5.7, 5.5, [
-    "Thêm ảnh: HR@10 −0,0023 [−0,0057; 0,0011]; thêm GCL: −0,0072 [−0,0159; 0,0008]: khoảng chứa 0, **chưa xác nhận cải thiện**",
-    "VBPR kém LightGCN 0,0185",
-    "**Tập điện thoại:** Popularity 0,184; LightGCN 0,116; VBPR 0,230; BM3 0,254; đồ thị + GCL 0,158: thứ hạng khác hẳn Electronics",
-    "Lợi ích **phụ thuộc cấu trúc từng ngành**, không chuyển ngành này sang ngành khác",
-], size=15, gap=8)
-s = base("C3: gợi ý sản phẩm chưa có tương tác (không đạt)", None, notes="C3 hơn phương pháp phổ biến, vốn bằng 0 với sản phẩm mới theo cấu trúc, nhưng chưa hơn hồ sơ nội dung, nên theo tiêu chí ghi trước C3 không đạt.")
-picture(s, "bao_cao/thuc_nghiem/c3_hr.png", 0.5, 1.4, 7.4, 4.3)
-bullets(s, 8.1, 1.5, 4.8, 5.4, [
-    "11.916 người dùng, 108.438 sản phẩm, 200.596 tương tác huấn luyện, 5 seed",
-    "HR@10 trên sản phẩm mới: **0,27%**",
-    "C3 − phổ biến = **+0,27** [0,17; 0,39], p < 0,001",
-    "C3 − hồ sơ nội dung = **+0,08** [−0,09; 0,25], p = 1,00",
-    "NDCG@10 sản phẩm cũ giảm −4,9%: chưa chứng minh không kém hơn 5%",
-], size=15, gap=8)
-s = base("C5, làm thưa và độ thưa của dữ liệu", 21)
-picture(s, "bao_cao/thuc_nghiem/c5_chenh_lech.png", 0.4, 1.4, 6.2, 3.1)
-picture(s, "bao_cao/thuc_nghiem/do_thua.png", 6.8, 1.4, 6.2, 3.1)
-table(s, 0.5, 4.7, 5.2, ["Giữ tương tác mục tiêu", "GCL − MM (HR@10)", "Khoảng 95%"], [
-    ["25%", "**+0,0061**", "[+0,0025; +0,0100]"], ["50%", "+0,0029", "[−0,0028; +0,0083]"], ["75%", "−0,0078", "[−0,0157; −0,0007]"],
-], widths=[1.8, 1.9, 2.1], size=13, row_h=0.4)
-bullets(s, 6.0, 4.6, 7.0, 2.6, [
-    "**C5 không đạt:** không ngành nào hơn baseline có ý nghĩa",
-    "GCL **chỉ giúp khi dữ liệu thưa**, còn có hại khi dữ liệu đủ",
-    "Mỗi sản phẩm trung bình **2 lượt**; 67.378 / 99.900 sản phẩm chỉ có 1 lượt; test điện thoại 185, laptop 126 người",
-], size=14, gap=4)
-s = base("Co-Guiding và nghiên cứu triệt tiêu", 22)
-bullets(s, 0.6, 1.5, 12.1, 5.4, [
-    "**Lúc suy luận (không kiểm ràng buộc):** RAG → RecSys nâng HR@10 danh sách gợi ý theo truy vấn từ 0 lên **0,289**; RecSys → RAG làm NDCG@10 truy hồi **giảm** 0,266 → 0,250",
-    "Bật kiểm ràng buộc: Recall@10 giảm 0,355 → 0,276 (đánh đổi giữa kiểm soát và giữ đủ mục tiêu)",
-    "**Lúc huấn luyện kết hợp:** ba cấu hình đầu **học thuộc** tập huấn luyện (HR@10 test gần 0); biến thể giữ nền chưa vượt văn bản cố định (0,193 - 0,254 so với 0,276)",
-    "Chưa có bằng chứng tối ưu đồng thời truy hồi và gợi ý",
-    "**Cảnh báo vòng tròn:** pilot theo luật HR@10 ≈ 0,8728 nhưng 294/304 câu đánh giá trùng văn bản huấn luyện, **không dùng** để kết luận",
-], size=18)
-s = base("Hiểu truy vấn và xếp hạng lại trên điện thoại; độ trễ nghiên cứu", 23)
-bullets(s, 0.6, 1.5, 6.0, 5.4, [
-    "**P@10 điện thoại:** BM25 0,428; hybrid 0,569; viết lại + kiểm ràng buộc **0,928**",
-    "**Cảnh báo:** nhãn và bộ kiểm cùng nguồn metadata, nên chủ yếu đo **tính nhất quán**; một số chỉnh sửa làm sau khi xem test → kết quả phát triển, không phải xác nhận độc lập",
-    "Kiểm tra trạng thái hội thoại: đổi hãng, đổi dung lượng, phủ định, đặt lại, tham chiếu danh sách",
-], size=16, gap=8)
-text(s, 7.0, 1.5, 5.8, 0.4, "Độ trễ từng pha (CPU 2 luồng, trung vị)", size=18, bold=True, color=TEAL)
-table(s, 7.0, 2.1, 5.8, ["Pha", "Thời gian"], [
-    ["Tìm kiếm (vector truy vấn có sẵn)", "41,4 ms"], ["Mã hóa chữ", "33,8 ms"], ["Mã hóa ảnh", "54,8 ms"], ["Xếp hạng có nền", "2,9 ms"],
-], widths=[4.0, 1.8], size=15, row_h=0.5)
-text(s, 7.0, 4.8, 5.8, 1.0, "Các pha đo riêng, không cộng thành thời gian đầu - cuối.", size=14, color=MUTED)
 s = base("Ví dụ xuyên suốt (1): thứ hạng ở ba kênh", 25)
 text(s, 0.6, 1.3, 12.1, 0.6, "Truy vấn \"điện thoại màu tím dưới 20 triệu\": ngành = điện thoại (giữ 53 bài); màu = tím; giá ≤ 20.000.000 đ", size=17, bold=True, color=NAVY)
 table(s, 0.5, 2.0, 12.3, ["Bài", "BM25: hạng (điểm)", "Chữ: hạng (cosine)", "Ảnh: hạng (cosine)", "RRF", "RRF/max"], [
@@ -505,7 +475,7 @@ table(s, 0.5, 2.0, 12.3, ["Bài", "BM25: hạng (điểm)", "Chữ: hạng (cosi
     ["#206 TCL 20 SE", "1 (3,794)", "1 (0,585)", "40 (0,237)", "0,037787", "0,9220"],
     ["#80 iPhone 14 xanh", "24 (0,020)", "7 (0,466)", "13 (0,253)", "0,033679", "0,8218"],
 ], widths=[2.8, 2.2, 2.2, 2.2, 1.6, 1.3], size=15, row_h=0.5)
-text(s, 0.6, 5.3, 12.1, 1.5, "Ví dụ #81:  1/(60+6) + 1/(60+4) + 0,5/(60+5) = 0,038469.   RRF lớn nhất = 2,5/61 = 0,040984.   Tham số: k0 = 60; trọng số 1; 1; 0,5; a = 0,2; b = 0,1; c = 0,8.",
+text(s, 0.6, 5.3, 12.1, 1.5, "Ví dụ #81: hạng 6, 4, 5 ở ba kênh cho ba phần điểm; cộng lại rồi chia cho điểm cao nhất có thể (một bài đứng nhất cả ba kênh) để ra 0,9386.",
      size=16, color=INK)
 s = base("Ví dụ xuyên suốt (2): kiểm ràng buộc và điểm cuối", None, notes=NOTES.get(25, ""))
 table(s, 0.5, 1.4, 12.3, ["Bài", "Ngành", "Màu tím", "Giá", "Điểm cuối", "Hạng"], [
@@ -523,26 +493,26 @@ bullets(s, 0.6, 4.3, 12.1, 2.6, [
 ], size=17, gap=6)
 s = base("Tham số: chọn bằng dữ liệu hay đặt trước", 26)
 table(s, 0.4, 1.4, 12.5, ["Tham số", "Giá trị", "Cách chọn", "Độ nhạy đã đo"], [
-    ["k0 của RRF", "60", "Theo tài liệu", "k0 = 10, 30, 60, 100: NDCG@10 0,119; 0,121; 0,123; 0,117"],
-    ["Trọng số kênh (2.6)", "1; 1; 0,5", "Đặt trước", "Chưa đo"],
-    ["Trọng số kênh (2.7)", "2; 0; 0,25", "Validation, lưới {0; 0,25; 0,5; 1; 2}", "Recall từng kênh"],
-    ["k1, b của BM25 (2.7)", "1,5; 0,9", "Validation, 20 cấu hình", "Chưa trình bày"],
-    ["a, b, c của C1", "0,2; 0,1; 0,8", "Validation", "Triệt tiêu ở 2.7.2; **cả ba ở mép lưới**"],
-    ["η (prior gợi ý vào truy hồi)", "0,2", "Đặt trước", "Chưa đo"],
-    ["Nhiệt độ GCL, dropout, λ", "0,2; 0,2; 0,05", "Đặt trước", "Chưa đo"],
-], widths=[3.2, 1.6, 3.6, 4.1], size=14, row_h=0.55)
-text(s, 0.6, 5.9, 12.1, 0.8, "Những tham số ghi \"chưa đo\" là hạn chế: không kết luận được chúng có phải giá trị tốt.", size=16, color=AMBER, bold=True)
-s = base("Tổng hợp C1 đến C5 và quyết định giữ, bỏ", 27)
+    ["Hệ số của RRF", "60", "Theo bài báo gốc của RRF", "Thử 10, 30, 60, 100: kết quả gần nhau"],
+    ["Trọng số kênh trên web", "1; 1; 0,5; 1", "Nhóm đặt trước", "Chưa đo"],
+    ["Thưởng/phạt của C1", "0,2; 0,1; 0,8", "Chọn trên validation (tập tổng hợp)", "Bỏ từng phần đều làm kết quả giảm; **cả ba ở mép lưới thử**"],
+    ["Ngưỡng của 58 nhu cầu", "ví dụ pin trâu từ 5.000 mAh", "Nhóm đặt theo thông số thực tế", "Chưa đo"],
+    ["Trọng số hành vi và giảm dần (gợi ý)", "xem 1, thích 2, lưu 3, nhắn 4; giảm nửa sau 20 sự kiện", "Nhóm đặt trước", "Đo cơ chế bằng người dùng giả lập"],
+], widths=[3.2, 2.6, 3.4, 3.3], size=14, row_h=0.65)
+text(s, 0.6, 5.6, 12.1, 0.8, "Những tham số ghi \"chưa đo\" là hạn chế: không kết luận được chúng có phải giá trị tốt.", size=16, color=AMBER, bold=True)
+s = base("Tổng hợp: đề xuất nào lên web, đề xuất nào bỏ", 27)
 table(s, 0.6, 1.4, 12.1, ["Đề xuất", "Kết quả theo tiêu chí đặt trước", "Trên web"], [
-    ["**C1** chấm ràng buộc mềm", "**Đạt** so với BM25 và hybrid; không hơn lọc cứng chặt", "**Có**"],
-    ["**C2** hợp nhất thích ứng", "**Không đạt**", "Không (dùng trọng số cố định)"],
-    ["**C3** sản phẩm mới", "**Không đạt** (hơn phổ biến, chưa hơn hồ sơ nội dung)", "Không"],
+    ["**C1** chấm điều kiện mềm", "**Đạt** so với BM25 và hybrid; không hơn lọc cứng chặt", "**Có**"],
+    ["**C2** học trọng số các kênh", "**Không đạt**", "Không (trọng số cố định)"],
+    ["**C3** gợi ý sản phẩm mới bằng đồ thị", "**Không đạt**: hơn phổ biến, chưa hơn hồ sơ nội dung", "Không (hồ sơ nội dung)"],
     ["**C5** cổng theo ngành", "**Không đạt**", "Không"],
-], widths=[3.2, 6.0, 2.9], size=16, row_h=0.6)
-callout(s, 0.6, 4.3, 12.1, 0.9, "Yêu cầu \"ít nhất hai đề xuất vượt baseline mạnh nhất\" chưa đáp ứng", size=19, color=RED)
-bullets(s, 0.6, 5.4, 12.1, 1.6, [
-    "Nguyên nhân: dữ liệu thưa, test nhỏ, mô hình học chỉ ngang phổ biến; **không chỉnh tham số trên test** để làm đẹp số",
-    "**Quyết định:** C1 lên web; mô hình đồ thị bỏ khỏi web; web dùng hồ sơ nội dung",
+    ["**Co-Guiding** (gợi ý và RAG hỗ trợ nhau)", "Chưa có bằng chứng có ích", "Không"],
+], widths=[3.9, 5.2, 3.0], size=16, row_h=0.6)
+callout(s, 0.6, 4.6, 12.1, 0.8, "Yêu cầu \"ít nhất hai đề xuất vượt baseline mạnh nhất\" chưa đáp ứng", size=19, color=RED)
+bullets(s, 0.6, 5.55, 12.1, 1.6, [
+    "Nguyên nhân chính: dữ liệu Amazon rất thưa (trung bình 2 lượt mỗi sản phẩm), nhóm test nhỏ; **không chỉnh tham số trên test** để làm đẹp số",
+    "Phần đồ thị và Co-Guiding chỉ là nghiên cứu thử, **web không dùng**; số liệu chi tiết nằm trong quyển báo cáo",
+    "**Quyết định:** C1 lên web; hệ gợi ý trên web dùng hồ sơ nội dung",
 ], size=16, gap=4)
 
 # ------------------------------------------------------------------ CHƯƠNG 3
@@ -553,14 +523,14 @@ picture(s, "so_do/9_chuc_nang_he_thong.png", 0.5, 1.3, 7.3, 5.6)
 bullets(s, 8.0, 1.5, 5.0, 5.4, [
     "**Mạng xã hội:** đăng ký OTP, theo dõi, nhóm, bình luận, thả tim, lưu",
     "**Thương mại:** đăng bài, ảnh, đánh dấu đã bán, nhắn tin thời gian thực",
-    "**AI:** trợ lý, \"Gợi ý cho bạn\", gợi ý giá, cảnh báo tin",
+    "**AI:** trợ lý, gợi ý bài trên bảng tin, gợi ý giá, cảnh báo tin",
     "**Quản trị:** khóa người dùng, báo cáo, danh mục, tài liệu tri thức, nhật ký",
 ], size=17, gap=10)
 s = base("Ca sử dụng", None, notes="Ca sử dụng tổng quát và ca sử dụng của trợ lý. Phân tích tĩnh (lớp phân tích) và phân tích động (tuần tự hỏi trợ lý) có trong quyển báo cáo.")
-picture(s, "bao_cao/chuong3/uc_tong_quat.png", 0.6, 1.3, 5.2, 5.7)
-picture(s, "bao_cao/chuong3/uc_tro_ly.png", 6.2, 1.3, 6.7, 5.0)
+picture(s, "bao_cao/chuong3/uc_tong_quat.png", 0.3, 1.3, 5.9, 5.5)
+picture(s, "bao_cao/chuong3/uc_tro_ly.png", 6.3, 1.6, 6.8, 4.7)
 text(s, 0.6, 6.95, 5.2, 0.4, "Ca sử dụng tổng quát", size=13, color=MUTED)
-text(s, 6.2, 6.4, 6.7, 0.4, "Ca sử dụng của trợ lý", size=13, color=MUTED)
+text(s, 6.3, 6.35, 6.8, 0.4, "Ca sử dụng của trợ lý", size=13, color=MUTED)
 s = base("Phân tích động: tuần tự hỏi trợ lý", None, notes="Sơ đồ tuần tự của luồng hỏi trợ lý ở pha phân tích.")
 picture(s, "bao_cao/chuong3/tt_hoi_tro_ly_phan_tich.png", 0.4, 1.3, 12.5, 5.7)
 s = base("Kiến trúc hệ thống và công nghệ", 29)
@@ -573,39 +543,19 @@ bullets(s, 8.6, 1.4, 4.4, 5.5, [
     "**Docker Compose:** postgres, mailpit, ai-service, app",
 ], size=15, gap=6)
 text(s, 0.6, 5.5, 8.0, 1.2, "API nội bộ của dịch vụ AI: /v1/documents/retain, /v1/events, /v1/searches, /v1/search, /v1/recommendations, /v1/price-estimate, /v1/chat, /health", size=13, color=MUTED)
-s = base("Cấu trúc dự án", None, notes="Dự án có ba phần: web (frontend, backend, dịch vụ AI), mã nghiên cứu rag/ và mã định giá pricing/. Phần AI trên web dùng lại kết quả nghiên cứu: cùng bộ mã hóa, cùng công thức C1.")
-table(s, 0.5, 1.4, 12.3, ["Thư mục", "Nội dung"], [
-    ["webapp/frontend", "React 18 + Vite; trang Feed, Search, AiAssistant, PostForm, Messages, Groups, Admin"],
-    ["webapp/backend", "Spring Boot: auth, user, social, group, post, feed, comment, messaging, notification, rating, report, ai, admin, catalog, upload, common"],
-    ["webapp/ai-service", "search/, assistant/, recommend/, listing/, config/, main.py, store.py, settings.py"],
-    ["rag/, pricing/", "Mã nghiên cứu (rag/src/phone_assistant) và mã định giá (pricing/src/phone_pricing)"],
-    ["docs/", "Báo cáo, hình (docs/hinh), notebook Kaggle (docs/kaggle_demo), slide (docs/slide)"],
-], widths=[2.8, 9.5], size=15, row_h=0.7, bold_first=True)
-s = base("Pipeline duy nhất của hệ thống", 30)
-picture(s, "so_do/6_pipeline_tong_the.png", 0.2, 1.05, 12.9, 6.35)
-s = base("Cơ sở dữ liệu nội bộ của dịch vụ AI (SQLite)", 31)
-table(s, 0.5, 1.4, 12.3, ["Dạng dữ liệu", "Bảng", "Dùng cho"], [
-    ["Bản ghi bài đăng (JSON, thông số)", "posts", "Kiểm điều kiện, trả lời"],
-    ["**Vector** chữ 384, vector ảnh 512", "post_vectors", "Kênh vector, gợi ý"],
-    ["Phiên bản lập chỉ mục", "post_index_versions", "Biết bài nào cần lập lại"],
-    ["Văn bản (chỉ mục BM25)", "documents, document_passages", "Tài liệu hướng dẫn"],
-    ["Chuỗi sự kiện", "events, searches", "Hồ sơ sở thích"],
-    ["Điều kiện theo phiên chat", "sessions", "Nhớ điều kiện"],
-    ["Hạn mức gọi mô hình", "llm_daily_requests", "300 lượt mỗi ngày"],
-], widths=[4.5, 4.0, 3.8], size=16, row_h=0.55)
-text(s, 0.6, 6.0, 12.1, 0.8, "Nghiệp vụ nằm ở PostgreSQL (xem sơ đồ kế tiếp). Phần đồ thị đã thảo luận với cô và bỏ.", size=15, color=MUTED)
-s = base("Cơ sở dữ liệu nghiệp vụ (PostgreSQL)", None, notes="Sơ đồ rút gọn các bảng chính: users, posts, post_images, categories, brands, product_models, groups, comments, saved_posts, post_reactions, post_sales, knowledge_documents, ai_conversations, ai_turns.")
-picture(s, "bao_cao/chuong3/csdl.png", 0.6, 1.3, 12.1, 5.6)
-s = base("Nhiều mô hình, đầu ra khác nhau, gộp ở đâu", 32)
-table(s, 0.3, 1.4, 12.7, ["Mô hình", "Dữ liệu vào", "Đầu ra", "Gộp ở"], [
-    ["MiniLM paraphrase-multilingual-L12-v2", "Chữ của bài, câu hỏi", "Vector 384", "Bảng \"vector chữ\""],
-    ["CLIP clip-ViT-B-32", "Ảnh bài (tối đa 4), ảnh người dùng gửi", "Vector 512", "Bảng \"ảnh người dùng\""],
-    ["CLIP đa ngữ", "Câu hỏi chữ", "Vector 512 (cùng không gian ảnh)", "Bảng \"vector ảnh\""],
-    ["BM25 (tự cài)", "Chữ + dòng thông số", "Điểm từ khóa", "Bảng \"BM25\""],
-    ["DeepSeek (hiểu câu)", "Câu hỏi + điều kiện trước", "JSON: ngành, hãng, giá, nhu cầu, ý định", "Bước hiểu câu hỏi"],
-    ["DeepSeek (viết câu)", "Kết quả đã xếp", "Câu trả lời", "Bước tạo câu trả lời"],
-    ["CatBoost (mỗi ngành một mô hình)", "Đặc trưng tin đăng", "Giá, khoảng giá", "Form đăng bài"],
-], widths=[3.6, 3.4, 3.4, 2.3], size=14, row_h=0.6)
+s = base("Cơ sở dữ liệu của hệ thống", 31, notes=NOTES.get(31, "") + " Sơ đồ rút gọn các bảng chính của PostgreSQL: users, posts, post_images, categories, brands, product_models, groups, comments, saved_posts, post_reactions, post_sales, knowledge_documents, ai_conversations, ai_turns.")
+text(s, 0.4, 1.3, 8.2, 0.4, "Nghiệp vụ: PostgreSQL", size=16, bold=True, color=TEAL)
+picture(s, "bao_cao/chuong3/csdl.png", 0.3, 1.8, 8.2, 4.5)
+text(s, 8.8, 1.3, 4.2, 0.4, "Dịch vụ AI: SQLite", size=16, bold=True, color=TEAL)
+bullets(s, 8.8, 1.8, 4.2, 5.0, [
+    "**posts**: bài đăng và thông số",
+    "**post_vectors**: vector chữ 384, vector ảnh 512",
+    "**post_index_versions**: biết bài nào cần lập lại",
+    "**documents**: tài liệu hướng dẫn (BM25)",
+    "**events, searches**: hồ sơ sở thích",
+    "**sessions**: nhớ điều kiện theo phiên chat",
+    "**llm_daily_requests**: hạn mức 300 lượt mỗi ngày",
+], size=15, gap=6)
 s = base("Tích hợp (1): đồng bộ bài đăng sang dịch vụ AI", 33)
 picture(s, "bao_cao/chuong3/tt_dong_bo_chi_muc.png", 0.3, 1.3, 8.4, 5.6)
 bullets(s, 8.9, 1.4, 4.1, 5.5, [
@@ -614,23 +564,27 @@ bullets(s, 8.9, 1.4, 4.1, 5.5, [
     "Đọc và ghi tuần tự để bản dựng lại không ghi đè sự kiện mới",
     "Lập chỉ mục lại toàn bộ: quản trị viên, 3 lần mỗi giờ",
 ], size=15, gap=8)
-s = base("Tích hợp (2): sự kiện, chat, bảng tin, khi AI lỗi", None, notes=NOTES.get(33, ""))
+s = base("Tích hợp web và dịch vụ AI: sự kiện, chat, bảng tin, khi AI lỗi", None, notes=NOTES.get(33, ""))
 bullets(s, 0.6, 1.5, 12.1, 5.5, [
     "**Sự kiện hành vi:** xem, thích, lưu, nhắn → sau commit → POST /v1/events → hồ sơ sở thích",
     "**Chat:** backend /api/v1/ai/chat (10 lần mỗi phút), phát về từng đoạn; kết quả AI được **lọc lại theo quyền xem**; lưu lượt hội thoại",
     "**Bảng tin:** gọi AI với chờ 0,3 giây kết nối, 0,8 giây đọc; **lưu tạm 60 giây**; mẫu NCCNCCNCCN (4 theo thời gian, 6 gợi ý mỗi 10 bài)",
     "**AI lỗi:** bài vẫn đăng được; bảng tin chỉ còn bài theo thời gian; chat trả lời mẫu",
 ], size=19, gap=12)
-s = base("Tích hợp (3): tuần tự chat từ giao diện đến dịch vụ AI", None, notes="Tuần tự của luồng chat ở pha thiết kế: giao diện gọi backend, backend gọi dịch vụ AI qua API nội bộ có khóa, kết quả được lọc theo quyền xem, phát về từng đoạn và lưu lượt hội thoại.")
-picture(s, "bao_cao/chuong3/tt_chat_thiet_ke.png", 0.4, 1.3, 12.5, 5.7)
-s = base("Tìm kiếm và trợ lý trên web", 34, notes="Mô-đun: search/embeddings.py (document_text), search/retrieval.py (bốn kênh), search/ranking.py (RRF), search/follow_up.py và store.py (phiên chat: câu ngắn được tìm cùng văn bản mô tả lượt trước, điều kiện cộng dồn và bỏ được từng nhóm).")
-bullets(s, 0.6, 1.5, 12.1, 5.4, [
-    "**Đoạn chữ của bài:** tiêu đề, hãng, mẫu, dòng thông số, mô tả, ngành; 92% mô tả được đọc",
-    "**Bốn kênh:** BM25, chữ, ảnh từ chữ, ảnh gửi; sâu kênh 100",
-    "**RRF:** Σ trọng số / (60 + hạng)",
+s = base("Tìm kiếm và trợ lý trên web", 34, notes=NOTES.get(34, "") + " " + NOTES.get(36, ""))
+bullets(s, 0.6, 1.4, 6.2, 5.6, [
+    "**Đoạn chữ của bài:** tiêu đề, hãng, mẫu, dòng thông số, mô tả, ngành",
+    "**Bốn kênh:** BM25, chữ, ảnh từ chữ, ảnh gửi",
+    "**RRF:** cộng điểm theo hạng của từng kênh, kênh quan trọng hơn nhân nặng hơn",
     "**Phiên chat:** câu ngắn tìm cùng mô tả lượt trước; điều kiện cộng dồn, bỏ được từng nhóm",
-    "Sơ đồ luồng: xem slide \"Luồng của trợ lý\" ở chương 2",
-], size=21, gap=12)
+    "Sơ đồ luồng: slide \"Luồng của trợ lý\" ở chương 2",
+], size=16, gap=8)
+callout(s, 7.1, 1.5, 5.8, 1.4, "Mô hình chỉ đề xuất, mã quyết định giữ phần nào", size=19, color=PURPLE)
+bullets(s, 7.1, 3.1, 5.8, 2.2, [
+    "**Mô hình đọc câu** trả JSON: ngành, hãng, màu, giá, nhu cầu, ý định",
+    "**Mã kiểm lại từng trường**; lỗi hoặc quá giờ thì quay về luật",
+], size=15, gap=6)
+table(s, 7.1, 5.4, 5.8, ["Đọc hiểu 20 câu (300 ô)", "Đúng"], [["Luật viết tay", "288/300"], ["Mô hình đọc trước", "**297/300**"]], widths=[3.8, 2.0], size=14, row_h=0.45)
 s = base("58 nhu cầu và danh mục 189 mẫu máy", 35)
 bullets(s, 0.6, 1.4, 6.6, 5.6, [
     "**58 nhu cầu** (needs.json): mỗi nhu cầu đổi thành điều kiện thông số, có mức kiểm chứng",
@@ -642,33 +596,24 @@ bullets(s, 0.6, 1.4, 6.6, 5.6, [
 ], size=15, gap=6)
 picture(s, "danh_muc_do_phu.png", 7.2, 1.6, 5.8, 2.2)
 text(s, 7.2, 4.0, 5.8, 1.6, "Nguồn: Wikipedia, trang thông số Apple, Microsoft, ASUS, và trang cửa hàng (Thế Giới Di Động, CellphoneS); chưa đối chiếu hết với trang hãng.", size=14, color=MUTED)
-s = base("Trợ lý: mô hình đọc trước, mã kiểm lại", 36, notes="Trước đây luật chạy trước; nếu luật sai thì mất thông tin ngay từ đầu. Nay mô hình ngôn ngữ đọc câu trước, mã kiểm lại từng trường; lỗi hoặc quá giờ thì quay về luật. Chỉ chat dùng bước này; /v1/search và /v1/searches dùng luật.")
-bullets(s, 0.6, 1.5, 6.4, 5.4, [
-    "**Mô hình đọc câu:** trả JSON gồm ngành, hãng (và loại trừ), màu, giá, RAM, bộ nhớ, nhu cầu, ý định (tìm hàng hay hướng dẫn)",
-    "**Mã kiểm lại từng trường:** hãng và màu phải có trong câu; số trong giới hạn; mã nhu cầu thuộc bảng",
-    "Lỗi, hết hạn mức, quá giờ → **quay về luật**",
-    "**Phiên:** \"bỏ tiêu chí chơi game, vẫn giữ giá\" chỉ bỏ nhóm game; \"tôi đổi ý\" bỏ hết",
-], size=16, gap=8)
-callout(s, 7.3, 1.7, 5.6, 1.8, "Mô hình chỉ đề xuất, mã quyết định giữ phần nào", size=20, color=PURPLE)
-table(s, 7.3, 3.9, 5.6, ["Đọc hiểu 20 câu (300 ô)", "Đúng"], [["Luật viết tay", "288/300"], ["Mô hình đọc trước", "**297/300**"]], widths=[3.6, 2.0], size=15, row_h=0.5)
 s = base("Hệ gợi ý trên web: sở thích lâu dài", 37)
 picture(s, "so_do/4_goi_y_bai.png", 0.4, 1.2, 6.2, 5.9)
 bullets(s, 6.8, 1.4, 6.2, 5.6, [
     "**Hồ sơ** = tổng có trọng số vector các bài đã tương tác (xem 1, thích 2, lưu 3, nhắn 4; thêm 5 lần tìm gần nhất)",
     "**Giảm dần:** cứ 20 sự kiện mới hơn thì trọng số giảm một nửa",
-    "Điểm = độ giống hồ sơ + 0,3 × loại hàng + 0,4 × gần cấu hình, giá + 0,3 × khớp lần tìm",
-    "**Đa dạng hóa MMR** (0,7); mỗi mẫu máy một bài trước; kèm lý do",
+    "**Điểm** = độ giống hồ sơ + điểm cộng nhỏ khi cùng loại hàng, gần cấu hình và giá, khớp lần tìm gần đây",
+    "**Đa dạng hóa** để danh sách không toàn bài giống nhau; mỗi mẫu máy một bài trước; kèm lý do",
     "Bảng tin mỗi 10 bài: 4 theo thời gian, 6 gợi ý",
 ], size=15, gap=6)
 s = base("Định giá và cảnh báo tin đăng", 38, notes="Gợi ý không lưu vào bài, không tự điền giá; người bán tự quyết. Không đủ thông tin thì không đưa con số. Cảnh báo bằng luật viết tay, không đổi thứ hạng, không ẩn bài.")
-picture(s, "so_do/5_goi_y_gia.png", 0.4, 1.2, 5.0, 5.9)
-bullets(s, 5.7, 1.4, 7.3, 3.0, [
+picture(s, "so_do/5_goi_y_gia.png", 0.3, 1.3, 6.4, 5.7)
+bullets(s, 6.9, 1.4, 6.0, 2.8, [
     "**CatBoost** cho laptop và tai nghe; **trung vị máy tương tự** cho điện thoại",
     "Trả giá, khoảng giá (phân vị 20% - 80% sai số), số tin cùng dòng",
     "Không nhận ra dòng máy hoặc thiếu thông số → **không đưa số**",
     "**Cảnh báo:** số trong tiêu đề ngoài khoảng thường gặp, khác ô thông số, giá lạ",
 ], size=15, gap=6)
-picture(s, "so_do/3_canh_bao.png", 5.7, 4.5, 7.3, 2.5)
+picture(s, "so_do/3_canh_bao.png", 6.9, 4.2, 6.0, 3.0)
 s = base("Quản trị", 39)
 picture(s, "man_hinh/quan_tri_tai_lieu.png", 0.4, 1.3, 7.6, 5.7)
 bullets(s, 8.2, 1.5, 4.8, 5.4, [
@@ -678,37 +623,24 @@ bullets(s, 8.2, 1.5, 4.8, 5.4, [
     "**Tài liệu tri thức** cho trợ lý; lập lại chỉ mục",
     "Thống kê; **nhật ký thao tác** quản trị",
 ], size=17, gap=10)
-s = base("Bảo mật và các cơ chế liên quan", 40)
-picture(s, "so_do/8_bao_mat.png", 0.3, 1.2, 8.2, 5.9)
-bullets(s, 8.7, 1.4, 4.3, 5.6, [
-    "BCrypt; JWT 15 phút; refresh token xoay vòng, lưu mã băm",
-    "OTP lưu HMAC, hết hạn 5 phút, tối đa 5 lần thử",
+s = base("Bảo mật, triển khai và kiểm thử", 40, notes=NOTES.get(40, "") + " " + NOTES.get(41, ""))
+text(s, 0.6, 1.3, 6.0, 0.4, "Bảo mật", size=18, bold=True, color=TEAL)
+bullets(s, 0.6, 1.8, 6.0, 5.2, [
+    "BCrypt; JWT 15 phút; refresh token xoay vòng",
+    "OTP hết hạn 5 phút, tối đa 5 lần thử",
     "Giới hạn tốc độ từng thao tác (chat AI 10 lần mỗi phút)",
-    "Ảnh: kiểm mã tệp, chống ảnh bom, **bỏ EXIF và GPS**",
+    "Ảnh: kiểm mã tệp, **bỏ EXIF và GPS**",
     "Dịch vụ AI chỉ nhận yêu cầu có khóa; kết quả AI **lọc lại theo quyền xem**",
     "**Chưa** kiểm thử xâm nhập độc lập",
-], size=14, gap=5)
-s = base("Triển khai và kiểm thử", 41)
-text(s, 0.6, 1.3, 12.1, 0.6, "Windows 10, 4 luồng, không GPU, Docker Desktop. Chạy: docker compose up -d --build (backend); npm run dev (frontend, cổng 3000)", size=15, color=MUTED)
-table(s, 0.5, 2.1, 12.3, ["Phần", "Công cụ", "Kết quả"], [
-    ["Máy chủ nghiệp vụ", "JUnit 5, Testcontainers", "**244 bài đạt, 0 lỗi** (06/12/2026)"],
-    ["Dịch vụ AI", "unittest, mô hình giả", "**157 bài đạt** (05/12/2026)"],
-    ["Hệ thống đầu cuối", "webapp/scripts/e2e_check.py", "**10/10 kịch bản đạt**"],
-    ["Giao diện", "vite build", "Biên dịch được; chưa có kiểm thử tự động"],
-], widths=[3.0, 4.0, 5.3], size=16, row_h=0.6)
-text(s, 0.6, 5.2, 12.1, 1.4, "Dữ liệu demo: DemoDataSeeder tạo tài khoản và bài mẫu; thêm 72 bài có ảnh thật từ Amazon Reviews 2023 (ghi rõ là bài minh họa); chỉ mục có 125 bài.", size=15, color=INK)
-s = base("Notebook Kaggle: từng bước, input và output", 42)
-table(s, 0.3, 1.35, 12.7, ["Mục", "Hàm chính", "Giải thích"], [
-    ["A", "download_models, main.create_app(), TestClient", "Ghim phiên bản 3 mô hình, bật dịch vụ ngay trong notebook"],
-    ["B", "open_image, embed_image, document_text, embed_document", "Ảnh → 512 số; bài → đoạn chữ → 384 số; độ giống cosine"],
-    ["C", "PostPayload.is_indexable, Embeddings.put_post", "Lập chỉ mục khi đăng bài"],
-    ["D", "parse_constraints, BM25Retriever, VectorRetriever, rank_posts, check_constraint", "Ba kênh, RRF và C1: ví dụ xuyên suốt tính tay"],
-    ["E", "small_talk, find_passages, Store.merge_constraints, /v1/chat", "Định tuyến và phiên chat"],
-    ["**E0**", "llm_understanding.build", "**Mô hình đọc, mã kiểm lại:** JSON sai cố ý bị loại bỏ"],
-    ["**E1**", "needs, catalog.match, check_constraint", "58 nhu cầu và danh mục mẫu máy"],
-    ["E2, F, G, H", "embed_photo, ContentRecommender, PriceEstimator, listing_warnings", "Tìm bằng ảnh; gợi ý; giá; cảnh báo"],
-], widths=[1.0, 5.6, 6.1], size=12, row_h=0.55)
-text(s, 0.3, 6.35, 12.7, 0.7, "Mang đúng mã ai_service của web lên Kaggle (bộ dữ liệu techswap-demo-ai); 16 bài mẫu nhóm soạn; chưa có khóa mô hình nên chat trả lời theo mẫu. Tệp: docs/kaggle_demo/", size=13, color=MUTED)
+], size=15, gap=7)
+text(s, 6.9, 1.3, 6.0, 0.4, "Triển khai và kiểm thử", size=18, bold=True, color=TEAL)
+text(s, 6.9, 1.8, 6.0, 0.9, "Windows 10, không GPU, Docker Desktop; docker compose up -d --build; dữ liệu demo 125 bài", size=13, color=MUTED)
+table(s, 6.9, 2.8, 6.0, ["Phần", "Kết quả"], [
+    ["Máy chủ nghiệp vụ (JUnit)", "**244 bài đạt**"],
+    ["Dịch vụ AI (unittest)", "**157 bài đạt**"],
+    ["Hệ thống đầu cuối", "**10/10 kịch bản**"],
+    ["Giao diện", "Biên dịch được; chưa kiểm thử tự động"],
+], widths=[3.2, 2.8], size=14, row_h=0.6)
 
 # ---- demo
 section_name[0] = "Demo"
@@ -732,7 +664,7 @@ s = base("Demo (3): câu hỏi hướng dẫn và bảng tin gợi ý", None, no
 picture(s, "man_hinh/tro_ly_huong_dan.png", 0.3, 1.3, 6.3, 5.0)
 picture(s, "man_hinh/bang_tin.png", 6.8, 1.3, 6.2, 5.0)
 text(s, 0.3, 6.4, 6.3, 0.7, "\"mua máy cũ cần lưu ý gì\": trả lời từ tài liệu hướng dẫn", size=14, color=MUTED)
-text(s, 6.8, 6.4, 6.2, 0.7, "Bảng tin có mục \"Gợi ý cho bạn\" kèm lý do", size=14, color=MUTED)
+text(s, 6.8, 6.4, 6.2, 0.7, "Bảng tin trộn bài gợi ý, gắn nhãn \"Gợi ý cho bạn\" kèm lý do", size=14, color=MUTED)
 s = base("Demo (4): gợi ý giá khi đăng bài", None, notes="Người bán điền hãng, tiêu đề, bấm Gợi ý giá: nhận giá, khoảng giá và giải thích (6.559 tin công khai, sai số giữa 13%, khoảng chứa giá thật 57%). Gợi ý chỉ để tham khảo, không tự điền giá.")
 picture(s, "man_hinh/dang_bai_goi_y_gia.png", 0.4, 1.25, 8.4, 5.7)
 bullets(s, 9.0, 1.5, 4.0, 5.4, [
@@ -809,7 +741,7 @@ section_name[0] = "Kết"
 s = base("Hạn chế", 50)
 bullets(s, 0.5, 1.4, 6.2, 5.6, [
     "Tham số đặt tay chưa đo trên người dùng thật (ngưỡng nhu cầu, trọng số hành vi, trọng số kênh web)",
-    "Câu hỏi thử là tổng hợp, chưa có nhãn người và độ đồng thuận kappa",
+    "Câu hỏi thử là tổng hợp; nhãn người do hai thành viên nhóm chấm (kappa 0,68), chưa có người chấm ngoài nhóm",
     "Kiểm ràng buộc dựa trên dữ liệu người bán nhập; thiếu thì \"chưa rõ\"",
     "Ảnh chỉ để tìm và minh họa, **không** xác minh thông số",
     "Bộ mã hóa có sẵn, chưa huấn luyện lại cho tiếng Việt",
@@ -825,15 +757,15 @@ bullets(s, 6.9, 1.4, 6.0, 5.6, [
 s = base("Kết luận: trả lời ba câu hỏi nghiên cứu", 51)
 table(s, 0.5, 1.4, 12.3, ["Câu hỏi", "Trả lời"], [
     ["**RQ1** Truy hồi", "**C1 đạt:** tỷ lệ vị trí thỏa 0,526, hơn BM25 +0,124, hơn hybrid +0,117; ngang lọc cứng chặt nhưng không bỏ trống vị trí. C2 không hơn trọng số cố định"],
-    ["**RQ2** Gợi ý", "**C3 và C5 không đạt**; chưa có bằng chứng ảnh giúp gợi ý ở một ngành cụ thể; nguyên nhân chính là dữ liệu thưa"],
+    ["**RQ2** Gợi ý", "Mô hình đồ thị (C3, C5) **không đạt**; web dùng hồ sơ nội dung, mới đo cơ chế bằng người dùng giả lập; nguyên nhân chính là dữ liệu thưa"],
     ["**RQ3** Hệ thống", "Dịch vụ AI tách riêng; kết quả lọc lại theo quyền xem; ba trạng thái từng ràng buộc; 33/33 câu qua kiểm tra; tìm kiếm trung vị 0,17 - 0,25 giây"],
 ], widths=[2.4, 9.9], size=16, row_h=0.9)
 callout(s, 0.5, 5.2, 12.3, 1.4, "Đóng góp: pipeline liền mạch và cách xử lý thiếu thông tin: không bịa, nói rõ giá trị lấy từ bài, từ danh mục hãng, hay chưa rõ", size=19, color=NAVY)
 s = base("Hướng phát triển, tái lập và mã nguồn", 52, notes="Mã nguồn: https://github.com/levando710/social-commerce-electronics-ai (nhánh main). Notebook: docs/kaggle_demo. Hình: docs/hinh. Kết quả đo: webapp/docs/ket_qua. Lệnh chạy lại: webapp/docs/DANH_GIA_THUC_NGHIEM.md.")
 text(s, 0.6, 1.45, 5.9, 0.4, "Hướng phát triển", size=20, bold=True, color=TEAL)
 bullets(s, 0.6, 1.95, 5.9, 5.0, [
-    "Bộ câu hỏi có **người gán nhãn** và độ đồng thuận",
-    "Mô hình chấm thứ hai; chấm tay 100 câu",
+    "Người chấm **ngoài nhóm** và bộ câu hỏi lớn hơn",
+    "Thêm mô hình chấm thứ hai của nhà cung cấp khác",
     "Mở rộng danh mục, đối chiếu trang hãng",
     "Đo lại các ngưỡng; thử với người dùng thật",
     "Hợp nhất ứng viên tìm kiếm và gợi ý",
@@ -851,5 +783,69 @@ box(slide, 0, 0, W, H, fill=NAVY)
 text(slide, 0.9, 2.8, 11.5, 1.2, "Xin cảm ơn cô", size=48, bold=True, color=WHITE)
 text(slide, 0.9, 4.2, 11.5, 0.8, "Rất mong nhận được góp ý", size=24, color=RGBColor(0xCB, 0xD5, 0xE1))
 
-prs.save(OUT)
+
+divider("Dự phòng", "Các slide chi tiết, chỉ mở khi cô hỏi")
+section_name[0] = "Dự phòng"
+s = base("Cấu trúc dự án", None, notes="Dự án có ba phần: web (frontend, backend, dịch vụ AI), mã nghiên cứu rag/ và mã định giá pricing/. Phần AI trên web dùng lại kết quả nghiên cứu: cùng bộ mã hóa, cùng công thức C1.")
+table(s, 0.5, 1.4, 12.3, ["Thư mục", "Nội dung"], [
+    ["webapp/frontend", "React 18 + Vite; trang Feed, Search, AiAssistant, PostForm, Messages, Groups, Admin"],
+    ["webapp/backend", "Spring Boot: auth, user, social, group, post, feed, comment, messaging, notification, rating, report, ai, admin, catalog, upload, common"],
+    ["webapp/ai-service", "search/, assistant/, recommend/, listing/, config/, main.py, store.py, settings.py"],
+    ["rag/, pricing/", "Mã nghiên cứu (rag/src/phone_assistant) và mã định giá (pricing/src/phone_pricing)"],
+    ["docs/", "Báo cáo, hình (docs/hinh), notebook Kaggle (docs/kaggle_demo), slide (docs/slide)"],
+], widths=[2.8, 9.5], size=15, row_h=0.7, bold_first=True)
+s = base("Nhiều mô hình, đầu ra khác nhau, gộp ở đâu", 32)
+table(s, 0.3, 1.4, 12.7, ["Mô hình", "Dữ liệu vào", "Đầu ra", "Gộp ở"], [
+    ["MiniLM paraphrase-multilingual-L12-v2", "Chữ của bài, câu hỏi", "Vector 384", "Bảng \"vector chữ\""],
+    ["CLIP clip-ViT-B-32", "Ảnh bài (tối đa 4), ảnh người dùng gửi", "Vector 512", "Bảng \"ảnh người dùng\""],
+    ["CLIP đa ngữ", "Câu hỏi chữ", "Vector 512 (cùng không gian ảnh)", "Bảng \"vector ảnh\""],
+    ["BM25 (tự cài)", "Chữ + dòng thông số", "Điểm từ khóa", "Bảng \"BM25\""],
+    ["DeepSeek (hiểu câu)", "Câu hỏi + điều kiện trước", "JSON: ngành, hãng, giá, nhu cầu, ý định", "Bước hiểu câu hỏi"],
+    ["DeepSeek (viết câu)", "Kết quả đã xếp", "Câu trả lời", "Bước tạo câu trả lời"],
+    ["CatBoost (mỗi ngành một mô hình)", "Đặc trưng tin đăng", "Giá, khoảng giá", "Form đăng bài"],
+], widths=[3.6, 3.4, 3.4, 2.3], size=14, row_h=0.6)
+s = base("Tích hợp (3): tuần tự chat từ giao diện đến dịch vụ AI", None, notes="Tuần tự của luồng chat ở pha thiết kế: giao diện gọi backend, backend gọi dịch vụ AI qua API nội bộ có khóa, kết quả được lọc theo quyền xem, phát về từng đoạn và lưu lượt hội thoại.")
+picture(s, "bao_cao/chuong3/tt_chat_thiet_ke.png", 0.4, 1.3, 12.5, 5.7)
+s = base("Notebook Kaggle: từng bước, input và output", 42)
+table(s, 0.3, 1.35, 12.7, ["Mục", "Hàm chính", "Giải thích"], [
+    ["A", "download_models, main.create_app(), TestClient", "Ghim phiên bản 3 mô hình, bật dịch vụ ngay trong notebook"],
+    ["B", "open_image, embed_image, document_text, embed_document", "Ảnh → 512 số; bài → đoạn chữ → 384 số; độ giống cosine"],
+    ["C", "PostPayload.is_indexable, Embeddings.put_post", "Lập chỉ mục khi đăng bài"],
+    ["D", "parse_constraints, BM25Retriever, VectorRetriever, rank_posts, check_constraint", "Ba kênh, RRF và C1: ví dụ xuyên suốt tính tay"],
+    ["E", "small_talk, find_passages, Store.merge_constraints, /v1/chat", "Định tuyến và phiên chat"],
+    ["**E0**", "llm_understanding.build", "**Mô hình đọc, mã kiểm lại:** JSON sai cố ý bị loại bỏ"],
+    ["**E1**", "needs, catalog.match, check_constraint", "58 nhu cầu và danh mục mẫu máy"],
+    ["E2, F, G, H", "embed_photo, ContentRecommender, PriceEstimator, listing_warnings", "Tìm bằng ảnh; gợi ý; giá; cảnh báo"],
+], widths=[1.0, 5.6, 6.1], size=12, row_h=0.55)
+text(s, 0.3, 6.35, 12.7, 0.7, "Mang đúng mã ai_service của web lên Kaggle (bộ dữ liệu techswap-demo-ai); 16 bài mẫu nhóm soạn; chưa có khóa mô hình nên chat trả lời theo mẫu. Tệp: docs/kaggle_demo/", size=13, color=MUTED)
+
+# ---- tinh gọn: các slide chi tiết chuyển xuống cuối (phần dự phòng), đánh lại số trang
+DU_PHONG = ["Từ tên đề tài suy ra", "Hướng tiếp cận liên quan", "Kiến trúc tổng quát: offline", "Chuẩn bị offline",
+            "Quy tắc thực nghiệm", "C1: kết quả đầy đủ", "Trọng số các kênh", "Truy vấn tiếng Việt",
+            "Luồng của trợ lý", "Ví dụ xuyên suốt (1)", "Ví dụ xuyên suốt (2)", "Tham số: chọn", "Phân tích động",
+            "Cơ sở dữ liệu của hệ thống", "Tích hợp (1)", "Quản trị", "Demo (3)", "Hiểu câu hỏi: luật"]
+
+
+def _title(slide):
+    for sh in slide.shapes:
+        if sh.has_text_frame and abs(sh.top - Inches(0.55)) < Inches(0.05):
+            return sh.text_frame.text
+    return ""
+
+
+_ids = list(prs.slides._sldIdLst)
+_moved = [i for i, sl in zip(_ids, prs.slides) if any(_title(sl).startswith(x) for x in DU_PHONG)]
+for i in _moved:
+    prs.slides._sldIdLst.remove(i)
+    prs.slides._sldIdLst.append(i)
+for n, sl in enumerate(prs.slides, start=1):
+    for sh in sl.shapes:
+        if sh.has_text_frame and abs(sh.left - Inches(12.2)) < Inches(0.05) and abs(sh.top - Inches(7.1)) < Inches(0.05):
+            sh.text_frame.paragraphs[0].runs[0].text = str(n)
+
+try:
+    prs.save(OUT)
+except PermissionError:  # tệp đang mở trong PowerPoint: lưu ra tệp bên cạnh
+    OUT = OUT.with_name(OUT.stem + "_moi.pptx")
+    prs.save(OUT)
 print("đã lưu", OUT, len(prs.slides), "slide")

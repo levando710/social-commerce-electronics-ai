@@ -2,7 +2,7 @@
 """Vẽ sơ đồ "Pipeline tổng thể" của phần AI theo mã hiện tại (webapp/ai-service), rồi chụp thành PNG.
 
 Chạy:  python -X utf8 docs/so_do/ve_pipeline_tong_the.py
-Nét đứt là phần chưa có trong mã hoặc mới ở mức thử nghiệm.
+Nét đứt là đường phụ (đọc tài liệu, vòng phản hồi).
 """
 import textwrap
 from html import escape
@@ -99,29 +99,27 @@ def note(x, y, content, color="#475569", anchor="middle", italic=True, size=16):
 
 # ---------------------------------------------------------------- tiêu đề, chú thích
 add('<text x="34" y="62" font-size="45" font-weight="bold" fill="#0f172a">Pipeline tổng thể: Multi-RAG + Hệ gợi ý + Giá</text>')
-add('<text x="34" y="104" font-size="23" fill="#475569">TechSwap AI Service  ·  từ chuẩn bị offline trên Kaggle '
+add('<text x="34" y="104" font-size="23" fill="#475569">TechSwap AI Service  ·  từ chuẩn bị offline '
     'đến câu trả lời trên web  ·  khớp mã ai-service 1.10.0</text>')
 legend_x = 1260
 for label, color, dashed in (("Offline", OFFLINE, False), ("Nạp dữ liệu", LOAD, False), ("Multi-RAG", RAG, False),
-                             ("Gợi ý", REC, False), ("Giá, cảnh báo", PRICE, False), ("Chưa làm", NEW, True)):
+                             ("Gợi ý", REC, False), ("Giá, cảnh báo", PRICE, False)):
     add(f'<rect x="{legend_x}" y="30" width="22" height="22" fill="{color}"/>')
     add(f'<text x="{legend_x + 32}" y="48" font-size="19" fill="#111827">{esc(label)}</text>')
     legend_x += 38 + len(label) * 11 + 24
-add('<text x="1260" y="92" font-size="17" font-style="italic" fill="#475569">nét đứt = chưa có trong mã hoặc mới '
-    'ở mức thử nghiệm</text>')
+add('<text x="1260" y="92" font-size="17" font-style="italic" fill="#475569">nét đứt = đường phụ: đọc tài liệu, '
+    'vòng phản hồi</text>')
 
 # ---------------------------------------------------------------- 1. OFFLINE
-lane(134, 166, "① OFFLINE", OFFLINE, "#fff6e5")
+lane(134, 166, "OFFLINE", OFFLINE, "#fff6e5")
 xs = [210 + i * 338 for i in range(6)]
-card(xs[0], 156, 300, 122, OFFLINE, "Dataset", "bài đăng mẫu và dữ liệu nghiên cứu")
-card(xs[1], 156, 300, 122, OFFLINE, "Build features", "văn bản · ảnh (rag/features)")
+card(xs[0], 156, 300, 122, OFFLINE, "Tin rao công khai", "thu thập ngoài web, làm sạch, để huấn luyện giá")
+card(xs[1], 156, 300, 122, OFFLINE, "price_model", "mô hình giá CatBoost hoặc trung vị theo loại hàng")
 card(xs[2], 156, 300, 122, OFFLINE, "Encoders", "MiniLM (chữ) · CLIP (ảnh), cấu hình encoders.json")
-card(xs[3], 156, 300, 122, OFFLINE, "price_model", "mô hình giá CatBoost hoặc trung vị theo loại hàng")
-for i in range(2):
-    line([(xs[i] + 300, 217), (xs[i + 1], 217)], OFFLINE)
+line([(xs[0] + 300, 217), (xs[1], 217)], OFFLINE)
 
 # ---------------------------------------------------------------- 2. NẠP DỮ LIỆU
-lane(326, 206, "② NẠP DỮ LIỆU", LOAD, "#e8eefc")
+lane(326, 206, "NẠP DỮ LIỆU", LOAD, "#e8eefc")
 lx = [210 + i * 500 for i in range(4)]
 card(lx[0], 370, 440, 118, LOAD, "Web TechSwap", "Spring Boot: bài đăng · tài liệu hướng dẫn · sự kiện người dùng")
 card(lx[1], 370, 440, 118, LOAD, "API nội bộ /v1", "PUT posts, documents · POST events, searches, chat")
@@ -133,14 +131,14 @@ line([(1036, 278), (1036, 340), (1430, 340), (1430, 370)], OFFLINE)
 note(1230, 330, "cấu hình encoder", OFFLINE)
 
 # ---------------------------------------------------------------- 3. SERVING
-lane(558, 616, "③ SERVING", RAG, "#fff")
+lane(558, 616, "SERVING", RAG, "#fff")
 add('<rect x="186" y="558" width="2038" height="616" rx="14" fill="#fff"/>')
 panel(186, 558, 1236, 616, "Multi-RAG · tìm kiếm và trợ lý chat   (search/ · assistant/)", RAG, "#e4f5f1")
 ax = [210, 508, 806, 1104]
 card(ax[0], 606, 270, 106, RAG, "Câu hỏi", "chữ + ảnh người dùng gửi")
 card(ax[1], 606, 270, 106, RAG, "Hiểu câu hỏi", "LLM đọc trước, mã kiểm lại; luật dự phòng; 58 nhu cầu")
 card(ax[2], 606, 270, 106, RAG, "Định tuyến", "chào hỏi · hướng dẫn · tìm hàng · giữ điều kiện theo phiên", size=15)
-card(ax[3], 606, 270, 106, RAG, "Tài liệu hướng dẫn", "BM25 trên đoạn tài liệu")
+card(ax[3], 606, 270, 106, RAG, "Tài liệu hướng dẫn", "câu hỏi hướng dẫn: tìm đoạn tài liệu bằng BM25, trả lời kèm nguồn", size=15)
 for i in range(3):
     line([(ax[i] + 270, 659), (ax[i + 1], 659)], RAG)
 add(f'<text x="1090" y="758" font-size="16" font-weight="bold" fill="{RAG}" text-anchor="middle">4 kênh song song · retrieval</text>')
@@ -157,8 +155,8 @@ for c in chx:
     line([(c, 862), (c, 884)], RAG, head=False)
 line([(345, 884), (1239, 884)], RAG, head=False)
 line([(490, 884), (490, 906)], RAG)
-card(210, 908, 340, 84, RAG, "Hợp nhất RRF · ranking.py", "Σ trọng số / (60 + hạng)")
-card(580, 908, 480, 84, RAG, "Chấm điểm C1 · ranking.py", "RRF + 0,2·thỏa − 0,1·chưa rõ − 0,8·vi phạm", size=15)
+card(210, 908, 340, 84, RAG, "Hợp nhất RRF · ranking.py", "cộng điểm theo hạng của từng kênh", size=15)
+card(580, 908, 480, 84, RAG, "Chấm điểm C1 · ranking.py", "cộng điểm khi thỏa, trừ khi chưa rõ hoặc vi phạm", size=15)
 card(1090, 908, 280, 84, STORE, "Danh mục mẫu máy", "189 mẫu, có nguồn · catalog.py", size=15)
 line([(550, 950), (580, 950)], RAG)
 line([(1090, 950), (1060, 950)], STORE)
@@ -186,16 +184,15 @@ line([(2100, 488), (2100, 602)], STORE)
 note(2092, 548, "đọc sự kiện", STORE, anchor="end")
 
 # giá, cảnh báo
-panel(1446, 934, 778, 240, "Giá và cảnh báo tin đăng   (listing/)", PRICE, "#fdeaf2")
+panel(1446, 934, 778, 240, "Giá, cảnh báo   (listing/)", PRICE, "#fdeaf2")
 card(1470, 982, 350, 160, PRICE, "Gợi ý giá", "rút đặc trưng tin đăng, rồi CatBoost hoặc trung vị: giá và khoảng giá", size=14)
 card(1850, 982, 350, 160, PRICE, "Cảnh báo tin đăng", "luật viết tay: pin, giá lệch, thiếu thông tin", size=15)
 
 # ---------------------------------------------------------------- 4. ĐẦU RA
-lane(1200, 194, "④ ĐẦU RA", OUTC, "#eef0f4")
+lane(1200, 194, "ĐẦU RA", OUTC, "#eef0f4")
 card(210, 1224, 460, 148, OUTC, "Khung chat AI", "câu trả lời kèm bài phù hợp, bằng chứng, trạng thái ràng buộc")
 card(700, 1224, 460, 148, OUTC, "Mục “Gợi ý cho bạn”", "bảng tin: bài gợi ý kèm lý do")
 card(1190, 1224, 460, 148, OUTC, "Form đăng bài", "giá gợi ý, khoảng giá, cảnh báo")
-card(1690, 1224, 510, 148, NEW, "Chưa làm: hợp nhất", "gộp ứng viên của search và recommend, LLM xếp lại tối đa 3 bài (hướng G-CRS giai đoạn 3)", dashed=True, size=15)
 line([(440, 1160), (440, 1224)], RAG)
 line([(1470, 862), (1434, 862), (1434, 1186), (930, 1186), (930, 1224)], REC)
 note(1180, 1180, "sở thích + ứng viên gợi ý", REC)
@@ -204,6 +201,9 @@ add(f'<text x="1676" y="1198" font-size="15" font-style="italic" fill="{PRICE}">
 line([(1420, 1372), (1420, 1396), (2308, 1396), (2308, 429), (2150, 429)], "#94a3b8", dashed=True)
 add('<text x="2340" y="900" font-size="17" font-style="italic" fill="#64748b" text-anchor="middle" '
     'transform="rotate(90 2340 900)">vòng phản hồi: xem · thích · lưu · nhắn · tìm  →  POST /v1/events, /v1/searches  →  kho</text>')
+
+line([(xs[1] + 150, 156), (xs[1] + 150, 146), (2252, 146), (2252, 926), (1835, 926), (1835, 1062), (1820, 1062)], OFFLINE)
+note(1700, 150, "mô hình giá đã xuất, nạp vào dịch vụ AI", OFFLINE)
 
 # ---------------------------------------------------------------- xuất
 markers = "".join(

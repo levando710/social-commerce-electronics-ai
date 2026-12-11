@@ -6,18 +6,19 @@ Mọi hình nằm trong thư mục này (đã đưa lên GitHub), mỗi hình c�
 
 | Hình | Dùng cho slide | Tệp |
 |---|---|---|
-| Pipeline tổng thể: từ chuẩn bị offline đến đầu ra | Pipeline duy nhất | `docs/hinh/so_do/6_pipeline_tong_the.png` |
+| Pipeline chatbox: từ thao tác đến câu trả lời | Pipeline chatbox | `docs/hinh/so_do/6a_pipeline_chatbox.png` |
+| Pipeline gợi ý: gợi ý bài và gợi ý giá | Pipeline gợi ý | `docs/hinh/so_do/6b_pipeline_goi_y.png` |
 | Kiến trúc hệ thống (trình duyệt, backend, PostgreSQL, dịch vụ AI, mô hình ngoài) | Kiến trúc tổng quan | `docs/hinh/so_do/7_kien_truc_he_thong.png` |
 | Chức năng của hệ thống (mạng xã hội, thương mại, AI, quản trị) | Danh sách chức năng | `docs/hinh/so_do/9_chuc_nang_he_thong.png` |
 | Cơ chế bảo mật và các cơ chế liên quan | Bảo mật | `docs/hinh/so_do/8_bao_mat.png` |
 | Tổng quan các tính năng AI | Tổng quan AI | `docs/hinh/so_do/0_tong_quan.png` |
 | Lập chỉ mục bài đăng | Chi tiết: lập chỉ mục | `docs/hinh/so_do/1_lap_chi_muc.png` |
-| Trợ lý mua sắm (simple RAG, C1) | Chi tiết: tìm kiếm và trợ lý | `docs/hinh/so_do/2_tro_ly.png` |
+| Trợ lý mua sắm (RAG nâng cao, C1) | Chi tiết: tìm kiếm và trợ lý | `docs/hinh/so_do/2_tro_ly.png` |
 | Cảnh báo thông số nghi vấn | Chi tiết: cảnh báo | `docs/hinh/so_do/3_canh_bao.png` |
 | Gợi ý bài đăng (giảm dần theo thời gian, đa dạng hóa) | Chi tiết: hệ gợi ý | `docs/hinh/so_do/4_goi_y_bai.png` |
 | Gợi ý giá | Chi tiết: định giá | `docs/hinh/so_do/5_goi_y_gia.png` |
 
-Mã vẽ lại: `docs/hinh/so_do/ve_so_do.py` (sơ đồ 0 đến 5 và 7 đến 9) và `docs/hinh/so_do/ve_pipeline_tong_the.py` (sơ đồ 6). Chạy `python -X utf8 <tệp>` rồi hình mới nằm cùng thư mục. Cần Chrome hoặc Edge để chụp SVG thành PNG.
+Mã vẽ lại: `docs/hinh/so_do/ve_so_do.py` (sơ đồ 0 đến 5 và 7 đến 9) , `docs/hinh/so_do/ve_chatbox_theo_luong.py` (sơ đồ 6a) và `docs/hinh/so_do/ve_goi_y_theo_luong.py` (sơ đồ 6b, dùng hàm trong `ve_luong.py`) và `docs/hinh/so_do/ve_pipeline_tong_the.py` (sơ đồ 6 cũ). Chạy `python -X utf8 <tệp>` rồi hình mới nằm cùng thư mục. Cần Chrome hoặc Edge để chụp SVG thành PNG.
 
 ## 2. Hình của quyển báo cáo (thư mục `docs/hinh/bao_cao/`)
 

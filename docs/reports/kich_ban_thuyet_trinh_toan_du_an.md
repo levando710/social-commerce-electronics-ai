@@ -17,7 +17,7 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 | Chức năng AI cụ thể (chương 2), tên module chính xác | 3, 11 đến 14, 32 đến 38 |
 | Multimodal cần nhiều mô hình, gộp vào một pipeline | 32 |
 | Một notebook Kaggle, từng bước input và output, giải thích code, tích hợp web | 33, 42 |
-| Simple RAG | 2, 4, 12 |
+| RAG (nâng cao, một lượt tìm một lượt sinh) | 2, 4, 12 |
 | Dữ liệu web giả lập được | 43 |
 | Thực nghiệm có thông số hiệu quả | 16 đến 27, 44 đến 49 |
 | Chức năng, cấu trúc, bảo mật, các cơ chế liên quan | 28, 29, 39, 40, 41 |
@@ -48,19 +48,19 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 | 12 | Truy hồi lai và hợp nhất thứ hạng | ✓ | ✓ | ✓ | 0:45 | 0:30 | 0:30 |
 | 13 | Hiểu truy vấn, kiểm ràng buộc, C1 | ✓ | ✓ | ✓ | 1:15 | 0:45 | 0:45 |
 | 14 | Sinh câu trả lời có viện dẫn | ✓ | ✓ | | 0:30 | 0:30 | |
-| 15 | Hệ gợi ý nghiên cứu và Co-Guiding (đã thử, không đưa lên web) | ✓ | | | 1:15 | | |
+| 15 | Hệ gợi ý nghiên cứu và Co-Guiding (đã thử, không đưa lên web) (dự phòng, không còn trên slide) | | | | | | |
 | 16 | Dữ liệu, thiết lập, độ đo, baseline | ✓ | ✓ | | 1:15 | 0:30 | |
 | 17 | Kết quả truy hồi trên Electronics và VOGUE | ✓ | | | 0:45 | | |
 | 18 | C1: chấm ràng buộc mềm | ✓ | ✓ | ✓ | 1:15 | 0:45 | 0:45 |
 | 19 | C2, từng kênh, tiếng Việt | ✓ | ✓ | | 0:45 | 0:30 | |
-| 20 | Kết quả gợi ý và C3 | ✓ | ✓ | | 1:15 | 0:45 | |
-| 21 | C5, làm thưa, độ thưa của dữ liệu | ✓ | | | 0:45 | | |
-| 22 | Co-Guiding và triệt tiêu | ✓ | | | 0:45 | | |
-| 23 | Hiểu truy vấn và xếp hạng lại trên điện thoại | ✓ | | | 0:30 | | |
-| 24 | Độ trễ và chi phí trong nghiên cứu | ✓ | | | 0:30 | | |
+| 20 | Kết quả gợi ý và C3 (dự phòng, không còn trên slide) | | | | | | |
+| 21 | C5, làm thưa, độ thưa của dữ liệu (dự phòng, không còn trên slide) | | | | | | |
+| 22 | Co-Guiding và triệt tiêu (dự phòng, không còn trên slide) | | | | | | |
+| 23 | Hiểu truy vấn và xếp hạng lại trên điện thoại (dự phòng, không còn trên slide) | | | | | | |
+| 24 | Độ trễ và chi phí trong nghiên cứu (dự phòng, không còn trên slide) | | | | | | |
 | 25 | Ví dụ xuyên suốt với số thật | ✓ | ✓ | ✓ | 1:15 | 0:45 | 0:45 |
 | 26 | Mã giả và lựa chọn tham số | ✓ | | | 0:45 | | |
-| 27 | Tổng hợp C1 đến C5 và quyết định giữ, bỏ | ✓ | ✓ | ✓ | 0:45 | 0:45 | 0:45 |
+| 27 | Tổng hợp: đề xuất nào lên web, đề xuất nào bỏ | ✓ | ✓ | ✓ | 0:45 | 0:45 | 0:45 |
 | | **PHẦN IV. CHƯƠNG 3: HỆ THỐNG WEB** | | | | | | |
 | 28 | Yêu cầu, chức năng, ca sử dụng | ✓ | ✓ | | 0:45 | 0:30 | |
 | 29 | Kiến trúc, công nghệ, cấu trúc dự án | ✓ | ✓ | ✓ | 1:00 | 0:45 | 0:30 |
@@ -110,7 +110,7 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 | Nền tảng mạng xã hội thương mại | **Mạng xã hội:** tài khoản, hồ sơ, theo dõi, nhóm, bình luận, nhắn tin, đánh giá. **Thương mại:** đăng bán, danh mục, lưu bài, đánh dấu đã bán, định giá. |
 | Đồ điện tử | Ba nhóm: điện thoại, laptop, tai nghe. Mỗi bài có **chữ**, **bảng thông số** (RAM, pin, chip) và **ảnh**. |
 | Multimodal | Xử lý nhiều loại dữ liệu cùng lúc: chữ, ảnh (và thông số dạng bảng). |
-| RAG | Tìm tài liệu liên quan **trước**, đưa cho mô hình ngôn ngữ làm căn cứ, **rồi** sinh câu trả lời. Dùng **simple RAG**: một lượt tìm, một lượt sinh, không vòng lặp tự quyết. |
+| RAG | Tìm tài liệu liên quan **trước**, đưa cho mô hình ngôn ngữ làm căn cứ, **rồi** sinh câu trả lời. Dùng **RAG nâng cao** (hiểu câu hỏi bằng mô hình ngôn ngữ, tìm bằng nhiều kênh, xếp hạng lại theo điều kiện, kiểm câu trả lời) nhưng chỉ **một lượt tìm, một lượt sinh**, không vòng lặp tự quyết (không phải agentic RAG). |
 | Hệ gợi ý | Chủ động đưa bài hợp **sở thích lâu dài**, không cần người dùng gõ câu hỏi. |
 
 **Lời nói:** *"Em tách tên đề tài thành sáu cụm. Hai cụm cuối quan trọng nhất: RAG trả lời khi người dùng hỏi, tức là kéo thông tin về; hệ gợi ý chủ động đưa thông tin tới theo sở thích lâu dài. Hai thứ bổ sung nhau nên đề tài ghép chúng."*
@@ -143,7 +143,7 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 **Dùng chung:** bộ mã hóa MiniLM và CLIP, kho vector `post_vectors`, bảng `posts`, bảng `events`.
 **Hình:** `docs/hinh/so_do/0_tong_quan.png`.
 **Lời nói:** *"Về bản chất kỹ thuật, cả hai đều biến bài đăng thành vector và so độ giống. RAG lấy câu hỏi hiện tại để so; hệ gợi ý lấy hồ sơ sở thích, là tổng có trọng số của vector các bài đã tương tác. Ghép lại thì người đang cần gì thì hỏi, người chưa biết cần gì thì thấy bài hợp trên bảng tin. Hai nhánh dùng chung bộ mã hóa và kho vector nên không tốn thêm mô hình."*
-**Thành thật:** bước hợp nhất danh sách của hai nhánh là hướng làm tiếp, chưa làm. Ở nghiên cứu (slide 15, 22) nhóm đã thử cơ chế Co-Guiding hai chiều giữa RAG và hệ gợi ý; kết quả chưa có bằng chứng tối ưu đồng thời.
+**Thành thật:** bước hợp nhất danh sách của hai nhánh là hướng làm tiếp, chưa làm. Ở nghiên cứu (phần dự phòng, không còn trên slide) nhóm đã thử cơ chế Co-Guiding hai chiều giữa RAG và hệ gợi ý; kết quả chưa có bằng chứng tối ưu đồng thời.
 
 ---
 
@@ -190,7 +190,7 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 |---|---|---|
 | **RQ1 (truy hồi):** làm sao để kết quả thỏa điều kiện mà không giảm khả năng tìm đúng? | **H1 (C1):** chấm ràng buộc mềm cho tỷ lệ vị trí top-10 thỏa mọi yêu cầu cao hơn BM25 và truy hồi lai không kiểm, Recall@10 không thấp hơn quá 0,03. | tỷ lệ vị trí thỏa |
 | | **H2 (C2):** trọng số hợp nhất theo đặc trưng câu hỏi cho NDCG@10 cao hơn baseline mạnh nhất. | NDCG@10 |
-| **RQ2 (gợi ý):** chữ và ảnh giúp gì cho sản phẩm chưa có tương tác, khác nhau thế nào giữa ngành? | **H3 (C3):** ánh xạ từ nội dung sang vector đồ thị làm HR@10 sản phẩm mới cao hơn baseline, NDCG@10 sản phẩm cũ không giảm quá 5%. | HR@10 trên sản phẩm mới |
+| **RQ2 (gợi ý):** chữ và ảnh giúp gì cho sản phẩm chưa có tương tác, khác nhau thế nào giữa ngành? | **H3 (C3):** thử mô hình đồ thị đưa nội dung vào vector; **kết quả không đạt**, web dùng hồ sơ nội dung (trên slide nói bằng lời thường, không nêu độ đo). | HR@10 trên sản phẩm mới |
 | | **H4 (C5):** cổng trọng số phương thức theo ngành hơn đồ thị đa phương thức và đồ thị chỉ chữ. | NDCG@10 theo ngành |
 | **RQ3 (hệ thống):** tích hợp thế nào để người dùng kiểm chứng được câu trả lời, giữ quyền xem bài, thời gian chấp nhận được? | Trả lời bằng thiết kế, kiểm thử chức năng và đo hiệu năng | |
 
@@ -237,7 +237,7 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 **Nội dung slide:**
 - **Kênh từ khóa:** BM25 (k1 = 1,2; b = 0,75 trên web).
 - **Kênh ngữ nghĩa và thị giác:** vector chữ (MiniLM), vector ảnh từ câu chữ (CLIP đa ngữ), ảnh người dùng gửi (CLIP).
-- **Hợp nhất thứ hạng (RRF):** `điểm(i) = Σ trọng số kênh / (k0 + hạng kênh(i))`, k0 = 60; trọng số web: BM25 1, chữ 1, ảnh từ chữ 0,5, ảnh gửi 1.
+- **Hợp nhất thứ hạng (RRF):** mỗi kênh cho điểm theo hạng (hạng càng cao điểm càng lớn), cộng điểm các kênh, kênh quan trọng hơn nhân nặng hơn (hệ số 60 theo bài báo gốc của RRF); trọng số web: BM25 1, chữ 1, ảnh từ chữ 0,5, ảnh gửi 1.
 - Mô-đun: `search/retrieval.py` (BM25Retriever, VectorRetriever), `search/ranking.py`.
 
 **Hình:** `docs/hinh/so_do/2_tro_ly.png`.
@@ -247,22 +247,25 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 **Nội dung slide:**
 - **Hiểu truy vấn** (`search/llm_understanding.py`, `search/constraints.py`): chuyển câu hỏi thành ý định, ràng buộc cứng (hãng, dung lượng, loại), nhu cầu mềm (chơi game, chụp ảnh, pin lâu), tham chiếu sản phẩm và câu truy vấn viết lại. Trạng thái hội thoại cập nhật bằng phép hợp nhất có xử lý thay thế và đặt lại (đổi hãng thì bỏ điều kiện của hãng cũ; thay dung lượng thì thay giá trị cũ; tìm lại thì khởi tạo mới; "máy đầu tiên" giải trên danh sách lượt trước).
 - **Ba trạng thái** mỗi cặp (ràng buộc, sản phẩm): SATISFIED, VIOLATED, UNKNOWN. Thiếu trường thì UNKNOWN, không coi là thỏa.
-- **C1:** `điểm = RRF/RRF_max + 0,2 × thỏa − 0,1 × chưa rõ − 0,8 × vi phạm`.
+- **C1:** điểm cuối = điểm gộp kênh (đã đưa về 0 đến 1) + thưởng nhỏ cho mỗi điều kiện thỏa − phạt nhẹ khi chưa rõ − phạt nặng khi vi phạm (0,2; 0,1; 0,8, chọn trên tập validation).
 - Trạng thái "thỏa" chỉ xác nhận nhất quán với nguồn dữ liệu đã dùng, **không** xác lập sự thật độc lập về thiết bị.
 
 **Hình:** `docs/hinh/so_do/2_tro_ly.png`.
 **Lời nói:** *"Phần A trong RAG là làm giàu ngữ cảnh. Mỗi điều kiện kiểm trên từng bài cho ba trạng thái. Điểm khác với lọc cứng: bài thiếu thông tin không bị loại mà bị xếp thấp hơn, vì thiếu thông tin chưa chắc là sai. Khi không đủ bằng chứng hệ thống nói rõ giới hạn thay vì bịa thông số."*
 
-### Slide 14. Sinh câu trả lời có viện dẫn [A B]
+### Slide 14. Sinh câu trả lời có kiểm tra [A B]
 **Nội dung slide:**
-- **Đầu vào bộ sinh:** câu hỏi, lịch sử liên quan, đoạn metadata, thông số có trạng thái xác minh, ảnh chọn (tối đa hai ảnh trong thí nghiệm).
-- **Luồng:** lập ngữ cảnh → gửi mô hình sinh → lưu câu gốc → chuẩn hóa trích dẫn → kiểm mã nguồn. Kiểm citation chỉ xác nhận mã thuộc nguồn được phép; đánh giá hỗ trợ ngữ nghĩa làm riêng ở cấp nhận định.
-- **Thí nghiệm sinh (pilot, nghiên cứu):** Gemini 2.5 Flash, temperature 0, giới hạn 1.024 token; bộ chấm tự động nhận đúng bằng chứng đã đưa cho bộ sinh.
-- **Trên web:** DeepSeek; kiểm: chỉ nhắc bài đang hiển thị, không có đường dẫn; không đạt hoặc mô hình lỗi thì câu mẫu và cảnh báo (`assistant/llm.py`, `assistant/answers.py`).
+- **Đầu vào:** câu hỏi và các bài đã xếp hạng, kèm bằng chứng đối chiếu từng điều kiện.
+- **Mô hình ngôn ngữ (DeepSeek)** viết câu trả lời dựa trên các bài này.
+- **Mã kiểm lại:** chỉ được nhắc bài đang hiển thị, không có đường dẫn (`assistant/llm.py`, `assistant/answers.py`).
+- Không qua kiểm tra hoặc nhà cung cấp lỗi thì dùng **câu mẫu** từ dữ kiện của bài, kèm cảnh báo.
+- Đo 40 câu: 33/33 câu có kết quả qua kiểm tra; phép kiểm chưa đo câu chữ có đúng nghĩa với thông số.
 
-**Lời nói:** *"Phần G trong RAG là sinh câu trả lời. Em giới hạn mô hình vào nguồn được cung cấp, bắt trích dẫn, rồi mã kiểm lại. Khi mô hình không khả dụng, hệ thống trả lời theo mẫu, nên người dùng luôn nhận được kết quả có bằng chứng."*
+**Lời nói:** *"Phần G trong RAG là sinh câu trả lời. Em chỉ cho mô hình nói về các bài đã tìm ra, rồi mã kiểm lại: không nhắc bài không hiển thị, không có đường dẫn. Nếu không đạt hoặc mô hình lỗi, hệ thống trả lời theo mẫu, nên người dùng luôn nhận được kết quả có bằng chứng."*
 
-### Slide 15. Hệ gợi ý nghiên cứu và Co-Guiding (đã thử, không đưa lên web) [A]
+### Slide 15. Hệ gợi ý nghiên cứu và Co-Guiding (đã thử, không đưa lên web) [dự phòng]
+> **Không còn trên slide** (đã gộp vào slide 27). Giữ nguyên bên dưới để trả lời nếu cô hỏi sâu.
+
 **Nội dung slide:**
 - **Đồ thị tương tác không đồng nhất:** nút gồm người dùng, sản phẩm, văn bản, ảnh, giá trị, thuộc tính, nhóm thông số; cạnh từ tương tác huấn luyện và cấu trúc danh mục; chỉ cạnh người dùng–sản phẩm huấn luyện mang giám sát.
 - **Lan truyền kiểu LightGCN:** `H(l+1) = D^-1/2 A D^-1/2 H(l)`; biểu diễn cuối là trung bình các lớp; điểm gợi ý là tích vô hướng; huấn luyện bằng BPR; kèm học tương phản trên đồ thị (GCL).
@@ -349,7 +352,9 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 
 **Hình:** `docs/hinh/c2_tung_kenh.png`, `docs/hinh/tieng_viet_so_voi_tieng_anh.png`.
 
-### Slide 20. Kết quả gợi ý và C3 [A B]
+### Slide 20. Kết quả gợi ý và C3 [dự phòng]
+> **Không còn trên slide** (đã gộp vào slide 27). Giữ nguyên bên dưới để trả lời nếu cô hỏi sâu.
+
 **Nội dung slide:**
 - **Gợi ý trên Electronics** (3 seed, trung bình):
 
@@ -371,7 +376,9 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 **Hình:** `docs/hinh/bao_cao/thuc_nghiem/c3_hr.png`.
 **Lời nói:** *"Kết quả gợi ý khiêm tốn. Trên Electronics, đồ thị chỉ chữ cao nhất về số quan sát nhưng khác biệt không có ý nghĩa. C3 hơn phương pháp phổ biến, vốn bằng 0 với sản phẩm mới theo cấu trúc, nhưng chưa hơn hồ sơ nội dung, nên theo tiêu chí ghi trước C3 không đạt."*
 
-### Slide 21. C5, làm thưa, độ thưa của dữ liệu [A]
+### Slide 21. C5, làm thưa, độ thưa của dữ liệu [dự phòng]
+> **Không còn trên slide** (đã gộp vào slide 27). Giữ nguyên bên dưới để trả lời nếu cô hỏi sâu.
+
 **Nội dung slide:**
 - **C5 (cổng trọng số theo ngành): không đạt.** Không ngành nào hơn baseline có ý nghĩa; so với một cổng chung cũng không khác; ở laptop chỉ 1 người dùng cho kết quả khác nhau.
 - **GCL có ích khi phản hồi thưa** (36 run: 3 mức giữ, 2 mask, 2 mô hình, 3 seed). GCL trừ đa phương thức, HR@10:
@@ -389,7 +396,9 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 **Hình:** `docs/hinh/bao_cao/thuc_nghiem/c5_chenh_lech.png`, `docs/hinh/bao_cao/thuc_nghiem/do_thua.png`.
 **Lời nói:** *"Lý do chính của kết quả không đạt là độ thưa của dữ liệu do cách lấy mẫu, không phải lỗi cài đặt. Phép làm thưa cho thấy lợi ích của học tương phản chỉ xuất hiện khi dữ liệu thưa. Em báo cáo kết quả âm cùng nguyên nhân thay vì chỉnh tham số trên tập test."*
 
-### Slide 22. Co-Guiding và triệt tiêu [A]
+### Slide 22. Co-Guiding và triệt tiêu [dự phòng]
+> **Không còn trên slide** (đã gộp vào slide 27). Giữ nguyên bên dưới để trả lời nếu cô hỏi sâu.
+
 **Nội dung slide:**
 - **Lúc suy luận (không bật kiểm ràng buộc):** RAG → RecSys nâng HR@10 của danh sách gợi ý theo truy vấn từ 0 lên **0,289**; RecSys → RAG làm NDCG@10 truy hồi **giảm** từ 0,266 xuống 0,250. Bật kiểm ràng buộc làm Recall@10 giảm từ 0,355 xuống 0,276 (đánh đổi giữa kiểm soát và giữ đủ mục tiêu; trường hợp UNKNOWN và vi phạm báo riêng).
 - **Lúc huấn luyện kết hợp:** ba cấu hình đầu **học thuộc** tập huấn luyện (HR@10 truy vấn test gần 0). Biến thể giữ nền ngữ nghĩa tránh được nhưng chưa vượt văn bản cố định (0,193 đến 0,254 so với 0,276). Chưa có bằng chứng tối ưu đồng thời truy hồi và gợi ý.
@@ -397,7 +406,9 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 
 **Lời nói:** *"Cơ chế hai chiều có ích theo hướng RAG đến gợi ý nhưng làm giảm truy hồi theo hướng ngược lại, và khi huấn luyện chung thì mô hình học thuộc. Em nêu cả con số 0,87 của pilot và lý do không dùng nó, để cô thấy em phân biệt được điểm cao do đánh giá vòng tròn."*
 
-### Slide 23. Hiểu truy vấn và xếp hạng lại trên điện thoại [A]
+### Slide 23. Hiểu truy vấn và xếp hạng lại trên điện thoại [dự phòng]
+> **Không còn trên slide** (đã gộp vào slide 27). Giữ nguyên bên dưới để trả lời nếu cô hỏi sâu.
+
 **Nội dung slide:**
 - Trên bộ kiểm tra điện thoại, **P@10:** BM25 0,428; hybrid 0,569; viết lại truy vấn + kiểm ràng buộc (guard) 0,928.
 - **Cảnh báo:** nhãn liên quan tự động và guard đều dựa vào cùng trường metadata, nên kết quả chủ yếu đo **tính nhất quán** của pipeline với nguồn có cấu trúc; một số chỉnh sửa làm sau khi xem test, nên là **kết quả phát triển và hồi quy**, không phải xác nhận độc lập khả năng hiểu ngôn ngữ.
@@ -405,7 +416,9 @@ Cách dùng: mỗi slide có **[A]** (bản 45 phút, đủ mọi nội dung), *
 
 **Lời nói:** *"Con số 0,928 trông ấn tượng nhưng em không dùng nó làm bằng chứng, vì nhãn và bộ kiểm cùng nguồn."*
 
-### Slide 24. Độ trễ và chi phí trong nghiên cứu [A]
+### Slide 24. Độ trễ và chi phí trong nghiên cứu [dự phòng]
+> **Không còn trên slide** (đã gộp vào slide 27). Giữ nguyên bên dưới để trả lời nếu cô hỏi sâu.
+
 **Nội dung slide:** Electronics, CPU hai luồng, 12 truy vấn validation, trung vị từng pha: tìm kiếm với vector truy vấn lưu sẵn **41,4 ms**; mã hóa chữ **33,8 ms**; mã hóa ảnh **54,8 ms**; xếp hạng có nền **2,9 ms**. Các pha đo riêng nên không cộng thành thời gian đầu-cuối; thời gian trên web ở slide 44.
 
 ### Slide 25. Ví dụ xuyên suốt với số thật [A B C]
@@ -448,7 +461,7 @@ Trong 53 bài: 5 bài thỏa mọi điều kiện, 23 bài còn điều chưa r�
 
 **Lời nói:** *"Em phân biệt rõ tham số chọn bằng dữ liệu và tham số đặt trước. Những tham số ghi 'chưa đo' là hạn chế: em không kết luận được chúng có phải giá trị tốt."*
 
-### Slide 27. Tổng hợp C1 đến C5 và quyết định giữ, bỏ [A B C]
+### Slide 27. Tổng hợp: đề xuất nào lên web, đề xuất nào bỏ [A B C]
 
 | Đề xuất | Kết quả theo tiêu chí đặt trước | Trên web |
 |---|---|---|
@@ -456,6 +469,7 @@ Trong 53 bài: 5 bài thỏa mọi điều kiện, 23 bài còn điều chưa r�
 | **C2** hợp nhất thích ứng | **Không đạt** | Không (dùng trọng số cố định) |
 | **C3** sản phẩm mới | **Không đạt** (hơn phổ biến, chưa hơn hồ sơ nội dung) | Không |
 | **C5** cổng theo ngành | **Không đạt** | Không |
+| **Co-Guiding** (gợi ý và RAG hỗ trợ nhau) | Chưa có bằng chứng có ích | Không |
 
 **Yêu cầu của cô "ít nhất hai đề xuất vượt baseline mạnh nhất" chưa đáp ứng.** Nguyên nhân phân tích được: dữ liệu thưa; test nhỏ; mô hình học chỉ ngang phổ biến. Em **không chỉnh tham số trên test** để làm đẹp số.
 **Quyết định:** C1 đưa lên web. Mô hình đồ thị bỏ khỏi web, web dùng hồ sơ nội dung (slide 37).
@@ -545,7 +559,7 @@ Trong 53 bài: 5 bài thỏa mọi điều kiện, 23 bài còn điều chưa r�
 **Nội dung slide:**
 - **Đoạn chữ của bài** (`search/embeddings.py`, `document_text`): tiêu đề, hãng, mẫu máy, dòng thông số (`search/spec_text.py`), mô tả, ngành hàng. **92%** mô tả vẫn được mô hình đọc.
 - **Bốn kênh** (`search/retrieval.py`): BM25 (1), vector chữ (1), vector ảnh từ chữ (0,5), ảnh người dùng gửi (1).
-- **RRF** (`search/ranking.py`): `Σ trọng số / (60 + hạng)`; sâu kênh 100.
+- **RRF** (`search/ranking.py`): cộng điểm theo hạng của từng kênh (hệ số 60), kênh quan trọng hơn nhân nặng hơn; sâu kênh 100.
 - **Phiên chat** (`search/follow_up.py`, `store.py`): câu ngắn được tìm cùng văn bản mô tả lượt trước; điều kiện cộng dồn và có thể bỏ từng nhóm.
 
 **Hình:** `docs/hinh/so_do/1_lap_chi_muc.png`, `docs/hinh/so_do/2_tro_ly.png`.
@@ -747,7 +761,7 @@ Cách đo, tập lệnh và kết quả gốc: `webapp/docs/DANH_GIA_THUC_NGHIEM
 - **RQ1:** C1 đạt: tỷ lệ vị trí thỏa 0,526, hơn BM25 +0,124 và hybrid +0,117; ngang lọc cứng chặt (0,530) nhưng không bỏ trống vị trí. C2 không hơn trọng số cố định.
 - **RQ2:** C3 và C5 không đạt theo tiêu chí; chưa có bằng chứng ảnh giúp gợi ý ở một ngành cụ thể; nguyên nhân chính là dữ liệu thưa.
 - **RQ3:** dịch vụ AI tách riêng sau máy chủ nghiệp vụ; kết quả lọc lại theo quyền xem; mỗi ràng buộc hiện một trong ba trạng thái; câu trả lời có trường dữ liệu và ảnh được trích, 33/33 câu qua kiểm tra; không gọi được mô hình ngôn ngữ thì trả lời mẫu; tìm kiếm trung vị 0,17 đến 0,25 giây trên 125 bài.
-- **Đóng góp:** giao thức đánh giá ghi trước với so ghép cặp và hiệu chỉnh Holm; một đề xuất đạt (C1); các kết quả âm kèm phân tích nguyên nhân; nền tảng chạy được tích hợp các thành phần, kèm danh mục 189 mẫu máy và 58 nhu cầu.
+- **Đóng góp:** giao thức đánh giá ghi trước với so ghép cặp có kiểm định thống kê; một đề xuất đạt (C1); các kết quả âm kèm phân tích nguyên nhân; nền tảng chạy được tích hợp các thành phần, kèm danh mục 189 mẫu máy và 58 nhu cầu.
 **Lời nói:** *"Tóm lại, đồ án có một đề xuất đạt, ba đề xuất không đạt kèm nguyên nhân, và một nền tảng chạy được. Đóng góp chính là một pipeline liền mạch và cách xử lý thiếu thông tin: không bịa, nói rõ giá trị lấy từ bài, từ danh mục hãng, hay chưa rõ. Em xin cảm ơn cô và rất mong nhận góp ý."*
 
 ### Slide 52. Hướng phát triển, tái lập, mã nguồn [A]
@@ -760,7 +774,7 @@ Cách đo, tập lệnh và kết quả gốc: `webapp/docs/DANH_GIA_THUC_NGHIEM
 
 | Câu hỏi | Trả lời ngắn, trung thực |
 |---|---|
-| "Simple RAG" nghĩa là gì ở đây? | Một lượt tìm, một lượt sinh. Không vòng lặp tự quyết (agentic). |
+| Đây có phải simple RAG không? | Không. Là RAG nâng cao: mô hình ngôn ngữ hiểu và viết lại câu hỏi trước khi tìm, tìm bằng nhiều kênh (từ khóa, vector chữ, vector ảnh), xếp hạng lại theo điều kiện, rồi kiểm câu trả lời. Chưa phải agentic RAG: chỉ một lượt tìm, một lượt sinh, không vòng lặp tự quyết. |
 | Multimodal ở đâu? | Vector chữ và vector ảnh của bài; tìm bằng chữ hoặc ảnh người dùng gửi; thông số dạng bảng chuyển thành dòng chữ. |
 | Vì sao ghép RAG và hệ gợi ý? | Cùng biểu diễn vector và kho dữ liệu; RAG phục vụ nhu cầu tức thời, gợi ý phục vụ sở thích lâu dài. Hợp nhất danh sách là việc tiếp theo; nhóm đã thử Co-Guiding ở phần nghiên cứu nhưng chưa có bằng chứng tối ưu đồng thời. |
 | Vì sao bỏ đồ thị? | Thống nhất với cô: sàn đồ cũ, mỗi món bán một lần; trên Amazon đồ thị không hơn rõ ràng, nên không đủ lý do đưa lên web. |
