@@ -18,7 +18,7 @@ GUIDE_BM25_LENGTH_NORMALIZATION = 0.75
 # Phrases that ask how or what something is, even about a named product.
 HOW_TO = re.compile(
     r"\b(?:lam sao|lam the nao|bang cach nao|cach(?! am)|huong dan|kiem tra|luu y|lua dao|tranh (?:bi|lua)|la gi|"
-    r"khac nhau|chon|xu ly|can lam gi|phai lam gi|how to)\b"
+    r"khac nhau|(?<!khong can )chon|xu ly|can lam gi|phai lam gi|how to)\b"
 )
 # These also end searches such as "iphone 13 giá thế nào", so they count only when no product is named.
 VAGUE_QUESTION = re.compile(

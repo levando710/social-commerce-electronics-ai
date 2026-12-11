@@ -58,6 +58,9 @@ class PassageTests(unittest.TestCase):
         self.assertFalse(is_question("laptop dell ram 16gb", []))
         self.assertFalse(is_question("Tìm máy đã kiểm tra pin", []))
         self.assertFalse(is_question("điện thoại nào an toàn cho bé", [{"name": "price"}]))
+        # Taking back earlier choices is part of a search, not a how-to question.
+        self.assertFalse(is_question("không cần chọn mấy máy đó nữa", []))
+        self.assertTrue(is_question("nên chọn iphone hay samsung", []))
 
     def test_a_vague_question_naming_a_product_stays_a_search(self):
         for message in ("iphone 13 giá thế nào", "mua iphone 12 ở đâu", "laptop gaming giá cạnh tranh",
