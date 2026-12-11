@@ -67,7 +67,7 @@
       "indexed": 125,
       "documents": 13
     },
-    "seconds": 4.4
+    "seconds": 2.6
   },
   "off_topic": {
     "mode": "template",
@@ -85,11 +85,11 @@
     ]
   },
   "timing": {
-    "search_median": 0.251,
-    "search_p95": 0.39,
-    "search_max": 0.453,
-    "price_median": 0.047,
-    "price_max": 0.239,
+    "search_median": 0.124,
+    "search_p95": 0.846,
+    "search_max": 1.082,
+    "price_median": 0.02,
+    "price_max": 0.04,
     "n_search": 25
   }
 }

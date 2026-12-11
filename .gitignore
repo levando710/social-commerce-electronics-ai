@@ -35,6 +35,7 @@ rag/**/*.sqlite3
 rag/**/images/
 
 # Runtime logs / caches
+/tools/web_coefficients/logs/*.log
 pricing/logs/
 pricing/__pycache__/
 rag/**/__pycache__/
