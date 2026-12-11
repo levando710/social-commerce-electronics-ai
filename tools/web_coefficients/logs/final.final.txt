@@ -1,0 +1,14 @@
+Đã cập nhật cấu hình xếp hạng lên `1.11.0` và viết [báo cáo thực nghiệm hệ số](D:/DATN/docs/reports/THUC_NGHIEM_HE_SO.md). Báo cáo có bảng p thô, p Holm và CI95 cho bốn phép so sánh.
+
+- **Tìm kiếm** — Áp dụng bộ BM25, trộn kênh và C1 mới. Test tiếng Việt đạt sau hiệu chỉnh Holm. Phép canh tiếng Anh đạt.
+- **Ảnh chụp** — Tăng trọng số từ `1` lên `4`. Kênh ảnh theo chữ có trọng số `0` được bỏ qua khi xếp hạng.
+- **Gợi ý bài** — Giữ toàn bộ bộ cũ vì RetailRocket không đạt. Bộ mới tốt hơn có ý nghĩa trên Amazon.
+- **Gợi ý giá** — Bỏ cổng từ chối vì thiếu thông tin. Trên test, APE trung vị là `14.00%`, so với `61.31%` khi đoán theo trung vị loại hàng. Hai ngưỡng cảnh báo vẫn dùng để báo cáo.
+
+**File đã sửa hoặc thêm**
+
+- Cấu hình và tìm kiếm — [ranking.json](D:/DATN/webapp/ai-service/config/ranking.json), [ranking.py](D:/DATN/webapp/ai-service/search/ranking.py), [retrieval.py](D:/DATN/webapp/ai-service/search/retrieval.py), [knowledge.py](D:/DATN/webapp/ai-service/assistant/knowledge.py), [settings.py](D:/DATN/webapp/ai-service/settings.py).
+- Giá và kiểm thử — [price.py](D:/DATN/webapp/ai-service/listing/price.py), [test_hybrid.py](D:/DATN/webapp/ai-service/tests/test_hybrid.py), [test_price.py](D:/DATN/webapp/ai-service/tests/test_price.py).
+- Tài liệu — [AI_INTEGRATION.md](D:/DATN/webapp/docs/AI_INTEGRATION.md) và báo cáo trên.
+
+**Kiểm thử** — Toàn bộ **162/162** test `ai-service` đạt bằng `unittest`. Môi trường notebook thiếu `pytest`, nên lần chạy dùng `unittest` với CatBoost từ môi trường pricing. Đã kiểm tra thêm cả ba mô hình giá thật với tin thiếu thông tin.

@@ -1,0 +1,13 @@
+Đã tải và chuẩn bị RetailRocket. Bộ dữ liệu có **417.053 item**, mỗi item có một vector văn bản 128 chiều kiểu `float32` little-endian, chuẩn hóa về độ dài 1. Toàn bộ dữ liệu có **2.664.312 VIEW**, **69.332 SAVE** và **22.457 MESSAGE**. [Nguồn Kaggle](https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset)
+
+| Tập | Người giữ lại | Ứng viên | Người bị loại vì thiếu đích | Lịch sử TB / trung vị | Tỉ lệ đích có trong ứng viên trước / sau lọc |
+|---|---:|---:|---:|---:|---:|
+| Validation | 169 | 96.694 | 25 | 153,74 / 14 | 87,11% / 100% |
+| Test | 202 | 92.496 | 39 | 133,64 / 11 | 83,82% / 100% |
+
+Đã đối chiếu mọi lịch sử và đích xuất ra với `events.csv`. Tất cả lịch sử được sắp theo thời gian và chỉ chứa sự kiện trước cửa sổ tương ứng. Đã kiểm lại SHA-256 của cả bốn CSV, ánh xạ danh mục cha và chuẩn của toàn bộ vector.
+
+- Mã xử lý và thống kê — [prepare.py](D:/DATN/tools/web_coefficients/retailrocket/prepare.py), [summary.json](D:/DATN/rag/data/external/retailrocket/prepared/summary.json)
+- Dữ liệu gốc — [raw/](D:/DATN/rag/data/external/retailrocket/raw/), [manifest.json](D:/DATN/rag/data/external/retailrocket/manifest.json)
+- Danh mục và vector — [items.jsonl](D:/DATN/rag/data/external/retailrocket/prepared/items.jsonl), [vectors.npy](D:/DATN/rag/data/external/retailrocket/prepared/vectors.npy), [vector_ids.json](D:/DATN/rag/data/external/retailrocket/prepared/vector_ids.json)
+- Hai tập và danh sách ứng viên — [validation.jsonl](D:/DATN/rag/data/external/retailrocket/prepared/validation.jsonl), [test.jsonl](D:/DATN/rag/data/external/retailrocket/prepared/test.jsonl), [candidates_validation.json](D:/DATN/rag/data/external/retailrocket/prepared/candidates_validation.json), [candidates_test.json](D:/DATN/rag/data/external/retailrocket/prepared/candidates_test.json)

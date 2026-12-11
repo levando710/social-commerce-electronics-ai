@@ -1,0 +1,103 @@
+{
+  "name": "web_coefficients_v1",
+  "status": "written on 2026-12-11 before any Vietnamese listing was translated, before any RetailRocket file was read and before any setting below was scored",
+  "purpose": "choose every tunable coefficient the web AI service uses (webapp/ai-service/config/ranking.json, the BM25 constants in search/retrieval.py, the spec closeness scales in recommend/interest.py and the price gate in listing/price.py) by experiment, and change a web default only when the test set shows the new setting is clearly better",
+  "fidelity": "every score is produced by the web code itself (rank_posts, BM25Retriever, ContentRecommender, Interest, PriceEstimator) or by a vectorised copy that is checked to give the same order as the web code on at least 50 queries or users before it is used; a copy that disagrees is not used",
+  "current_web_setting": {
+    "bm25": {"k1": 1.2, "b": 0.75},
+    "fusion": {"weights": {"bm25": 1.0, "text": 1.0, "image": 0.5, "photo": 1.0}, "k0": 60, "channel_depth": 100},
+    "c1": {"a": 0.2, "b": 0.1, "c": 0.8},
+    "recommendation": {"text_weight": 0.5, "view_weight": 1.0, "like_weight": 2.0, "save_weight": 3.0, "message_weight": 4.0,
+                       "history_limit": 50, "history_half_life": 20.0, "category_weight": 0.3, "spec_weight": 0.4,
+                       "diversity": 0.7, "doublings_apart": 2},
+    "price_gate": "refuse when the model line is unknown and (the brand is unknown or 2 x missing main specs >= number of main specs)"
+  },
+
+  "search": {
+    "catalogs": {
+      "english": "all 8,856 items of group_search_v1 turned into web posts: title, description (features then description), brand, categorySlug (phone dien-thoai, laptop laptop, headphones tai-nghe), specs from the catalog attributes, main image",
+      "vietnamese": "3,000 items: every target of the 300 validation and 780 test queries plus a random sample of the other items, stratified by group in proportion to the catalog, seed 20261211; title and description rewritten as a Vietnamese second-hand listing by a language model through the Codex command line (model, effort, prompt and raw answers stored); brand, specs, price and image are copied, never translated or invented"
+    },
+    "queries": {
+      "vietnamese_validation": "Codex rewrites of the 300 English validation queries, same rules as group_search_v1/queries/contract_vi.json",
+      "vietnamese_test": "the existing 780 rewrites in group_search_v1/queries/queries_vi.jsonl",
+      "english": "the 300 validation and 780 test queries of group_search_v1"
+    },
+    "understanding": "the web prompt search/llm_understanding.PROMPT answered by Codex, then the web function build(); when build fails or the answer is missing, the web rule parser parse_constraints is used, as the web does; the retriever text is searchText when present, else the question",
+    "encoders": "the models in webapp/ai-service/config/encoders.json through the web LocalEncoder; post text is web document_text; one image per post (the main view)",
+    "photo_queries": "validation and test targets that have a non-main image: the question plus the first non-main image of the target as the shopper's photo",
+    "metric": {"primary": "NDCG@10 of the target", "secondary": ["Recall@10", "MRR", "share of parsed requirements satisfied in the top 10 (web check_constraint)"]},
+    "selection": "on Vietnamese validation; stage by stage; highest NDCG@10, ties by Recall@10, then the value closest to the current web value",
+    "stages": {
+      "S1_bm25": {"k1": [0.6, 0.9, 1.2, 1.5, 2.0], "b": [0.3, 0.5, 0.75, 0.9], "system": "BM25 channel alone"},
+      "S2_fusion": {"weights": "bm25, text and image each in {0, 0.25, 0.5, 1, 2}; the all-zero vector is excluded and proportional vectors are counted once", "k0": [10, 30, 60, 100], "channel_depth": [50, 100, 200], "c1": "off (a = b = c = 0), category still a hard filter", "bm25": "S1 choice"},
+      "S3_c1": {"a": [0, 0.05, 0.1, 0.2, 0.4, 0.8], "b": [0, 0.025, 0.05, 0.1, 0.2, 0.4], "c": [0.1, 0.2, 0.4, 0.8, 1.6, 3.2], "rule": "b < c", "fusion": "S2 choice"},
+      "S4_photo": {"photo_weight": [0, 0.25, 0.5, 1, 2, 4], "queries": "photo queries only", "rest": "S1 to S3 choices"}
+    },
+    "english_check": "the chosen and the current setting are also run on the English test; the English result is reported and is used only as a guard (see adoption)"
+  },
+
+  "recommendation": {
+    "amazon": {
+      "data": "product_groups_v1; history and targets restricted to the 8,856 phone, laptop and headphone items, because the web sells only these; every review is a VIEW event in time order; users with at least one history item and a target in the three groups",
+      "validation": "history = train events, target = the validation item",
+      "test": "history = train and validation events, target = the test item",
+      "candidates": "all 8,856 items minus the user's history",
+      "vectors": "the web encoders, as in the search part (English catalog)",
+      "decides": ["text_weight", "category_weight", "spec_weight", "diversity", "doublings_apart"]
+    },
+    "retailrocket": {
+      "data": "RetailRocket e-commerce dataset (public, Kaggle retailrocket/ecommerce-dataset)",
+      "mapping": {"view": "VIEW", "addtocart": "SAVE", "transaction": "MESSAGE"},
+      "not_testable": "LIKE has no counterpart; like_weight is kept unless the chosen save weight is not above it, then it is set halfway between the chosen view and save weights so the order view < like < save stays",
+      "content": "item properties at their latest value (category id kept as categorySlug, the rest as tokens), TF-IDF then truncated SVD to 128 dimensions, used as the text vector; no image vector, text_weight 1",
+      "split": "by time: the last 14 days are test, the 14 days before them validation; history = every event before the window; target = the first item the user adds to cart or buys inside the window that is not in the history; users with at least 3 history events; up to 3,000 users per part, seed 20261211",
+      "candidates": "items with at least one event in the 30 days before the window and with properties, minus the user's history",
+      "decides": ["view_weight fixed at 1", "save_weight", "message_weight", "history_half_life", "history_limit"]
+    },
+    "grids": {
+      "text_weight": [0, 0.25, 0.5, 0.75, 1],
+      "category_weight": [0, 0.1, 0.3, 0.6, 1],
+      "spec_weight": [0, 0.2, 0.4, 0.8],
+      "doublings_apart": [1, 2, 3, 4],
+      "diversity": [0.5, 0.7, 0.85, 1],
+      "save_weight": [1, 2, 3, 5, 8],
+      "message_weight": [1, 2, 4, 8, 16],
+      "history_half_life": [0, 5, 10, 20, 50],
+      "history_limit": [10, 20, 50, 100]
+    },
+    "search_procedure": "coordinate search on validation starting from the current web setting, one coefficient at a time in the order listed in grids, two full rounds; each dataset moves only the coefficients it decides",
+    "metric": {"primary": "NDCG@10 of the target", "secondary": ["HR@10", "intra-list diversity of the top 10 (1 - mean cosine)"]},
+    "not_tested": {"search_weight": "neither dataset has search logs", "search_limit": "same"}
+  },
+
+  "price_gate": {
+    "data": "the validation and test rows of the web price models (pricing/ price_listing_v1), run through the web PriceEstimator code path with the gate turned off",
+    "groups": "rows grouped by known model line, known brand and number of missing main specs",
+    "rule_candidates": "never refuse; refuse unknown line; refuse unknown line and (unknown brand or missing >= k) for every k from 1 to the number of main specs",
+    "principle": "a figure is refused only where it is not better than a guess about nothing: the category median price of the training rows",
+    "selection": "on validation, the candidate that refuses exactly the groups whose median absolute percentage error is not lower than the category-median guess; if none matches exactly, the candidate with the highest share of rows answered among those whose answered rows beat the guess",
+    "report_only": ["error by number of similar listings (FEW_SIMILAR = 20)", "error by category (ROUGH_ERROR = 0.25)"]
+  },
+
+  "design_parameters": {
+    "note": "not chosen for accuracy; recorded with their reason and, where it can be measured, their cost",
+    "items": ["feed pattern 4 chronological + 6 recommended per 10", "feed drops listings older than 30 days", "recommendation cache 60 s and pause 30 s after an error", "10 results per search", "3 listings named in an answer", "at most 4 images per listing", "search history kept for 5 searches", "small talk rules, LLM timeouts and size limits"]
+  },
+
+  "statistics": {
+    "unit": "query or user",
+    "uncertainty": "paired bootstrap over units (10,000 resamples, 95% interval) and paired sign-flip permutation p-values (100,000 flips)",
+    "comparisons": ["search: chosen vs current, Vietnamese test", "photo: chosen vs current photo weight, Vietnamese photo test", "recommendation: chosen vs current, Amazon test", "recommendation: chosen vs current, RetailRocket test"],
+    "multiple_comparisons": "Holm over the four comparisons",
+    "price_gate": "reported with bootstrap intervals of median error per group; adopted under the same rule on the test rows: answered rows of the chosen gate must not be worse than the guess"
+  },
+
+  "adoption": {
+    "rule": "a part (search set, photo weight, recommendation set) takes the chosen setting into the web only when its Holm-adjusted p < 0.05 and the 95% interval of the difference is above 0 on its test set; for search the English test difference must also not be significantly below 0; otherwise the current value stays and the report says so",
+    "when_identical": "if the chosen setting equals the current one there is nothing to compare and the value is reported as confirmed by validation",
+    "record": "the report is docs/reports/THUC_NGHIEM_HE_SO.md; ranking.json gets a new version only for adopted parts"
+  },
+
+  "reporting": "results are reported whether or not a setting changes; validation choices, test results and every rejected or untestable coefficient are listed"
+}

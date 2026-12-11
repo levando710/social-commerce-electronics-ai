@@ -1,0 +1,8973 @@
+{
+  "passed": true,
+  "n_queries": 60,
+  "n_comparisons": 294,
+  "inputs_sha256": {
+    "web_coefficients_v1.json": "c1324b4c62bf6cdf446cf0db767a9c78582b85b6f1608e3473b85baaea623df7",
+    "understanding.jsonl": "a842b88010d09d319ca6aada91d693f3ab4dcd8b57d1f7295bc1bc12bf34f14a",
+    "encoding.json": "03f405cfc4e9853009c9f229c695b29ff93b6103ff32cccbd2bb52a2940a7442",
+    "query_vectors.npz": "3b632a53d6bad33f4367627f9d237185dd01ff3799d5266bace8670deaac7242",
+    "english_vectors.npz": "313028dad175c7a3574c2a9e2b47ef9f46a4d0781dc60c2519719245460222cf",
+    "vietnamese_vectors.npz": "86b93bd7a36a02a96f829de7af867866dbf1c043dbab21b65e92e0bf7f96d943",
+    "vietnamese_posts.jsonl": "bce45f523c6162648bad2078a7faa6504cbbb3e363a51d1eba2c363daf2131cc",
+    "english_posts.jsonl": "53e07d534e024f67a164751c8c5ea16bc630d6febf9472ff2be9fce05ec8b097",
+    "photo_urls.json": "a913fdef2332c83bf805c584776ad573ed95b7f832c627425b64523e9d20e1db",
+    "evaluate.py": "3a56065e5004581a69a0659e5d18cf90886e0b957d9361e0c3c324a49c0a0828",
+    "fast_rank.py": "0c38437b508552d69751b226990c128e21504e1a892afba1a7bd6788ce4afb9a",
+    "main.py": "12f684f96d94ee74a05be2f378a21d42ae1b0eea6d119258fb688d5ee9a55870",
+    "store.py": "dfc4ceaa4f02d8c61c96c57cc174c0094ab5c02d0438f81c77149b0a1b28954e",
+    "settings.py": "b506e2754fb00141c4dd90a8c27b22699136867cb49ce57f44038222377fe824",
+    "ranking.json": "e1f4722ec42b80202f07b3ac23deb4484fb92f0fe14ce36361314a937bcf2ec4",
+    "encoders.json": "875a72dfb3a2a6657199eab140fc3b7a71df4ef9005403c328308b1dca0c638c",
+    "ranking.py": "8544b637911aa6326c8085767a37c27eead2939b08d87956c40465b46e0b4952",
+    "retrieval.py": "bcd980b153b64f2ab365be8bd6d00ba8528879686af154b75608e595dbb89814",
+    "constraints.py": "7fad355429669d8926f96ed451a47a0b0136c52df2892580dfe60044f5bcda62",
+    "embeddings.py": "3e43bffa8b2baa459468d35a20b081bb157a9c96d4cba94eca113b23ba98969f",
+    "spec_text.py": "ba28d77b2a82f5171eba2d930f24b6f7472a849497bccd369d55278b95eed49a",
+    "encoders.py": "42d0b2ff07447724bf29e623585c9586f497f5c87beea586ef457b3cea4db0d0",
+    "llm_understanding.py": "6a1be9070630a52b520753cdbbfacf585f7e3a38a9ea39efd1996bd5daa2f2b1"
+  },
+  "seconds": 79.27365570003167,
+  "settings": {
+    "current": {
+      "weights": {
+        "bm25": 1.0,
+        "text": 1.0,
+        "image": 0.5,
+        "photo": 1.0
+      },
+      "k0": 60.0,
+      "channel_depth": 100,
+      "c1": {
+        "a": 0.2,
+        "b": 0.1,
+        "c": 0.8
+      },
+      "bm25": {
+        "k1": 1.2,
+        "b": 0.75
+      },
+      "channels": [
+        "bm25",
+        "text",
+        "image"
+      ]
+    },
+    "bm25_only": {
+      "weights": {
+        "bm25": 1.0,
+        "text": 1.0,
+        "image": 0.5,
+        "photo": 1.0
+      },
+      "k0": 60.0,
+      "channel_depth": 100,
+      "c1": {
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      "bm25": {
+        "k1": 0.6,
+        "b": 0.3
+      },
+      "channels": [
+        "bm25"
+      ]
+    },
+    "image_only": {
+      "weights": {
+        "bm25": 0,
+        "text": 0,
+        "image": 2
+      },
+      "k0": 10,
+      "channel_depth": 200,
+      "c1": {
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      "bm25": {
+        "k1": 1.5,
+        "b": 0.9
+      },
+      "channels": [
+        "bm25",
+        "text",
+        "image"
+      ]
+    },
+    "soft_constraints": {
+      "weights": {
+        "bm25": 1.0,
+        "text": 1.0,
+        "image": 0.5,
+        "photo": 1.0
+      },
+      "k0": 30,
+      "channel_depth": 50,
+      "c1": {
+        "a": 0.8,
+        "b": 0.025,
+        "c": 3.2
+      },
+      "bm25": {
+        "k1": 2,
+        "b": 0.75
+      },
+      "channels": [
+        "bm25",
+        "text",
+        "image"
+      ]
+    },
+    "with_photo": {
+      "weights": {
+        "bm25": 1.0,
+        "text": 1.0,
+        "image": 0.5,
+        "photo": 4
+      },
+      "k0": 60.0,
+      "channel_depth": 100,
+      "c1": {
+        "a": 0.2,
+        "b": 0.1,
+        "c": 0.8
+      },
+      "bm25": {
+        "k1": 0.9,
+        "b": 0.5
+      },
+      "channels": [
+        "bm25",
+        "text",
+        "image",
+        "photo"
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "id": "vi:validation-headphones-appearance-015",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1105,
+        8764,
+        1998,
+        7671,
+        7577,
+        6368,
+        7816,
+        5135,
+        2730,
+        2469
+      ],
+      "web_top_10": [
+        1105,
+        8764,
+        1998,
+        7671,
+        7577,
+        6368,
+        7816,
+        5135,
+        2730,
+        2469
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-015",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1467,
+        1393,
+        7671,
+        1256,
+        949,
+        1255,
+        55,
+        1947,
+        20,
+        2660
+      ],
+      "web_top_10": [
+        1467,
+        1393,
+        7671,
+        1256,
+        949,
+        1255,
+        55,
+        1947,
+        20,
+        2660
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-015",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        840,
+        5329,
+        5852,
+        1105,
+        4434,
+        4302,
+        5898,
+        5162,
+        1274,
+        1024
+      ],
+      "web_top_10": [
+        840,
+        5329,
+        5852,
+        1105,
+        4434,
+        4302,
+        5898,
+        5162,
+        1274,
+        1024
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-015",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1105,
+        1998,
+        7671,
+        6368,
+        7577,
+        7816,
+        2730,
+        2469,
+        5135,
+        4388
+      ],
+      "web_top_10": [
+        1105,
+        1998,
+        7671,
+        6368,
+        7577,
+        7816,
+        2730,
+        2469,
+        5135,
+        4388
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-015",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7849,
+        3690,
+        8676,
+        8752,
+        7685,
+        3698,
+        7544,
+        6666,
+        8510,
+        7577
+      ],
+      "web_top_10": [
+        7849,
+        3690,
+        8676,
+        8752,
+        7685,
+        3698,
+        7544,
+        6666,
+        8510,
+        7577
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-004",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8406,
+        1049,
+        7820,
+        6618,
+        8599,
+        4685,
+        209,
+        8055,
+        5883,
+        8684
+      ],
+      "web_top_10": [
+        8406,
+        1049,
+        7820,
+        6618,
+        8599,
+        4685,
+        209,
+        8055,
+        5883,
+        8684
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-004",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7820,
+        8684,
+        8599,
+        8233,
+        215,
+        8406,
+        1204,
+        7842,
+        742,
+        981
+      ],
+      "web_top_10": [
+        7820,
+        8684,
+        8599,
+        8233,
+        215,
+        8406,
+        1204,
+        7842,
+        742,
+        981
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-004",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5883,
+        5890,
+        1049,
+        6618,
+        2663,
+        4385,
+        3002,
+        1997,
+        6745,
+        2966
+      ],
+      "web_top_10": [
+        5883,
+        5890,
+        1049,
+        6618,
+        2663,
+        4385,
+        3002,
+        1997,
+        6745,
+        2966
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-004",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8406,
+        7820,
+        4685,
+        8599,
+        209,
+        1049,
+        5883,
+        6618,
+        8055,
+        5890
+      ],
+      "web_top_10": [
+        8406,
+        7820,
+        4685,
+        8599,
+        209,
+        1049,
+        5883,
+        6618,
+        8055,
+        5890
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-004",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8599,
+        1049,
+        8406,
+        7820,
+        6618,
+        4685,
+        8055,
+        5883,
+        8684,
+        209
+      ],
+      "web_top_10": [
+        8599,
+        1049,
+        8406,
+        7820,
+        6618,
+        4685,
+        8055,
+        5883,
+        8684,
+        209
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-003",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3039,
+        5670,
+        6984,
+        1117,
+        4396,
+        616,
+        2383,
+        5730,
+        1704,
+        3274
+      ],
+      "web_top_10": [
+        3039,
+        5670,
+        6984,
+        1117,
+        4396,
+        616,
+        2383,
+        5730,
+        1704,
+        3274
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-003",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4091,
+        3262,
+        949,
+        1264,
+        3212,
+        3039,
+        670,
+        8288,
+        2704,
+        8256
+      ],
+      "web_top_10": [
+        4091,
+        3262,
+        949,
+        1264,
+        3212,
+        3039,
+        670,
+        8288,
+        2704,
+        8256
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-003",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4666,
+        4385,
+        1894,
+        4999,
+        2409,
+        582,
+        616,
+        7276,
+        5670,
+        1430
+      ],
+      "web_top_10": [
+        4666,
+        4385,
+        1894,
+        4999,
+        2409,
+        582,
+        616,
+        7276,
+        5670,
+        1430
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-003",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3039,
+        6984,
+        5730,
+        2383,
+        4396,
+        2340,
+        1117,
+        1704,
+        2409,
+        616
+      ],
+      "web_top_10": [
+        3039,
+        6984,
+        5730,
+        2383,
+        4396,
+        2340,
+        1117,
+        1704,
+        2409,
+        616
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-003",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1704,
+        3917,
+        5670,
+        3039,
+        2618,
+        1706,
+        6086,
+        1811,
+        6984,
+        1117
+      ],
+      "web_top_10": [
+        1704,
+        3917,
+        5670,
+        3039,
+        2618,
+        1706,
+        6086,
+        1811,
+        6984,
+        1117
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-009",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8538,
+        5264,
+        3039,
+        1552,
+        7877,
+        3239,
+        2212,
+        776,
+        4834,
+        4570
+      ],
+      "web_top_10": [
+        8538,
+        5264,
+        3039,
+        1552,
+        7877,
+        3239,
+        2212,
+        776,
+        4834,
+        4570
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-009",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        670,
+        4091,
+        4488,
+        4982,
+        4834,
+        1100,
+        7988,
+        2216,
+        776,
+        1097
+      ],
+      "web_top_10": [
+        670,
+        4091,
+        4488,
+        4982,
+        4834,
+        1100,
+        7988,
+        2216,
+        776,
+        1097
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-009",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3002,
+        6175,
+        8448,
+        540,
+        4385,
+        2177,
+        3899,
+        1105,
+        5898,
+        1158
+      ],
+      "web_top_10": [
+        3002,
+        6175,
+        8448,
+        540,
+        4385,
+        2177,
+        3899,
+        1105,
+        5898,
+        1158
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-009",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4834,
+        4570,
+        3238,
+        8124,
+        4982,
+        4483,
+        5136,
+        8107,
+        2601,
+        5730
+      ],
+      "web_top_10": [
+        4834,
+        4570,
+        3238,
+        8124,
+        4982,
+        4483,
+        5136,
+        8107,
+        2601,
+        5730
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-009",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1100,
+        3498,
+        3536,
+        420,
+        4395,
+        1115,
+        2819,
+        1468,
+        2273,
+        3990
+      ],
+      "web_top_10": [
+        1100,
+        3498,
+        3536,
+        420,
+        4395,
+        1115,
+        2819,
+        1468,
+        2273,
+        3990
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-023",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6344,
+        2212,
+        1105,
+        5469,
+        422,
+        2898,
+        1998,
+        3733,
+        7089,
+        866
+      ],
+      "web_top_10": [
+        6344,
+        2212,
+        1105,
+        5469,
+        422,
+        2898,
+        1998,
+        3733,
+        7089,
+        866
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-023",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2489,
+        4091,
+        2490,
+        5632,
+        670,
+        5253,
+        5659,
+        2216,
+        6447,
+        4982
+      ],
+      "web_top_10": [
+        2489,
+        4091,
+        2490,
+        5632,
+        670,
+        5253,
+        5659,
+        2216,
+        6447,
+        4982
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-023",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        540,
+        192,
+        5898,
+        1105,
+        1434,
+        5395,
+        840,
+        1628,
+        3002,
+        5162
+      ],
+      "web_top_10": [
+        540,
+        192,
+        5898,
+        1105,
+        1434,
+        5395,
+        840,
+        1628,
+        3002,
+        5162
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-023",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1105,
+        6344,
+        2212,
+        866,
+        4499,
+        3429,
+        422,
+        536,
+        1118,
+        6898
+      ],
+      "web_top_10": [
+        1105,
+        6344,
+        2212,
+        866,
+        4499,
+        3429,
+        422,
+        536,
+        1118,
+        6898
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-appearance-023",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        151,
+        5029,
+        2898,
+        2212,
+        8644,
+        1114,
+        536,
+        7378,
+        5441,
+        598
+      ],
+      "web_top_10": [
+        151,
+        5029,
+        2898,
+        2212,
+        8644,
+        1114,
+        536,
+        7378,
+        5441,
+        598
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-need-012",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8541,
+        7577,
+        846,
+        2583,
+        5135,
+        1255,
+        2312,
+        8448,
+        8336,
+        4578
+      ],
+      "web_top_10": [
+        8541,
+        7577,
+        846,
+        2583,
+        5135,
+        1255,
+        2312,
+        8448,
+        8336,
+        4578
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-need-012",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        949,
+        445,
+        1255,
+        1256,
+        3260,
+        640,
+        1898,
+        651,
+        3096,
+        2583
+      ],
+      "web_top_10": [
+        949,
+        445,
+        1255,
+        1256,
+        3260,
+        640,
+        1898,
+        651,
+        3096,
+        2583
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-need-012",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3002,
+        5852,
+        6175,
+        8377,
+        5134,
+        4385,
+        2177,
+        321,
+        6745,
+        7820
+      ],
+      "web_top_10": [
+        3002,
+        5852,
+        6175,
+        8377,
+        5134,
+        4385,
+        2177,
+        321,
+        6745,
+        7820
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-need-012",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8541,
+        7577,
+        846,
+        5135,
+        1255,
+        2583,
+        2312,
+        4578,
+        8336,
+        2469
+      ],
+      "web_top_10": [
+        8541,
+        7577,
+        846,
+        5135,
+        1255,
+        2583,
+        2312,
+        4578,
+        8336,
+        2469
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-need-012",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8313,
+        833,
+        981,
+        7053,
+        8276,
+        4915,
+        8387,
+        5235,
+        682,
+        358
+      ],
+      "web_top_10": [
+        8313,
+        833,
+        981,
+        7053,
+        8276,
+        4915,
+        8387,
+        5235,
+        682,
+        358
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-020",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6351,
+        776,
+        4769,
+        3239,
+        5264,
+        2779,
+        8538,
+        5483,
+        4264,
+        8124
+      ],
+      "web_top_10": [
+        6351,
+        776,
+        4769,
+        3239,
+        5264,
+        2779,
+        8538,
+        5483,
+        4264,
+        8124
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-020",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6351,
+        7988,
+        4091,
+        1438,
+        4982,
+        670,
+        2216,
+        8312,
+        8288,
+        2693
+      ],
+      "web_top_10": [
+        6351,
+        7988,
+        4091,
+        1438,
+        4982,
+        670,
+        2216,
+        8312,
+        8288,
+        2693
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-020",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3002,
+        6193,
+        6175,
+        4385,
+        276,
+        6483,
+        1158,
+        5824,
+        6448,
+        8448
+      ],
+      "web_top_10": [
+        3002,
+        6193,
+        6175,
+        4385,
+        276,
+        6483,
+        1158,
+        5824,
+        6448,
+        8448
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-020",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4769,
+        8124,
+        3239,
+        6351,
+        4570,
+        8771,
+        4982,
+        4834,
+        3238,
+        4483
+      ],
+      "web_top_10": [
+        4769,
+        8124,
+        3239,
+        6351,
+        4570,
+        8771,
+        4982,
+        4834,
+        3238,
+        4483
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-020",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        776,
+        1509,
+        2800,
+        2799,
+        1513,
+        2511,
+        2340,
+        4442,
+        6439,
+        5955
+      ],
+      "web_top_10": [
+        776,
+        1509,
+        2800,
+        2799,
+        1513,
+        2511,
+        2340,
+        4442,
+        6439,
+        5955
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-013",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6269,
+        1812,
+        8348,
+        6765,
+        611,
+        8069,
+        8282,
+        4382,
+        5482,
+        7132
+      ],
+      "web_top_10": [
+        6269,
+        1812,
+        8348,
+        6765,
+        611,
+        8069,
+        8282,
+        4382,
+        5482,
+        7132
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-013",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        745,
+        6269,
+        8282,
+        7132,
+        7752,
+        4999,
+        8180,
+        7314,
+        7768,
+        744
+      ],
+      "web_top_10": [
+        745,
+        6269,
+        8282,
+        7132,
+        7752,
+        4999,
+        8180,
+        7314,
+        7768,
+        744
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-013",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2254,
+        944,
+        1430,
+        4302,
+        3515,
+        3657,
+        8377,
+        276,
+        8295,
+        5482
+      ],
+      "web_top_10": [
+        2254,
+        944,
+        1430,
+        4302,
+        3515,
+        3657,
+        8377,
+        276,
+        8295,
+        5482
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-013",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6269,
+        611,
+        4382,
+        8282,
+        1812,
+        7132,
+        377,
+        8758,
+        7752,
+        7417
+      ],
+      "web_top_10": [
+        6269,
+        611,
+        4382,
+        8282,
+        1812,
+        7132,
+        377,
+        8758,
+        7752,
+        7417
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-013",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6728,
+        8740,
+        7969,
+        3230,
+        678,
+        5482,
+        4658,
+        5895,
+        8510,
+        3622
+      ],
+      "web_top_10": [
+        6728,
+        8740,
+        7969,
+        3230,
+        678,
+        5482,
+        4658,
+        5895,
+        8510,
+        3622
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-004",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7702,
+        3289,
+        1073,
+        3053,
+        4269,
+        5483,
+        5377,
+        328,
+        4769,
+        4570
+      ],
+      "web_top_10": [
+        7702,
+        3289,
+        1073,
+        3053,
+        4269,
+        5483,
+        5377,
+        328,
+        4769,
+        4570
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-004",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4269,
+        1898,
+        417,
+        8288,
+        1073,
+        6269,
+        4999,
+        5895,
+        2757,
+        5110
+      ],
+      "web_top_10": [
+        4269,
+        1898,
+        417,
+        8288,
+        1073,
+        6269,
+        4999,
+        5895,
+        2757,
+        5110
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-004",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3002,
+        4385,
+        2663,
+        6745,
+        6175,
+        8448,
+        7820,
+        1158,
+        2453,
+        6729
+      ],
+      "web_top_10": [
+        3002,
+        4385,
+        2663,
+        6745,
+        6175,
+        8448,
+        7820,
+        1158,
+        2453,
+        6729
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-specification-004",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7702,
+        3289,
+        4769,
+        5730,
+        1073,
+        4269,
+        3238,
+        2336,
+        4483,
+        1898
+      ],
+      "web_top_10": [
+        7702,
+        3289,
+        4769,
+        5730,
+        1073,
+        4269,
+        3238,
+        2336,
+        4483,
+        1898
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-020",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        163,
+        99,
+        1793,
+        7931,
+        2650,
+        2649,
+        4022,
+        5403,
+        400,
+        5705
+      ],
+      "web_top_10": [
+        163,
+        99,
+        1793,
+        7931,
+        2650,
+        2649,
+        4022,
+        5403,
+        400,
+        5705
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-020",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1412,
+        1793,
+        445,
+        99,
+        7931,
+        2650,
+        4091,
+        730,
+        670,
+        4982
+      ],
+      "web_top_10": [
+        1412,
+        1793,
+        445,
+        99,
+        7931,
+        2650,
+        4091,
+        730,
+        670,
+        4982
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-020",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5852,
+        1861,
+        7931,
+        6745,
+        2216,
+        3002,
+        2676,
+        1628,
+        3164,
+        2905
+      ],
+      "web_top_10": [
+        5852,
+        1861,
+        7931,
+        6745,
+        2216,
+        3002,
+        2676,
+        1628,
+        3164,
+        2905
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-020",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        163,
+        99,
+        1793,
+        2650,
+        2649,
+        7931,
+        4022,
+        5403,
+        400,
+        5705
+      ],
+      "web_top_10": [
+        163,
+        99,
+        1793,
+        2650,
+        2649,
+        7931,
+        4022,
+        5403,
+        400,
+        5705
+      ]
+    },
+    {
+      "id": "vi:validation-headphones-brand-020",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        99,
+        1793,
+        7931,
+        163,
+        2650,
+        2649,
+        4022,
+        5403,
+        400,
+        5705
+      ],
+      "web_top_10": [
+        99,
+        1793,
+        7931,
+        163,
+        2650,
+        2649,
+        4022,
+        5403,
+        400,
+        5705
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-006",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3603,
+        8815,
+        3287,
+        3510,
+        8846,
+        6570,
+        4175,
+        3600,
+        2587,
+        3659
+      ],
+      "web_top_10": [
+        3603,
+        8815,
+        3287,
+        3510,
+        8846,
+        6570,
+        4175,
+        3600,
+        2587,
+        3659
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-006",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5445,
+        3510,
+        8815,
+        4175,
+        6150,
+        4184,
+        3603,
+        6570,
+        5082,
+        2540
+      ],
+      "web_top_10": [
+        5445,
+        3510,
+        8815,
+        4175,
+        6150,
+        4184,
+        3603,
+        6570,
+        5082,
+        2540
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-006",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1190,
+        131,
+        470,
+        3878,
+        3131,
+        337,
+        477,
+        3557,
+        3775,
+        4401
+      ],
+      "web_top_10": [
+        1190,
+        131,
+        470,
+        3878,
+        3131,
+        337,
+        477,
+        3557,
+        3775,
+        4401
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-006",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8815,
+        3287,
+        3510,
+        3603,
+        8846,
+        6570,
+        4175,
+        2587,
+        3600,
+        3659
+      ],
+      "web_top_10": [
+        8815,
+        3287,
+        3510,
+        3603,
+        8846,
+        6570,
+        4175,
+        2587,
+        3600,
+        3659
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-006",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3406,
+        3600,
+        708,
+        3287,
+        3603,
+        1985,
+        1885,
+        2191,
+        1614,
+        2162
+      ],
+      "web_top_10": [
+        3406,
+        3600,
+        708,
+        3287,
+        3603,
+        1985,
+        1885,
+        2191,
+        1614,
+        2162
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-013",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        626,
+        7474,
+        7389,
+        586,
+        2927,
+        1251,
+        131,
+        1190,
+        3779,
+        3149
+      ],
+      "web_top_10": [
+        626,
+        7474,
+        7389,
+        586,
+        2927,
+        1251,
+        131,
+        1190,
+        3779,
+        3149
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-013",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        626,
+        1090,
+        1214,
+        3815,
+        4589,
+        4530,
+        4558,
+        3484,
+        343,
+        312
+      ],
+      "web_top_10": [
+        626,
+        1090,
+        1214,
+        3815,
+        4589,
+        4530,
+        4558,
+        3484,
+        343,
+        312
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-013",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2163,
+        1190,
+        470,
+        5947,
+        2047,
+        131,
+        791,
+        3131,
+        474,
+        334
+      ],
+      "web_top_10": [
+        2163,
+        1190,
+        470,
+        5947,
+        2047,
+        131,
+        791,
+        3131,
+        474,
+        334
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-013",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7474,
+        626,
+        131,
+        1190,
+        3815,
+        4530,
+        3287,
+        7389,
+        4571,
+        4539
+      ],
+      "web_top_10": [
+        7474,
+        626,
+        131,
+        1190,
+        3815,
+        4530,
+        3287,
+        7389,
+        4571,
+        4539
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-013",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        708,
+        1728,
+        3603,
+        3847,
+        812,
+        1183,
+        1163,
+        4261,
+        3779,
+        334
+      ],
+      "web_top_10": [
+        708,
+        1728,
+        3603,
+        3847,
+        812,
+        1183,
+        1163,
+        4261,
+        3779,
+        334
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-019",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3775,
+        1932,
+        4939,
+        708,
+        4294,
+        1502,
+        2664,
+        2712,
+        323,
+        2135
+      ],
+      "web_top_10": [
+        3775,
+        1932,
+        4939,
+        708,
+        4294,
+        1502,
+        2664,
+        2712,
+        323,
+        2135
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-019",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1596,
+        1932,
+        8553,
+        1502,
+        2162,
+        8141,
+        5926,
+        7473,
+        7637,
+        3715
+      ],
+      "web_top_10": [
+        1596,
+        1932,
+        8553,
+        1502,
+        2162,
+        8141,
+        5926,
+        7473,
+        7637,
+        3715
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-019",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5932,
+        1806,
+        8198,
+        1095,
+        2178,
+        431,
+        1183,
+        323,
+        3832,
+        1650
+      ],
+      "web_top_10": [
+        5932,
+        1806,
+        8198,
+        1095,
+        2178,
+        431,
+        1183,
+        323,
+        3832,
+        1650
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-019",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3775,
+        1932,
+        1502,
+        4294,
+        4172,
+        1596,
+        8846,
+        2162,
+        2712,
+        8553
+      ],
+      "web_top_10": [
+        3775,
+        1932,
+        1502,
+        4294,
+        4172,
+        1596,
+        8846,
+        2162,
+        2712,
+        8553
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-019",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4044,
+        5741,
+        3890,
+        3447,
+        3768,
+        3629,
+        5780,
+        1856,
+        5272,
+        8780
+      ],
+      "web_top_10": [
+        4044,
+        5741,
+        3890,
+        3447,
+        3768,
+        3629,
+        5780,
+        1856,
+        5272,
+        8780
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-006",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1615,
+        696,
+        1614,
+        708,
+        2497,
+        3178,
+        881,
+        1334,
+        8210,
+        623
+      ],
+      "web_top_10": [
+        1615,
+        696,
+        1614,
+        708,
+        2497,
+        3178,
+        881,
+        1334,
+        8210,
+        623
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-006",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1596,
+        8240,
+        1502,
+        2162,
+        1932,
+        8553,
+        8141,
+        7473,
+        5926,
+        7264
+      ],
+      "web_top_10": [
+        1596,
+        8240,
+        1502,
+        2162,
+        1932,
+        8553,
+        8141,
+        7473,
+        5926,
+        7264
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-006",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1615,
+        1616,
+        696,
+        996,
+        1298,
+        993,
+        881,
+        811,
+        1334,
+        3992
+      ],
+      "web_top_10": [
+        1615,
+        1616,
+        696,
+        996,
+        1298,
+        993,
+        881,
+        811,
+        1334,
+        3992
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-006",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1615,
+        696,
+        1614,
+        708,
+        2497,
+        3178,
+        1334,
+        881,
+        8210,
+        2983
+      ],
+      "web_top_10": [
+        1615,
+        696,
+        1614,
+        708,
+        2497,
+        3178,
+        1334,
+        881,
+        8210,
+        2983
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-006",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        812,
+        708,
+        1614,
+        3406,
+        958,
+        5983,
+        1985,
+        1652,
+        7059,
+        1178
+      ],
+      "web_top_10": [
+        812,
+        708,
+        1614,
+        3406,
+        958,
+        5983,
+        1985,
+        1652,
+        7059,
+        1178
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-015",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1609,
+        2651,
+        2480,
+        1767,
+        1009,
+        2146,
+        524,
+        1830,
+        2114,
+        2697
+      ],
+      "web_top_10": [
+        1609,
+        2651,
+        2480,
+        1767,
+        1009,
+        2146,
+        524,
+        1830,
+        2114,
+        2697
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-015",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5593,
+        1342,
+        1609,
+        6923,
+        1596,
+        1373,
+        4822,
+        7602,
+        1813,
+        7762
+      ],
+      "web_top_10": [
+        5593,
+        1342,
+        1609,
+        6923,
+        1596,
+        1373,
+        4822,
+        7602,
+        1813,
+        7762
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-015",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5932,
+        1650,
+        958,
+        431,
+        2037,
+        2047,
+        3832,
+        1502,
+        2575,
+        1802
+      ],
+      "web_top_10": [
+        5932,
+        1650,
+        958,
+        431,
+        2037,
+        2047,
+        3832,
+        1502,
+        2575,
+        1802
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-015",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1609,
+        2651,
+        2480,
+        1009,
+        2191,
+        4468,
+        1519,
+        4822,
+        524,
+        2114
+      ],
+      "web_top_10": [
+        1609,
+        2651,
+        2480,
+        1009,
+        2191,
+        4468,
+        1519,
+        4822,
+        524,
+        2114
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-015",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1609,
+        2191,
+        1009,
+        1519,
+        958,
+        1650,
+        2162,
+        476,
+        931,
+        4939
+      ],
+      "web_top_10": [
+        1609,
+        2191,
+        1009,
+        1519,
+        958,
+        1650,
+        2162,
+        476,
+        931,
+        4939
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-023",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1596,
+        2162,
+        6703,
+        1932,
+        1348,
+        1214,
+        1519,
+        4713,
+        3768,
+        1090
+      ],
+      "web_top_10": [
+        1596,
+        2162,
+        6703,
+        1932,
+        1348,
+        1214,
+        1519,
+        4713,
+        3768,
+        1090
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-023",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1596,
+        4957,
+        6771,
+        4482,
+        2162,
+        1932,
+        7637,
+        7473,
+        1781,
+        8553
+      ],
+      "web_top_10": [
+        1596,
+        4957,
+        6771,
+        4482,
+        2162,
+        1932,
+        7637,
+        7473,
+        1781,
+        8553
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-023",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        524,
+        767,
+        1214,
+        242,
+        955,
+        1594,
+        1586,
+        621,
+        4973,
+        1802
+      ],
+      "web_top_10": [
+        524,
+        767,
+        1214,
+        242,
+        955,
+        1594,
+        1586,
+        621,
+        4973,
+        1802
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-023",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1596,
+        2162,
+        6703,
+        1932,
+        1214,
+        1348,
+        3768,
+        1196,
+        1802,
+        4247
+      ],
+      "web_top_10": [
+        1596,
+        2162,
+        6703,
+        1932,
+        1214,
+        1348,
+        3768,
+        1196,
+        1802,
+        4247
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-023",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1802,
+        505,
+        1596,
+        933,
+        3297,
+        5390,
+        820,
+        1214,
+        1055,
+        3128
+      ],
+      "web_top_10": [
+        1802,
+        505,
+        1596,
+        933,
+        3297,
+        5390,
+        820,
+        1214,
+        1055,
+        3128
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-022",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7949,
+        2090,
+        2492,
+        5489,
+        1932,
+        2587,
+        708,
+        6944,
+        6570,
+        5080
+      ],
+      "web_top_10": [
+        7949,
+        2090,
+        2492,
+        5489,
+        1932,
+        2587,
+        708,
+        6944,
+        6570,
+        5080
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-022",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4270,
+        4800,
+        8633,
+        710,
+        8550,
+        4031,
+        2651,
+        4174,
+        7465,
+        3644
+      ],
+      "web_top_10": [
+        4270,
+        4800,
+        8633,
+        710,
+        8550,
+        4031,
+        2651,
+        4174,
+        7465,
+        3644
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-022",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3526,
+        7586,
+        2047,
+        5649,
+        3616,
+        1885,
+        1190,
+        6703,
+        5932,
+        131
+      ],
+      "web_top_10": [
+        3526,
+        7586,
+        2047,
+        5649,
+        3616,
+        1885,
+        1190,
+        6703,
+        5932,
+        131
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-022",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7949,
+        708,
+        4270,
+        2135,
+        5374,
+        710,
+        2090,
+        3644,
+        6944,
+        4174
+      ],
+      "web_top_10": [
+        7949,
+        708,
+        4270,
+        2135,
+        5374,
+        710,
+        2090,
+        3644,
+        6944,
+        4174
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-022",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4161,
+        5649,
+        7474,
+        7096,
+        4536,
+        6703,
+        1775,
+        8780,
+        5530,
+        7137
+      ],
+      "web_top_10": [
+        4161,
+        5649,
+        7474,
+        7096,
+        4536,
+        6703,
+        1775,
+        8780,
+        5530,
+        7137
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-010",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3558,
+        8442,
+        7710,
+        8512,
+        5205,
+        6321,
+        6808,
+        4026,
+        8200,
+        8632
+      ],
+      "web_top_10": [
+        3558,
+        8442,
+        7710,
+        8512,
+        5205,
+        6321,
+        6808,
+        4026,
+        8200,
+        8632
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-010",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1937,
+        3113,
+        4041,
+        3081,
+        4031,
+        6020,
+        1353,
+        3999,
+        8038,
+        3715
+      ],
+      "web_top_10": [
+        1937,
+        3113,
+        4041,
+        3081,
+        4031,
+        6020,
+        1353,
+        3999,
+        8038,
+        3715
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-010",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8442,
+        4482,
+        3671,
+        2109,
+        3999,
+        221,
+        3296,
+        2558,
+        5196,
+        3676
+      ],
+      "web_top_10": [
+        8442,
+        4482,
+        3671,
+        2109,
+        3999,
+        221,
+        3296,
+        2558,
+        5196,
+        3676
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-010",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3558,
+        8512,
+        7710,
+        8442,
+        8200,
+        8632,
+        6808,
+        5205,
+        8017,
+        8202
+      ],
+      "web_top_10": [
+        3558,
+        8512,
+        7710,
+        8442,
+        8200,
+        8632,
+        6808,
+        5205,
+        8017,
+        8202
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-need-010",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6321,
+        8200,
+        8202,
+        8017,
+        8201,
+        7710,
+        6808,
+        8512,
+        3992,
+        6331
+      ],
+      "web_top_10": [
+        6321,
+        8200,
+        8202,
+        8017,
+        8201,
+        7710,
+        6808,
+        8512,
+        3992,
+        6331
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-023",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5983,
+        571,
+        3939,
+        586,
+        2103,
+        6992,
+        1327,
+        6455,
+        3783,
+        8304
+      ],
+      "web_top_10": [
+        5983,
+        571,
+        3939,
+        586,
+        2103,
+        6992,
+        1327,
+        6455,
+        3783,
+        8304
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-023",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4294,
+        7602,
+        5593,
+        7637,
+        8192,
+        4800,
+        1346,
+        6992,
+        1364,
+        3243
+      ],
+      "web_top_10": [
+        4294,
+        7602,
+        5593,
+        7637,
+        8192,
+        4800,
+        1346,
+        6992,
+        1364,
+        3243
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-023",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7096,
+        7263,
+        2081,
+        1183,
+        5578,
+        242,
+        803,
+        6216,
+        4255,
+        8465
+      ],
+      "web_top_10": [
+        7096,
+        7263,
+        2081,
+        1183,
+        5578,
+        242,
+        803,
+        6216,
+        4255,
+        8465
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-023",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        571,
+        5983,
+        790,
+        586,
+        2103,
+        8304,
+        3783,
+        6944,
+        8192,
+        3939
+      ],
+      "web_top_10": [
+        571,
+        5983,
+        790,
+        586,
+        2103,
+        8304,
+        3783,
+        6944,
+        8192,
+        3939
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-appearance-023",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4709,
+        3381,
+        3510,
+        3382,
+        6455,
+        4743,
+        2209,
+        1304,
+        4513,
+        1911
+      ],
+      "web_top_10": [
+        4709,
+        3381,
+        3510,
+        3382,
+        6455,
+        4743,
+        2209,
+        1304,
+        4513,
+        1911
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-004",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2162,
+        1596,
+        1932,
+        1348,
+        1214,
+        1196,
+        6703,
+        5196,
+        4713,
+        3768
+      ],
+      "web_top_10": [
+        2162,
+        1596,
+        1932,
+        1348,
+        1214,
+        1196,
+        6703,
+        5196,
+        4713,
+        3768
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-004",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1596,
+        4957,
+        6771,
+        4482,
+        2162,
+        1932,
+        7637,
+        7473,
+        8553,
+        3113
+      ],
+      "web_top_10": [
+        1596,
+        4957,
+        6771,
+        4482,
+        2162,
+        1932,
+        7637,
+        7473,
+        8553,
+        3113
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-004",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        524,
+        767,
+        1214,
+        242,
+        955,
+        1586,
+        1594,
+        621,
+        1596,
+        1293
+      ],
+      "web_top_10": [
+        524,
+        767,
+        1214,
+        242,
+        955,
+        1586,
+        1594,
+        621,
+        1596,
+        1293
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-004",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2162,
+        1596,
+        1932,
+        6703,
+        1196,
+        5196,
+        3768,
+        1348,
+        1214,
+        1802
+      ],
+      "web_top_10": [
+        2162,
+        1596,
+        1932,
+        6703,
+        1196,
+        5196,
+        3768,
+        1348,
+        1214,
+        1802
+      ]
+    },
+    {
+      "id": "vi:validation-laptop-brand-004",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2162,
+        1196,
+        1594,
+        1596,
+        5390,
+        1214,
+        1348,
+        4255,
+        1519,
+        1293
+      ],
+      "web_top_10": [
+        2162,
+        1196,
+        1594,
+        1596,
+        5390,
+        1214,
+        1348,
+        4255,
+        1519,
+        1293
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-015",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        841,
+        739,
+        910,
+        6874,
+        6072,
+        7902,
+        1734,
+        211,
+        324,
+        6697
+      ],
+      "web_top_10": [
+        841,
+        739,
+        910,
+        6874,
+        6072,
+        7902,
+        1734,
+        211,
+        324,
+        6697
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-015",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5901,
+        5909,
+        6487,
+        739,
+        7489,
+        1643,
+        7364,
+        910,
+        7884,
+        841
+      ],
+      "web_top_10": [
+        5901,
+        5909,
+        6487,
+        739,
+        7489,
+        1643,
+        7364,
+        910,
+        7884,
+        841
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-015",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1597,
+        891,
+        1019,
+        654,
+        5298,
+        7184,
+        4766,
+        4464,
+        5909,
+        6127
+      ],
+      "web_top_10": [
+        1597,
+        891,
+        1019,
+        654,
+        5298,
+        7184,
+        4766,
+        4464,
+        5909,
+        6127
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-015",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        841,
+        739,
+        6874,
+        1307,
+        1597,
+        6072,
+        5909,
+        6697,
+        1234,
+        6842
+      ],
+      "web_top_10": [
+        841,
+        739,
+        6874,
+        1307,
+        1597,
+        6072,
+        5909,
+        6697,
+        1234,
+        6842
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-015",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6874,
+        5981,
+        6697,
+        5553,
+        6622,
+        7162,
+        5874,
+        6513,
+        5394,
+        5527
+      ],
+      "web_top_10": [
+        6874,
+        5981,
+        6697,
+        5553,
+        6622,
+        7162,
+        5874,
+        6513,
+        5394,
+        5527
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-011",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7456,
+        6885,
+        7082,
+        4113,
+        227,
+        5472,
+        5994,
+        5070,
+        4450,
+        6308
+      ],
+      "web_top_10": [
+        7456,
+        6885,
+        7082,
+        4113,
+        227,
+        5472,
+        5994,
+        5070,
+        4450,
+        6308
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-011",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        324,
+        6238,
+        327,
+        138,
+        4450,
+        4325,
+        5206,
+        6557,
+        6675,
+        6676
+      ],
+      "web_top_10": [
+        324,
+        6238,
+        327,
+        138,
+        4450,
+        4325,
+        5206,
+        6557,
+        6675,
+        6676
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-011",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1597,
+        5052,
+        5170,
+        1124,
+        1738,
+        1019,
+        7458,
+        7184,
+        5065,
+        8702
+      ],
+      "web_top_10": [
+        1597,
+        5052,
+        5170,
+        1124,
+        1738,
+        1019,
+        7458,
+        7184,
+        5065,
+        8702
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-011",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6885,
+        5472,
+        4450,
+        4113,
+        5070,
+        6015,
+        6916,
+        7215,
+        4325,
+        8119
+      ],
+      "web_top_10": [
+        6885,
+        5472,
+        4450,
+        4113,
+        5070,
+        6015,
+        6916,
+        7215,
+        4325,
+        8119
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-011",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7456,
+        227,
+        5065,
+        5070,
+        7163,
+        4028,
+        7184,
+        1307,
+        5472,
+        324
+      ],
+      "web_top_10": [
+        7456,
+        227,
+        5065,
+        5070,
+        7163,
+        4028,
+        7184,
+        1307,
+        5472,
+        324
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-004",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5962,
+        5163,
+        4703,
+        6871,
+        6741,
+        6514,
+        7617,
+        6039,
+        4629,
+        6916
+      ],
+      "web_top_10": [
+        5962,
+        5163,
+        4703,
+        6871,
+        6741,
+        6514,
+        7617,
+        6039,
+        4629,
+        6916
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-004",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5962,
+        5163,
+        4703,
+        6871,
+        6908,
+        1643,
+        6916,
+        5433,
+        2485,
+        2591
+      ],
+      "web_top_10": [
+        5962,
+        5163,
+        4703,
+        6871,
+        6908,
+        1643,
+        6916,
+        5433,
+        2485,
+        2591
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-004",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1738,
+        5163,
+        4402,
+        4629,
+        5170,
+        6215,
+        891,
+        6675,
+        7552,
+        4464
+      ],
+      "web_top_10": [
+        1738,
+        5163,
+        4402,
+        4629,
+        5170,
+        6215,
+        891,
+        6675,
+        7552,
+        4464
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-004",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5962,
+        5163,
+        4703,
+        6871,
+        6741,
+        6514,
+        6916,
+        8702,
+        6580,
+        6634
+      ],
+      "web_top_10": [
+        5962,
+        5163,
+        4703,
+        6871,
+        6741,
+        6514,
+        6916,
+        8702,
+        6580,
+        6634
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-020",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1234,
+        1838,
+        1839,
+        1734,
+        739,
+        1307,
+        1240,
+        1699,
+        2045,
+        5549
+      ],
+      "web_top_10": [
+        1234,
+        1838,
+        1839,
+        1734,
+        739,
+        1307,
+        1240,
+        1699,
+        2045,
+        5549
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-020",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6077,
+        6580,
+        6409,
+        1906,
+        2532,
+        7301,
+        1839,
+        1838,
+        5140,
+        1734
+      ],
+      "web_top_10": [
+        6077,
+        6580,
+        6409,
+        1906,
+        2532,
+        7301,
+        1839,
+        1838,
+        5140,
+        1734
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-020",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        654,
+        7539,
+        1019,
+        1597,
+        5298,
+        4464,
+        7184,
+        891,
+        7902,
+        5509
+      ],
+      "web_top_10": [
+        654,
+        7539,
+        1019,
+        1597,
+        5298,
+        4464,
+        7184,
+        891,
+        7902,
+        5509
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-020",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1234,
+        1838,
+        1839,
+        1734,
+        1699,
+        4564,
+        1307,
+        739,
+        7973,
+        1240
+      ],
+      "web_top_10": [
+        1234,
+        1838,
+        1839,
+        1734,
+        1699,
+        4564,
+        1307,
+        739,
+        7973,
+        1240
+      ]
+    },
+    {
+      "id": "vi:validation-phone-need-020",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6697,
+        7043,
+        6409,
+        5981,
+        6096,
+        7301,
+        7377,
+        7904,
+        7704,
+        2532
+      ],
+      "web_top_10": [
+        6697,
+        7043,
+        6409,
+        5981,
+        6096,
+        7301,
+        7377,
+        7904,
+        7704,
+        2532
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-021",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6107,
+        7337,
+        8589,
+        1234,
+        5817,
+        70,
+        1640,
+        7507,
+        152,
+        6513
+      ],
+      "web_top_10": [
+        6107,
+        7337,
+        8589,
+        1234,
+        5817,
+        70,
+        1640,
+        7507,
+        152,
+        6513
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-021",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        327,
+        211,
+        6422,
+        5981,
+        4241,
+        6580,
+        6432,
+        448,
+        324,
+        138
+      ],
+      "web_top_10": [
+        327,
+        211,
+        6422,
+        5981,
+        4241,
+        6580,
+        6432,
+        448,
+        324,
+        138
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-021",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7410,
+        8589,
+        1234,
+        6785,
+        552,
+        2124,
+        138,
+        5527,
+        6514,
+        7216
+      ],
+      "web_top_10": [
+        7410,
+        8589,
+        1234,
+        6785,
+        552,
+        2124,
+        138,
+        5527,
+        6514,
+        7216
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-021",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6107,
+        7337,
+        8589,
+        1234,
+        6513,
+        6096,
+        5817,
+        5622,
+        1640,
+        70
+      ],
+      "web_top_10": [
+        6107,
+        7337,
+        8589,
+        1234,
+        6513,
+        6096,
+        5817,
+        5622,
+        1640,
+        70
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-021",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6107,
+        5622,
+        6513,
+        5271,
+        7337,
+        8589,
+        1234,
+        5817,
+        7162,
+        6096
+      ],
+      "web_top_10": [
+        6107,
+        5622,
+        6513,
+        5271,
+        7337,
+        8589,
+        1234,
+        5817,
+        7162,
+        6096
+      ]
+    },
+    {
+      "id": "vi:validation-phone-specification-024",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5472,
+        5711,
+        5994,
+        6308,
+        4237,
+        4113,
+        5064,
+        4574,
+        4572,
+        4476
+      ],
+      "web_top_10": [
+        5472,
+        5711,
+        5994,
+        6308,
+        4237,
+        4113,
+        5064,
+        4574,
+        4572,
+        4476
+      ]
+    },
+    {
+      "id": "vi:validation-phone-specification-024",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        327,
+        4241,
+        5140,
+        5981,
+        5170,
+        138,
+        6362,
+        5384,
+        6632,
+        6422
+      ],
+      "web_top_10": [
+        327,
+        4241,
+        5140,
+        5981,
+        5170,
+        138,
+        6362,
+        5384,
+        6632,
+        6422
+      ]
+    },
+    {
+      "id": "vi:validation-phone-specification-024",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4564,
+        841,
+        2075,
+        1394,
+        448,
+        4647,
+        3801,
+        4752,
+        4397,
+        7184
+      ],
+      "web_top_10": [
+        4564,
+        841,
+        2075,
+        1394,
+        448,
+        4647,
+        3801,
+        4752,
+        4397,
+        7184
+      ]
+    },
+    {
+      "id": "vi:validation-phone-specification-024",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5472,
+        4237,
+        6308,
+        5994,
+        5711,
+        4113,
+        4574,
+        4572,
+        4476,
+        5067
+      ],
+      "web_top_10": [
+        5472,
+        4237,
+        6308,
+        5994,
+        5711,
+        4113,
+        4574,
+        4572,
+        4476,
+        5067
+      ]
+    },
+    {
+      "id": "vi:validation-phone-specification-024",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5067,
+        6100,
+        5472,
+        3201,
+        6308,
+        1915,
+        5711,
+        5994,
+        4237,
+        4113
+      ],
+      "web_top_10": [
+        5067,
+        6100,
+        5472,
+        3201,
+        6308,
+        1915,
+        5711,
+        5994,
+        4237,
+        4113
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-002",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5298,
+        5646,
+        222,
+        303,
+        7162,
+        5994,
+        4735,
+        6327,
+        7539,
+        841
+      ],
+      "web_top_10": [
+        5298,
+        5646,
+        222,
+        303,
+        7162,
+        5994,
+        4735,
+        6327,
+        7539,
+        841
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-002",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1188,
+        324,
+        222,
+        6279,
+        5994,
+        7162,
+        7184,
+        583,
+        6327,
+        1234
+      ],
+      "web_top_10": [
+        1188,
+        324,
+        222,
+        6279,
+        5994,
+        7162,
+        7184,
+        583,
+        6327,
+        1234
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-002",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1124,
+        1597,
+        7104,
+        7458,
+        7184,
+        3842,
+        5170,
+        1307,
+        1019,
+        7163
+      ],
+      "web_top_10": [
+        1124,
+        1597,
+        7104,
+        7458,
+        7184,
+        3842,
+        5170,
+        1307,
+        1019,
+        7163
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-002",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5646,
+        222,
+        5298,
+        7162,
+        5994,
+        891,
+        1307,
+        8119,
+        5752,
+        5763
+      ],
+      "web_top_10": [
+        5646,
+        222,
+        5298,
+        7162,
+        5994,
+        891,
+        1307,
+        8119,
+        5752,
+        5763
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-002",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7539,
+        841,
+        3836,
+        4735,
+        3804,
+        891,
+        4182,
+        4183,
+        4803,
+        7135
+      ],
+      "web_top_10": [
+        7539,
+        841,
+        3836,
+        4735,
+        3804,
+        891,
+        4182,
+        4183,
+        4803,
+        7135
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-009",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5021,
+        5502,
+        5981,
+        6746,
+        138,
+        5936,
+        2210,
+        3945,
+        1019,
+        1597
+      ],
+      "web_top_10": [
+        5021,
+        5502,
+        5981,
+        6746,
+        138,
+        5936,
+        2210,
+        3945,
+        1019,
+        1597
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-009",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5206,
+        5789,
+        6719,
+        4325,
+        3569,
+        5981,
+        138,
+        4450,
+        4702,
+        7884
+      ],
+      "web_top_10": [
+        5206,
+        5789,
+        6719,
+        4325,
+        3569,
+        5981,
+        138,
+        4450,
+        4702,
+        7884
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-009",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5021,
+        5502,
+        6746,
+        4564,
+        1739,
+        4647,
+        3801,
+        2054,
+        1394,
+        3570
+      ],
+      "web_top_10": [
+        5021,
+        5502,
+        6746,
+        4564,
+        1739,
+        4647,
+        3801,
+        2054,
+        1394,
+        3570
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-009",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5021,
+        6746,
+        5502,
+        5981,
+        138,
+        3945,
+        5936,
+        1019,
+        2210,
+        1597
+      ],
+      "web_top_10": [
+        5021,
+        6746,
+        5502,
+        5981,
+        138,
+        3945,
+        5936,
+        1019,
+        2210,
+        1597
+      ]
+    },
+    {
+      "id": "vi:validation-phone-brand-009",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5021,
+        5502,
+        5981,
+        6746,
+        2210,
+        5936,
+        138,
+        3945,
+        1019,
+        1597
+      ],
+      "web_top_10": [
+        5021,
+        5502,
+        5981,
+        6746,
+        2210,
+        5936,
+        138,
+        3945,
+        1019,
+        1597
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-008",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2091,
+        7125,
+        7835,
+        7887,
+        6431,
+        7104,
+        5052,
+        4766,
+        4780,
+        7617
+      ],
+      "web_top_10": [
+        2091,
+        7125,
+        7835,
+        7887,
+        6431,
+        7104,
+        5052,
+        4766,
+        4780,
+        7617
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-008",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7835,
+        327,
+        6842,
+        7471,
+        6431,
+        227,
+        891,
+        8610,
+        70,
+        211
+      ],
+      "web_top_10": [
+        7835,
+        327,
+        6842,
+        7471,
+        6431,
+        227,
+        891,
+        8610,
+        70,
+        211
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-008",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2091,
+        7125,
+        7371,
+        6883,
+        8135,
+        6852,
+        891,
+        6786,
+        5878,
+        5776
+      ],
+      "web_top_10": [
+        2091,
+        7125,
+        7371,
+        6883,
+        8135,
+        6852,
+        891,
+        6786,
+        5878,
+        5776
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-008",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2091,
+        7125,
+        5052,
+        7887,
+        4780,
+        7835,
+        4000,
+        7104,
+        6431,
+        4766
+      ],
+      "web_top_10": [
+        2091,
+        7125,
+        5052,
+        7887,
+        4780,
+        7835,
+        4000,
+        7104,
+        6431,
+        4766
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-008",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7835,
+        8135,
+        7161,
+        7887,
+        7617,
+        7371,
+        4000,
+        6431,
+        7044,
+        7642
+      ],
+      "web_top_10": [
+        7835,
+        8135,
+        7161,
+        7887,
+        7617,
+        7371,
+        4000,
+        6431,
+        7044,
+        7642
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-009",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        227,
+        6579,
+        4766,
+        7507,
+        7456,
+        1019,
+        4298,
+        8134,
+        327,
+        3785
+      ],
+      "web_top_10": [
+        227,
+        6579,
+        4766,
+        7507,
+        7456,
+        1019,
+        4298,
+        8134,
+        327,
+        3785
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-009",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8278,
+        227,
+        4086,
+        5287,
+        4328,
+        5240,
+        4087,
+        3446,
+        7184,
+        4000
+      ],
+      "web_top_10": [
+        8278,
+        227,
+        4086,
+        5287,
+        4328,
+        5240,
+        4087,
+        3446,
+        7184,
+        4000
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-009",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1394,
+        7414,
+        1019,
+        4990,
+        7377,
+        1307,
+        3936,
+        7351,
+        3842,
+        1461
+      ],
+      "web_top_10": [
+        1394,
+        7414,
+        1019,
+        4990,
+        7377,
+        1307,
+        3936,
+        7351,
+        3842,
+        1461
+      ]
+    },
+    {
+      "id": "vi:validation-phone-appearance-009",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6579,
+        1019,
+        4766,
+        7507,
+        891,
+        227,
+        7456,
+        4086,
+        222,
+        7184
+      ],
+      "web_top_10": [
+        6579,
+        1019,
+        4766,
+        7507,
+        891,
+        227,
+        7456,
+        4086,
+        222,
+        7184
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-001",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8762,
+        8357,
+        966,
+        2,
+        6412,
+        3004,
+        862,
+        848,
+        7860,
+        1538
+      ],
+      "web_top_10": [
+        8762,
+        8357,
+        966,
+        2,
+        6412,
+        3004,
+        862,
+        848,
+        7860,
+        1538
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-001",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8357,
+        8762,
+        1578,
+        8447,
+        2713,
+        6137,
+        7363,
+        968,
+        7610,
+        4693
+      ],
+      "web_top_10": [
+        8357,
+        8762,
+        1578,
+        8447,
+        2713,
+        6137,
+        7363,
+        968,
+        7610,
+        4693
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-001",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6139,
+        6742,
+        8262,
+        1664,
+        2974,
+        347,
+        6591,
+        201,
+        6351,
+        561
+      ],
+      "web_top_10": [
+        6139,
+        6742,
+        8262,
+        1664,
+        2974,
+        347,
+        6591,
+        201,
+        6351,
+        561
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-001",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8762,
+        8357,
+        966,
+        2,
+        6412,
+        862,
+        848,
+        7860,
+        1538,
+        4806
+      ],
+      "web_top_10": [
+        8762,
+        8357,
+        966,
+        2,
+        6412,
+        862,
+        848,
+        7860,
+        1538,
+        4806
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-001",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8762,
+        8357,
+        966,
+        2,
+        2170,
+        3619,
+        155,
+        7950,
+        7677,
+        339
+      ],
+      "web_top_10": [
+        8762,
+        8357,
+        966,
+        2,
+        2170,
+        3619,
+        155,
+        7950,
+        7677,
+        339
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-011",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1539,
+        1538,
+        8377,
+        1109,
+        4373,
+        8664,
+        7981,
+        7703,
+        8124,
+        7702
+      ],
+      "web_top_10": [
+        1539,
+        1538,
+        8377,
+        1109,
+        4373,
+        8664,
+        7981,
+        7703,
+        8124,
+        7702
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-011",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7879,
+        3258,
+        7508,
+        7703,
+        7702,
+        6989,
+        7618,
+        4269,
+        7807,
+        1109
+      ],
+      "web_top_10": [
+        7879,
+        3258,
+        7508,
+        7703,
+        7702,
+        6989,
+        7618,
+        4269,
+        7807,
+        1109
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-011",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        912,
+        581,
+        4933,
+        8377,
+        1430,
+        5929,
+        180,
+        1191,
+        1158,
+        5463
+      ],
+      "web_top_10": [
+        912,
+        581,
+        4933,
+        8377,
+        1430,
+        5929,
+        180,
+        1191,
+        1158,
+        5463
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-011",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1539,
+        7981,
+        7703,
+        8124,
+        7702,
+        8377,
+        3150,
+        3157,
+        7508,
+        1829
+      ],
+      "web_top_10": [
+        1539,
+        7981,
+        7703,
+        8124,
+        7702,
+        8377,
+        3150,
+        3157,
+        7508,
+        1829
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-011",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5305,
+        2329,
+        4982,
+        7618,
+        4498,
+        7509,
+        6201,
+        2373,
+        2232,
+        1524
+      ],
+      "web_top_10": [
+        5305,
+        2329,
+        4982,
+        7618,
+        4498,
+        7509,
+        6201,
+        2373,
+        2232,
+        1524
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-008",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        92,
+        2888,
+        1068,
+        1138,
+        7246,
+        854,
+        8715,
+        6788,
+        6210,
+        3434
+      ],
+      "web_top_10": [
+        92,
+        2888,
+        1068,
+        1138,
+        7246,
+        854,
+        8715,
+        6788,
+        6210,
+        3434
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-008",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8715,
+        854,
+        3434,
+        7027,
+        133,
+        4553,
+        1232,
+        2888,
+        2889,
+        1068
+      ],
+      "web_top_10": [
+        8715,
+        854,
+        3434,
+        7027,
+        133,
+        4553,
+        1232,
+        2888,
+        2889,
+        1068
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-008",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        354,
+        1138,
+        2663,
+        4935,
+        581,
+        1377,
+        7203,
+        7204,
+        92,
+        1721
+      ],
+      "web_top_10": [
+        354,
+        1138,
+        2663,
+        4935,
+        581,
+        1377,
+        7203,
+        7204,
+        92,
+        1721
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-008",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8568,
+        1138,
+        7246,
+        854,
+        6788,
+        1068,
+        6210,
+        3434,
+        3214,
+        2141
+      ],
+      "web_top_10": [
+        8568,
+        1138,
+        7246,
+        854,
+        6788,
+        1068,
+        6210,
+        3434,
+        3214,
+        2141
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-008",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7546,
+        4070,
+        8337,
+        4444,
+        5660,
+        4193,
+        7067,
+        5348,
+        5094,
+        4514
+      ],
+      "web_top_10": [
+        7546,
+        4070,
+        8337,
+        4444,
+        5660,
+        4193,
+        7067,
+        5348,
+        5094,
+        4514
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-024",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7235,
+        6734,
+        5245,
+        5321,
+        2147,
+        6511,
+        8107,
+        8174,
+        7073,
+        7618
+      ],
+      "web_top_10": [
+        7235,
+        6734,
+        5245,
+        5321,
+        2147,
+        6511,
+        8107,
+        8174,
+        7073,
+        7618
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-024",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7618,
+        5037,
+        8039,
+        6468,
+        7115,
+        5730,
+        7703,
+        7702,
+        7856,
+        6827
+      ],
+      "web_top_10": [
+        7618,
+        5037,
+        8039,
+        6468,
+        7115,
+        5730,
+        7703,
+        7702,
+        7856,
+        6827
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-024",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        408,
+        35,
+        1158,
+        4070,
+        321,
+        4385,
+        6533,
+        3002,
+        5672,
+        601
+      ],
+      "web_top_10": [
+        408,
+        35,
+        1158,
+        4070,
+        321,
+        4385,
+        6533,
+        3002,
+        5672,
+        601
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-024",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7235,
+        6734,
+        2147,
+        7618,
+        6511,
+        5730,
+        4922,
+        8124,
+        4499,
+        5037
+      ],
+      "web_top_10": [
+        7235,
+        6734,
+        2147,
+        7618,
+        6511,
+        5730,
+        4922,
+        8124,
+        4499,
+        5037
+      ]
+    },
+    {
+      "id": "en:validation-headphones-specification-024",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6257,
+        2413,
+        2415,
+        2417,
+        3284,
+        4356,
+        5734,
+        4817,
+        6961,
+        7107
+      ],
+      "web_top_10": [
+        6257,
+        2413,
+        2415,
+        2417,
+        3284,
+        4356,
+        5734,
+        4817,
+        6961,
+        7107
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-009",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7073,
+        4070,
+        1109,
+        1194,
+        7981,
+        8124,
+        4,
+        2913,
+        3156,
+        2762
+      ],
+      "web_top_10": [
+        7073,
+        4070,
+        1109,
+        1194,
+        7981,
+        8124,
+        4,
+        2913,
+        3156,
+        2762
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-009",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        871,
+        4091,
+        3251,
+        637,
+        4269,
+        2925,
+        4,
+        530,
+        84,
+        2138
+      ],
+      "web_top_10": [
+        871,
+        4091,
+        3251,
+        637,
+        4269,
+        2925,
+        4,
+        530,
+        84,
+        2138
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-009",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1421,
+        1158,
+        3133,
+        35,
+        289,
+        1958,
+        581,
+        1655,
+        6341,
+        7827
+      ],
+      "web_top_10": [
+        1421,
+        1158,
+        3133,
+        35,
+        289,
+        1958,
+        581,
+        1655,
+        6341,
+        7827
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-009",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7073,
+        7981,
+        8124,
+        4,
+        7078,
+        2913,
+        5402,
+        3156,
+        3157,
+        3150
+      ],
+      "web_top_10": [
+        7073,
+        7981,
+        8124,
+        4,
+        7078,
+        2913,
+        5402,
+        3156,
+        3157,
+        3150
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-009",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4395,
+        5230,
+        355,
+        3498,
+        3536,
+        1115,
+        1100,
+        2876,
+        420,
+        819
+      ],
+      "web_top_10": [
+        4395,
+        5230,
+        355,
+        3498,
+        3536,
+        1115,
+        1100,
+        2876,
+        420,
+        819
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-023",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1267,
+        2770,
+        142,
+        3619,
+        1105,
+        4091,
+        587,
+        731,
+        4259,
+        3867
+      ],
+      "web_top_10": [
+        1267,
+        2770,
+        142,
+        3619,
+        1105,
+        4091,
+        587,
+        731,
+        4259,
+        3867
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-023",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        871,
+        637,
+        4,
+        4091,
+        376,
+        731,
+        142,
+        8292,
+        434,
+        6910
+      ],
+      "web_top_10": [
+        871,
+        637,
+        4,
+        4091,
+        376,
+        731,
+        142,
+        8292,
+        434,
+        6910
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-023",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        839,
+        540,
+        2999,
+        347,
+        1822,
+        146,
+        276,
+        4419,
+        7253,
+        4152
+      ],
+      "web_top_10": [
+        839,
+        540,
+        2999,
+        347,
+        1822,
+        146,
+        276,
+        4419,
+        7253,
+        4152
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-023",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2770,
+        4091,
+        587,
+        594,
+        3867,
+        731,
+        8646,
+        4,
+        2879,
+        3383
+      ],
+      "web_top_10": [
+        2770,
+        4091,
+        587,
+        594,
+        3867,
+        731,
+        8646,
+        4,
+        2879,
+        3383
+      ]
+    },
+    {
+      "id": "en:validation-headphones-appearance-023",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2230,
+        151,
+        5575,
+        1371,
+        1114,
+        8644,
+        3393,
+        5029,
+        2119,
+        7832
+      ],
+      "web_top_10": [
+        2230,
+        151,
+        5575,
+        1371,
+        1114,
+        8644,
+        3393,
+        5029,
+        2119,
+        7832
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-005",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5958,
+        5186,
+        966,
+        2,
+        3006,
+        3101,
+        4552,
+        5112,
+        3005,
+        6735
+      ],
+      "web_top_10": [
+        5958,
+        5186,
+        966,
+        2,
+        3006,
+        3101,
+        4552,
+        5112,
+        3005,
+        6735
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-005",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6735,
+        4552,
+        4367,
+        3069,
+        4269,
+        6873,
+        8681,
+        5760,
+        7079,
+        7565
+      ],
+      "web_top_10": [
+        6735,
+        4552,
+        4367,
+        3069,
+        4269,
+        6873,
+        8681,
+        5760,
+        7079,
+        7565
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-005",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        581,
+        912,
+        2663,
+        35,
+        6456,
+        601,
+        5929,
+        2517,
+        5958,
+        417
+      ],
+      "web_top_10": [
+        581,
+        912,
+        2663,
+        35,
+        6456,
+        601,
+        5929,
+        2517,
+        5958,
+        417
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-005",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5958,
+        5186,
+        966,
+        2,
+        8568,
+        3006,
+        3101,
+        5112,
+        5219,
+        3003
+      ],
+      "web_top_10": [
+        5958,
+        5186,
+        966,
+        2,
+        8568,
+        3006,
+        3101,
+        5112,
+        5219,
+        3003
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-005",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5958,
+        5186,
+        966,
+        2,
+        5760,
+        307,
+        8687,
+        6637,
+        7837,
+        441
+      ],
+      "web_top_10": [
+        5958,
+        5186,
+        966,
+        2,
+        5760,
+        307,
+        8687,
+        6637,
+        7837,
+        441
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-022",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1822,
+        906,
+        7731,
+        8470,
+        2874,
+        2323,
+        5260,
+        352,
+        1001,
+        43
+      ],
+      "web_top_10": [
+        1822,
+        906,
+        7731,
+        8470,
+        2874,
+        2323,
+        5260,
+        352,
+        1001,
+        43
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-022",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6225,
+        1473,
+        4483,
+        1863,
+        1962,
+        7945,
+        5260,
+        871,
+        4889,
+        7514
+      ],
+      "web_top_10": [
+        6225,
+        1473,
+        4483,
+        1863,
+        1962,
+        7945,
+        5260,
+        871,
+        4889,
+        7514
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-022",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        265,
+        5745,
+        5954,
+        195,
+        3035,
+        1497,
+        175,
+        352,
+        23,
+        6532
+      ],
+      "web_top_10": [
+        265,
+        5745,
+        5954,
+        195,
+        3035,
+        1497,
+        175,
+        352,
+        23,
+        6532
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-022",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1822,
+        7731,
+        8470,
+        2323,
+        906,
+        2874,
+        4889,
+        1863,
+        210,
+        1001
+      ],
+      "web_top_10": [
+        1822,
+        7731,
+        8470,
+        2323,
+        906,
+        2874,
+        4889,
+        1863,
+        210,
+        1001
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-004",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7551,
+        135,
+        6618,
+        5883,
+        8603,
+        8684,
+        5915,
+        5890,
+        5888,
+        8599
+      ],
+      "web_top_10": [
+        7551,
+        135,
+        6618,
+        5883,
+        8603,
+        8684,
+        5915,
+        5890,
+        5888,
+        8599
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-004",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2863,
+        8603,
+        253,
+        7823,
+        5883,
+        8406,
+        5888,
+        5890,
+        5915,
+        637
+      ],
+      "web_top_10": [
+        2863,
+        8603,
+        253,
+        7823,
+        5883,
+        8406,
+        5888,
+        5890,
+        5915,
+        637
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-004",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5915,
+        810,
+        5883,
+        5890,
+        5888,
+        1049,
+        2999,
+        5852,
+        4070,
+        321
+      ],
+      "web_top_10": [
+        5915,
+        810,
+        5883,
+        5890,
+        5888,
+        1049,
+        2999,
+        5852,
+        4070,
+        321
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-004",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        135,
+        7551,
+        810,
+        5883,
+        5915,
+        5890,
+        5888,
+        8603,
+        7823,
+        8599
+      ],
+      "web_top_10": [
+        135,
+        7551,
+        810,
+        5883,
+        5915,
+        5890,
+        5888,
+        8603,
+        7823,
+        8599
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-004",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8599,
+        7551,
+        8684,
+        6618,
+        5883,
+        135,
+        8603,
+        5890,
+        5915,
+        5888
+      ],
+      "web_top_10": [
+        8599,
+        7551,
+        8684,
+        6618,
+        5883,
+        135,
+        8603,
+        5890,
+        5915,
+        5888
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-006",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6870,
+        8343,
+        6956,
+        6849,
+        7001,
+        966,
+        2,
+        8490,
+        1054,
+        2088
+      ],
+      "web_top_10": [
+        6870,
+        8343,
+        6956,
+        6849,
+        7001,
+        966,
+        2,
+        8490,
+        1054,
+        2088
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-006",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6870,
+        8343,
+        6956,
+        6849,
+        1578,
+        7001,
+        5855,
+        6028,
+        6137,
+        968
+      ],
+      "web_top_10": [
+        6870,
+        8343,
+        6956,
+        6849,
+        1578,
+        7001,
+        5855,
+        6028,
+        6137,
+        968
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-006",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5693,
+        6558,
+        581,
+        4385,
+        4070,
+        2818,
+        3002,
+        912,
+        6745,
+        2663
+      ],
+      "web_top_10": [
+        5693,
+        6558,
+        581,
+        4385,
+        4070,
+        2818,
+        3002,
+        912,
+        6745,
+        2663
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-006",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6870,
+        8343,
+        6956,
+        6849,
+        7001,
+        966,
+        2,
+        8469,
+        6286,
+        3229
+      ],
+      "web_top_10": [
+        6870,
+        8343,
+        6956,
+        6849,
+        7001,
+        966,
+        2,
+        8469,
+        6286,
+        3229
+      ]
+    },
+    {
+      "id": "en:validation-headphones-brand-006",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6870,
+        8343,
+        6956,
+        6849,
+        7001,
+        3036,
+        966,
+        2,
+        3368,
+        1039
+      ],
+      "web_top_10": [
+        6870,
+        8343,
+        6956,
+        6849,
+        7001,
+        3036,
+        966,
+        2,
+        3368,
+        1039
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-020",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        559,
+        7307,
+        8744,
+        4484,
+        1782,
+        3832,
+        1009,
+        708,
+        2425,
+        1939
+      ],
+      "web_top_10": [
+        559,
+        7307,
+        8744,
+        4484,
+        1782,
+        3832,
+        1009,
+        708,
+        2425,
+        1939
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-020",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8744,
+        1172,
+        559,
+        7718,
+        6142,
+        5625,
+        3814,
+        7297,
+        3488,
+        7846
+      ],
+      "web_top_10": [
+        8744,
+        1172,
+        559,
+        7718,
+        6142,
+        5625,
+        3814,
+        7297,
+        3488,
+        7846
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-020",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5932,
+        7889,
+        6648,
+        2178,
+        7398,
+        5401,
+        3277,
+        6901,
+        1942,
+        431
+      ],
+      "web_top_10": [
+        5932,
+        7889,
+        6648,
+        2178,
+        7398,
+        5401,
+        3277,
+        6901,
+        1942,
+        431
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-020",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        559,
+        8744,
+        3832,
+        1145,
+        1580,
+        1101,
+        1172,
+        1009,
+        4484,
+        476
+      ],
+      "web_top_10": [
+        559,
+        8744,
+        3832,
+        1145,
+        1580,
+        1101,
+        1172,
+        1009,
+        4484,
+        476
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-020",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2955,
+        2316,
+        922,
+        961,
+        1089,
+        1482,
+        1592,
+        1424,
+        1313,
+        1802
+      ],
+      "web_top_10": [
+        2955,
+        2316,
+        922,
+        961,
+        1089,
+        1482,
+        1592,
+        1424,
+        1313,
+        1802
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-019",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1802,
+        7580,
+        6342,
+        1095,
+        7964,
+        2955,
+        1693,
+        3788,
+        2564,
+        8023
+      ],
+      "web_top_10": [
+        1802,
+        7580,
+        6342,
+        1095,
+        7964,
+        2955,
+        1693,
+        3788,
+        2564,
+        8023
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-019",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8465,
+        8246,
+        1354,
+        1214,
+        1353,
+        1355,
+        1350,
+        1089,
+        1186,
+        1093
+      ],
+      "web_top_10": [
+        8465,
+        8246,
+        1354,
+        1214,
+        1353,
+        1355,
+        1350,
+        1089,
+        1186,
+        1093
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-019",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2316,
+        242,
+        4090,
+        4255,
+        1594,
+        1549,
+        1360,
+        1586,
+        1214,
+        2052
+      ],
+      "web_top_10": [
+        2316,
+        242,
+        4090,
+        4255,
+        1594,
+        1549,
+        1360,
+        1586,
+        1214,
+        2052
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-019",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1802,
+        7580,
+        2955,
+        2564,
+        6342,
+        3951,
+        1693,
+        8023,
+        8807,
+        6824
+      ],
+      "web_top_10": [
+        1802,
+        7580,
+        2955,
+        2564,
+        6342,
+        3951,
+        1693,
+        8023,
+        8807,
+        6824
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-019",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1095,
+        1988,
+        1802,
+        7580,
+        2090,
+        6342,
+        7964,
+        2955,
+        1693,
+        2564
+      ],
+      "web_top_10": [
+        1095,
+        1988,
+        1802,
+        7580,
+        2090,
+        6342,
+        7964,
+        2955,
+        1693,
+        2564
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-005",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4380,
+        3185,
+        4426,
+        4732,
+        5168,
+        4427,
+        8710,
+        4800,
+        8214,
+        6451
+      ],
+      "web_top_10": [
+        4380,
+        3185,
+        4426,
+        4732,
+        5168,
+        4427,
+        8710,
+        4800,
+        8214,
+        6451
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-005",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3488,
+        1813,
+        1373,
+        7264,
+        3814,
+        7096,
+        158,
+        4196,
+        6864,
+        7733
+      ],
+      "web_top_10": [
+        3488,
+        1813,
+        1373,
+        7264,
+        3814,
+        7096,
+        158,
+        4196,
+        6864,
+        7733
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-005",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1095,
+        3009,
+        6043,
+        6014,
+        3575,
+        8678,
+        1806,
+        7586,
+        4247,
+        8821
+      ],
+      "web_top_10": [
+        1095,
+        3009,
+        6043,
+        6014,
+        3575,
+        8678,
+        1806,
+        7586,
+        4247,
+        8821
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-005",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4380,
+        3185,
+        4426,
+        5168,
+        8214,
+        6451,
+        6166,
+        6048,
+        4800,
+        4732
+      ],
+      "web_top_10": [
+        4380,
+        3185,
+        4426,
+        5168,
+        8214,
+        6451,
+        6166,
+        6048,
+        4800,
+        4732
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-005",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4201,
+        3808,
+        4380,
+        4426,
+        3185,
+        4732,
+        4427,
+        4800,
+        5168,
+        8214
+      ],
+      "web_top_10": [
+        4201,
+        3808,
+        4380,
+        4426,
+        3185,
+        4732,
+        4427,
+        4800,
+        5168,
+        8214
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-009",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        790,
+        1183,
+        3273,
+        6261,
+        1141,
+        4105,
+        7237,
+        3373,
+        7236,
+        5649
+      ],
+      "web_top_10": [
+        790,
+        1183,
+        3273,
+        6261,
+        1141,
+        4105,
+        7237,
+        3373,
+        7236,
+        5649
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-009",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2425,
+        3915,
+        1771,
+        4520,
+        4896,
+        4463,
+        3113,
+        894,
+        991,
+        5611
+      ],
+      "web_top_10": [
+        2425,
+        3915,
+        1771,
+        4520,
+        4896,
+        4463,
+        3113,
+        894,
+        991,
+        5611
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-009",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5604,
+        4176,
+        4090,
+        4255,
+        8577,
+        977,
+        416,
+        1487,
+        5835,
+        5649
+      ],
+      "web_top_10": [
+        5604,
+        4176,
+        4090,
+        4255,
+        8577,
+        977,
+        416,
+        1487,
+        5835,
+        5649
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-009",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        790,
+        1141,
+        6261,
+        1183,
+        4520,
+        1432,
+        5703,
+        4105,
+        732,
+        3373
+      ],
+      "web_top_10": [
+        790,
+        1141,
+        6261,
+        1183,
+        4520,
+        1432,
+        5703,
+        4105,
+        732,
+        3373
+      ]
+    },
+    {
+      "id": "en:validation-laptop-appearance-009",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1141,
+        790,
+        1142,
+        1466,
+        1432,
+        2101,
+        1603,
+        5569,
+        1797,
+        4181
+      ],
+      "web_top_10": [
+        1141,
+        790,
+        1142,
+        1466,
+        1432,
+        2101,
+        1603,
+        5569,
+        1797,
+        4181
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-015",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6510,
+        7742,
+        3982,
+        5281,
+        7093,
+        7465,
+        4977,
+        7101,
+        8106,
+        4559
+      ],
+      "web_top_10": [
+        6510,
+        7742,
+        3982,
+        5281,
+        7093,
+        7465,
+        4977,
+        7101,
+        8106,
+        4559
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-015",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2311,
+        6146,
+        5281,
+        7425,
+        6376,
+        1813,
+        8215,
+        7230,
+        1771,
+        6510
+      ],
+      "web_top_10": [
+        2311,
+        6146,
+        5281,
+        7425,
+        6376,
+        1813,
+        8215,
+        7230,
+        1771,
+        6510
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-015",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5910,
+        2471,
+        5872,
+        2700,
+        3982,
+        4412,
+        4559,
+        3974,
+        2197,
+        3288
+      ],
+      "web_top_10": [
+        5910,
+        2471,
+        5872,
+        2700,
+        3982,
+        4412,
+        4559,
+        3974,
+        2197,
+        3288
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-015",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6510,
+        7742,
+        5281,
+        4977,
+        4559,
+        7997,
+        2081,
+        6455,
+        8812,
+        7425
+      ],
+      "web_top_10": [
+        6510,
+        7742,
+        5281,
+        4977,
+        4559,
+        7997,
+        2081,
+        6455,
+        8812,
+        7425
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-015",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4747,
+        2722,
+        1920,
+        1919,
+        1921,
+        1782,
+        3647,
+        3775,
+        332,
+        3306
+      ],
+      "web_top_10": [
+        4747,
+        2722,
+        1920,
+        1919,
+        1921,
+        1782,
+        3647,
+        3775,
+        332,
+        3306
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-015",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1584,
+        7846,
+        3982,
+        5593,
+        8744,
+        3954,
+        8849,
+        315,
+        3676,
+        2310
+      ],
+      "web_top_10": [
+        1584,
+        7846,
+        3982,
+        5593,
+        8744,
+        3954,
+        8849,
+        315,
+        3676,
+        2310
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-015",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2178,
+        5932,
+        6901,
+        1650,
+        431,
+        3195,
+        1095,
+        788,
+        958,
+        2047
+      ],
+      "web_top_10": [
+        2178,
+        5932,
+        6901,
+        1650,
+        431,
+        3195,
+        1095,
+        788,
+        958,
+        2047
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-015",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2722,
+        4747,
+        1920,
+        1919,
+        2554,
+        2152,
+        2114,
+        3647,
+        3775,
+        3539
+      ],
+      "web_top_10": [
+        2722,
+        4747,
+        1920,
+        1919,
+        2554,
+        2152,
+        2114,
+        3647,
+        3775,
+        3539
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-023",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1456,
+        4169,
+        7697,
+        8812,
+        8200,
+        8601,
+        7615,
+        8660,
+        2084,
+        3273
+      ],
+      "web_top_10": [
+        1456,
+        4169,
+        7697,
+        8812,
+        8200,
+        8601,
+        7615,
+        8660,
+        2084,
+        3273
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-023",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1373,
+        1624,
+        4169,
+        1350,
+        1354,
+        1355,
+        1276,
+        8210,
+        1813,
+        233
+      ],
+      "web_top_10": [
+        1373,
+        1624,
+        4169,
+        1350,
+        1354,
+        1355,
+        1276,
+        8210,
+        1813,
+        233
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-023",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6944,
+        2126,
+        2305,
+        3557,
+        3775,
+        4502,
+        144,
+        7833,
+        8736,
+        1850
+      ],
+      "web_top_10": [
+        6944,
+        2126,
+        2305,
+        3557,
+        3775,
+        4502,
+        144,
+        7833,
+        8736,
+        1850
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-023",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4169,
+        7697,
+        2084,
+        8812,
+        6944,
+        8601,
+        8660,
+        3557,
+        3775,
+        4502
+      ],
+      "web_top_10": [
+        4169,
+        7697,
+        2084,
+        8812,
+        6944,
+        8601,
+        8660,
+        3557,
+        3775,
+        4502
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-023",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1424,
+        2955,
+        1482,
+        723,
+        930,
+        1123,
+        1586,
+        1104,
+        1448,
+        765
+      ],
+      "web_top_10": [
+        1424,
+        2955,
+        1482,
+        723,
+        930,
+        1123,
+        1586,
+        1104,
+        1448,
+        765
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-011",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2729,
+        3610,
+        3891,
+        8736,
+        6325,
+        1502,
+        6165,
+        1638,
+        3110,
+        2172
+      ],
+      "web_top_10": [
+        2729,
+        3610,
+        3891,
+        8736,
+        6325,
+        1502,
+        6165,
+        1638,
+        3110,
+        2172
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-011",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6146,
+        2729,
+        8736,
+        4067,
+        8215,
+        1813,
+        340,
+        5871,
+        7733,
+        1373
+      ],
+      "web_top_10": [
+        6146,
+        2729,
+        8736,
+        4067,
+        8215,
+        1813,
+        340,
+        5871,
+        7733,
+        1373
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-011",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3376,
+        565,
+        1445,
+        3243,
+        1441,
+        8089,
+        5832,
+        5652,
+        3631,
+        1502
+      ],
+      "web_top_10": [
+        3376,
+        565,
+        1445,
+        3243,
+        1441,
+        8089,
+        5832,
+        5652,
+        3631,
+        1502
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-011",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2729,
+        3610,
+        3891,
+        1502,
+        8736,
+        1638,
+        3466,
+        323,
+        6335,
+        1444
+      ],
+      "web_top_10": [
+        2729,
+        3610,
+        3891,
+        1502,
+        8736,
+        1638,
+        3466,
+        323,
+        6335,
+        1444
+      ]
+    },
+    {
+      "id": "en:validation-laptop-brand-011",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5652,
+        8089,
+        3243,
+        1445,
+        565,
+        3776,
+        1441,
+        3376,
+        3882,
+        2685
+      ],
+      "web_top_10": [
+        5652,
+        8089,
+        3243,
+        1445,
+        565,
+        3776,
+        1441,
+        3376,
+        3882,
+        2685
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-013",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        412,
+        3300,
+        3630,
+        456,
+        280,
+        7307,
+        4539,
+        2955,
+        7096,
+        5202
+      ],
+      "web_top_10": [
+        412,
+        3300,
+        3630,
+        456,
+        280,
+        7307,
+        4539,
+        2955,
+        7096,
+        5202
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-013",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7096,
+        4539,
+        202,
+        94,
+        3742,
+        58,
+        4533,
+        1912,
+        7927,
+        1901
+      ],
+      "web_top_10": [
+        7096,
+        4539,
+        202,
+        94,
+        3742,
+        58,
+        4533,
+        1912,
+        7927,
+        1901
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-013",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        977,
+        1670,
+        5947,
+        2236,
+        2163,
+        2047,
+        1190,
+        2910,
+        305,
+        467
+      ],
+      "web_top_10": [
+        977,
+        1670,
+        5947,
+        2236,
+        2163,
+        2047,
+        1190,
+        2910,
+        305,
+        467
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-013",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        412,
+        7307,
+        4539,
+        5202,
+        2681,
+        4174,
+        2656,
+        2471,
+        6043,
+        3877
+      ],
+      "web_top_10": [
+        412,
+        7307,
+        4539,
+        5202,
+        2681,
+        4174,
+        2656,
+        2471,
+        6043,
+        3877
+      ]
+    },
+    {
+      "id": "en:validation-laptop-need-013",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        416,
+        883,
+        2196,
+        772,
+        812,
+        1487,
+        3847,
+        1459,
+        380,
+        1276
+      ],
+      "web_top_10": [
+        416,
+        883,
+        2196,
+        772,
+        812,
+        1487,
+        3847,
+        1459,
+        380,
+        1276
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-012",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3278,
+        252,
+        2114,
+        382,
+        310,
+        343,
+        1428,
+        311,
+        164,
+        312
+      ],
+      "web_top_10": [
+        3278,
+        252,
+        2114,
+        382,
+        310,
+        343,
+        1428,
+        311,
+        164,
+        312
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-012",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        782,
+        5281,
+        3954,
+        310,
+        8475,
+        3676,
+        343,
+        312,
+        7846,
+        311
+      ],
+      "web_top_10": [
+        782,
+        5281,
+        3954,
+        310,
+        8475,
+        3676,
+        343,
+        312,
+        7846,
+        311
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-012",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5649,
+        6043,
+        7586,
+        4009,
+        2197,
+        7949,
+        3009,
+        6703,
+        4196,
+        1095
+      ],
+      "web_top_10": [
+        5649,
+        6043,
+        7586,
+        4009,
+        2197,
+        7949,
+        3009,
+        6703,
+        4196,
+        1095
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-012",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        3278,
+        2114,
+        310,
+        343,
+        1428,
+        164,
+        311,
+        312,
+        8660,
+        415
+      ],
+      "web_top_10": [
+        3278,
+        2114,
+        310,
+        343,
+        1428,
+        164,
+        311,
+        312,
+        8660,
+        415
+      ]
+    },
+    {
+      "id": "en:validation-laptop-specification-012",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2197,
+        5932,
+        416,
+        3466,
+        2217,
+        439,
+        2114,
+        7654,
+        431,
+        2697
+      ],
+      "web_top_10": [
+        2197,
+        5932,
+        416,
+        3466,
+        2217,
+        439,
+        2114,
+        7654,
+        431,
+        2697
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-015",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5752,
+        7082,
+        6881,
+        1787,
+        2532,
+        6932,
+        227,
+        739,
+        4644,
+        3689
+      ],
+      "web_top_10": [
+        5752,
+        7082,
+        6881,
+        1787,
+        2532,
+        6932,
+        227,
+        739,
+        4644,
+        3689
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-015",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8422,
+        7884,
+        327,
+        6842,
+        34,
+        4872,
+        4990,
+        552,
+        3826,
+        4644
+      ],
+      "web_top_10": [
+        8422,
+        7884,
+        327,
+        6842,
+        34,
+        4872,
+        4990,
+        552,
+        3826,
+        4644
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-015",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5380,
+        7458,
+        3689,
+        5170,
+        6465,
+        7553,
+        6410,
+        5909,
+        5393,
+        1124
+      ],
+      "web_top_10": [
+        5380,
+        7458,
+        3689,
+        5170,
+        6465,
+        7553,
+        6410,
+        5909,
+        5393,
+        1124
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-015",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1787,
+        5752,
+        7082,
+        6881,
+        227,
+        2532,
+        3689,
+        6932,
+        4644,
+        5217
+      ],
+      "web_top_10": [
+        1787,
+        5752,
+        7082,
+        6881,
+        227,
+        2532,
+        3689,
+        6932,
+        4644,
+        5217
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-015",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7171,
+        6653,
+        4237,
+        4189,
+        5180,
+        7673,
+        6655,
+        2427,
+        3188,
+        4550
+      ],
+      "web_top_10": [
+        7171,
+        6653,
+        4237,
+        4189,
+        5180,
+        7673,
+        6655,
+        2427,
+        3188,
+        4550
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-006",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7458,
+        5172,
+        4582,
+        7776,
+        4489,
+        2701,
+        5789,
+        5352,
+        4325,
+        8589
+      ],
+      "web_top_10": [
+        7458,
+        5172,
+        4582,
+        7776,
+        4489,
+        2701,
+        5789,
+        5352,
+        4325,
+        8589
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-006",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2701,
+        5172,
+        5352,
+        7776,
+        4582,
+        7458,
+        7574,
+        6918,
+        4489,
+        5787
+      ],
+      "web_top_10": [
+        2701,
+        5172,
+        5352,
+        7776,
+        4582,
+        7458,
+        7574,
+        6918,
+        4489,
+        5787
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-006",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        8589,
+        5909,
+        7335,
+        4450,
+        4451,
+        891,
+        7553,
+        7458,
+        4263,
+        4503
+      ],
+      "web_top_10": [
+        8589,
+        5909,
+        7335,
+        4450,
+        4451,
+        891,
+        7553,
+        7458,
+        4263,
+        4503
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-006",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7458,
+        5172,
+        4582,
+        7776,
+        4489,
+        2701,
+        6690,
+        6783,
+        6785,
+        6132
+      ],
+      "web_top_10": [
+        7458,
+        5172,
+        4582,
+        7776,
+        4489,
+        2701,
+        6690,
+        6783,
+        6785,
+        6132
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-006",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6579,
+        5352,
+        7030,
+        6567,
+        6697,
+        5169,
+        6015,
+        6029,
+        7029,
+        5122
+      ],
+      "web_top_10": [
+        6579,
+        5352,
+        7030,
+        6567,
+        6697,
+        5169,
+        6015,
+        6029,
+        7029,
+        5122
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-012",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7036,
+        8134,
+        7034,
+        7934,
+        8278,
+        7913,
+        7847,
+        7617,
+        7099,
+        6885
+      ],
+      "web_top_10": [
+        7036,
+        8134,
+        7034,
+        7934,
+        8278,
+        7913,
+        7847,
+        7617,
+        7099,
+        6885
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-012",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1935,
+        7880,
+        4590,
+        1739,
+        4835,
+        3169,
+        1514,
+        5706,
+        1231,
+        3286
+      ],
+      "web_top_10": [
+        1935,
+        7880,
+        4590,
+        1739,
+        4835,
+        3169,
+        1514,
+        5706,
+        1231,
+        3286
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-012",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        1124,
+        6784,
+        1597,
+        1394,
+        3689,
+        7184,
+        1019,
+        4647,
+        7458,
+        5170
+      ],
+      "web_top_10": [
+        1124,
+        6784,
+        1597,
+        1394,
+        3689,
+        7184,
+        1019,
+        4647,
+        7458,
+        5170
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-012",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7036,
+        8134,
+        8278,
+        7934,
+        7913,
+        7847,
+        7617,
+        7099,
+        7034,
+        6885
+      ],
+      "web_top_10": [
+        7036,
+        8134,
+        8278,
+        7934,
+        7913,
+        7847,
+        7617,
+        7099,
+        7034,
+        6885
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-012",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7036,
+        8134,
+        7034,
+        7934,
+        8278,
+        7913,
+        7847,
+        7617,
+        7099,
+        6885
+      ],
+      "web_top_10": [
+        7036,
+        8134,
+        7034,
+        7934,
+        8278,
+        7913,
+        7847,
+        7617,
+        7099,
+        6885
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-010",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5384,
+        2045,
+        5509,
+        8598,
+        7553,
+        6616,
+        6702,
+        5170,
+        4956,
+        8589
+      ],
+      "web_top_10": [
+        5384,
+        2045,
+        5509,
+        8598,
+        7553,
+        6616,
+        6702,
+        5170,
+        4956,
+        8589
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-010",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2385,
+        2327,
+        8422,
+        7884,
+        5384,
+        739,
+        4573,
+        6188,
+        4990,
+        7033
+      ],
+      "web_top_10": [
+        2385,
+        2327,
+        8422,
+        7884,
+        5384,
+        739,
+        4573,
+        6188,
+        4990,
+        7033
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-010",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7184,
+        5170,
+        7552,
+        3695,
+        7902,
+        5380,
+        7613,
+        6702,
+        1106,
+        5535
+      ],
+      "web_top_10": [
+        7184,
+        5170,
+        7552,
+        3695,
+        7902,
+        5380,
+        7613,
+        6702,
+        1106,
+        5535
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-010",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5384,
+        5509,
+        5553,
+        2385,
+        6238,
+        2327,
+        5170,
+        1934,
+        739,
+        7553
+      ],
+      "web_top_10": [
+        5384,
+        5509,
+        5553,
+        2385,
+        6238,
+        2327,
+        5170,
+        1934,
+        739,
+        7553
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-010",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4872,
+        7240,
+        2993,
+        6916,
+        3785,
+        5170,
+        2965,
+        1738,
+        6015,
+        6669
+      ],
+      "web_top_10": [
+        4872,
+        7240,
+        2993,
+        6916,
+        3785,
+        5170,
+        2965,
+        1738,
+        6015,
+        6669
+      ]
+    },
+    {
+      "id": "en:validation-phone-specification-020",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5418,
+        4667,
+        7242,
+        6976,
+        3853,
+        5287,
+        4582,
+        4075,
+        3570,
+        3569
+      ],
+      "web_top_10": [
+        5418,
+        4667,
+        7242,
+        6976,
+        3853,
+        5287,
+        4582,
+        4075,
+        3570,
+        3569
+      ]
+    },
+    {
+      "id": "en:validation-phone-specification-020",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5923,
+        4667,
+        5286,
+        327,
+        448,
+        5287,
+        6976,
+        5384,
+        8598,
+        7884
+      ],
+      "web_top_10": [
+        5923,
+        4667,
+        5286,
+        327,
+        448,
+        5287,
+        6976,
+        5384,
+        8598,
+        7884
+      ]
+    },
+    {
+      "id": "en:validation-phone-specification-020",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6327,
+        3293,
+        7902,
+        7280,
+        3964,
+        6702,
+        6939,
+        6410,
+        4402,
+        6409
+      ],
+      "web_top_10": [
+        6327,
+        3293,
+        7902,
+        7280,
+        3964,
+        6702,
+        6939,
+        6410,
+        4402,
+        6409
+      ]
+    },
+    {
+      "id": "en:validation-phone-specification-020",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4667,
+        5418,
+        7242,
+        4582,
+        4075,
+        3570,
+        3569,
+        6976,
+        3853,
+        5068
+      ],
+      "web_top_10": [
+        4667,
+        5418,
+        7242,
+        4582,
+        4075,
+        3570,
+        3569,
+        6976,
+        3853,
+        5068
+      ]
+    },
+    {
+      "id": "en:validation-phone-specification-020",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5418,
+        3570,
+        4667,
+        7242,
+        3068,
+        5115,
+        2965,
+        4582,
+        4075,
+        3569
+      ],
+      "web_top_10": [
+        5418,
+        3570,
+        4667,
+        7242,
+        3068,
+        5115,
+        2965,
+        4582,
+        4075,
+        3569
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-002",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5170,
+        227,
+        3689,
+        739,
+        8610,
+        4734,
+        7242,
+        5086,
+        327,
+        6761
+      ],
+      "web_top_10": [
+        5170,
+        227,
+        3689,
+        739,
+        8610,
+        4734,
+        7242,
+        5086,
+        327,
+        6761
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-002",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        227,
+        4573,
+        6312,
+        327,
+        8315,
+        6955,
+        8610,
+        6399,
+        4207,
+        6188
+      ],
+      "web_top_10": [
+        227,
+        4573,
+        6312,
+        327,
+        8315,
+        6955,
+        8610,
+        6399,
+        4207,
+        6188
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-002",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5380,
+        7458,
+        3689,
+        1124,
+        5170,
+        4316,
+        1106,
+        4466,
+        5217,
+        1597
+      ],
+      "web_top_10": [
+        5380,
+        7458,
+        3689,
+        1124,
+        5170,
+        4316,
+        1106,
+        4466,
+        5217,
+        1597
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-002",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5170,
+        227,
+        3689,
+        5763,
+        4573,
+        7011,
+        6399,
+        8315,
+        6932,
+        4734
+      ],
+      "web_top_10": [
+        5170,
+        227,
+        3689,
+        5763,
+        4573,
+        7011,
+        6399,
+        8315,
+        6932,
+        4734
+      ]
+    },
+    {
+      "id": "en:validation-phone-appearance-002",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5170,
+        4207,
+        3804,
+        1817,
+        5079,
+        4557,
+        4252,
+        5509,
+        4182,
+        3835
+      ],
+      "web_top_10": [
+        5170,
+        4207,
+        3804,
+        1817,
+        5079,
+        4557,
+        4252,
+        5509,
+        4182,
+        3835
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-016",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7036,
+        8134,
+        7039,
+        6839,
+        7103,
+        7933,
+        7934,
+        7034,
+        7562,
+        6491
+      ],
+      "web_top_10": [
+        7036,
+        8134,
+        7039,
+        6839,
+        7103,
+        7933,
+        7934,
+        7034,
+        7562,
+        6491
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-016",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4734,
+        6839,
+        7562,
+        110,
+        7933,
+        138,
+        448,
+        324,
+        552,
+        8422
+      ],
+      "web_top_10": [
+        4734,
+        6839,
+        7562,
+        110,
+        7933,
+        138,
+        448,
+        324,
+        552,
+        8422
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-016",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        63,
+        6502,
+        3689,
+        7184,
+        126,
+        7505,
+        1019,
+        34,
+        1597,
+        1461
+      ],
+      "web_top_10": [
+        63,
+        6502,
+        3689,
+        7184,
+        126,
+        7505,
+        1019,
+        34,
+        1597,
+        1461
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-016",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7039,
+        7036,
+        6839,
+        7103,
+        7933,
+        8134,
+        7034,
+        7562,
+        7934,
+        7031
+      ],
+      "web_top_10": [
+        7039,
+        7036,
+        6839,
+        7103,
+        7933,
+        8134,
+        7034,
+        7562,
+        7934,
+        7031
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-016",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7302,
+        7301,
+        6874,
+        7562,
+        7029,
+        6902,
+        7202,
+        7036,
+        8134,
+        7649
+      ],
+      "web_top_10": [
+        7302,
+        7301,
+        6874,
+        7562,
+        7029,
+        6902,
+        7202,
+        7036,
+        8134,
+        7649
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-009",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5502,
+        4958,
+        6746,
+        5021,
+        5777,
+        8422,
+        4884,
+        5073,
+        5981,
+        138
+      ],
+      "web_top_10": [
+        5502,
+        4958,
+        6746,
+        5021,
+        5777,
+        8422,
+        4884,
+        5073,
+        5981,
+        138
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-009",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        591,
+        8422,
+        7884,
+        8554,
+        891,
+        1106,
+        138,
+        4493,
+        5418,
+        7016
+      ],
+      "web_top_10": [
+        591,
+        8422,
+        7884,
+        8554,
+        891,
+        1106,
+        138,
+        4493,
+        5418,
+        7016
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-009",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5021,
+        5502,
+        6702,
+        7902,
+        4564,
+        6657,
+        6746,
+        1739,
+        8422,
+        3801
+      ],
+      "web_top_10": [
+        5021,
+        5502,
+        6702,
+        7902,
+        4564,
+        6657,
+        6746,
+        1739,
+        8422,
+        3801
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-009",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5502,
+        4958,
+        6746,
+        5021,
+        5777,
+        4884,
+        5073,
+        5981,
+        8422,
+        654
+      ],
+      "web_top_10": [
+        5502,
+        4958,
+        6746,
+        5021,
+        5777,
+        4884,
+        5073,
+        5981,
+        8422,
+        654
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-009",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5502,
+        4958,
+        6746,
+        5021,
+        5777,
+        4884,
+        5073,
+        5981,
+        8422,
+        138
+      ],
+      "web_top_10": [
+        5502,
+        4958,
+        6746,
+        5021,
+        5777,
+        4884,
+        5073,
+        5981,
+        8422,
+        138
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-024",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        211,
+        5509,
+        1106,
+        1597,
+        655,
+        130,
+        654,
+        1760,
+        184,
+        1408
+      ],
+      "web_top_10": [
+        211,
+        5509,
+        1106,
+        1597,
+        655,
+        130,
+        654,
+        1760,
+        184,
+        1408
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-024",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4734,
+        7456,
+        965,
+        211,
+        448,
+        6852,
+        1106,
+        5128,
+        6948,
+        6949
+      ],
+      "web_top_10": [
+        4734,
+        7456,
+        965,
+        211,
+        448,
+        6852,
+        1106,
+        5128,
+        6948,
+        6949
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-024",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        130,
+        7184,
+        3689,
+        152,
+        1597,
+        1231,
+        591,
+        764,
+        891,
+        1307
+      ],
+      "web_top_10": [
+        130,
+        7184,
+        3689,
+        152,
+        1597,
+        1231,
+        591,
+        764,
+        891,
+        1307
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-024",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        5509,
+        211,
+        130,
+        1408,
+        184,
+        198,
+        891,
+        1106,
+        1231,
+        152
+      ],
+      "web_top_10": [
+        5509,
+        211,
+        130,
+        1408,
+        184,
+        198,
+        891,
+        1106,
+        1231,
+        152
+      ]
+    },
+    {
+      "id": "en:validation-phone-need-024",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4550,
+        7171,
+        4329,
+        4340,
+        7706,
+        4292,
+        5373,
+        6016,
+        5936,
+        5544
+      ],
+      "web_top_10": [
+        4550,
+        7171,
+        4329,
+        4340,
+        7706,
+        4292,
+        5373,
+        6016,
+        5936,
+        5544
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-007",
+      "setting": "current",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2123,
+        1597,
+        4265,
+        8422,
+        7884,
+        303,
+        6741,
+        4742,
+        6746,
+        7016
+      ],
+      "web_top_10": [
+        2123,
+        1597,
+        4265,
+        8422,
+        7884,
+        303,
+        6741,
+        4742,
+        6746,
+        7016
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-007",
+      "setting": "bm25_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        7884,
+        8422,
+        5367,
+        5018,
+        6002,
+        4734,
+        6132,
+        2382,
+        4147,
+        591
+      ],
+      "web_top_10": [
+        7884,
+        8422,
+        5367,
+        5018,
+        6002,
+        4734,
+        6132,
+        2382,
+        4147,
+        591
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-007",
+      "setting": "image_only",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        6657,
+        6746,
+        6741,
+        1597,
+        5021,
+        5502,
+        8422,
+        303,
+        7184,
+        130
+      ],
+      "web_top_10": [
+        6657,
+        6746,
+        6741,
+        1597,
+        5021,
+        5502,
+        8422,
+        303,
+        7184,
+        130
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-007",
+      "setting": "soft_constraints",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        2123,
+        1597,
+        8422,
+        7884,
+        4265,
+        303,
+        6741,
+        6746,
+        4742,
+        654
+      ],
+      "web_top_10": [
+        2123,
+        1597,
+        8422,
+        7884,
+        4265,
+        303,
+        6741,
+        6746,
+        4742,
+        654
+      ]
+    },
+    {
+      "id": "en:validation-phone-brand-007",
+      "setting": "with_photo",
+      "match": true,
+      "bm25_match": true,
+      "top_10": [
+        4147,
+        5433,
+        4242,
+        4749,
+        4958,
+        6189,
+        6514,
+        5777,
+        5981,
+        6076
+      ],
+      "web_top_10": [
+        4147,
+        5433,
+        4242,
+        4749,
+        4958,
+        6189,
+        6514,
+        5777,
+        5981,
+        6076
+      ]
+    }
+  ]
+}

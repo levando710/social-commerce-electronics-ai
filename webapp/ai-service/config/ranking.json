@@ -1,15 +1,16 @@
 {
-  "version": "1.10.0",
-  "a": 0.2,
-  "b": 0.1,
-  "c": 0.8,
-  "k0": 60,
+  "version": "1.11.0",
+  "source": "web_coefficients_v1: adopted search and photo settings; see docs/reports/THUC_NGHIEM_HE_SO.md",
+  "a": 0.8,
+  "b": 0.2,
+  "c": 3.2,
+  "k0": 100,
   "channel_depth": 100,
   "weights": {
-    "bm25": 1.0,
-    "text": 1.0,
-    "image": 0.5,
-    "photo": 1.0
+    "bm25": 2.0,
+    "text": 0.25,
+    "image": 0.0,
+    "photo": 4.0
   },
   "recommendation": {
     "text_weight": 0.5,

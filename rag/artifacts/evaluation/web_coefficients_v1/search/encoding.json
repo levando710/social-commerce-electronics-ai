@@ -1,0 +1,33 @@
+{
+  "models": {
+    "text": [
+      "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    ],
+    "image": [
+      "sentence-transformers/clip-ViT-B-32",
+      "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+    ],
+    "imageQuery": [
+      "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+      "58edf8cada9e398793dca955574a48cbb7f18be2"
+    ]
+  },
+  "input_sha256": {
+    "understanding.jsonl": "a842b88010d09d319ca6aada91d693f3ab4dcd8b57d1f7295bc1bc12bf34f14a",
+    "photo_urls.json": "a913fdef2332c83bf805c584776ad573ed95b7f832c627425b64523e9d20e1db",
+    "vietnamese_posts.jsonl": "bce45f523c6162648bad2078a7faa6504cbbb3e363a51d1eba2c363daf2131cc",
+    "english_posts.jsonl": "53e07d534e024f67a164751c8c5ea16bc630d6febf9472ff2be9fce05ec8b097"
+  },
+  "unique_image_urls": 9492,
+  "english_main_images": 8856,
+  "vietnamese_main_images": 3000,
+  "photo_queries": {
+    "vi:validation": 278,
+    "vi:test": 735,
+    "en:validation": 278,
+    "en:test": 735
+  },
+  "image_errors": {},
+  "seconds": 1945.9433058999712
+}

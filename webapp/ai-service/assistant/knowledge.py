@@ -12,6 +12,8 @@ from search.retrieval import BM25Retriever
 
 MAX_PASSAGE_CHARS = 900
 PASSAGE_LIMIT = 3
+# Keep the normalization for guide passages separate from the tuned listing search.
+GUIDE_BM25_LENGTH_NORMALIZATION = 0.75
 # Accents are removed on both sides, so "ban" (bán) stays a content word and "the" (thế) does not.
 # Phrases that ask how or what something is, even about a named product.
 HOW_TO = re.compile(
@@ -108,7 +110,9 @@ def find_passages(passages: list[dict], message: str, limit: int = PASSAGE_LIMIT
         in_heading[number] = len(terms & set(_words(passage["heading"]))) / len(terms)
         if len(shared) >= needed or len(terms) == 1 and terms <= set(_words(heading)):
             matching.add(number)
-    ranked = BM25Retriever(indexed).search(" ".join(sorted(terms)), len(indexed))
+    ranked = BM25Retriever(indexed).search(
+        " ".join(sorted(terms)), len(indexed), length_normalization=GUIDE_BM25_LENGTH_NORMALIZATION,
+    )
     ranked = sorted(ranked, key=lambda match: match[1] * (1 + in_heading[match[0]]), reverse=True)
     return [passages[number] for number, _ in ranked if number in matching][:limit]
 

@@ -1,0 +1,5 @@
+Đã hoàn tất thực nghiệm và chạy test đúng một lần trên mỗi tập. Validation RetailRocket được dùng lại sau khi xác minh. Top 10 trùng với mã web ở 200/200 lượt đối chiếu Amazon và 150/150 lượt RetailRocket.
+
+**Kết luận theo protocol là giữ bộ hệ số hiện tại.** Trên test, NDCG@10 của Amazon tăng từ 0,016132 lên 0,022550 (`p` Holm = 0,000700), còn RetailRocket giảm từ 0,004614 xuống 0,003123 (`p` Holm = 1,000000). Bộ gộp cũng cho `VIEW = LIKE = SAVE = 1` theo công thức trung điểm, vi phạm thứ tự nghiêm ngặt của protocol.
+
+[Báo cáo tiếng Việt](D:/DATN/rag/artifacts/evaluation/web_coefficients_v1/recommend/summary.md) · [Validation](D:/DATN/rag/artifacts/evaluation/web_coefficients_v1/recommend/tuning.json) · [Đối chiếu top 10](D:/DATN/rag/artifacts/evaluation/web_coefficients_v1/recommend/equivalence.json) · [Test theo từng người dùng](D:/DATN/rag/artifacts/evaluation/web_coefficients_v1/recommend/test.json)

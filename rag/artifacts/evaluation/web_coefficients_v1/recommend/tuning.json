@@ -1,0 +1,2680 @@
+{
+  "protocol": "config/experiments/web_coefficients_v1.json",
+  "seed": 20261211,
+  "datasets": {
+    "retailrocket": {
+      "split": "validation",
+      "users": 169,
+      "candidates_before_seen_filter": 96694,
+      "vectors": {
+        "text": 97649
+      },
+      "sources": [
+        "rag/data/external/retailrocket/prepared/summary.json",
+        "rag/data/external/retailrocket/prepared/validation.jsonl",
+        "rag/data/external/retailrocket/prepared/candidates_validation.json",
+        "rag/data/external/retailrocket/prepared/items.jsonl",
+        "rag/data/external/retailrocket/prepared/vectors.npy",
+        "rag/data/external/retailrocket/prepared/vector_ids.json"
+      ],
+      "history_items_without_properties": 704,
+      "baseline_settings": {
+        "text_weight": 1.0,
+        "view_weight": 1.0,
+        "save_weight": 3.0,
+        "like_weight": 2.0,
+        "history_limit": 50,
+        "message_weight": 4.0,
+        "category_weight": 0.3,
+        "spec_weight": 0.4,
+        "search_weight": 0.3,
+        "search_limit": 5,
+        "history_half_life": 20.0,
+        "diversity": 0.7,
+        "doublings_apart": 2
+      },
+      "baseline_metrics": {
+        "users": 169,
+        "ndcg_at_10": 0.010742395720625615,
+        "hr_at_10": 0.01775147928994083,
+        "diversity_at_10": 0.04296997431958732,
+        "defined_diversity_users": 169,
+        "seconds": 0.4220000000204891
+      },
+      "steps": [
+        {
+          "round": 1,
+          "coordinate": "save_weight",
+          "starting_value": 3.0,
+          "selected_value": 1,
+          "selected_metrics": {
+            "users": 169,
+            "ndcg_at_10": 0.012714782308396816,
+            "hr_at_10": 0.023668639053254437,
+            "diversity_at_10": 0.04377362625196309,
+            "defined_diversity_users": 169,
+            "seconds": 0.4220000000204891
+          },
+          "trials": [
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012714782308396816,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04377362625196309,
+                "defined_diversity_users": 169,
+                "seconds": 0.4220000000204891
+              },
+              "cached": false
+            },
+            {
+              "value": 2,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 2,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.010742395720625615,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.04282338283032751,
+                "defined_diversity_users": 169,
+                "seconds": 0.5150000000139698
+              },
+              "cached": false
+            },
+            {
+              "value": 3,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 3,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.010742395720625615,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.04296997431958732,
+                "defined_diversity_users": 169,
+                "seconds": 0.4220000000204891
+              },
+              "cached": true
+            },
+            {
+              "value": 5,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 5,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.010742395720625615,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.044229537847858366,
+                "defined_diversity_users": 169,
+                "seconds": 0.6099999999860302
+              },
+              "cached": false
+            },
+            {
+              "value": 8,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 8,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012452838479903056,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.039414076118413126,
+                "defined_diversity_users": 169,
+                "seconds": 0.5309999999590218
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "coordinate": "message_weight",
+          "starting_value": 4.0,
+          "selected_value": 4,
+          "selected_metrics": {
+            "users": 169,
+            "ndcg_at_10": 0.012714782308396816,
+            "hr_at_10": 0.023668639053254437,
+            "diversity_at_10": 0.04377362625196309,
+            "defined_diversity_users": 169,
+            "seconds": 0.4220000000204891
+          },
+          "trials": [
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 1,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012714782308396816,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.048928403686711586,
+                "defined_diversity_users": 169,
+                "seconds": 1.7190000000409782
+              },
+              "cached": false
+            },
+            {
+              "value": 2,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 2,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012714782308396816,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04524049735760281,
+                "defined_diversity_users": 169,
+                "seconds": 0.875
+              },
+              "cached": false
+            },
+            {
+              "value": 4,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012714782308396816,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04377362625196309,
+                "defined_diversity_users": 169,
+                "seconds": 0.4220000000204891
+              },
+              "cached": true
+            },
+            {
+              "value": 8,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 8,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012714782308396816,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04482366273244999,
+                "defined_diversity_users": 169,
+                "seconds": 1.5150000000139698
+              },
+              "cached": false
+            },
+            {
+              "value": 16,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 16,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012714782308396816,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.05066722035450764,
+                "defined_diversity_users": 169,
+                "seconds": 1.577999999979511
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "coordinate": "history_half_life",
+          "starting_value": 20.0,
+          "selected_value": 10,
+          "selected_metrics": {
+            "users": 169,
+            "ndcg_at_10": 0.015673362190053622,
+            "hr_at_10": 0.023668639053254437,
+            "diversity_at_10": 0.04489773120742907,
+            "defined_diversity_users": 169,
+            "seconds": 0.48499999998603016
+          },
+          "trials": [
+            {
+              "value": 0,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012113440417296468,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.044944320820245943,
+                "defined_diversity_users": 169,
+                "seconds": 1.0160000000614673
+              },
+              "cached": false
+            },
+            {
+              "value": 5,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 5,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.00965047191462401,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.03145818613060701,
+                "defined_diversity_users": 169,
+                "seconds": 0.5309999999590218
+              },
+              "cached": false
+            },
+            {
+              "value": 10,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04489773120742907,
+                "defined_diversity_users": 169,
+                "seconds": 0.48499999998603016
+              },
+              "cached": false
+            },
+            {
+              "value": 20,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012714782308396816,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04377362625196309,
+                "defined_diversity_users": 169,
+                "seconds": 0.4220000000204891
+              },
+              "cached": true
+            },
+            {
+              "value": 50,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 50,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012523638298518994,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.043847285253101,
+                "defined_diversity_users": 169,
+                "seconds": 0.48400000005494803
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "coordinate": "history_limit",
+          "starting_value": 50,
+          "selected_value": 50,
+          "selected_metrics": {
+            "users": 169,
+            "ndcg_at_10": 0.015673362190053622,
+            "hr_at_10": 0.023668639053254437,
+            "diversity_at_10": 0.04489773120742907,
+            "defined_diversity_users": 169,
+            "seconds": 0.48499999998603016
+          },
+          "trials": [
+            {
+              "value": 10,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 10,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.010072885704261956,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.040227898554275235,
+                "defined_diversity_users": 169,
+                "seconds": 0.4839999999385327
+              },
+              "cached": false
+            },
+            {
+              "value": 20,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 20,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.00989155067392752,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.04234936690567139,
+                "defined_diversity_users": 169,
+                "seconds": 0.75
+              },
+              "cached": false
+            },
+            {
+              "value": 50,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04489773120742907,
+                "defined_diversity_users": 169,
+                "seconds": 0.48499999998603016
+              },
+              "cached": true
+            },
+            {
+              "value": 100,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 100,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04204592444205877,
+                "defined_diversity_users": 169,
+                "seconds": 0.5160000000614673
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "save_weight",
+          "starting_value": 1,
+          "selected_value": 1,
+          "selected_metrics": {
+            "users": 169,
+            "ndcg_at_10": 0.015673362190053622,
+            "hr_at_10": 0.023668639053254437,
+            "diversity_at_10": 0.04489773120742907,
+            "defined_diversity_users": 169,
+            "seconds": 0.48499999998603016
+          },
+          "trials": [
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04489773120742907,
+                "defined_diversity_users": 169,
+                "seconds": 0.48499999998603016
+              },
+              "cached": true
+            },
+            {
+              "value": 2,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 2,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.013700975602282419,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.040321511695107976,
+                "defined_diversity_users": 169,
+                "seconds": 0.9219999999040738
+              },
+              "cached": false
+            },
+            {
+              "value": 3,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 3,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.013700975602282419,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.03956454023037945,
+                "defined_diversity_users": 169,
+                "seconds": 1.234000000054948
+              },
+              "cached": false
+            },
+            {
+              "value": 5,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 5,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.013700975602282419,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.045721988612869385,
+                "defined_diversity_users": 169,
+                "seconds": 1.077999999979511
+              },
+              "cached": false
+            },
+            {
+              "value": 8,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 8,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.013700975602282419,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.03506914088378073,
+                "defined_diversity_users": 169,
+                "seconds": 1.1410000000614673
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "message_weight",
+          "starting_value": 4,
+          "selected_value": 4,
+          "selected_metrics": {
+            "users": 169,
+            "ndcg_at_10": 0.015673362190053622,
+            "hr_at_10": 0.023668639053254437,
+            "diversity_at_10": 0.04489773120742907,
+            "defined_diversity_users": 169,
+            "seconds": 0.48499999998603016
+          },
+          "trials": [
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 1,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04192533625631822,
+                "defined_diversity_users": 169,
+                "seconds": 3.905999999959022
+              },
+              "cached": false
+            },
+            {
+              "value": 2,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 2,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04207460565347583,
+                "defined_diversity_users": 169,
+                "seconds": 1.875
+              },
+              "cached": false
+            },
+            {
+              "value": 4,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04489773120742907,
+                "defined_diversity_users": 169,
+                "seconds": 0.48499999998603016
+              },
+              "cached": true
+            },
+            {
+              "value": 8,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 8,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.042812096924480764,
+                "defined_diversity_users": 169,
+                "seconds": 1.672000000020489
+              },
+              "cached": false
+            },
+            {
+              "value": 16,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 16,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.043082143827510445,
+                "defined_diversity_users": 169,
+                "seconds": 1.375
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "history_half_life",
+          "starting_value": 10,
+          "selected_value": 10,
+          "selected_metrics": {
+            "users": 169,
+            "ndcg_at_10": 0.015673362190053622,
+            "hr_at_10": 0.023668639053254437,
+            "diversity_at_10": 0.04489773120742907,
+            "defined_diversity_users": 169,
+            "seconds": 0.48499999998603016
+          },
+          "trials": [
+            {
+              "value": 0,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012113440417296468,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.044944320820245943,
+                "defined_diversity_users": 169,
+                "seconds": 1.0160000000614673
+              },
+              "cached": true
+            },
+            {
+              "value": 5,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 5,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.00965047191462401,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.03145818613060701,
+                "defined_diversity_users": 169,
+                "seconds": 0.5309999999590218
+              },
+              "cached": true
+            },
+            {
+              "value": 10,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04489773120742907,
+                "defined_diversity_users": 169,
+                "seconds": 0.48499999998603016
+              },
+              "cached": true
+            },
+            {
+              "value": 20,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012714782308396816,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04377362625196309,
+                "defined_diversity_users": 169,
+                "seconds": 0.4220000000204891
+              },
+              "cached": true
+            },
+            {
+              "value": 50,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 50,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.012523638298518994,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.043847285253101,
+                "defined_diversity_users": 169,
+                "seconds": 0.48400000005494803
+              },
+              "cached": true
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "history_limit",
+          "starting_value": 50,
+          "selected_value": 50,
+          "selected_metrics": {
+            "users": 169,
+            "ndcg_at_10": 0.015673362190053622,
+            "hr_at_10": 0.023668639053254437,
+            "diversity_at_10": 0.04489773120742907,
+            "defined_diversity_users": 169,
+            "seconds": 0.48499999998603016
+          },
+          "trials": [
+            {
+              "value": 10,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 10,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.010072885704261956,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.040227898554275235,
+                "defined_diversity_users": 169,
+                "seconds": 0.4839999999385327
+              },
+              "cached": true
+            },
+            {
+              "value": 20,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 20,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.00989155067392752,
+                "hr_at_10": 0.01775147928994083,
+                "diversity_at_10": 0.04234936690567139,
+                "defined_diversity_users": 169,
+                "seconds": 0.75
+              },
+              "cached": true
+            },
+            {
+              "value": 50,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04489773120742907,
+                "defined_diversity_users": 169,
+                "seconds": 0.48499999998603016
+              },
+              "cached": true
+            },
+            {
+              "value": 100,
+              "settings": {
+                "text_weight": 1.0,
+                "view_weight": 1.0,
+                "save_weight": 1,
+                "like_weight": 2.0,
+                "history_limit": 100,
+                "message_weight": 4,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 10,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 169,
+                "ndcg_at_10": 0.015673362190053622,
+                "hr_at_10": 0.023668639053254437,
+                "diversity_at_10": 0.04204592444205877,
+                "defined_diversity_users": 169,
+                "seconds": 0.5160000000614673
+              },
+              "cached": true
+            }
+          ]
+        }
+      ],
+      "selected_settings": {
+        "text_weight": 1.0,
+        "view_weight": 1.0,
+        "save_weight": 1,
+        "like_weight": 2.0,
+        "history_limit": 50,
+        "message_weight": 4,
+        "category_weight": 0.3,
+        "spec_weight": 0.4,
+        "search_weight": 0.3,
+        "search_limit": 5,
+        "history_half_life": 10,
+        "diversity": 0.7,
+        "doublings_apart": 2
+      },
+      "selected_metrics": {
+        "users": 169,
+        "ndcg_at_10": 0.015673362190053622,
+        "hr_at_10": 0.023668639053254437,
+        "diversity_at_10": 0.04489773120742907,
+        "defined_diversity_users": 169,
+        "seconds": 0.48499999998603016
+      },
+      "unique_settings": 24,
+      "seconds": 25.656000000075437
+    },
+    "amazon": {
+      "split": "validation",
+      "users": 985,
+      "candidates_before_seen_filter": 8856,
+      "vectors": {
+        "text": 8856,
+        "image": 8856
+      },
+      "sources": [
+        "rag/data/external/web_coefficients_v1/english_posts.jsonl",
+        "rag/data/external/web_coefficients_v1/english_vectors.npz",
+        "rag/data/external/benchmarks/product_groups_v1/train.jsonl",
+        "rag/data/external/benchmarks/product_groups_v1/validation.jsonl"
+      ],
+      "targets_in_catalog": 985,
+      "without_catalog_history": 0,
+      "targets_already_seen": 0,
+      "baseline_settings": {
+        "text_weight": 0.5,
+        "view_weight": 1.0,
+        "save_weight": 3.0,
+        "like_weight": 2.0,
+        "history_limit": 50,
+        "message_weight": 4.0,
+        "category_weight": 0.3,
+        "spec_weight": 0.4,
+        "search_weight": 0.3,
+        "search_limit": 5,
+        "history_half_life": 20.0,
+        "diversity": 0.7,
+        "doublings_apart": 2
+      },
+      "baseline_metrics": {
+        "users": 985,
+        "ndcg_at_10": 0.02001393435732904,
+        "hr_at_10": 0.03147208121827411,
+        "diversity_at_10": 0.19141217914809755,
+        "defined_diversity_users": 985,
+        "seconds": 2.468999999924563
+      },
+      "steps": [
+        {
+          "round": 1,
+          "coordinate": "text_weight",
+          "starting_value": 0.5,
+          "selected_value": 0.75,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.022875838895737115,
+            "hr_at_10": 0.03654822335025381,
+            "diversity_at_10": 0.20542737675984016,
+            "defined_diversity_users": 985,
+            "seconds": 2.3130000000819564
+          },
+          "trials": [
+            {
+              "value": 0,
+              "settings": {
+                "text_weight": 0,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.00762897479780013,
+                "hr_at_10": 0.015228426395939087,
+                "diversity_at_10": 0.12820466265598335,
+                "defined_diversity_users": 985,
+                "seconds": 1.984000000054948
+              },
+              "cached": false
+            },
+            {
+              "value": 0.25,
+              "settings": {
+                "text_weight": 0.25,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.014933565021879008,
+                "hr_at_10": 0.024365482233502538,
+                "diversity_at_10": 0.16720171969006536,
+                "defined_diversity_users": 985,
+                "seconds": 2.405999999959022
+              },
+              "cached": false
+            },
+            {
+              "value": 0.5,
+              "settings": {
+                "text_weight": 0.5,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.02001393435732904,
+                "hr_at_10": 0.03147208121827411,
+                "diversity_at_10": 0.19141217914809755,
+                "defined_diversity_users": 985,
+                "seconds": 2.468999999924563
+              },
+              "cached": true
+            },
+            {
+              "value": 0.75,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.022875838895737115,
+                "hr_at_10": 0.03654822335025381,
+                "diversity_at_10": 0.20542737675984016,
+                "defined_diversity_users": 985,
+                "seconds": 2.3130000000819564
+              },
+              "cached": false
+            },
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 1,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.022305441324774494,
+                "hr_at_10": 0.03553299492385787,
+                "diversity_at_10": 0.20718470385187834,
+                "defined_diversity_users": 985,
+                "seconds": 1.9219999999040738
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "coordinate": "category_weight",
+          "starting_value": 0.3,
+          "selected_value": 0,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.023474919933282157,
+            "hr_at_10": 0.03857868020304569,
+            "diversity_at_10": 0.20920841827887082,
+            "defined_diversity_users": 985,
+            "seconds": 1.8900000000139698
+          },
+          "trials": [
+            {
+              "value": 0,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023474919933282157,
+                "hr_at_10": 0.03857868020304569,
+                "diversity_at_10": 0.20920841827887082,
+                "defined_diversity_users": 985,
+                "seconds": 1.8900000000139698
+              },
+              "cached": false
+            },
+            {
+              "value": 0.1,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.1,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023181453104533033,
+                "hr_at_10": 0.03756345177664975,
+                "diversity_at_10": 0.20671298769820376,
+                "defined_diversity_users": 985,
+                "seconds": 1.8599999999860302
+              },
+              "cached": false
+            },
+            {
+              "value": 0.3,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.022875838895737115,
+                "hr_at_10": 0.03654822335025381,
+                "diversity_at_10": 0.20542737675984016,
+                "defined_diversity_users": 985,
+                "seconds": 2.3130000000819564
+              },
+              "cached": true
+            },
+            {
+              "value": 0.6,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.6,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.022875838895737115,
+                "hr_at_10": 0.03654822335025381,
+                "diversity_at_10": 0.2052973368380078,
+                "defined_diversity_users": 985,
+                "seconds": 1.922000000020489
+              },
+              "cached": false
+            },
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 1,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023181453104533033,
+                "hr_at_10": 0.03756345177664975,
+                "diversity_at_10": 0.20502802600145661,
+                "defined_diversity_users": 985,
+                "seconds": 2.172000000020489
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "coordinate": "spec_weight",
+          "starting_value": 0.4,
+          "selected_value": 0.2,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.025225008820630623,
+            "hr_at_10": 0.04060913705583756,
+            "diversity_at_10": 0.19517547781146893,
+            "defined_diversity_users": 985,
+            "seconds": 2.062999999965541
+          },
+          "trials": [
+            {
+              "value": 0,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.020449923040010348,
+                "hr_at_10": 0.03756345177664975,
+                "diversity_at_10": 0.17435811310651214,
+                "defined_diversity_users": 985,
+                "seconds": 1.5150000000139698
+              },
+              "cached": false
+            },
+            {
+              "value": 0.2,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025225008820630623,
+                "hr_at_10": 0.04060913705583756,
+                "diversity_at_10": 0.19517547781146893,
+                "defined_diversity_users": 985,
+                "seconds": 2.062999999965541
+              },
+              "cached": false
+            },
+            {
+              "value": 0.4,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023474919933282157,
+                "hr_at_10": 0.03857868020304569,
+                "diversity_at_10": 0.20920841827887082,
+                "defined_diversity_users": 985,
+                "seconds": 1.8900000000139698
+              },
+              "cached": true
+            },
+            {
+              "value": 0.8,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.8,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.018166137246764275,
+                "hr_at_10": 0.029441624365482234,
+                "diversity_at_10": 0.2219881581386333,
+                "defined_diversity_users": 985,
+                "seconds": 2.047000000020489
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "coordinate": "doublings_apart",
+          "starting_value": 2,
+          "selected_value": 2,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.025225008820630623,
+            "hr_at_10": 0.04060913705583756,
+            "diversity_at_10": 0.19517547781146893,
+            "defined_diversity_users": 985,
+            "seconds": 2.062999999965541
+          },
+          "trials": [
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 1
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.024076696355913745,
+                "hr_at_10": 0.03756345177664975,
+                "diversity_at_10": 0.20042299336375918,
+                "defined_diversity_users": 985,
+                "seconds": 1.984000000054948
+              },
+              "cached": false
+            },
+            {
+              "value": 2,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025225008820630623,
+                "hr_at_10": 0.04060913705583756,
+                "diversity_at_10": 0.19517547781146893,
+                "defined_diversity_users": 985,
+                "seconds": 2.062999999965541
+              },
+              "cached": true
+            },
+            {
+              "value": 3,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 3
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023493384656033314,
+                "hr_at_10": 0.03857868020304569,
+                "diversity_at_10": 0.1918635112041404,
+                "defined_diversity_users": 985,
+                "seconds": 1.9689999999245629
+              },
+              "cached": false
+            },
+            {
+              "value": 4,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 4
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023442421980937288,
+                "hr_at_10": 0.03857868020304569,
+                "diversity_at_10": 0.1896667903192015,
+                "defined_diversity_users": 985,
+                "seconds": 1.937000000034459
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "coordinate": "diversity",
+          "starting_value": 0.7,
+          "selected_value": 0.5,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.025792206154932086,
+            "hr_at_10": 0.04365482233502538,
+            "diversity_at_10": 0.2003722718615604,
+            "defined_diversity_users": 985,
+            "seconds": 2.155999999959022
+          },
+          "trials": [
+            {
+              "value": 0.5,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025792206154932086,
+                "hr_at_10": 0.04365482233502538,
+                "diversity_at_10": 0.2003722718615604,
+                "defined_diversity_users": 985,
+                "seconds": 2.155999999959022
+              },
+              "cached": false
+            },
+            {
+              "value": 0.7,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025225008820630623,
+                "hr_at_10": 0.04060913705583756,
+                "diversity_at_10": 0.19517547781146893,
+                "defined_diversity_users": 985,
+                "seconds": 2.062999999965541
+              },
+              "cached": true
+            },
+            {
+              "value": 0.85,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.85,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025256121125327595,
+                "hr_at_10": 0.04060913705583756,
+                "diversity_at_10": 0.19281967928954605,
+                "defined_diversity_users": 985,
+                "seconds": 2.375
+              },
+              "cached": false
+            },
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 1,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025367042967090143,
+                "hr_at_10": 0.04060913705583756,
+                "diversity_at_10": 0.1906725415474832,
+                "defined_diversity_users": 985,
+                "seconds": 1.0630000000819564
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "text_weight",
+          "starting_value": 0.75,
+          "selected_value": 0.75,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.025792206154932086,
+            "hr_at_10": 0.04365482233502538,
+            "diversity_at_10": 0.2003722718615604,
+            "defined_diversity_users": 985,
+            "seconds": 2.155999999959022
+          },
+          "trials": [
+            {
+              "value": 0,
+              "settings": {
+                "text_weight": 0,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.009714474673003156,
+                "hr_at_10": 0.019289340101522844,
+                "diversity_at_10": 0.12265268403894804,
+                "defined_diversity_users": 985,
+                "seconds": 2.3119999999180436
+              },
+              "cached": false
+            },
+            {
+              "value": 0.25,
+              "settings": {
+                "text_weight": 0.25,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.019768952361068758,
+                "hr_at_10": 0.03451776649746193,
+                "diversity_at_10": 0.16317320762345566,
+                "defined_diversity_users": 985,
+                "seconds": 2.3290000000270084
+              },
+              "cached": false
+            },
+            {
+              "value": 0.5,
+              "settings": {
+                "text_weight": 0.5,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023761390698885408,
+                "hr_at_10": 0.03857868020304569,
+                "diversity_at_10": 0.18729710504119365,
+                "defined_diversity_users": 985,
+                "seconds": 2.405999999959022
+              },
+              "cached": false
+            },
+            {
+              "value": 0.75,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025792206154932086,
+                "hr_at_10": 0.04365482233502538,
+                "diversity_at_10": 0.2003722718615604,
+                "defined_diversity_users": 985,
+                "seconds": 2.155999999959022
+              },
+              "cached": true
+            },
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 1,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.024629777971776793,
+                "hr_at_10": 0.03959390862944162,
+                "diversity_at_10": 0.20321319815138478,
+                "defined_diversity_users": 985,
+                "seconds": 2.01500000001397
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "category_weight",
+          "starting_value": 0,
+          "selected_value": 0,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.025792206154932086,
+            "hr_at_10": 0.04365482233502538,
+            "diversity_at_10": 0.2003722718615604,
+            "defined_diversity_users": 985,
+            "seconds": 2.155999999959022
+          },
+          "trials": [
+            {
+              "value": 0,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025792206154932086,
+                "hr_at_10": 0.04365482233502538,
+                "diversity_at_10": 0.2003722718615604,
+                "defined_diversity_users": 985,
+                "seconds": 2.155999999959022
+              },
+              "cached": true
+            },
+            {
+              "value": 0.1,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.1,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025410988523836296,
+                "hr_at_10": 0.04263959390862944,
+                "diversity_at_10": 0.1989965806064589,
+                "defined_diversity_users": 985,
+                "seconds": 2.35999999998603
+              },
+              "cached": false
+            },
+            {
+              "value": 0.3,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.3,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025410988523836296,
+                "hr_at_10": 0.04263959390862944,
+                "diversity_at_10": 0.19822704972209326,
+                "defined_diversity_users": 985,
+                "seconds": 2.234000000054948
+              },
+              "cached": false
+            },
+            {
+              "value": 0.6,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0.6,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025704455352585424,
+                "hr_at_10": 0.04365482233502538,
+                "diversity_at_10": 0.19773060664437342,
+                "defined_diversity_users": 985,
+                "seconds": 1.8440000000409782
+              },
+              "cached": false
+            },
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 1,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025749397999301614,
+                "hr_at_10": 0.04365482233502538,
+                "diversity_at_10": 0.19740212515206784,
+                "defined_diversity_users": 985,
+                "seconds": 1.8439999999245629
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "spec_weight",
+          "starting_value": 0.2,
+          "selected_value": 0.2,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.025792206154932086,
+            "hr_at_10": 0.04365482233502538,
+            "diversity_at_10": 0.2003722718615604,
+            "defined_diversity_users": 985,
+            "seconds": 2.155999999959022
+          },
+          "trials": [
+            {
+              "value": 0,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.02006107790211257,
+                "hr_at_10": 0.03756345177664975,
+                "diversity_at_10": 0.17875828531801444,
+                "defined_diversity_users": 985,
+                "seconds": 1.484000000054948
+              },
+              "cached": false
+            },
+            {
+              "value": 0.2,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025792206154932086,
+                "hr_at_10": 0.04365482233502538,
+                "diversity_at_10": 0.2003722718615604,
+                "defined_diversity_users": 985,
+                "seconds": 2.155999999959022
+              },
+              "cached": true
+            },
+            {
+              "value": 0.4,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.4,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023835652858028213,
+                "hr_at_10": 0.03959390862944162,
+                "diversity_at_10": 0.2150887977431255,
+                "defined_diversity_users": 985,
+                "seconds": 2.062999999965541
+              },
+              "cached": false
+            },
+            {
+              "value": 0.8,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.8,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.017819160286372114,
+                "hr_at_10": 0.028426395939086295,
+                "diversity_at_10": 0.2296666014534267,
+                "defined_diversity_users": 985,
+                "seconds": 1.8429999999934807
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "doublings_apart",
+          "starting_value": 2,
+          "selected_value": 2,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.025792206154932086,
+            "hr_at_10": 0.04365482233502538,
+            "diversity_at_10": 0.2003722718615604,
+            "defined_diversity_users": 985,
+            "seconds": 2.155999999959022
+          },
+          "trials": [
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 1
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.02431952037900015,
+                "hr_at_10": 0.03857868020304569,
+                "diversity_at_10": 0.20627994106066835,
+                "defined_diversity_users": 985,
+                "seconds": 1.875
+              },
+              "cached": false
+            },
+            {
+              "value": 2,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025792206154932086,
+                "hr_at_10": 0.04365482233502538,
+                "diversity_at_10": 0.2003722718615604,
+                "defined_diversity_users": 985,
+                "seconds": 2.155999999959022
+              },
+              "cached": true
+            },
+            {
+              "value": 3,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 3
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.023772201104070037,
+                "hr_at_10": 0.03959390862944162,
+                "diversity_at_10": 0.19664786945028848,
+                "defined_diversity_users": 985,
+                "seconds": 2.1410000000614673
+              },
+              "cached": false
+            },
+            {
+              "value": 4,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 4
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.02360237100099633,
+                "hr_at_10": 0.03959390862944162,
+                "diversity_at_10": 0.19463758796667807,
+                "defined_diversity_users": 985,
+                "seconds": 1.765999999945052
+              },
+              "cached": false
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "coordinate": "diversity",
+          "starting_value": 0.5,
+          "selected_value": 0.5,
+          "selected_metrics": {
+            "users": 985,
+            "ndcg_at_10": 0.025792206154932086,
+            "hr_at_10": 0.04365482233502538,
+            "diversity_at_10": 0.2003722718615604,
+            "defined_diversity_users": 985,
+            "seconds": 2.155999999959022
+          },
+          "trials": [
+            {
+              "value": 0.5,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.5,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025792206154932086,
+                "hr_at_10": 0.04365482233502538,
+                "diversity_at_10": 0.2003722718615604,
+                "defined_diversity_users": 985,
+                "seconds": 2.155999999959022
+              },
+              "cached": true
+            },
+            {
+              "value": 0.7,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.7,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025225008820630623,
+                "hr_at_10": 0.04060913705583756,
+                "diversity_at_10": 0.19517547781146893,
+                "defined_diversity_users": 985,
+                "seconds": 2.062999999965541
+              },
+              "cached": true
+            },
+            {
+              "value": 0.85,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 0.85,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025256121125327595,
+                "hr_at_10": 0.04060913705583756,
+                "diversity_at_10": 0.19281967928954605,
+                "defined_diversity_users": 985,
+                "seconds": 2.375
+              },
+              "cached": true
+            },
+            {
+              "value": 1,
+              "settings": {
+                "text_weight": 0.75,
+                "view_weight": 1.0,
+                "save_weight": 3.0,
+                "like_weight": 2.0,
+                "history_limit": 50,
+                "message_weight": 4.0,
+                "category_weight": 0,
+                "spec_weight": 0.2,
+                "search_weight": 0.3,
+                "search_limit": 5,
+                "history_half_life": 20.0,
+                "diversity": 1,
+                "doublings_apart": 2
+              },
+              "metrics": {
+                "users": 985,
+                "ndcg_at_10": 0.025367042967090143,
+                "hr_at_10": 0.04060913705583756,
+                "diversity_at_10": 0.1906725415474832,
+                "defined_diversity_users": 985,
+                "seconds": 1.0630000000819564
+              },
+              "cached": true
+            }
+          ]
+        }
+      ],
+      "selected_settings": {
+        "text_weight": 0.75,
+        "view_weight": 1.0,
+        "save_weight": 3.0,
+        "like_weight": 2.0,
+        "history_limit": 50,
+        "message_weight": 4.0,
+        "category_weight": 0,
+        "spec_weight": 0.2,
+        "search_weight": 0.3,
+        "search_limit": 5,
+        "history_half_life": 20.0,
+        "diversity": 0.5,
+        "doublings_apart": 2
+      },
+      "selected_metrics": {
+        "users": 985,
+        "ndcg_at_10": 0.025792206154932086,
+        "hr_at_10": 0.04365482233502538,
+        "diversity_at_10": 0.2003722718615604,
+        "defined_diversity_users": 985,
+        "seconds": 2.155999999959022
+      },
+      "unique_settings": 32,
+      "seconds": 64.57799999997951
+    }
+  },
+  "current": {
+    "text_weight": 0.5,
+    "view_weight": 1.0,
+    "save_weight": 3.0,
+    "like_weight": 2.0,
+    "history_limit": 50,
+    "message_weight": 4.0,
+    "category_weight": 0.3,
+    "spec_weight": 0.4,
+    "search_weight": 0.3,
+    "search_limit": 5,
+    "history_half_life": 20.0,
+    "diversity": 0.7,
+    "doublings_apart": 2
+  },
+  "rounds": 2,
+  "selection_order": [
+    "ndcg_at_10",
+    "hr_at_10",
+    "distance_to_web_default",
+    "grid_order"
+  ],
+  "combined": {
+    "text_weight": 0.75,
+    "view_weight": 1.0,
+    "save_weight": 1,
+    "like_weight": 1.0,
+    "history_limit": 50,
+    "message_weight": 4,
+    "category_weight": 0,
+    "spec_weight": 0.2,
+    "search_weight": 0.3,
+    "search_limit": 5,
+    "history_half_life": 10,
+    "diversity": 0.5,
+    "doublings_apart": 2
+  }
+}

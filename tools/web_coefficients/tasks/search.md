@@ -1,0 +1,19 @@
+# Nhiệm vụ cho Codex: thực nghiệm hệ số tìm kiếm của web (phần "search" của protocol)
+
+Repo D:\DATN. Protocol đã khóa: config/experiments/web_coefficients_v1.json (đọc mục "search", "statistics", "adoption", "fidelity"; KHÔNG sửa).
+Code web cần dùng nguyên: webapp/ai-service/search/{ranking.py, retrieval.py, constraints.py, llm_understanding.py, embeddings.py (document_text), encoders.py (LocalEncoder), spec_text.py}, settings.py (RankingConfig), config/encoders.json, config/ranking.json. Đọc webapp/ai-service/main.py (_rank, chat) để biết web lấy câu truy vấn cho các kênh và lọc loại hàng thế nào.
+Dữ liệu: rag/data/external/benchmarks/group_search_v1/{catalog.jsonl, queries/queries.jsonl, queries/queries_vi.jsonl, queries/contract_vi.json}; ảnh phụ trong rag/data/external/benchmarks/product_groups_v1/products.jsonl (trường images, variant khác MAIN). Tham khảo: rag/src/phone_assistant/data/preparation/{generate_search_queries.py (hàm codex_asker), translate_search_queries.py}, rag/artifacts/evaluation/retrieval_study_v1/.
+
+Script đặt trong tools/web_coefficients/search/; đầu ra trong rag/artifacts/evaluation/web_coefficients_v1/search/; dữ liệu lớn (ảnh, vector) trong rag/data/external/web_coefficients_v1/.
+
+Các bước (đúng protocol, theo thứ tự):
+1. Dựng post web cho danh mục tiếng Anh (8.856) và chọn 3.000 item cho danh mục tiếng Việt (mọi đích của 300 câu validation + 780 câu test, còn lại lấy ngẫu nhiên phân tầng theo nhóm, seed 20261211). Ánh xạ thuộc tính catalog sang tên spec của web (ramGb, storageGb, screenInch, color, connectivity, noiseCancelling, ...) theo search/constraints.py; giá giữ đơn vị gốc, ghi rõ hạn chế.
+2. Dịch tiêu đề + mô tả 3.000 item sang kiểu tin đăng đồ cũ tiếng Việt và dịch 300 câu validation sang tiếng Việt bằng Codex CLI: "C:\Users\do lee\.vscode\extensions\openai.chatgpt-26.1204.51411-win32-x64\bin\windows-x86_64\codex.exe" exec (model gpt-6.2-sol, reasoning low, sandbox read-only, 20-25 item mỗi lời gọi, song song tối đa 4, lưu prompt và câu trả lời thô, chạy tiếp được khi bị ngắt). Sau khi dịch, kiểm bằng code rằng mọi con số của bản gốc còn nguyên trong bản dịch; sai thì dịch lại.
+3. Hiểu câu hỏi: cho Codex trả lời PROMPT của search/llm_understanding.py cho từng câu (validation + test, tiếng Việt và tiếng Anh; gộp nhiều câu một lời gọi nhưng mỗi câu trả lời độc lập), rồi đưa qua build() của web; lỗi thì dùng parse_constraints như web. Lưu kết quả.
+4. Mã hóa bằng LocalEncoder của web (đúng model/revision trong config/encoders.json, đã có trong cache HuggingFace): document_text cho bài, ảnh chính cho bài, câu truy vấn (text và imageQuery), ảnh phụ làm ảnh người mua gửi. Python: D:\DATN\.venvs\notebook\Scripts\python.exe. Lưu vector tiếng Anh của 8.856 bài (text, image) thành file dùng lại được cho phần gợi ý: rag/data/external/web_coefficients_v1/english_vectors.npz (+ ids).
+5. Viết bản chạy nhanh (vector hóa) của rank_posts + BM25Retriever (k1, b là tham số), rồi KIỂM: trên ít nhất 50 câu hỏi và vài bộ hệ số, thứ tự top 10 phải trùng hệt rank_posts thật của web. Ghi vào equivalence.json. Không trùng thì sửa đến khi trùng; không dùng bản chưa qua kiểm.
+6. Chạy S1 -> S4 trên validation tiếng Việt, chọn đúng luật protocol. Lưu mọi điểm vào tuning.json.
+7. Chạy test đúng một lần: bộ chọn và bộ hiện tại trên test tiếng Việt (chính) và test tiếng Anh (kiểm tra); ảnh: trọng số photo chọn so với 1. NDCG@10, Recall@10, MRR, tỉ lệ yêu cầu thỏa; bootstrap cặp 10.000 lần, hoán vị dấu 100.000 lần, seed 20261211. Lưu test.json (gồm giá trị từng câu để tính Holm chung sau).
+8. Tóm tắt tiếng Việt đơn giản: rag/artifacts/evaluation/web_coefficients_v1/search/summary.md (bộ chọn, bảng validation chính, kết quả test, hạn chế, thời gian chạy).
+
+Ràng buộc: KHÔNG sửa code web, config, protocol, file của retrieval_study_v1; KHÔNG commit/push. Không bịa số; bước nào không làm được ghi rõ trong summary.md. Câu trả lời cuối: tóm tắt ngắn + đường dẫn file.

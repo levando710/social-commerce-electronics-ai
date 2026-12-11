@@ -15,9 +15,11 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from search.embeddings import Embeddings
+from search.ranking import rank_posts
 from settings import RankingConfig
 from search.encoders import EncoderConfig
 from search.image_files import ImageFetcher, open_image
+from search.retrieval import BM25Retriever
 from listing.listing_warnings import listing_warnings
 from main import create_app
 from test_api import HEADERS, POST, sse_events
@@ -84,13 +86,15 @@ class HybridTests(unittest.TestCase):
         self.assertEqual(client.put("/v1/posts/1", json=first).status_code, 204)
         client.put("/v1/posts/2", json={**POST, "title": "Acer", "brand": "Acer", "imageUrls": [FRONT]})
         client.put("/v1/posts/3", json={**first, "categorySlug": "dien-thoai"})
-        hybrid = client.post("/v1/search", json={"query": "notebook"}).json()["results"]
+        with patch.object(self.encoder, "embed_image_query", wraps=self.encoder.embed_image_query) as image_query:
+            hybrid = client.post("/v1/search", json={"query": "notebook"}).json()["results"]
+        image_query.assert_not_called()
         candidate = hybrid[0]
         self.assertEqual([item["postId"] for item in hybrid], [1, 2])
-        self.assertEqual(candidate["channels"], {"bm25": None, "text": 1, "image": 1})
-        # One satisfied requirement, then RRF over its best possible value (weights 1 + 1 + 0.5 at rank 1).
-        self.assertAlmostEqual(candidate["score"], RankingConfig.load().a + 1.5 / 2.5)
-        self.assertEqual(candidate["citedImage"], {"url": BACK})
+        self.assertEqual(candidate["channels"], {"bm25": None, "text": 1, "image": None})
+        # One satisfied requirement, plus the text share of the maximum RRF score at rank 1.
+        self.assertAlmostEqual(candidate["score"], RankingConfig.load().a + 0.25 / 2.25)
+        self.assertIsNone(candidate["citedImage"])
         self.assertEqual([warning["field"] for warning in candidate["warnings"]], ["specs.ramGb"])
         health = client.get("/health").json()["retrieval"]
         self.assertEqual(health["channels"], ["bm25", "text", "image"])
@@ -110,7 +114,7 @@ class HybridTests(unittest.TestCase):
         self.assertEqual(len(self.encoder.images), 5)
         self.assertIn("Đã sửa", self.encoder.documents[-1])
         revised = client.post("/v1/search", json={"query": "notebook"}).json()["results"][0]
-        self.assertEqual(revised["citedImage"], {"url": FRONT})
+        self.assertIsNone(revised["citedImage"])
         self.assertEqual(revised["warnings"], [])
         client.delete("/v1/posts/1")
         _, vectors = self.app.state.store.search_data(self.app.state.embeddings.model_keys())
@@ -144,16 +148,28 @@ class HybridTests(unittest.TestCase):
         self.assertEqual(second["channels"]["photo"], 2)
         self.assertEqual(first["citedImage"], {"url": BACK})
         self.assertEqual(events[-1], ("done", {"mode": "template", "warnings": []}))
-        # Words and picture together: the same listing leads and both kinds of channel give it a rank.
+        # Words and picture together: the text and photo channels both give the leading listing a rank.
         both = sse_events(client.post("/v1/chat", json={**chat, "message": "notebook"}))[1][1][0]
         self.assertEqual(both["postId"], 1)
-        self.assertEqual(both["channels"], {"bm25": None, "text": 1, "image": 1, "photo": 1})
+        self.assertEqual(both["channels"], {"bm25": None, "text": 1, "image": None, "photo": 1})
+        self.assertEqual(both["citedImage"], {"url": BACK})
         # A greeting with a picture is still a search.
         self.assertEqual(sse_events(client.post("/v1/chat", json={**chat, "message": "xin chào"}))[-1][1]["mode"],
                          "template")
-        # Without a picture nothing changes.
+        # With words alone, only text matches this query.
         plain = sse_events(client.post("/v1/chat", json={**chat, "message": "notebook", "image": None}))[1][1][0]
-        self.assertEqual(plain["channels"], {"bm25": None, "text": 1, "image": 1})
+        self.assertEqual(plain["channels"], {"bm25": None, "text": 1, "image": None})
+
+    def test_ranking_uses_constraints_when_all_available_weights_are_zero(self):
+        posts = {1: POST}
+        retriever = BM25Retriever(posts)
+        config = RankingConfig.load().model_copy(update={"weights": {"bm25": 0}})
+        constraints = [{"name": "category", "operator": "eq", "value": "laptop"}]
+        with patch.object(retriever, "search", wraps=retriever.search) as search:
+            result = rank_posts(posts, retriever, "Dell", constraints, 10, config)[0]
+        search.assert_not_called()
+        self.assertEqual(result["channels"], {"bm25": None, "text": None, "image": None})
+        self.assertEqual(result["score"], config.a)
 
     def test_chat_rejects_a_photo_that_is_not_base64(self):
         client = self.client()

@@ -14,10 +14,10 @@ from listing import listing_features as lf
 
 CATEGORY_BY_SLUG = {"laptop": "laptop", "dien-thoai": "phone", "tai-nghe": "headphones"}
 DEFAULT_DIR = Path(__file__).resolve().parents[1] / "price_model"
+# These thresholds report uncertainty in the response.
 FEW_SIMILAR = 20
-# Above this median error on test rows the author is told the figure is only a rough guide.
 ROUGH_ERROR = 0.25
-# Specs the estimate depends on most; the form is asked for them when neither field nor text states them.
+# Main specs reported as missing when neither the form nor the text states them.
 WANTED = {
     "laptop": {"cpuFamily": "cpu_family", "ramGb": "ram_gb", "storageGb": "storage_gb"},
     "phone": {"storageGb": "storage_gb"},
@@ -78,10 +78,7 @@ class PriceEstimator:
         row = lf.build_row(listing, meta)
         missing = [form for form, name in WANTED[category].items() if row[name] == "unknown" or row[name] != row[name]]
         known_line = row["line"] != "unknown"
-        # Without a recognised line, a brand and most of the main specs, a figure would be a guess about nothing.
-        if not known_line and (row["brand"] == "unknown" or 2 * len(missing) >= len(WANTED[category])):
-            return {"available": True, "enough": False, "missingSpecs": missing,
-                    "unknownBrand": row["brand"] == "unknown"}
+        # In web_coefficients_v1, answering every row beat the category-median guess on test.
         if model is None:
             log_price = next(meta["baseline"][key][0] for key in lf.baseline_keys(category, row)
                              if key in meta["baseline"])

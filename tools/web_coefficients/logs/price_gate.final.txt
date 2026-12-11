@@ -1,0 +1,14 @@
+Validation chọn **không chặn** cho cả ba loại hàng. Trên 3.556 tin test, quy tắc này đạt điều kiện của protocol ở từng loại hàng.
+
+| Quy tắc | Tin được trả giá | APE trung vị | APE mốc đoán |
+|---|---:|---:|---:|
+| Không chặn | 3.556/3.556 (100%) | 14,00% | 61,31% |
+| Cổng hiện tại | 3.301/3.556 (92,83%) | 12,87% | 60,00% |
+
+Không chặn trả giá thêm **255 tin**, trong đó có **203 tin tai nghe**. Mốc đoán dùng trung vị giá train cùng loại hàng và được tính trên đúng tập tin mỗi quy tắc trả giá.
+
+Đã xác minh cách chia tập, đối chiếu với `PriceEstimator` trên từng tin và chạy qua 12 kiểm thử liên quan. Đã rà cú pháp và định dạng thủ công vì môi trường chưa có Ruff.
+
+- [Tóm tắt thực nghiệm](D:/DATN/rag/artifacts/evaluation/web_coefficients_v1/price/summary.md)
+- [Kết quả JSON](D:/DATN/rag/artifacts/evaluation/web_coefficients_v1/price/results.json)
+- [Script tái lập](D:/DATN/tools/web_coefficients/price_gate/run_price_gate.py)

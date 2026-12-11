@@ -4,9 +4,8 @@ from pydantic import BaseModel, Field, FiniteFloat, model_validator
 
 
 class RecommendationConfig(BaseModel):
-    # text_weight is the value the untrained baseline content_profile_cold chose on validation in group_study_v1.
-    # Everything else was set by hand and has not been evaluated: event weights, history length, and how much the
-    # same kind of device, like specs and price, and recent searches add to the content similarity.
+    # group_study_v1 selected text_weight for content_profile_cold. The combined candidate in
+    # web_coefficients_v1 failed the RetailRocket adoption test. Search history settings lacked evaluation data.
     text_weight: FiniteFloat = Field(default=0.5, ge=0, le=1)
     view_weight: FiniteFloat = Field(default=1.0, gt=0)
     save_weight: FiniteFloat = Field(default=3.0, gt=0)
@@ -17,7 +16,7 @@ class RecommendationConfig(BaseModel):
     spec_weight: FiniteFloat = Field(default=0.4, ge=0)
     search_weight: FiniteFloat = Field(default=0.3, ge=0)
     search_limit: int = Field(default=5, ge=0)
-    # Hand-set like the rest. An event counts half as much for every history_half_life newer events (0 turns it off);
+    # An event counts half as much for every history_half_life newer events (0 turns it off);
     # diversity is the MMR share given to closeness to the profile, the rest penalises likeness to listings already
     # picked (1 turns it off).
     history_half_life: FiniteFloat = Field(default=20.0, ge=0)

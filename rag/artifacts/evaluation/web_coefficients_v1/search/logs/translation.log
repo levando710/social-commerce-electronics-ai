@@ -1,0 +1,111 @@
+
+Run 2026-12-11T01:58:24.087541+07:00
+validation_queries: 300/300 already accepted
+listings: 1834/3000 already accepted
+listings: Codex exit 1: ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue. | ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+listings: Codex exit 1: 2026-12-10T18:58:29.881844Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out | ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue. | ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+listings: Codex exit 1: ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue. | ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+listings: Codex exit 1: ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue. | ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+Traceback (most recent call last):
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 239, in <module>
+    run_translations((args.only,) if args.only else ("validation_queries", "listings"))
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 210, in run_translations
+    translated = {name: tasks[name]() for name in order}
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 210, in <dictcomp>
+    translated = {name: tasks[name]() for name in order}
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 206, in <lambda>
+    "listings": lambda: translate("listings", source_posts, "item_id", LISTING_FIELDS, LISTING_PROMPT),
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 189, in translate
+    raise CodexError(f"{name}: repeated CLI failures: {last_error}")
+__main__.CodexError: listings: repeated CLI failures: Codex exit 1: ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue. | ERROR: Your workspace is out of credits. Ask your workspace owner to refill in order to continue.
+
+Run 2026-12-11T06:15:41.578886+07:00
+validation_queries: 300/300 already accepted
+listings: 1834/3000 already accepted
+listings attempt 1: 1857/3000 accepted
+listings attempt 1: 1874/3000 accepted
+listings attempt 1: 1895/3000 accepted
+listings attempt 1: 1920/3000 accepted
+listings attempt 1: 1945/3000 accepted
+listings attempt 1: 1965/3000 accepted
+listings attempt 1: 1990/3000 accepted
+listings attempt 1: 2015/3000 accepted
+listings attempt 1: 2040/3000 accepted
+listings attempt 1: 2064/3000 accepted
+listings attempt 1: 2089/3000 accepted
+listings attempt 1: 2114/3000 accepted
+listings attempt 1: 2139/3000 accepted
+listings attempt 1: 2163/3000 accepted
+listings attempt 1: 2187/3000 accepted
+listings attempt 1: 2209/3000 accepted
+listings attempt 1: 2233/3000 accepted
+listings attempt 1: 2258/3000 accepted
+listings attempt 1: 2283/3000 accepted
+listings attempt 1: 2308/3000 accepted
+listings attempt 1: 2332/3000 accepted
+listings attempt 1: 2356/3000 accepted
+listings attempt 1: 2381/3000 accepted
+listings attempt 1: 2406/3000 accepted
+listings attempt 1: 2431/3000 accepted
+listings attempt 1: 2456/3000 accepted
+listings attempt 1: 2481/3000 accepted
+listings attempt 1: 2503/3000 accepted
+listings attempt 1: 2527/3000 accepted
+listings attempt 1: 2550/3000 accepted
+listings attempt 1: 2575/3000 accepted
+listings attempt 1: 2599/3000 accepted
+listings attempt 1: 2623/3000 accepted
+listings attempt 1: 2647/3000 accepted
+listings attempt 1: 2670/3000 accepted
+listings attempt 1: 2692/3000 accepted
+listings attempt 1: 2717/3000 accepted
+listings attempt 1: 2741/3000 accepted
+listings attempt 1: 2765/3000 accepted
+listings attempt 1: 2789/3000 accepted
+listings attempt 1: 2812/3000 accepted
+listings attempt 1: 2836/3000 accepted
+listings attempt 1: 2860/3000 accepted
+listings attempt 1: 2884/3000 accepted
+listings attempt 1: 2907/3000 accepted
+listings attempt 1: 2929/3000 accepted
+listings attempt 1: 2953/3000 accepted
+listings attempt 2: 2971/3000 accepted
+listings attempt 2: 2989/3000 accepted
+listings attempt 3: 2994/3000 accepted
+listings attempt 4: 2996/3000 accepted
+Traceback (most recent call last):
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 239, in <module>
+    run_translations((args.only,) if args.only else ("validation_queries", "listings"))
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 210, in run_translations
+    translated = {name: tasks[name]() for name in order}
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 210, in <dictcomp>
+    translated = {name: tasks[name]() for name in order}
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 206, in <lambda>
+    "listings": lambda: translate("listings", source_posts, "item_id", LISTING_FIELDS, LISTING_PROMPT),
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 194, in translate
+    raise ValueError(f"{name}: {len(records) - len(done)} rewrites still missing or rejected")
+ValueError: listings: 4 rewrites still missing or rejected
+
+Run 2026-12-11T07:13:26.365159+07:00
+validation_queries: 300/300 already accepted
+listings: 2996/3000 already accepted
+listings attempt 1: 2997/3000 accepted
+listings attempt 2: 2997/3000 accepted
+listings attempt 3: 2997/3000 accepted
+listings attempt 4: 2997/3000 accepted
+Traceback (most recent call last):
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 239, in <module>
+    run_translations((args.only,) if args.only else ("validation_queries", "listings"))
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 210, in run_translations
+    translated = {name: tasks[name]() for name in order}
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 210, in <dictcomp>
+    translated = {name: tasks[name]() for name in order}
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 206, in <lambda>
+    "listings": lambda: translate("listings", source_posts, "item_id", LISTING_FIELDS, LISTING_PROMPT),
+  File "D:\DATN\tools\web_coefficients\search\rewrite.py", line 194, in translate
+    raise ValueError(f"{name}: {len(records) - len(done)} rewrites still missing or rejected")
+ValueError: listings: 3 rewrites still missing or rejected
+
+Run 2026-12-11T07:21:10.615971+07:00
+validation_queries: 300/300 already accepted
+listings: 3000/3000 already accepted

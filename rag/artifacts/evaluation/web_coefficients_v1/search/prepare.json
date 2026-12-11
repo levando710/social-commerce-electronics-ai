@@ -1,0 +1,33 @@
+{
+  "inputs_sha256": {
+    "web_coefficients_v1.json": "c1324b4c62bf6cdf446cf0db767a9c78582b85b6f1608e3473b85baaea623df7",
+    "catalog.jsonl": "7602eca99f045d3497166faadac604d0b54a1a93ab5ec04bd7152f90424d99fb",
+    "queries.jsonl": "6ef291cb5b72b02ae3f80549dfe8810a6e460daf1a8b4a8d1cd7b86b916915fe",
+    "queries_vi.jsonl": "9b1f9b50646e2f581e9a62276f294cb0911b87d959d71853b2fef523e9752180",
+    "contract_vi.json": "19bfac97a18f51385b7386273ecc73040245c445844e8eba65c7bbf1c37afd32"
+  },
+  "seed": 20261211,
+  "english_items": 8856,
+  "vietnamese_items": 3000,
+  "targets": 1080,
+  "sampled_non_targets_by_group": {
+    "headphones": 1147,
+    "laptop": 561,
+    "phone": 212
+  },
+  "vietnamese_by_category": {
+    "tai-nghe": 1507,
+    "laptop": 921,
+    "dien-thoai": 572
+  },
+  "query_counts": {
+    "validation": 300,
+    "test": 780
+  },
+  "photo_queries": {
+    "test": 735,
+    "validation": 278
+  },
+  "source_price_items": 3662,
+  "seconds": 3.1289282999932766
+}

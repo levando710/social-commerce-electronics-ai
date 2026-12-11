@@ -1,0 +1,6 @@
+
+Run 2026-12-11T08:20:00.103242+07:00
+S1_bm25: 20 settings; winner {'values': {'k1': 1.2, 'b': 0.9}, 'metrics': {'ndcg@10': 0.11771532829485587, 'recall@10': 0.21, 'mrr': 0.10129306650884135, 'requirements_satisfied@10': 0.7046682539682539}, 'distance': 0.022500000000000006}
+S2_fusion: 732 settings; winner {'values': {'bm25': 2, 'text': 0.25, 'image': 0, 'k0': 100, 'channel_depth': 100}, 'metrics': {'ndcg@10': 0.13069702990328025, 'recall@10': 0.22666666666666666, 'mrr': 0.11317763854281691, 'requirements_satisfied@10': 0.7223825396825396}, 'distance': 1601.8125}
+S3_c1: 180 settings; winner {'values': {'a': 0.8, 'b': 0.2, 'c': 3.2}, 'metrics': {'ndcg@10': 0.20851552275296928, 'recall@10': 0.3233333333333333, 'mrr': 0.187665564620868, 'requirements_satisfied@10': 0.8909198412698413}, 'distance': 6.130000000000002}
+S4_photo: 6 settings; winner {'values': {'photo_weight': 4}, 'metrics': {'ndcg@10': 0.3614378867980051, 'recall@10': 0.5503597122302158, 'mrr': 0.31489541259693465, 'requirements_satisfied@10': 0.8894218910585817}, 'distance': 9.0}

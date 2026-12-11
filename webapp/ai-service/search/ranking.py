@@ -19,16 +19,16 @@ def rank_posts(
     channels = {"bm25": retriever, **(vector_channels or {})}
     # "photo" is the picture the shopper sent: it is its own channel, next to the words-to-image one ("image").
     ranks = {name: {} for name in ("bm25", "text", "image", *(("photo",) if "photo" in channels else ()))}
+    active_channels = {name: channel for name, channel in channels.items() if config.weights[name] > 0}
     rrf = Counter()
-    for name, channel in channels.items():
+    for name, channel in active_channels.items():
         for rank, (post_id, _) in enumerate(channel.search(query, config.channel_depth), start=1):
             ranks[name][post_id] = rank
             rrf[post_id] += config.weights[name] / (config.k0 + rank)
-    # As in retrieval_study_v1: RRF is divided by the score of a post ranked first by every channel, so a, b and c
-    # chosen there mean the same here.
-    top = sum(config.weights[name] for name in channels) / (config.k0 + 1)
+    # Normalize by the score of a post ranked first in every active channel, as in both retrieval studies.
+    top = sum(config.weights[name] for name in active_channels) / (config.k0 + 1)
     # The photo that matched the shopper's picture is the one worth showing; otherwise the one that matched the words.
-    image_channels = [channels[name] for name in ("photo", "image") if name in channels]
+    image_channels = [active_channels[name] for name in ("photo", "image") if name in active_channels]
     results = []
     for post_id in newest_first(posts):
         checks = [check_constraint(posts[post_id], constraint) for constraint in constraints]
@@ -37,7 +37,8 @@ def rank_posts(
             continue
         counts = Counter(check["state"] for check in checks)
         satisfied, unknown, violated = (counts[state] for state in STATE_ORDER)
-        score = rrf.get(post_id, 0.0) / top + config.a * satisfied - config.b * unknown - config.c * violated
+        relevance = rrf.get(post_id, 0.0) / top if top else 0.0
+        score = relevance + config.a * satisfied - config.b * unknown - config.c * violated
         state = max((check["state"] for check in checks), key=STATE_ORDER.index, default=STATE_ORDER[0])
         results.append({"postId": post_id, "score": score, "state": state, "checks": checks})
     results.sort(key=lambda result: result["score"], reverse=True)

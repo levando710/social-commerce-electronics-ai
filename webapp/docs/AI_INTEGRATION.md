@@ -105,9 +105,9 @@ từ khóa) vẫn dùng luật, không gọi mô hình. **Câu hỏi của ngư�
 đã thử trên 20 câu tự soạn (xem `Y_TUONG_CAI_TIEN.md`), chưa đo trên bộ câu độc lập.
 `source` cho biết giá trị lấy từ đâu (`specs.ramGb`, `price`, `title`...). Không suy đoán thông số từ ảnh hay đánh giá.
 
-Mỗi kênh trong `channels` trả thứ hạng bắt đầu từ 1 hoặc `null` nếu bài không có hạng trong kênh đó.
-`citedImage` chứa `{"url": "..."}` với URL công khai gốc của ảnh gần nhất với truy vấn văn bản.
-Trường này là `null` khi không tính được độ tương đồng ảnh, chẳng hạn khi không có vector ảnh hoặc bộ mã hóa đã tắt.
+Mỗi kênh trong `channels` trả thứ hạng bắt đầu từ 1 hoặc `null` nếu bài thiếu hạng hoặc kênh có trọng số 0.
+`citedImage` chứa `{"url": "..."}` với URL công khai gốc của ảnh khớp nhất trong kênh ảnh đang dùng.
+Với cấu hình hiện tại, trường này có ảnh khi kênh `photo` tìm được ảnh khớp. Các trường hợp còn lại trả `null`.
 Ảnh chỉ dùng để đo độ liên quan và minh họa. Việc xác nhận thông số dựa trên dữ liệu văn bản hoặc trường có cấu trúc của bài.
 
 `warnings` nêu các điểm cần kiểm tra lại dựa trên dữ liệu bài đăng, chẳng hạn dung lượng ghi ở tiêu đề khác dung lượng đã nhập,
@@ -117,17 +117,18 @@ Cảnh báo không ảnh hưởng điểm hay trạng thái ràng buộc. Câu t
 ### Xếp hạng (C1)
 
 `điểm = RRF / RRF_tối_đa + a × (số ràng buộc thỏa) − b × (số chưa xác định) − c × (số vi phạm)`, với `0 ≤ b < c`.
-`RRF_tối_đa` là điểm của bài đứng đầu ở mọi kênh đang dùng, cùng công thức với thí nghiệm C1.
+`RRF_tối_đa` là tổng trọng số các kênh đang dùng chia cho `k0 + 1`. Khi tổng bằng 0, phần điểm RRF bằng 0.
 Danh mục là bộ lọc cứng. Khi truy vấn có ràng buộc danh mục, chỉ xét bài thuộc đúng danh mục. Các ràng buộc còn lại là ràng buộc mềm.
 
-Hệ số `a = 0,2`, `b = 0,1`, `c = 0,8` là giá trị thí nghiệm C1 (`retrieval_study_v1`) chọn trên tập validation. Thí nghiệm
-chạy trên danh mục tiếng Anh, nên trọng số các kênh dưới đây được giữ riêng cho nền tảng và chưa được chọn bằng thực nghiệm.
+Bộ tìm kiếm của `web_coefficients_v1` đạt trên test tiếng Việt sau hiệu chỉnh Holm và qua phép kiểm tra tiếng Anh.
+Phiên bản `1.11.0` dùng BM25 với `k1 = 1,2`, `b = 0,9` và C1 với `a = 0,8`, `b = 0,2`, `c = 3,2`.
 
-RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. `config/ranking.json` phiên bản `1.10.0` đặt độ sâu
-mặc định 100 bài mỗi kênh, với trọng số BM25 là 1, văn bản là 1 và ảnh là 0,5. Kênh thứ tư, `photo` (trọng số 1, đặt
-tay và chưa được đánh giá), chỉ chạy khi người mua gửi ảnh; xem "Hội thoại".
+RRF cộng `trọng số / (k0 + thứ hạng)` cho mỗi kênh có hạng. Cấu hình dùng `k0 = 100` và lấy tối đa 100 bài mỗi kênh.
+Trọng số BM25 là 2, văn bản là 0,25 và ảnh theo chữ là 0. Kênh có trọng số 0 được bỏ qua khi xếp hạng.
+Kênh `photo` có trọng số 4 và chỉ có hạng khi dùng được ảnh người mua gửi. Kết quả test ảnh mô phỏng đạt sau hiệu chỉnh Holm.
+[Báo cáo thực nghiệm hệ số](../../docs/reports/THUC_NGHIEM_HE_SO.md).
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.
-Kênh ảnh mã hóa truy vấn văn bản vào cùng không gian với ảnh bài đăng, sau đó lấy độ tương đồng cao nhất trong các ảnh của mỗi bài.
+Khi bật, kênh ảnh theo chữ mã hóa truy vấn vào cùng không gian với ảnh bài đăng và lấy ảnh có độ tương đồng cao nhất.
 
 ### Hội thoại (SSE)
 
@@ -169,6 +170,13 @@ chỉ có ảnh lưu thành `(Tìm bằng ảnh)`, ảnh không được lưu. G
 - Thời gian chờ riêng: `AI_FEED_CONNECT_TIMEOUT` (300ms), `AI_FEED_READ_TIMEOUT` (800ms). Kết quả được nhớ 60 giây
   cho mỗi người. Khi lỗi: bỏ qua AI 30 giây.
   Không tính vào giới hạn `ai-recommendations`; `GET /api/v1/ai/recommendations` vẫn như cũ.
+
+## Gợi ý giá rao
+
+`POST /v1/price-estimate` trả giá khi đã nạp mô hình của loại hàng. Thực nghiệm `web_coefficients_v1` chọn trả giá
+cả khi thiếu hãng, dòng máy hoặc thông số chính. Phản hồi vẫn nêu thông số thiếu và các cảnh báo về độ tin cậy.
+Các ngưỡng 20 tin tương tự và sai số trung vị 25% dùng để báo cáo. Loại hàng chưa có mô hình trả `available: false`.
+[Kết quả kiểm tra cổng giá](../../docs/reports/THUC_NGHIEM_HE_SO.md#kết-quả-test-giá).
 
 ## Bật mô hình ngôn ngữ
 
@@ -228,8 +236,9 @@ Ba giao diện tách rời để thay bằng mô hình đã huấn luyện mà k
   `recommendation.text_weight`) với các bài đã xem, lưu, nhắn người bán, cộng `category_weight` × tỷ trọng loại hàng,
   `spec_weight` × độ gần cấu hình và giá (`recommend/interest.py`), `search_weight` × độ khớp lần tìm gần đây. Sự kiện cũ nhẹ dần: trọng số giảm một nửa cho mỗi `history_half_life` (20) sự kiện mới hơn (0 là tắt). Sau khi
   chấm, danh sách được đa dạng hóa theo MMR (`diversity` = 0,7): chọn dần từng bài, mỗi bài được 70% điểm theo độ phù hợp
-  trừ 30% theo độ giống với bài đã chọn (cosine vector nội dung); 1 là tắt. Cả hai tham số đặt bằng tay, chưa đánh giá. Chỉ lưu điều kiện
-  hiểu được từ lần tìm, không lưu câu gõ. Các trọng số này đặt bằng tay, chưa đánh giá.
+  trừ 30% theo độ giống với bài đã chọn (cosine vector nội dung). Giá trị 1 tắt phần phạt.
+  Giữ bộ hệ số hiện tại vì bộ gộp của `web_coefficients_v1` không đạt trên RetailRocket.
+  Chỉ lưu điều kiện hiểu được từ lần tìm. Hai tham số dùng lịch sử tìm kiếm thiếu dữ liệu đánh giá.
 - `TemplateAnswerGenerator` sinh câu trả lời theo mẫu. `LLMAnswerGenerator` trả câu trả lời đã kiểm tra
   khi môi trường có cả khóa và tên mô hình.
 
@@ -248,6 +257,7 @@ PUT vẫn lưu bài để BM25 có thể tìm thấy. Gửi lại PUT để bổ
   cần bộ mã hóa hoặc gọi `/health`.
 - `/health` trả thêm `retrieval.channels`, `retrieval.models` (tên mô hình và revision cấu hình),
   `retrieval.rankingVersion` và `retrieval.encoderStatus` (`off`, `loading`, `ready`, `error`).
+  Danh sách kênh ở đây phản ánh khả năng của bộ mã hóa. Trọng số xếp hạng lấy từ `ranking.json`.
   Khi đang nạp hoặc nạp lỗi, dịch vụ tiếp tục phục vụ qua BM25.
 - Để lập chỉ mục ảnh cần cả `AI_FILES_PUBLIC_BASE` và `AI_FILES_INTERNAL_BASE`. Compose ánh xạ
   `http://localhost:8080/files` sang `http://app:8080/files`, nơi Spring phục vụ tệp đã lưu.

@@ -8,8 +8,9 @@ from search.spec_text import spec_line
 from store import newest_first
 
 
+# Selected on Vietnamese validation in web_coefficients_v1.
 BM25_SATURATION = 1.2
-BM25_LENGTH_NORMALIZATION = 0.75
+BM25_LENGTH_NORMALIZATION = 0.9
 SEARCH_FIELDS = ("title", "description", "categorySlug", "brand", "model", "condition", "location")
 
 
@@ -34,10 +35,14 @@ class BM25Retriever:
             self.document_frequencies.update(set(terms))
             self.total_length += len(terms)
 
-    def search(self, query: str, limit: int) -> list[tuple[int, float]]:
+    def search(
+        self, query: str, limit: int, *, length_normalization: float | None = None,
+    ) -> list[tuple[int, float]]:
         document_count = len(self.documents)
         if not document_count or not self.total_length:
             return []
+        if length_normalization is None:
+            length_normalization = BM25_LENGTH_NORMALIZATION
         average_length = self.total_length / document_count
         inverse_frequencies = {}
         for term in dict.fromkeys(_terms(query)):
@@ -47,7 +52,7 @@ class BM25Retriever:
         matches = []
         for post_id, (frequencies, length) in self.documents.items():
             length_factor = BM25_SATURATION * (
-                1 - BM25_LENGTH_NORMALIZATION + BM25_LENGTH_NORMALIZATION * length / average_length
+                1 - length_normalization + length_normalization * length / average_length
             )
             score = 0.0
             for term, inverse_frequency in inverse_frequencies.items():

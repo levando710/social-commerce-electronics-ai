@@ -1,0 +1,16 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "sandbox": "read-only",
+  "executable": "C:\\Users\\do lee\\.vscode\\extensions\\openai.chatgpt-26.1204.51411-win32-x64\\bin\\windows-x86_64\\codex.exe",
+  "max_concurrent_calls": 4,
+  "input_sha256": {
+    "vietnamese_source_posts.jsonl": "7e2e3f7ef8d4c6dc295dbe842782b0401d86e063c10634e9bd6515cf9d7c3c31",
+    "english_queries.jsonl": "2b1615f78384ffd37ccdb403e53a8b1b182361e089a31ccd2322150c20f10fb9"
+  },
+  "accepted": {
+    "validation_queries": 300,
+    "listings": 3000
+  },
+  "seconds": 0.5573569000698626
+}

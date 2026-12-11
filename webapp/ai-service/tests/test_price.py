@@ -43,11 +43,12 @@ class PriceEstimatorTests(unittest.TestCase):
         self.assertEqual((result["similarCount"], result["warnings"]), (30, []))
         self.assertEqual(result["missingSpecs"], ["storageGb"])
 
-    def test_no_figure_for_a_post_that_says_nothing(self):
+    def test_estimates_with_missing_brand_line_and_specs(self):
         result = self.estimate(title="Laptop cũ cần bán", brand="Khác")
-        self.assertEqual((result["enough"], result["unknownBrand"], result["missingSpecs"]),
-                         (False, True, ["cpuFamily", "ramGb", "storageGb"]))
-        self.assertNotIn("price", result)
+        self.assertTrue(result["enough"])
+        self.assertEqual(result["price"], 9_000_000)
+        self.assertEqual(result["missingSpecs"], ["cpuFamily", "ramGb", "storageGb"])
+        self.assertEqual(result["warnings"], ["unknown_brand", "unknown_model"])
 
     def test_specs_without_a_known_line_are_enough_and_said(self):
         result = self.estimate(title="Dell i5 8GB 256GB", condition="POOR")
@@ -79,6 +80,10 @@ class PriceApiTests(unittest.TestCase):
                 self.assertEqual(client.get("/health").json()["priceCategories"], ["laptop"])
                 body = {"categorySlug": "laptop", "title": "Dell Latitude i5 8GB", "brand": "Dell", "specs": {}}
                 self.assertTrue(client.post("/v1/price-estimate", json=body).json()["available"])
+                sparse = {"categorySlug": "laptop", "title": "Laptop cũ cần bán"}
+                result = client.post("/v1/price-estimate", json=sparse).json()
+                self.assertTrue(result["enough"])
+                self.assertEqual(result["price"], 9_000_000)
                 self.assertEqual(client.post("/v1/price-estimate", json={**body, "title": ""}).status_code, 422)
                 self.assertEqual(client.post("/v1/price-estimate", json=body, headers={"X-AI-Token": "no"}).status_code, 401)
 

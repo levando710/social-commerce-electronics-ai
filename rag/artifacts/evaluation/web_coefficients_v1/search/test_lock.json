@@ -1,0 +1,28 @@
+{
+  "inputs_sha256": {
+    "web_coefficients_v1.json": "c1324b4c62bf6cdf446cf0db767a9c78582b85b6f1608e3473b85baaea623df7",
+    "understanding.jsonl": "a842b88010d09d319ca6aada91d693f3ab4dcd8b57d1f7295bc1bc12bf34f14a",
+    "encoding.json": "03f405cfc4e9853009c9f229c695b29ff93b6103ff32cccbd2bb52a2940a7442",
+    "query_vectors.npz": "3b632a53d6bad33f4367627f9d237185dd01ff3799d5266bace8670deaac7242",
+    "english_vectors.npz": "313028dad175c7a3574c2a9e2b47ef9f46a4d0781dc60c2519719245460222cf",
+    "vietnamese_vectors.npz": "86b93bd7a36a02a96f829de7af867866dbf1c043dbab21b65e92e0bf7f96d943",
+    "vietnamese_posts.jsonl": "bce45f523c6162648bad2078a7faa6504cbbb3e363a51d1eba2c363daf2131cc",
+    "english_posts.jsonl": "53e07d534e024f67a164751c8c5ea16bc630d6febf9472ff2be9fce05ec8b097",
+    "photo_urls.json": "a913fdef2332c83bf805c584776ad573ed95b7f832c627425b64523e9d20e1db",
+    "evaluate.py": "3a56065e5004581a69a0659e5d18cf90886e0b957d9361e0c3c324a49c0a0828",
+    "fast_rank.py": "0c38437b508552d69751b226990c128e21504e1a892afba1a7bd6788ce4afb9a",
+    "main.py": "12f684f96d94ee74a05be2f378a21d42ae1b0eea6d119258fb688d5ee9a55870",
+    "store.py": "dfc4ceaa4f02d8c61c96c57cc174c0094ab5c02d0438f81c77149b0a1b28954e",
+    "settings.py": "b506e2754fb00141c4dd90a8c27b22699136867cb49ce57f44038222377fe824",
+    "ranking.json": "e1f4722ec42b80202f07b3ac23deb4484fb92f0fe14ce36361314a937bcf2ec4",
+    "encoders.json": "875a72dfb3a2a6657199eab140fc3b7a71df4ef9005403c328308b1dca0c638c",
+    "ranking.py": "8544b637911aa6326c8085767a37c27eead2939b08d87956c40465b46e0b4952",
+    "retrieval.py": "bcd980b153b64f2ab365be8bd6d00ba8528879686af154b75608e595dbb89814",
+    "constraints.py": "7fad355429669d8926f96ed451a47a0b0136c52df2892580dfe60044f5bcda62",
+    "embeddings.py": "3e43bffa8b2baa459468d35a20b081bb157a9c96d4cba94eca113b23ba98969f",
+    "spec_text.py": "ba28d77b2a82f5171eba2d930f24b6f7472a849497bccd369d55278b95eed49a",
+    "encoders.py": "42d0b2ff07447724bf29e623585c9586f497f5c87beea586ef457b3cea4db0d0",
+    "llm_understanding.py": "6a1be9070630a52b520753cdbbfacf585f7e3a38a9ea39efd1996bd5daa2f2b1"
+  },
+  "tuning_sha256": "7b953bd28c8f11534336170a1384abb589db1714990266367b6509098046b964"
+}
