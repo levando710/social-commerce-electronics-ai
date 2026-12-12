@@ -224,6 +224,38 @@ Phân tích bổ sung dùng lại câu hỏi, vector và chỉ số của thực
 
 Không phép so nào có khác biệt có ý nghĩa, và CI95 đều chứa 0. Trên test tiếng Việt, mức 0.25 có thể kém mức 0 tối đa khoảng 0.012 NDCG@10. Với câu hỏi về màu và ngoại hình trên test tiếng Việt, NDCG@10 gần như không đổi (0.2051 → 0.2004 và 0.1278 → 0.1294). Dữ liệu thử có ô màu ở 77% tin nên chưa đo được trường hợp người bán không ghi màu. [Kết quả](../../rag/artifacts/evaluation/web_coefficients_v1_posthoc_image/summary.md) · [Script](../../tools/web_coefficients/search/posthoc_image_weight.py).
 
+### Khi tin đăng không ghi màu
+
+Phân tích bổ sung thứ hai xóa ô màu và mọi từ chỉ màu trong tiêu đề, mô tả của mọi tin. Trước khi xóa có 2.607/3.000 tin tiếng Việt và 7.860/8.856 tin tiếng Anh mang màu, sau khi xóa còn 0. Vector chữ của tin được mã hóa lại; ảnh, câu hỏi và các hệ số khác giữ nguyên. Với câu hỏi có yêu cầu màu, mỗi bài trong top 10 được chấm theo màu của tin gốc. Tỷ lệ đúng màu là bài đúng màu chia cho bài đúng màu cộng bài sai màu; bài gốc không ghi màu không được chấm. CI95 bootstrap cặp, p hoán vị dấu hai phía, chưa hiệu chỉnh.
+
+| Tập | Số câu hỏi màu | Còn màu, mức 0 | Xóa màu, mức 0 | Mức 0.25 | Chênh lệch 0.25 [CI95] | Mức 0.5 | Chênh lệch 0.5 [CI95] |
+|---|---:|---:|---:|---:|---|---:|---|
+| Validation tiếng Việt | 88 | 0.999 | 0.371 | 0.387 | +0.016 [+0.001, +0.031], p 0.039 | 0.396 | +0.025 [+0.000, +0.050], p 0.047 |
+| Test tiếng Việt | 232 | 0.986 | 0.321 | 0.349 | +0.028 [+0.018, +0.039], p < 0.001 | 0.371 | +0.050 [+0.036, +0.065], p < 0.001 |
+| Test tiếng Anh | 136 | 0.989 | 0.361 | 0.385 | +0.023 [+0.012, +0.036], p < 0.001 | 0.399 | +0.038 [+0.022, +0.055], p < 0.001 |
+| Test ảnh tiếng Việt | 226 | 0.991 | 0.443 | 0.456 | +0.013 [+0.006, +0.020], p < 0.001 | 0.462 | +0.019 [+0.009, +0.029], p < 0.001 |
+
+Trên test tiếng Việt, số bài đúng màu trung bình trong top 10 là 9.36 khi tin còn màu, 2.56 khi xóa màu ở mức 0, 2.78 ở mức 0.25 và 2.95 ở mức 0.5. NDCG@10 theo sản phẩm đích không khác mức 0 có ý nghĩa trên tất cả và trên câu hỏi màu (test tiếng Việt, câu hỏi màu: 0.0627 → 0.0620 ở mức 0.25). Riêng câu hỏi ngoại hình trên test tiếng Việt, mức 0.5 tăng NDCG@10 từ 0.0199 lên 0.0336 (p 0.014, chưa hiệu chỉnh).
+
+Kết luận: khi người bán không ghi màu, kênh ảnh theo chữ đưa thêm bài đúng màu lên top 10 một cách có ý nghĩa, nhưng mức tăng nhỏ so với khi có ô màu. Trọng số lớn hơn cho tác dụng lớn hơn, nhưng mức 0.5 chưa được kiểm trên toàn bộ chỉ số chính. Dữ liệu Amazon chỉ có ảnh sản phẩm mới, mỗi tin một ảnh, nên chưa đo được vết trầy, vỡ màn hay lợi ích của 4 ảnh. [Kết quả NDCG](../../rag/artifacts/evaluation/web_coefficients_v1_posthoc_no_colour/summary.md) · [Tỷ lệ đúng màu](../../rag/artifacts/evaluation/web_coefficients_v1_posthoc_no_colour/colour_match.md) · [Script xóa màu](../../tools/web_coefficients/search/posthoc_no_colour.py) · [Script chấm màu](../../tools/web_coefficients/search/posthoc_no_colour_match.py).
+
+### Khi tin thiếu màu theo tỷ lệ thật của Chợ Tốt
+
+Phép thử trên xóa màu ở mọi tin, khắc nghiệt hơn thực tế. Đếm trên dữ liệu Chợ Tốt đã cào cho mô hình giá (12.033 tin điện thoại, 9.387 laptop, 2.745 tai nghe), tỷ lệ tin không ghi màu ở đâu cả là: điện thoại 10,7% (form Chợ Tốt có ô chọn màu), laptop 73,6% và tai nghe 27,5% (form không có ô màu). Phép thử này xóa màu ở từng tin với đúng xác suất đó theo loại hàng. Tin nào bị xóa được cố định bằng hash của seed và mã tin.
+
+Luật chọn được ghi trước khi chạy: chọn trên validation tiếng Việt theo NDCG@10 trong các mức 0; 0.25; 0.5; 1. Chỉ thay mức 0.25 đang dùng khi mức tốt nhất hơn 0.25 với CI95 cặp nằm trên 0. Tập test chạy một lần sau khi đã chọn.
+
+| Tập | Số câu | NDCG@10 mức 0 | 0.25 | 0.5 | 1 | 0.5 − 0.25 [CI95] | 1 − 0.25 [CI95] |
+|---|---:|---:|---:|---:|---:|---|---|
+| Validation tiếng Việt | 300 | 0.2048 | 0.2046 | 0.2070 | 0.2023 | +0.0024 [−0.0037, +0.0095], p 0.487 | −0.0023 [−0.0153, +0.0108], p 0.733 |
+| Test tiếng Việt | 780 | 0.2094 | 0.2050 | 0.2015 | 0.1939 | −0.0035 [−0.0091, +0.0021], p 0.221 | −0.0111 [−0.0191, −0.0034], p 0.005 |
+| Test tiếng Anh | 780 | 0.1350 | 0.1351 | 0.1351 | 0.1341 | +0.0001 [−0.0037, +0.0040], p 0.966 | −0.0009 [−0.0070, +0.0054], p 0.773 |
+| Test ảnh tiếng Việt | 735 | 0.3656 | 0.3651 | 0.3629 | 0.3590 | −0.0022 [−0.0063, +0.0017], p 0.272 | −0.0062 [−0.0122, −0.0002], p 0.041 |
+
+Trên validation, mức 0.5 cao nhất nhưng không hơn 0.25 có ý nghĩa, nên theo luật **giữ 0.25**. Trên test, 0.25 không khác mức 0 có ý nghĩa ở tập nào (tiếng Việt −0.0044 [−0.0109, +0.0022], p 0.191). Mức 1 kém 0.25 có ý nghĩa trên test tiếng Việt và test ảnh. Tỷ lệ bài đúng màu trong top 10 của câu hỏi màu ở mức 0.25 là 0.928 trên test tiếng Việt (mức 0: 0.927), vì phần lớn tin vẫn còn màu.
+
+Kết luận: với tỷ lệ thiếu màu thực tế, 0.25 không làm kém kết quả chung so với 0 và không thua mức nào trên validation. Mức 1 thì quá lớn. Hệ số giữ 0.25. [Kết quả](../../rag/artifacts/evaluation/web_coefficients_v1_posthoc_colour_realistic/summary.md) · [Script](../../tools/web_coefficients/search/posthoc_colour_realistic.py).
+
 ## 9. Hạn chế
 
 - Tin đăng và câu hỏi tiếng Việt là bản dịch tổng hợp. Claude dịch tay 3 tin vì Codex dịch lệch số. Giá Amazon giữ đơn vị gốc, trong khi web so ngân sách theo VND. [Ba tin sửa tay](../../tools/web_coefficients/search/manual_listings.json) · [Báo cáo tìm kiếm](../../rag/artifacts/evaluation/web_coefficients_v1/search/summary.md).

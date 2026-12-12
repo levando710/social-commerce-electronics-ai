@@ -39,7 +39,7 @@ w4 = 420
 x4 = [60 + i * (w4 + 60) for i in range(4)]
 h4 = row(y4, [
     ("p1", "proc", x4[0], w4, "Trọng số hành vi", ["xem 1 · thả tim 2 · lưu 3 · nhắn 4; giảm dần, nửa sau 20 sự kiện mới hơn"], False, None),
-    ("p2", "proc", x4[1], w4, "Hồ sơ sở thích", ["tổng có trọng số vector nội dung của các bài đã quan tâm (MiniLM chữ, CLIP ảnh)"], False, None),
+    ("p2", "proc", x4[1], w4, "Hồ sơ sở thích", ["tổng có trọng số vector nội dung của các bài đã quan tâm (nửa MiniLM chữ, nửa trung bình CLIP các ảnh)"], False, None),
     ("p3", "proc", x4[2], w4, "Chấm điểm nội dung", ["độ giống nội dung giữa hồ sơ và bài chưa xem (không tính bài của mình), cộng điểm loại hàng, cấu hình, giá, lần tìm"], False, None),
     ("p4", "proc", x4[3], w4, "Đa dạng hóa (MMR)", ["bài quá giống bài đã chọn bị đẩy xuống"], False, None)])
 mid = edge("a4", "b")[1] + (y4 - edge("a4", "b")[1]) / 2

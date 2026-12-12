@@ -14,7 +14,7 @@ legend(W)
 B1 = 124
 y = B1 + 56
 hs = row(y, [("s1", "actor", 60, 420, "Người bán đăng, sửa bài", ["bài ẩn, đã bán, nhóm kín: xóa khỏi Store"], False, None),
-             ("s2", "model", 560, 380, "Encoders", ["MiniLM: vector chữ", "CLIP: vector ảnh"], False, None)])
+             ("s2", "model", 560, 380, "Encoders", ["MiniLM: 1 vector chữ", "CLIP: 1 vector mỗi ảnh, tối đa 4 ảnh"], False, None)])
 y2 = y + hs + 34
 hd = row(y2, [("d1", "actor", 60, 420, "Quản trị thêm tài liệu hướng dẫn", [], False, None),
               ("d2", "proc", 560, 380, "Tách đoạn", ["chia tài liệu thành các đoạn"], False, None)])
