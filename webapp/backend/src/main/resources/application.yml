@@ -61,6 +61,12 @@ app:
     max-dimension: 2048
     thumbnail-dimension: 400
     jpeg-quality: 0.85
+  # Có đủ ba giá trị thì ảnh mới lưu lên Cloudinary; để trống thì lưu tại upload.local-dir
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    api-key: ${CLOUDINARY_API_KEY:}
+    api-secret: ${CLOUDINARY_API_SECRET:}
+    folder: ${CLOUDINARY_FOLDER:techswap}
   notification:
     retention: 90d
   cookie:

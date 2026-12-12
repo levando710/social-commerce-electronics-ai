@@ -48,6 +48,7 @@ docker compose --profile monitoring up -d       # thêm Prometheus :9090 (scrape
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_FULL_NAME` | `admin@techmarket.local`, `Admin@12345` | Tài khoản Admin tạo lúc khởi động nếu chưa có |
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_SMTP_AUTH`, `MAIL_STARTTLS`, `MAIL_FROM` | Mailpit | SMTP |
 | `UPLOAD_DIR`, `UPLOAD_BASE_URL` | `./uploads`, `http://localhost:8080/files` | Lưu ảnh local và URL công khai |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_FOLDER` | trống, trống, trống, `techswap` | Có đủ ba giá trị đầu thì ảnh mới lưu lên Cloudinary; để trống thì lưu local |
 | `CORS_ORIGINS` | `http://localhost:3000` | Whitelist CORS (kể cả `/ws`) |
 | `COOKIE_SECURE` | `true` (dev profile: `false`) | Cờ Secure của cookie `refresh_token` |
 | `RATE_LIMIT_ENABLED`, `TRUSTED_PROXY` | `true`, `false` | Bật rate limit; tin `X-Forwarded-For` khi chạy sau proxy |
@@ -55,6 +56,20 @@ docker compose --profile monitoring up -d       # thêm Prometheus :9090 (scrape
 | `JOBS_ENABLED` | `true` | Bật các job định kỳ (mục 11) |
 
 Giới hạn tần suất theo user chỉnh qua `app.rate-limit.per-user.*` trong `application.yml` (vd `post-create: 20/1h`).
+
+## Lưu ảnh trên Cloudinary
+
+1. Khai báo ba biến `CLOUDINARY_*` trong `backend/.env` (file này không đưa lên git) rồi chạy `docker compose up -d --build`.
+   Ảnh mới sẽ lên Cloudinary. Ảnh cũ vẫn được phục vụ từ đĩa qua `/files/**`.
+2. Muốn chuyển cả ảnh cũ: sao lưu CSDL, chạy app một lần với profile `cloudinary-import`, rồi lập lại chỉ mục AI
+   (`POST /api/v1/admin/ai/reindex`) vì vector ảnh gắn với URL. Bị ngắt giữa chừng thì chạy lại sẽ làm tiếp;
+   file trên đĩa được giữ nguyên.
+
+   ```bash
+   SPRING_PROFILES_ACTIVE=dev,cloudinary-import docker compose up -d app
+   ```
+
+Bỏ ba biến thì ảnh mới lại lưu local; ảnh đã có URL Cloudinary vẫn hiển thị nhưng cần Internet.
 
 ## Tài khoản Admin seed
 

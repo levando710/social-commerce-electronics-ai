@@ -9,6 +9,9 @@ import httpx
 
 
 HTTP_TIMEOUT_SECONDS = 1.5
+CLOUD_TIMEOUT_SECONDS = 4.0
+CLOUDINARY_DELIVERY = "https://res.cloudinary.com"
+CLOUD_NAME = re.compile(r"[A-Za-z0-9_-]+")
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_IMAGE_PIXELS = 12_000_000
 IMAGE_FORMATS = ("JPEG", "PNG", "WEBP")
@@ -41,19 +44,31 @@ def _validate_base(base: str) -> str:
 
 
 class ImageFetcher:
-    def __init__(self, public_base: str, internal_base: str):
+    def __init__(self, public_base: str, internal_base: str, cloud_name: str | None = None):
         self.public_prefix = _validate_base(public_base) + "/"
         self.internal_prefix = _validate_base(internal_base) + "/"
+        self.cloud_prefix = None
+        if cloud_name:
+            if not CLOUD_NAME.fullmatch(cloud_name):
+                raise ValueError("Invalid Cloudinary cloud name")
+            # Only uploaded pictures: other delivery types, such as image/fetch, can load any address.
+            self.cloud_prefix = f"{CLOUDINARY_DELIVERY}/{cloud_name}/image/upload/"
 
     @classmethod
     def from_environment(cls):
         public = os.environ.get("AI_FILES_PUBLIC_BASE")
         internal = os.environ.get("AI_FILES_INTERNAL_BASE")
-        return cls(public, internal) if public and internal else None
+        cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
+        return cls(public, internal, cloud_name) if public and internal else None
+
+    def _in_cloud(self, url: str) -> bool:
+        return self.cloud_prefix is not None and url.startswith(self.cloud_prefix)
 
     def internal_url(self, url: str) -> str | None:
-        # LocalStorageService generates plain ASCII keys. Requiring those path
+        # The backend generates plain ASCII keys. Requiring those path
         # characters also rejects encoded separators and repeated escaping.
+        if self._in_cloud(url):
+            return url if _safe_path(url[len(self.cloud_prefix):]) else None
         if url.startswith(self.public_prefix):
             suffix = url[len(self.public_prefix):]
             if _safe_path(suffix):
@@ -66,7 +81,7 @@ class ImageFetcher:
         if internal is None or remaining <= 0:
             raise ValueError("Image URL is outside the file route or the deadline expired")
 
-        timeout = min(HTTP_TIMEOUT_SECONDS, remaining)
+        timeout = min(CLOUD_TIMEOUT_SECONDS if self._in_cloud(url) else HTTP_TIMEOUT_SECONDS, remaining)
         return asyncio.run(self._fetch_with_timeout(internal, timeout))
 
     async def _fetch_with_timeout(self, url: str, timeout: float) -> bytes:

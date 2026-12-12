@@ -66,8 +66,11 @@ public class UploadService {
         this.maxFileSize = props.upload().maxFileSize().toBytes();
     }
 
-    /** UPL-01. Rate limit "upload-file" đếm theo số file (mục 4.6). */
-    @Transactional
+    /**
+     * UPL-01. Rate limit "upload-file" đếm theo số file (mục 4.6).
+     * Không mở giao dịch chung để không giữ kết nối CSDL khi chờ kho ảnh. Nếu một ảnh lỗi, các ảnh đã lưu trước đó
+     * thành file mồ côi và được purgeOrphans dọn.
+     */
     public List<UploadResult> upload(long userId, boolean admin, UploadPurpose purpose, List<MultipartFile> files) {
         if (purpose == UploadPurpose.BRAND && !admin) {
             throw new BusinessException(ErrorCode.FORBIDDEN);
@@ -170,7 +173,13 @@ public class UploadService {
         String key = base + "." + p.main().ext();
         String thumbKey = base + "_thumb." + p.thumbnail().ext();
         String url = storage.store(key, p.main().data(), p.main().mime());
-        String thumbUrl = storage.store(thumbKey, p.thumbnail().data(), p.thumbnail().mime());
+        String thumbUrl;
+        try {
+            thumbUrl = storage.store(thumbKey, p.thumbnail().data(), p.thumbnail().mime());
+        } catch (RuntimeException e) {
+            storage.delete(key);
+            throw e;
+        }
         UploadedFile f = new UploadedFile();
         f.setOwnerId(userId);
         f.setPurpose(purpose);

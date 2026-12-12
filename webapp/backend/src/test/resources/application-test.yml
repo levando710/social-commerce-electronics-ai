@@ -10,6 +10,10 @@ app:
     password: Admin@12345
   upload:
     local-dir: ${java.io.tmpdir}/techmarket-test-uploads
+  cloudinary:
+    cloud-name: ""
+    api-key: ""
+    api-secret: ""
 
 management:
   server:

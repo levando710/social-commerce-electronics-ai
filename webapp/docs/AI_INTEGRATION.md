@@ -267,3 +267,6 @@ PUT vẫn lưu bài để BM25 có thể tìm thấy. Gửi lại PUT để bổ
   Dịch vụ chỉ tải đường dẫn hợp lệ bên dưới tiền tố công khai, qua địa chỉ nội bộ đã cấu hình. Mỗi ảnh JPEG, PNG
   hoặc WebP có giới hạn 5 MiB, 12 triệu pixel và 1,5 giây tải. Chuyển hướng bị từ chối. Ngân sách lập chỉ mục
   mặc định là 8 giây mỗi PUT.
+- Khi ảnh lưu trên Cloudinary, đặt `CLOUDINARY_CLOUD_NAME` cho dịch vụ AI. Dịch vụ tải thẳng ảnh bên dưới
+  `https://res.cloudinary.com/<cloud>/image/upload/` với giới hạn 4 giây; các giới hạn khác giữ nguyên.
+  Dịch vụ AI không cần API key hay API secret.

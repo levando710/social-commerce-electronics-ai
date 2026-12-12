@@ -31,6 +31,8 @@ services:
       AI_ENCODERS: local
       AI_FILES_PUBLIC_BASE: http://localhost:8080/files
       AI_FILES_INTERNAL_BASE: http://app:8080/files
+      # Allows indexing pictures stored on this Cloudinary account. The API secret is not needed here.
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
       AI_LLM_API_KEY: ${AI_LLM_API_KEY:-}
       AI_LLM_MODEL: ${AI_LLM_MODEL:-}
       AI_LLM_BASE_URL: ${AI_LLM_BASE_URL:-}
@@ -69,6 +71,10 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@12345}
       UPLOAD_DIR: /app/uploads
       UPLOAD_BASE_URL: http://localhost:8080/files
+      # Khai báo trong backend/.env. Để trống thì ảnh lưu trong volume uploads.
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
       COOKIE_SECURE: "false"
       AI_ENABLED: "true"
       AI_BASE_URL: http://ai-service:8001

@@ -107,7 +107,8 @@ public enum ErrorCode {
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "Đã có lỗi xảy ra"),
 
     // 503
-    AI_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Dịch vụ AI hiện không khả dụng");
+    AI_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Dịch vụ AI hiện không khả dụng"),
+    STORAGE_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "Chưa lưu được ảnh, vui lòng thử lại");
 
     private final HttpStatus status;
     private final String message;

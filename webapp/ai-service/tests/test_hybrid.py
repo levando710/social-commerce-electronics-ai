@@ -265,6 +265,25 @@ class ImageAndWarningTests(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertIsNone(fetcher.internal_url(url))
 
+    def test_only_uploaded_pictures_of_the_configured_cloud_are_allowed(self):
+        cloud = "https://res.cloudinary.com/demo-cloud/image"
+        picture = f"{cloud}/upload/v1/techswap/2026/12/uuid.jpg"
+        fetcher = ImageFetcher(PUBLIC, INTERNAL, "demo-cloud")
+        self.assertEqual(fetcher.internal_url(picture), picture)
+        self.assertEqual(fetcher.internal_url(FRONT), f"{INTERNAL}/front.png")
+        self.assertIsNone(ImageFetcher(PUBLIC, INTERNAL).internal_url(picture))
+        for url in (
+            f"{cloud}/fetch/http://app:8081/actuator", f"{cloud}/upload/../fetch/x.jpg",
+            f"{cloud}/upload/v1/x.jpg?a=1", f"{cloud}/upload/v1/%2e%2e/x.jpg",
+            "https://res.cloudinary.com/other/image/upload/v1/x.jpg",
+            "https://res.cloudinary.com.evil.com/demo-cloud/image/upload/x.jpg",
+            "http://res.cloudinary.com/demo-cloud/image/upload/v1/x.jpg",
+        ):
+            with self.subTest(url=url):
+                self.assertIsNone(fetcher.internal_url(url))
+        with self.assertRaises(ValueError):
+            ImageFetcher(PUBLIC, INTERNAL, "demo/../other")
+
     def test_fetch_does_not_follow_redirects_or_accept_large_responses(self):
         fetcher = ImageFetcher(PUBLIC, INTERNAL)
         real_client = httpx.AsyncClient
