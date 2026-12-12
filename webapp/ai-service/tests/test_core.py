@@ -106,6 +106,17 @@ class RankingTests(unittest.TestCase):
         })
         self.assertEqual(results[0]["checks"][0]["source"], "specs.ramGb")
 
+    def test_no_constraint_means_no_state(self):
+        posts = {1: {"title": "Laptop Dell", "categorySlug": "laptop", "specs": {}},
+                 2: {"title": "Tai nghe Sony", "categorySlug": "tai-nghe", "specs": {}}}
+        config = RankingConfig(version="test", a=0.1, b=0.2, c=0.3, k0=10, weights={"bm25": 1})
+        results = rank_posts(posts, BM25Retriever(posts), "hôm nay thời tiết thế nào", [], 10, config)
+        self.assertEqual(len(results), 2)
+        # nothing was asked, so nothing may be shown as verified
+        self.assertEqual([result["state"] for result in results], [None, None])
+        constrained = rank_posts(posts, BM25Retriever(posts), "laptop", parse_constraints("laptop"), 10, config)
+        self.assertEqual([result["state"] for result in constrained], ["SATISFIED"])
+
 
 class EverydayPhrasingTest(unittest.TestCase):
     def parsed(self, query):

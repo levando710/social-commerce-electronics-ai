@@ -39,7 +39,8 @@ def rank_posts(
         satisfied, unknown, violated = (counts[state] for state in STATE_ORDER)
         relevance = rrf.get(post_id, 0.0) / top if top else 0.0
         score = relevance + config.a * satisfied - config.b * unknown - config.c * violated
-        state = max((check["state"] for check in checks), key=STATE_ORDER.index, default=STATE_ORDER[0])
+        # With nothing to check, no state is claimed: "satisfied" would read as verified when nothing was asked.
+        state = max((check["state"] for check in checks), key=STATE_ORDER.index, default=None)
         results.append({"postId": post_id, "score": score, "state": state, "checks": checks})
     results.sort(key=lambda result: result["score"], reverse=True)
     results = results[:limit]
