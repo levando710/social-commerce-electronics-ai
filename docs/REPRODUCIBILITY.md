@@ -44,7 +44,7 @@ Giao thức được ghi trước và đóng băng trong `config/experiments/`. 
 
 | Bước | Lệnh |
 |---|---|
-| Metadata và split | `fetch_amazon_group_metadata`, `build_group_catalog`, `prepare_product_groups` |
+| Metadata và split | `fetch_amazon_5core`, `fetch_electronics_5core`, `fetch_amazon_group_metadata`, `build_group_catalog --filter --report`, `prepare_product_groups` |
 | Vector văn bản và ảnh | `package_kaggle_features`, rồi chạy notebook; kết quả đặt ở `rag/artifacts/cache/group_features_v1` |
 | Dò tham số trên validation | `package_kaggle_training --phases tune ...` |
 | Chạy cuối, chấm test một lần | `package_kaggle_training --phases reference final --previous <notebook dò tham số> ...` |
@@ -155,4 +155,4 @@ Lệnh chạy bộ kiểm thử RAG và công cụ, kiểm tra cấu trúc và b
 
 ## 7. Dữ liệu không nằm trong repository
 
-Dữ liệu tải về, bộ nhớ đệm, trọng số và kết quả thực nghiệm (`rag/data/external`, `rag/artifacts`, `pricing/data`, `pricing/artifacts`) được git bỏ qua. Các bộ dữ liệu (Amazon Reviews 2023, MIND, SWAP, VOGUE) có điều khoản riêng của chủ sở hữu và được tải lại bằng các lệnh ở trên; xem `THIRD_PARTY_NOTICES.md`. Fixture nhỏ `rag/data/fixtures/recommendation` phục vụ kiểm thử đối chiếu baseline Popularity.
+Dữ liệu tải về, bộ nhớ đệm và trọng số mô hình gợi ý (`rag/data/external`, phần còn lại của `rag/artifacts`, `pricing/data`, `pricing/artifacts`) được git bỏ qua. Kết quả đánh giá trong `rag/artifacts/evaluation` có trong repository. Các bộ dữ liệu (Amazon Reviews 2023, MIND, SWAP, VOGUE) có điều khoản riêng của chủ sở hữu và được tải lại bằng các lệnh ở trên; xem `THIRD_PARTY_NOTICES.md`. Fixture nhỏ `rag/data/fixtures/recommendation` phục vụ kiểm thử đối chiếu baseline Popularity.
