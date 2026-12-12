@@ -1,3 +1,4 @@
+import { compressed } from '../../images.js';
 import Icon from '../ui/Icon.jsx';
 import PostLink from './PostLink.jsx';
 import './PhotoGrid.css';
@@ -22,9 +23,11 @@ export default function PhotoGrid({ post }) {
           aria-label={`Xem ảnh ${i + 1} của bài ${post.title}`}
         >
           {!(more > 0 && i === shown.length - 1) && <Icon name="image" size="lg" />}
-          {/* The original for the large cells, the thumbnail for the small ones. */}
+          {/* The original for the large cells, the thumbnail for the small ones. The thumbnail shows behind the
+              original until it has loaded. */}
           <img
-            src={shown.length === 1 || i === 0 ? im.url : im.thumbnailUrl || im.url} alt="" loading="lazy"
+            src={compressed(shown.length === 1 || i === 0 ? im.url : im.thumbnailUrl || im.url)} alt="" loading="lazy"
+            style={im.thumbnailUrl ? { backgroundImage: `url("${compressed(im.thumbnailUrl)}")` } : undefined}
             onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
           />
           {/* TODO(design): the design draws "+n" on an empty tile; over a real photo it needs the dark layer. */}

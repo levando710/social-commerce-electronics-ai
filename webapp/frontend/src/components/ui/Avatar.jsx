@@ -1,3 +1,4 @@
+import { compressed } from '../../images.js';
 import './Avatar.css';
 
 /**
@@ -9,7 +10,7 @@ export default function Avatar({
 }) {
   const cls = ['ui-avatar', `ui-avatar--${size}`, ring && 'ui-avatar--ring', className].filter(Boolean).join(' ');
   const face = user?.avatarUrl
-    ? <img className={cls} src={user.avatarUrl} alt="" />
+    ? <img className={cls} src={compressed(user.avatarUrl)} alt="" />
     : <span className={cls}>{(user?.fullName || '?').trim().charAt(0).toUpperCase()}</span>;
   if (presence === undefined) return face;
   return (

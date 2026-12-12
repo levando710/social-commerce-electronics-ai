@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { compressed } from '../../images.js';
 import Icon from '../ui/Icon.jsx';
 import './ProductCard.css';
 
@@ -11,7 +12,7 @@ export default function ProductCard({ image, badge, price, title, meta, as: Tag 
     <Tag className="ui-product" {...linkProps}>
       <span className="ui-product__image">
         <Icon name="image" size="lg" />
-        {image && <img src={image} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
+        {image && <img src={compressed(image)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
         {badge && <span className="ui-product__badge">{badge}</span>}
       </span>
       <span className="ui-product__price">{price}</span>

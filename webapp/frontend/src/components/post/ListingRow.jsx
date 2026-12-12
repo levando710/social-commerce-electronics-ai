@@ -1,3 +1,4 @@
+import { compressed } from '../../images.js';
 import Icon from '../ui/Icon.jsx';
 import './ListingRow.css';
 
@@ -12,7 +13,7 @@ export default function ListingRow({ image, title, badge, price, meta, note, act
     <article className={`ui-listing${inline ? ' ui-listing--inline' : ''}`}>
       <span className="ui-listing__thumb">
         <Icon name="image" size="lg" />
-        {image && <img src={image} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
+        {image && <img src={compressed(image)} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
       </span>
       <div className="ui-listing__text">
         <div className="ui-listing__title">{title}{badge}</div>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { compressed } from '../../images.js';
 import Icon from '../ui/Icon.jsx';
 import './PostGallery.css';
 
@@ -20,7 +21,7 @@ export default function PostGallery({ images, initial = 0, title, onClose }) {
       </div>
       <div className="ui-gallery__main">
         <Icon name="image" size="lg" />
-        {images[current] && <img key={images[current].url} src={images[current].url} alt={title} onError={hide} />}
+        {images[current] && <img key={images[current].url} src={compressed(images[current].url)} alt={title} onError={hide} />}
       </div>
       {images.length > 1 && (
         <div className="ui-gallery__thumbs">
@@ -31,7 +32,7 @@ export default function PostGallery({ images, initial = 0, title, onClose }) {
               onClick={() => setIndex(i)}
             >
               <Icon name="image" size="sm" />
-              <img src={im.url} alt="" loading="lazy" onError={hide} />
+              <img src={compressed(im.url)} alt="" loading="lazy" onError={hide} />
             </button>
           ))}
         </div>

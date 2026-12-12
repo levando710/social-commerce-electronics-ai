@@ -1,4 +1,5 @@
 import { usePresence } from '../../context/RealtimeContext.jsx';
+import { compressed } from '../../images.js';
 import Avatar from '../ui/Avatar.jsx';
 import Icon from '../ui/Icon.jsx';
 import StatusBadge from '../ui/StatusBadge.jsx';
@@ -14,7 +15,7 @@ export default function ProfileHeader({ profile, actions, tabs, tab, onTabChange
     <header className="ui-profile-head">
       <div className="ui-profile-head__cover">
         <Icon name="image" size="lg" />
-        {profile.coverUrl && <img src={profile.coverUrl} alt="" />}
+        {profile.coverUrl && <img src={compressed(profile.coverUrl)} alt="" />}
       </div>
       <div className="ui-profile-head__inner">
         <div className="ui-profile-head__row">

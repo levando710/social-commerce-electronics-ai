@@ -8,6 +8,7 @@ import { usePostState } from '../hooks/usePostState.js';
 import { useToggleReaction } from '../hooks/useToggleReaction.js';
 import { invalidateLists, patchPost } from '../postStore.js';
 import { money } from '../utils.js';
+import { compressed } from '../images.js';
 import { useRequireLogin } from './LoginRequiredDialog.jsx';
 import { PresenceAvatar, ReportDialog } from './common.jsx';
 import PostCard from './post/PostCard.jsx';
@@ -214,7 +215,7 @@ function ShareDialog({ post, onClose }) {
         <TextArea label="Lời bình" placeholder="Hãy nói gì đó về bài viết này…" maxLength={1000} value={form.caption}
           onChange={(e) => setForm({ ...form, caption: e.target.value })} />
         <div className="ui-share-preview">
-          {post.thumbnailUrl && <img src={post.thumbnailUrl} alt="" />}
+          {post.thumbnailUrl && <img src={compressed(post.thumbnailUrl)} alt="" />}
           <div>
             <strong>{post.title}</strong>
             <div>{money(post.price)} · {post.author.fullName}</div>

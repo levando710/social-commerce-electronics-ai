@@ -1,4 +1,5 @@
 import { CONDITIONS, money } from '../utils.js';
+import { compressed } from '../images.js';
 import PostLink from './post/PostLink.jsx';
 import Icon from './ui/Icon.jsx';
 import './AiProductCard.css';
@@ -11,7 +12,7 @@ export default function AiProductCard({ post, children }) {
       <PostLink id={post.id} className="ui-source__card">
         <span className="ui-source__thumb">
           <Icon name="image" size="md" />
-          {thumbnail && <img src={thumbnail} alt="" loading="lazy" />}
+          {thumbnail && <img src={compressed(thumbnail)} alt="" loading="lazy" />}
         </span>
         <span className="ui-source__text">
           <span className="ui-source__title">{post.title}</span>

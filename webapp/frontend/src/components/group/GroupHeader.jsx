@@ -1,3 +1,4 @@
+import { compressed } from '../../images.js';
 import Avatar from '../ui/Avatar.jsx';
 import Icon from '../ui/Icon.jsx';
 import Tabs from '../ui/Tabs.jsx';
@@ -12,7 +13,7 @@ export default function GroupHeader({ group, faces, actions, tall, tabs, tab, on
   return (
     <header className="ui-group-header">
       <div className={`ui-group-header__cover${tall ? ' ui-group-header__cover--tall' : ''}`}>
-        {group.coverUrl ? <img src={group.coverUrl} alt="" /> : <Icon name="users" size="lg" />}
+        {group.coverUrl ? <img src={compressed(group.coverUrl)} alt="" /> : <Icon name="users" size="lg" />}
       </div>
       <div className="ui-group-header__info">
         <div className="ui-group-header__text">

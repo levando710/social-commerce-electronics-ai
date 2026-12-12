@@ -1,4 +1,5 @@
 import { money } from '../../utils.js';
+import { compressed } from '../../images.js';
 import PostLink from '../post/PostLink.jsx';
 import Button from '../ui/Button.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -10,7 +11,7 @@ export default function PostContextCard({ post }) {
     <div className="ui-context">
       <span className="ui-context__thumb">
         <Icon name="image" size="md" />
-        {post.thumbnailUrl && <img src={post.thumbnailUrl} alt="" />}
+        {post.thumbnailUrl && <img src={compressed(post.thumbnailUrl)} alt="" />}
       </span>
       <div className="ui-context__text">
         <span className="ui-context__label">Đang hỏi về</span>

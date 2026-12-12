@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { dateTime, money } from '../../utils.js';
+import { compressed } from '../../images.js';
 import PostLink from '../post/PostLink.jsx';
 import Avatar from '../ui/Avatar.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -50,14 +51,14 @@ export default function ChatMessage({ message: m, mine, other, onExpire, onRepor
             {m.content && <MessageBubble tail mine={mine} className="ui-msg__text">{m.content}</MessageBubble>}
             {m.imageUrl && (
               <a className="ui-msg__image" href={m.imageUrl} target="_blank" rel="noreferrer">
-                <img src={m.imageUrl} alt="Ảnh đã gửi" />
+                <img src={compressed(m.imageUrl)} alt="Ảnh đã gửi" />
               </a>
             )}
             {m.type === 'POST_LINK' && (
               <MessageBubble tail mine={mine}>
                 {m.post ? (
                   <PostLink id={m.post.id} className="ui-msg__post">
-                    {m.post.thumbnailUrl && <img src={m.post.thumbnailUrl} alt="" />}
+                    {m.post.thumbnailUrl && <img src={compressed(m.post.thumbnailUrl)} alt="" />}
                     <span><strong>{m.post.title}</strong><br />{money(m.post.price)}</span>
                   </PostLink>
                 ) : <em>Bài đăng không còn khả dụng</em>}
