@@ -25,6 +25,7 @@ class ResultChartsTest(unittest.TestCase):
         self.assertEqual(header, ["Tên", "Giá trị"])
         self.assertEqual([self.charts.number(row[1]) for row in rows], [0.5, None])
 
+    @unittest.skipUnless(REPORT.is_file(), "the report is kept outside the repository")
     def test_every_chart_renders_from_the_report(self):
         with tempfile.TemporaryDirectory() as folder:
             argv = sys.argv

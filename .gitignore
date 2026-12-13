@@ -60,5 +60,8 @@ rag/exports/
 # Local Maven repository of the web platform
 /webapp/.m2/
 
+# Report, slides and demo notebook: kept locally, not published
+/docs/
+
 # Local knowledge graph; holds converted copies of private documents
 /graphify-out/

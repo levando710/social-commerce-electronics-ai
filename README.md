@@ -26,7 +26,7 @@ Cần Docker và Node.js. Lần đóng gói đầu tải các bộ mã hóa nên
 
 Điện thoại, laptop và tai nghe: truy hồi có kiểm ràng buộc (C1, C2) và gợi ý (C3, C5). Giao thức ghi trước nằm ở `config/experiments/`; cách chạy lại ở mục [Chạy lại thí nghiệm chính](#chạy-lại-thí-nghiệm-chính). Theo tiêu chí đặt trước, C1 đạt so với BM25 và truy hồi lai không kiểm; C2, C3 và C5 không đạt.
 
-Kết quả, phương pháp và phân tích giới hạn được trình bày trong [báo cáo](docs/reports/BAO_CAO_NGHIEN_CUU_GNN_GCL_MULTIMODAL_RAG.md) (chương 1–2); đề cương ở [docs/requirements](docs/requirements/De_cuong_Mang_xa_hoi_thuong_mai_do_dien_tu.md).
+Kết quả, phương pháp và phân tích giới hạn được trình bày trong quyển báo cáo đồ án (nộp riêng, không nằm trong kho này); tệp kết quả ở `rag/artifacts/evaluation/`.
 
 ## Dữ liệu thực nghiệm
 
@@ -38,23 +38,18 @@ Kết quả, phương pháp và phân tích giới hạn được trình bày tr
 | SWAP, VOGUE | Truy vấn hội thoại và truy hồi ngoài miền |
 | Điện thoại | Kiểm tra ngành hàng và định giá |
 
-Dữ liệu không nằm trong repository; xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) và cách tải lại ở [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+Dữ liệu không nằm trong repository; xem [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) và cách tải lại ở [rag/docs/REPRODUCIBILITY.md](rag/docs/REPRODUCIBILITY.md).
 
 ## Cấu trúc thư mục
 
 ```text
 DATN/
-├── docs/
-│   ├── reports/                # Báo cáo (Markdown và Word)
-│   ├── requirements/           # Đề cương
-│   ├── ARCHITECTURE.md        # Ranh giới module
-│   └── REPRODUCIBILITY.md     # Cách chạy lại từng thực nghiệm
 ├── rag/
 │   ├── src/phone_assistant/    # Mã nghiên cứu theo package chức năng
 │   ├── src/run.py              # Điểm vào chung cho các lệnh
 │   ├── scripts/                # Launcher PowerShell cho từng thực nghiệm
 │   ├── tests/                  # Kiểm thử
-│   ├── docs/                   # Mô tả phương pháp, hình gốc (SVG, draw.io), tài liệu tham khảo
+│   ├── docs/                   # Cách chạy lại thực nghiệm, hình gốc (SVG, draw.io), tài liệu tham khảo
 │   ├── data/fixtures/          # Tập nhỏ phục vụ kiểm thử
 │   └── requirements/
 ├── pricing/                    # Mô-đun định giá
@@ -82,7 +77,7 @@ Các lockfile Windows trong `rag/requirements` và `pricing/requirements` ghi m�
 
 ## Chạy lại thí nghiệm chính
 
-Phần này áp dụng cho C1, C2, C3, C5 và thí nghiệm hệ số của nền tảng. Các thí nghiệm khảo sát nền có lệnh riêng trong [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). Cài môi trường theo mục [Cài đặt](#cài-đặt) trước. Mọi lệnh chạy từ thư mục gốc, viết tắt:
+Phần này áp dụng cho C1, C2, C3, C5 và thí nghiệm hệ số của nền tảng. Các thí nghiệm khảo sát nền có lệnh riêng trong [rag/docs/REPRODUCIBILITY.md](rag/docs/REPRODUCIBILITY.md). Cài môi trường theo mục [Cài đặt](#cài-đặt) trước. Mọi lệnh chạy từ thư mục gốc, viết tắt:
 
 ```powershell
 $py = '.venvs/rag/Scripts/python.exe'
@@ -144,7 +139,7 @@ $out = 'rag/artifacts/evaluation/retrieval_study_chay_lai'
 & $py rag/src/run.py evaluate_retrieval_study --stage analyse --output $out
 ```
 
-Mô hình ngôn ngữ có thể viết câu hỏi và chấm nhãn khác đi, nên số chạy lại có thể lệch so với báo cáo. Cách chấm tay bởi hai người ở [mục 3.0 của REPRODUCIBILITY](docs/REPRODUCIBILITY.md).
+Mô hình ngôn ngữ có thể viết câu hỏi và chấm nhãn khác đi, nên số chạy lại có thể lệch so với báo cáo. Cách chấm tay bởi hai người ở [mục 3.0 của REPRODUCIBILITY](rag/docs/REPRODUCIBILITY.md).
 
 ### Bước 4. Hệ số của nền tảng
 
@@ -172,7 +167,7 @@ Trước khi chạy:
 tools/Verify-Project.ps1
 ```
 
-Lệnh chạy toàn bộ kiểm thử, kiểm tra cấu trúc và đối chiếu số liệu trong báo cáo với tệp kết quả. Không cần dữ liệu, mạng hay khóa API.
+Lệnh chạy toàn bộ kiểm thử, kiểm tra cấu trúc và, khi có bản báo cáo Markdown ở máy, đối chiếu số liệu với tệp kết quả. Không cần dữ liệu, mạng hay khóa API.
 
 ## Chạy ứng dụng
 
@@ -187,7 +182,6 @@ Chat mặc định ở `http://127.0.0.1:7860`. Khóa API (OpenAI, Gemini, Huggi
 
 ## Tài liệu
 
-- [Báo cáo chương 1–2](docs/reports/BAO_CAO_NGHIEN_CUU_GNN_GCL_MULTIMODAL_RAG.md)
-- [Tái lập kết quả](docs/REPRODUCIBILITY.md)
-- [Kiến trúc](docs/ARCHITECTURE.md)
+- [Tái lập kết quả](rag/docs/REPRODUCIBILITY.md)
+- [Nền tảng web](webapp/README.md) và [phần AI của web](webapp/docs/AI_INTEGRATION.md)
 - [Cấu trúc package RAG](rag/docs/PACKAGES.md) và [định giá](pricing/docs/PACKAGES.md)

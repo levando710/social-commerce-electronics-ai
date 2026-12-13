@@ -32,13 +32,13 @@ Tài liệu này liệt kê cách chạy lại từng thực nghiệm trong báo
 | Answer Relevance (phương pháp câu hỏi ngược) | 2.6.3.1 | `evaluate_answer_relevance --live --budget-usd <ngân sách> --max-requests <trần>`, rồi `evaluate_answer_relevance --analyze` | `results_answer_relevance_openai_v1` |
 | Bóc tách thông số đa nguồn | 2.6.4.1 | `evaluate_spec_extraction --split dev --live ...`, sau đó `--split test --live ...` một lần, rồi `--analyze` | `results_spec_extraction_{dev,test}_v1` |
 | Độ trễ CPU | 2.6.6 | `benchmark_electronics_latency --phase {search,text,clip,anchored}` (từng pha) | `results_electronics_latency_v1` |
-| Định giá điện thoại | pricing | [pricing/docs/TRAINING_GUIDE.md](../pricing/docs/TRAINING_GUIDE.md) | `pricing/artifacts` |
+| Định giá điện thoại | pricing | [pricing/docs/TRAINING_GUIDE.md](../../pricing/docs/TRAINING_GUIDE.md) | `pricing/artifacts` |
 
 Tên lệnh được gọi qua `rag/src/run.py <tên>` (ví dụ `rag/src/run.py evaluate_vogue_retrieval --phase text`); `--help` liệt kê tham số. Danh sách lệnh đăng ký ở `config/python_modules.json`.
 
 ### 3.0. Hai nghiên cứu theo ba nhóm hàng (điện thoại, laptop, tai nghe)
 
-Giao thức được ghi trước và đóng băng trong `config/experiments/`. Số liệu theo nhóm: [reports/thong_ke_ba_nhom.md](reports/thong_ke_ba_nhom.md).
+Giao thức được ghi trước và đóng băng trong `config/experiments/`.
 
 **Gợi ý (C3, C5), `group_study_v1.json`.** Cần GPU; đã chạy trên Kaggle T4 x2. Seed dò tham số 42, seed cuối 42–46. Dò tham số 84 lượt mất khoảng 4,6 giờ.
 

@@ -23,5 +23,8 @@ function Invoke-Step {
 Invoke-Step 'RAG tests' @('-m', 'unittest', 'discover', '-s', 'rag/tests', '-q')
 Invoke-Step 'Repository tooling tests' @('-m', 'unittest', 'discover', '-s', 'tests', '-q')
 Invoke-Step 'Project structure and frozen inputs' @('tools/check_project.py', '--require-evidence')
-Invoke-Step 'Report numbers against result files' @('tools/check_report_numbers.py')
+# The report itself is not in the repository; compare its numbers only where a local copy exists.
+if (Test-Path -LiteralPath 'docs/reports/BAO_CAO_NGHIEN_CUU_GNN_GCL_MULTIMODAL_RAG.md') {
+    Invoke-Step 'Report numbers against result files' @('tools/check_report_numbers.py')
+}
 Write-Host 'All checks passed.'

@@ -129,7 +129,7 @@ Thực nghiệm chọn ảnh theo chữ bằng 0. Sàn giữ 0,25 để câu h�
 và có ảnh trích dẫn. Phân tích bổ sung không thấy khác biệt có ý nghĩa so với mức 0
 ([kết quả](../../rag/artifacts/evaluation/web_coefficients_v1_posthoc_image/summary.md)).
 Kênh `photo` có trọng số 4 và chỉ có hạng khi dùng được ảnh người mua gửi. Kết quả test ảnh mô phỏng đạt sau hiệu chỉnh Holm.
-[Báo cáo thực nghiệm hệ số](../../docs/reports/THUC_NGHIEM_HE_SO.md).
+[Kết quả thực nghiệm hệ số](../../rag/artifacts/evaluation/web_coefficients_v1).
 Kênh văn bản so sánh truy vấn tiếng Việt hoặc tiếng Anh với vector của tiêu đề, thương hiệu, mẫu máy, mô tả và tên danh mục.
 Kênh ảnh theo chữ mã hóa truy vấn vào cùng không gian với ảnh bài đăng và lấy ảnh có độ tương đồng cao nhất.
 
@@ -179,7 +179,7 @@ chỉ có ảnh lưu thành `(Tìm bằng ảnh)`, ảnh không được lưu. G
 `POST /v1/price-estimate` trả giá khi đã nạp mô hình của loại hàng. Thực nghiệm `web_coefficients_v1` chọn trả giá
 cả khi thiếu hãng, dòng máy hoặc thông số chính. Phản hồi vẫn nêu thông số thiếu và các cảnh báo về độ tin cậy.
 Các ngưỡng 20 tin tương tự và sai số trung vị 25% dùng để báo cáo. Loại hàng chưa có mô hình trả `available: false`.
-[Kết quả kiểm tra cổng giá](../../docs/reports/THUC_NGHIEM_HE_SO.md#kết-quả-test-giá).
+[Kết quả kiểm tra cổng giá](../../rag/artifacts/evaluation/web_coefficients_v1).
 
 ## Bật mô hình ngôn ngữ
 
