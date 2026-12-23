@@ -135,7 +135,7 @@ function checkedField({ name }) {
 }
 
 function ResultCard({ result, evidence }) {
-  const { post, postId, checks = [], warnings = [] } = result;
+  const { post, checks = [], warnings = [] } = result;
   const citedUrl = imageUrl(result.citedImage?.url);
   // The summary only carries the first few images. Require an exact match in those images or the cover thumbnail.
   const ownImages = [post.thumbnailUrl, ...(post.images ?? []).flatMap((image) => [image.url, image.thumbnailUrl])];
@@ -162,7 +162,7 @@ function ResultCard({ result, evidence }) {
                 <strong>{LABELS[check.name] ?? check.name}</strong> · {STATES[check.state]}
                 <div>Yêu cầu {displayRequired(check)}</div>
                 <div>Giá trị ghi nhận: {displayValue(check.name, check.observed)}</div>
-                <div>Bài đăng #{postId} · {check.source ? `Trường dữ liệu: ${sourceLabel(check.source)}` : 'Chưa có trường dữ liệu đối chiếu'}</div>
+                <div>{check.source ? `Trường dữ liệu: ${sourceLabel(check.source)}` : 'Chưa có trường dữ liệu đối chiếu'}</div>
               </li>
             ))}
           </ul>
@@ -170,7 +170,7 @@ function ResultCard({ result, evidence }) {
         {otherEvidence.length > 0 && (
           <ul>
             {otherEvidence.map(({ field, value }, index) => (
-              <li key={index}>Bài đăng #{postId} · Trường dữ liệu: {sourceLabel(field)} · {String(displayValue(
+              <li key={index}>Trường dữ liệu: {sourceLabel(field)} · {String(displayValue(
                 field === 'categorySlug' ? 'category' : field?.replace(/^specs\./, ''), value))}</li>
             ))}
           </ul>
