@@ -30,5 +30,19 @@
 /* TODO(design): the design has no focus ring; reuse the input focus border (inventory 2.6). */
 :where(:focus-visible) { outline: var(--border-width-strong) solid var(--color-primary); }
 
+/* Scrollbars: thin everywhere. The page scrollbar stays visible; a scroll box inside the page
+   (side columns, chat, panels) shows its thumb only while the pointer is over it or it has focus. */
+:where(html) { scrollbar-width: thin; scrollbar-color: var(--color-scrollbar-thumb) transparent; }
+:where(body *) { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+:where(body *:hover, body *:focus-within) { scrollbar-color: var(--color-scrollbar-thumb) transparent; }
+::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: transparent; border-radius: var(--scrollbar-size); }
+html::-webkit-scrollbar-thumb, :hover::-webkit-scrollbar-thumb, :focus-within::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-scrollbar-thumb-hover); }
+::-webkit-scrollbar-corner { background: transparent; }
+
 /* Padded frame of the screens that do not reach the window edges (see App.jsx). */
 .ui-page { max-width: var(--page-max-width); margin: 0 auto; padding: var(--space-4); }

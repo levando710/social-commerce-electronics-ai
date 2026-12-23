@@ -28,6 +28,9 @@
   --color-media-bg: #13241F;
   --color-overlay: rgba(14, 31, 26, 0.55);
   --color-overlay-strong: rgba(14, 31, 26, 0.6);
+  --color-scrollbar-thumb: rgba(14, 31, 26, 0.22);
+  --color-scrollbar-thumb-hover: rgba(14, 31, 26, 0.38);
+  --scrollbar-size: 6px;
   --opacity-disabled: 0.45;
 
   /* Typography — Style tile; sizes inferred from glyph heights (inventory 2.2) */
