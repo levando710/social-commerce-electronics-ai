@@ -10,4 +10,4 @@
 }
 /* TODO(design): no hover state in the design; reuse existing surface colours (Q9). */
 .ui-post-actions__item:hover { background: var(--color-surface-subtle); text-decoration: none; }
-.ui-post-actions__item--saved .ui-icon { color: var(--color-primary); }
+.ui-post-actions__item--saved { color: var(--color-text); }

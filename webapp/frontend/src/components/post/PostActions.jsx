@@ -25,10 +25,10 @@ export default function PostActions({
           <Icon name="message-circle" size="md" />Bình luận
         </PostLink>
       )}
-      {/* TODO(design): the design has no "saved" state; the icon takes the primary colour. */}
+      {/* TODO(design): the design has no "saved" state; the icon is filled in yellow (ui-saved). */}
       <button
         type="button" aria-pressed={isSaved} onClick={onToggleSave}
-        className={`ui-post-actions__item${isSaved ? ' ui-post-actions__item--saved' : ''}`}
+        className={`ui-post-actions__item${isSaved ? ' ui-post-actions__item--saved ui-saved' : ''}`}
       >
         <Icon name="bookmark" size="md" />{isSaved ? 'Đã lưu' : 'Lưu'}
       </button>

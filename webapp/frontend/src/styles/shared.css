@@ -15,3 +15,6 @@
 .ui-list-error { margin-bottom: var(--space-4); }
 .ui-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3); margin-top: var(--space-4); }
 .ui-pager--more { min-height: var(--space-9); margin-bottom: var(--space-4); }
+
+/* A saved post: its bookmark icon is filled in yellow wherever the save button appears. */
+.ui-saved .ui-icon { color: var(--color-saved); fill: var(--color-saved); }

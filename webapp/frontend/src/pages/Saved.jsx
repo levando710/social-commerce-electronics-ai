@@ -87,7 +87,8 @@ function SavedRow({ post, onRemoved }) {
             {!isOwner && post.status === 'AVAILABLE' && (
               <Button size="sm" icon="message-square" onClick={() => messageSeller(post.author.id, post.id)}>Nhắn tin</Button>
             )}
-            <Button variant="secondary" size="sm" icon="bookmark" onClick={toggleSave}>{isSaved ? 'Bỏ lưu' : 'Lưu'}</Button>
+            <Button variant="secondary" size="sm" icon="bookmark" onClick={toggleSave}
+              aria-pressed={isSaved} className={isSaved ? 'ui-saved' : undefined}>{isSaved ? 'Bỏ lưu' : 'Lưu'}</Button>
           </>
         )}
         menu={(

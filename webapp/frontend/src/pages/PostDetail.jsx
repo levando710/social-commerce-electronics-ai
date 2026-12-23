@@ -259,7 +259,8 @@ export default function PostDetail({ onClose }) {
           {manageable && !sold && (
             <Button className="ui-detail__main-action" icon="check" onClick={markSold.start}>Đánh dấu đã bán</Button>
           )}
-          <Button variant="secondary" icon="bookmark" aria-pressed={isSaved} onClick={toggleSave}>
+          <Button variant="secondary" icon="bookmark" aria-pressed={isSaved} onClick={toggleSave}
+            className={isSaved ? 'ui-saved' : undefined}>
             {isSaved ? 'Đã lưu' : 'Lưu'}
           </Button>
           <IconButton icon="share" label="Chia sẻ" size="sm" onClick={share.open} />
