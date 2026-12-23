@@ -21,6 +21,7 @@ from test_api import HEADERS, POST, sse_events
 FAKE_KEY = "fake-secret-that-must-not-appear"
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
 ANSWER = "Bài #1 có giá 7.000.000 đồng. Chưa xác định được RAM."
+SHOWN_ANSWER = "Bài này có giá 7.000.000 đồng. Chưa xác định được RAM."
 CHAT = {"userId": 7, "sessionId": "private-session", "message": "Laptop RAM 16GB"}
 
 
@@ -54,7 +55,7 @@ class LLMTests(unittest.TestCase):
     def assert_fallback(self, response, warning):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(sse_events(response)[-1], ("done", {"mode": "template", "warnings": [warning]}))
-        self.assertIn("Chưa xác định: RAM (GB)", response.text)
+        self.assertIn("Tin đăng chưa ghi rõ RAM", response.text)
 
     def test_success_sends_only_bounded_evidence_to_gemini_endpoint(self):
         requests = []
@@ -77,7 +78,7 @@ class LLMTests(unittest.TestCase):
             response = client.post("/v1/chat", json={**CHAT, "message": question})
             events = sse_events(response)
             self.assertEqual(events[-1], ("done", {"mode": "llm", "warnings": []}))
-            self.assertEqual([data["text"] for event, data in events if event == "token"], [ANSWER])
+            self.assertEqual([data["text"] for event, data in events if event == "token"], [SHOWN_ANSWER])
 
         request, = requests
         self.assertEqual((request.method, str(request.url)), ("POST", GEMINI_BASE + "chat/completions"))
@@ -232,3 +233,23 @@ class LLMTests(unittest.TestCase):
                 events = sse_events(client.post("/v1/chat", json=CHAT))
                 self.assertEqual(events[-1][1]["mode"], expected_mode)
         self.assertEqual(calls, ["http://localhost:9090/v1/chat/completions"])
+
+
+class ShownAnswerTests(unittest.TestCase):
+    def test_listing_numbers_and_markdown_are_not_shown(self):
+        from assistant.llm import plain_text, without_citations
+
+        answer = ("Có mấy máy hợp với bạn:\n\n"
+                  "- **Galaxy S24 Ultra** (#1121), 13,7 triệu: chip mạnh.\n"
+                  "- **#1265** – Galaxy S24 Ultra 5G, 14 triệu.\n"
+                  "* Bài #155 đắt hơn hẳn.")
+        self.assertEqual(without_citations(plain_text(answer)),
+                         "Có mấy máy hợp với bạn:\n\n"
+                         "- Galaxy S24 Ultra, 13,7 triệu: chip mạnh.\n"
+                         "- Galaxy S24 Ultra 5G, 14 triệu.\n"
+                         "- Bài này đắt hơn hẳn.")
+
+    def test_a_guide_answer_loses_its_markdown(self):
+        from assistant.llm import plain_text
+
+        self.assertEqual(plain_text("## Pin\n- **Pin:** vào `Cài đặt > Pin`."), "Pin\n- Pin: vào Cài đặt > Pin.")

@@ -104,7 +104,7 @@ class HybridTests(unittest.TestCase):
         events = sse_events(client.post("/v1/chat", json={"userId": 3, "sessionId": "abc", "message": "notebook"}))
         self.assertEqual(events[1][1][0], candidate)
         answer = "".join(data["text"] for event, data in events if event == "token")
-        self.assertIn("cần kiểm tra lại", answer)
+        self.assertIn("nên hỏi lại người bán", answer)
         self.assertNotIn(BACK, answer)
 
         client.put("/v1/posts/1", json={**first, "price": 8_000_000})

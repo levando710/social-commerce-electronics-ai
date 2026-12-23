@@ -55,7 +55,7 @@ class NotEqualTest(unittest.TestCase):
         results = rank_posts(posts, BM25Retriever(posts), "điện thoại samsung", constraints, 10, RankingConfig.load())
         self.assertEqual([r["postId"] for r in results], [2, 1])
         violated = next(check for check in results[1]["checks"] if check["state"] == VIOLATED)
-        self.assertEqual(_failed(violated), "Thương hiệu là Samsung (bạn cần không phải Samsung)")
+        self.assertEqual(_failed(violated), "hãng Samsung, bạn cần không phải Samsung")
 
 
 class ChipTierTest(unittest.TestCase):

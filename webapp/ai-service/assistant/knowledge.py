@@ -120,7 +120,7 @@ def find_passages(passages: list[dict], message: str, limit: int = PASSAGE_LIMIT
 def quoted_answer(passages: list[dict]) -> str:
     """Without a language model the best passage is quoted as it is."""
     best = passages[0]
-    return (f"Theo tài liệu hướng dẫn, mục \"{best['heading'] or best['title']}\":\n\n{best['text']}"
+    return (f"Mình tìm thấy hướng dẫn này trong mục \"{best['heading'] or best['title']}\":\n\n{best['text']}"
             f"\n\n{source_line(passages[:1])}")
 
 

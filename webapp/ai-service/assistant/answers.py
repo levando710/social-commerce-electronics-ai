@@ -1,4 +1,5 @@
 import json
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -10,21 +11,27 @@ from search.constraints import OUT_OF_SCOPE, SATISFIED, UNKNOWN, VIOLATED, const
 DISPLAY_FIELDS = ("title", "price")
 
 
-FIELD_LABELS = {
-    "title": "Tiêu đề",
-    "price": "Giá",
-    "categorySlug": "Danh mục",
-    "brand": "Thương hiệu",
-    "specs.ramGb": "RAM (GB)",
-    "specs.storageGb": "Bộ nhớ (GB)",
-    "specs.batteryHealth": "Sức khỏe pin (%)",
-    "specs.screenInch": "Màn hình (inch)",
-    "specs.connectivity": "Kết nối",
-    "specs.noiseCancelling": "Chống ồn",
-    "specs.color": "Màu",
-    "specs.chipTier": "Bậc chip (1 đến 5)",
+# How each field is named in a sentence, and the unit written after its value.
+SPOKEN_FIELDS = {
+    "title": ("tiêu đề", ""),
+    "price": ("giá", ""),
+    "categorySlug": ("loại hàng", ""),
+    "brand": ("hãng", ""),
+    "specs.ramGb": ("RAM", "GB"),
+    "specs.storageGb": ("bộ nhớ", "GB"),
+    "specs.batteryHealth": ("pin", "%"),
+    "specs.screenInch": ("màn hình", "inch"),
+    "specs.connectivity": ("kết nối", ""),
+    "specs.noiseCancelling": ("chống ồn", ""),
+    "specs.color": ("màu", ""),
+    "specs.chipTier": ("chip", ""),
 }
-FIELD_LABELS.update({f"specs.{name}": label for name, label in CATALOG_LABELS.items()})
+for _name, _label in CATALOG_LABELS.items():
+    # "Tần số quét (Hz)" is said "tần số quét 120 Hz".
+    _match = re.fullmatch(r"(.*?)(?: \((.*)\))?", _label)
+    SPOKEN_FIELDS[f"specs.{_name}"] = (_match[1][0].lower() + _match[1][1:], _match[2] or "")
+CATEGORY_WORDS = {"dien-thoai": "điện thoại", "laptop": "laptop", "tai-nghe": "tai nghe"}
+CHIP_WORDS = {1: "yếu", 2: "phổ thông", 3: "tầm trung", 4: "mạnh", 5: "rất mạnh"}
 
 
 @dataclass
@@ -60,19 +67,55 @@ ANSWER_LIMIT = 3  # the cards show every result; the text only introduces the be
 REQUIRED_WORDS = {">=": "ít nhất ", "<=": "tối đa ", "=": "", "!=": "không phải "}
 
 
-def _shown(field: str, value) -> str:
+def _price(value) -> str:
+    """13700000 is said "13,7 triệu"; a price that does not round to a tenth of a million is written in full."""
+    amount = int(float(value))
+    if amount >= 1_000_000 and amount % 100_000 == 0:
+        return f"{amount / 1_000_000:g}".replace(".", ",") + " triệu"
+    return f"{amount:,}".replace(",", ".") + " đ"
+
+
+def _spoken(field: str, value) -> str:
+    """A field and its value as they are said, e.g. "RAM 8 GB", "giá 13,7 triệu", "chip mạnh"."""
+    name, unit = SPOKEN_FIELDS.get(field, (field.removeprefix("specs."), ""))
     if isinstance(value, bool) or value in ("true", "false"):
-        return "có" if value in (True, "true") else "không"
+        return name if value in (True, "true") else f"không có {name}"
     if field == "price":
-        return f"{int(value):,}".replace(",", ".") + " đ"
-    return str(value)
+        return f"giá {_price(value)}"
+    if field == "specs.chipTier":
+        tier = int(float(value))
+        return f"chip {CHIP_WORDS.get(tier, f'mức {tier}')}"
+    if field == "categorySlug":
+        return CATEGORY_WORDS.get(str(value), str(value))
+    if isinstance(value, float) or isinstance(value, str) and re.fullmatch(r"\d+\.\d+", value):
+        value = f"{float(value):g}".replace(".", ",")
+    if unit == "IPx":
+        return f"{name} IP{value}"
+    if unit == "%":
+        return f"{name} {value}%"
+    if unit == "p":
+        return f"{name} {value}p"
+    return f"{name} {value} {unit}".rstrip()
 
 
 def _failed(check: dict) -> str:
+    """A requirement the listing misses, e.g. "RAM 8 GB, bạn cần ít nhất 12 GB"."""
     field = constraint_field(check["name"])
     operator, required = check["required"].split(" ", 1)
-    return (f"{FIELD_LABELS[field]} là {_shown(field, check['observed'])} "
-            f"(bạn cần {REQUIRED_WORDS[operator]}{_shown(field, required)})")
+    if required in ("true", "false"):
+        return _spoken(field, check["observed"])
+    wanted = _spoken(field, required)
+    name = SPOKEN_FIELDS.get(field, ("",))[0]
+    if field not in ("categorySlug", "specs.chipTier") and wanted.startswith(f"{name} "):
+        # "RAM 12 GB" after "RAM 8 GB" is said "12 GB".
+        wanted = wanted[len(name) + 1:]
+    elif field == "specs.chipTier":
+        wanted = "chip " + wanted.removeprefix("chip ")
+    return f"{_spoken(field, check['observed'])}, bạn cần {REQUIRED_WORDS[operator]}{wanted}"
+
+
+def _joined(words: list[str]) -> str:
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " và " + words[-1]
 
 
 class TemplateAnswerGenerator:
@@ -81,32 +124,33 @@ class TemplateAnswerGenerator:
     def generate(self, message: str, results: list[AnswerResult]) -> Iterator[str]:
         if not results:
             if any(item["value"] == OUT_OF_SCOPE for item in parse_constraints(message)):
-                yield "Sàn chỉ mua bán điện thoại, laptop và tai nghe."
+                yield "Sàn mình hiện chỉ mua bán điện thoại, laptop và tai nghe thôi bạn nhé."
                 return
-            yield "Hiện chưa có bài đăng nào thuộc loại bạn đang tìm."
+            yield ("Hiện chưa có bài đăng nào đúng loại bạn đang tìm. "
+                   "Bạn thử nới bớt điều kiện hoặc quay lại sau nhé.")
             return
         full = [result for result in results if all(check["state"] == SATISFIED for check in result.checks)]
+        shown = (full or results)[:ANSWER_LIMIT]
         if not results[0].checks:
-            yield "Một số bài liên quan:\n"
+            yield "Mình tìm được vài bài bạn có thể quan tâm:\n"
         elif full:
-            yield f"Trong {len(results)} bài phù hợp nhất, có {len(full)} bài đáp ứng đủ yêu cầu"
-            yield f", dưới đây là {min(len(full), ANSWER_LIMIT)} bài đầu:\n" if len(full) > ANSWER_LIMIT else ":\n"
+            yield (f"Mình tìm được {len(full)} bài đáp ứng đủ yêu cầu của bạn"
+                   + (f", đây là {len(shown)} bài đáng xem nhất:\n" if len(full) > len(shown) else ":\n"))
         else:
-            yield "Chưa có bài nào được xác nhận đáp ứng đủ yêu cầu. "
-            yield "Gần nhất là:\n"
-        for result in (full or results)[:ANSWER_LIMIT]:
+            yield "Chưa có bài nào khớp hết yêu cầu của bạn. Đây là mấy bài gần nhất:\n"
+        for result in shown:
             facts = {entry["field"]: entry["value"] for entry in result.evidence}
             # Quotes keep free-form listing text distinct from the template's claims.
             title = json.dumps(facts["title"], ensure_ascii=False)
-            price = "chưa xác định" if facts["price"] is None else _shown("price", facts["price"])
-            yield f"- Bài #{result.post_id} {title}, giá {price}.\n"
+            price = "chưa rõ giá" if facts["price"] is None else _spoken("price", facts["price"])
+            yield f"- {title}, {price}.\n"
             violated = [_failed(check) for check in result.checks if check["state"] == VIOLATED]
-            unknown = [FIELD_LABELS[constraint_field(check["name"])] for check in result.checks
-                       if check["state"] == UNKNOWN]
+            unknown = [SPOKEN_FIELDS.get(field, (field,))[0] for check in result.checks
+                       if check["state"] == UNKNOWN and (field := constraint_field(check["name"]))]
             if violated:
-                yield f"  Không đạt: {'; '.join(violated)}.\n"
+                yield f"  Chưa đạt: {'; '.join(violated)}.\n"
             if unknown:
-                yield f"  Chưa xác định: {', '.join(unknown)}.\n"
+                yield f"  Tin đăng chưa ghi rõ {_joined(unknown)}.\n"
             if result.warnings:
-                labels = [FIELD_LABELS[warning["field"]] for warning in result.warnings]
-                yield f"  Thông tin cần kiểm tra lại ({', '.join(labels)}).\n"
+                labels = [SPOKEN_FIELDS.get(warning["field"], (warning["field"],))[0] for warning in result.warnings]
+                yield f"  Thông tin {_joined(labels)} có vẻ chưa khớp, bạn nên hỏi lại người bán.\n"

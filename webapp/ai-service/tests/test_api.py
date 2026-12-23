@@ -146,7 +146,7 @@ class ApiTests(unittest.TestCase):
                 self.assertEqual(evidence["title"], POST["title"])
                 self.assertEqual(evidence["price"], 7_000_000)
                 self.assertIsNone(evidence["specs.ramGb"])
-                self.assertIn("Chưa xác định: RAM (GB)", answer)
+                self.assertIn("Tin đăng chưa ghi rõ RAM", answer)
                 self.assertNotIn("64GB", answer)
                 self.assertNotIn("100%", answer)
             with TestClient(create_app(), headers=HEADERS) as client:

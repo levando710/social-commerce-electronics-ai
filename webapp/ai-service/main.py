@@ -37,7 +37,8 @@ MAX_SQLITE_INTEGER = 2**63 - 1
 CHAT_BUDGET_SECONDS = 15
 MAX_IMAGE_BASE64 = (MAX_IMAGE_BYTES + 2) // 3 * 4
 IMAGE_UNAVAILABLE = "image_unavailable"
-NO_GUIDE_ANSWER = "Tài liệu hướng dẫn chưa có thông tin cho câu hỏi này."
+NO_GUIDE_ANSWER = ("Mình chưa có hướng dẫn cho câu hỏi này. Bạn thử hỏi theo cách khác, "
+                   "hoặc nhờ mình tìm sản phẩm theo nhu cầu nhé.")
 RANKING_HEADER = "X-Ranking-Version"
 Id = Annotated[int, Field(gt=0, le=MAX_SQLITE_INTEGER)]
 Limit = Annotated[int, Field(ge=1, le=MAX_LIMIT)]

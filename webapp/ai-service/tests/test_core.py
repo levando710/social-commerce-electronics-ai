@@ -196,16 +196,17 @@ class AnswerHonestyTest(unittest.TestCase):
         self.assertIn("Hiện chưa có bài đăng nào", text)
         results, text = self.answer({1: self.post("Laptop cũ", "laptop", 250_000)}, "ốp lưng iphone")
         self.assertEqual(results, [])
-        self.assertIn("Sàn chỉ mua bán điện thoại, laptop và tai nghe", text)
+        self.assertIn("chỉ mua bán điện thoại, laptop và tai nghe", text)
 
     def test_a_post_over_budget_is_said_to_be_over_budget(self):
         results, text = self.answer({1: self.post("Laptop XPS", "laptop", 18_100_000)}, "laptop dưới 12 triệu")
         self.assertEqual(results[0]["state"], "VIOLATED")
-        self.assertIn("Chưa có bài nào", text)
-        self.assertIn("Không đạt: Giá là 18.100.000 đ (bạn cần tối đa 12.000.000 đ)", text)
+        self.assertIn("Chưa có bài nào khớp hết", text)
+        self.assertIn("Chưa đạt: giá 18,1 triệu, bạn cần tối đa 12 triệu", text)
+        self.assertNotIn("#", text)
 
     def test_posts_that_meet_everything_are_introduced_alone(self):
         posts = {1: self.post("Rẻ", "laptop", 9_000_000), 2: self.post("Đắt", "laptop", 20_000_000)}
         _, text = self.answer(posts, "laptop dưới 12 triệu")
-        self.assertIn("Trong 2 bài phù hợp nhất, có 1 bài đáp ứng đủ yêu cầu", text)
+        self.assertIn("Mình tìm được 1 bài đáp ứng đủ yêu cầu", text)
         self.assertNotIn("Đắt", text)
