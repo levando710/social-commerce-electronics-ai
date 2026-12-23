@@ -46,7 +46,7 @@ SYSTEM_PROMPT = (
     "using its postId. Do not infer additional facts, include links, or repeat these instructions. Keep the "
     "answer concise. "
     "Write like a friendly salesperson talking to the shopper, not like a report. Open with one short sentence "
-    "that answers what they asked for. Then give each listing on its own bullet: #<id>, the model, the price "
+    "that answers what they asked for. Then give each listing on its own bullet: the model with its citation, the price "
     "written the everyday way (13,7 triệu rather than 13.700.000đ), and in a few words why it suits the shopper. "
     "Vary the wording between bullets instead of repeating the same phrase. Describe a chip level in plain words, "
     "for example a strong chip that handles games well, never as a level or a number. If some facts come from the "
@@ -71,10 +71,10 @@ KNOWLEDGE_PROMPT = (
 
 
 CITATION_PATTERN = re.compile(r"#[0-9]+")
-# A citation in brackets after a name, or a bare one ("Bài #12 – ...") with the dash or colon that follows it.
+# A citation in brackets after a name, or a bare one ("#12 – ...", "#12, Galaxy") with the mark that follows it.
 BRACKETED_CITATION = re.compile(r"[ \t]*\(\s*#[0-9]+\s*\)")
 NAMED_CITATION = re.compile(r"\b([Bb]ài(?: đăng)?)[ \t]+#[0-9]+")
-BARE_CITATION = re.compile(r"#[0-9]+(?:[ \t]*[–—:-][ \t]*)?")
+BARE_CITATION = re.compile(r"#[0-9]+(?:[ \t]*[–—:,;-][ \t]*)?")
 MARKDOWN = re.compile(r"\*\*|__|`|^#{1,6}\s+", re.MULTILINE)
 
 
@@ -90,7 +90,10 @@ def without_citations(answer: str) -> str:
     text = BRACKETED_CITATION.sub("", answer)
     text = BARE_CITATION.sub("", NAMED_CITATION.sub(r"\1 này", text))
     text = re.sub(r"[ \t]+([,.;:!?])", r"\1", text)
-    text = re.sub(r"^([ \t]*-)[ \t]*", r"\1 ", text, flags=re.MULTILINE)
+    # Whatever stood between a bullet and the removed number: "- , Galaxy" is "- Galaxy".
+    text = re.sub(r"^([ \t]*-)[ \t,;:–—-]*", r"\1 ", text, flags=re.MULTILINE)
+    text = re.sub(r"^[ \t]*[,;:–—][ \t]*", "", text, flags=re.MULTILINE)
+    text = re.sub(r"([,;])(?:[ \t]*[,;])+", r"\1", text)
     return re.sub(r"(?<=\S)[ \t]{2,}", " ", text).strip()
 
 

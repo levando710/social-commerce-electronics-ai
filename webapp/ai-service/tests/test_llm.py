@@ -242,11 +242,15 @@ class ShownAnswerTests(unittest.TestCase):
         answer = ("Có mấy máy hợp với bạn:\n\n"
                   "- **Galaxy S24 Ultra** (#1121), 13,7 triệu: chip mạnh.\n"
                   "- **#1265** – Galaxy S24 Ultra 5G, 14 triệu.\n"
+                  "- #1300, Galaxy Z Fold6, 6,9 triệu.\n"
+                  "- (#1301), Galaxy S24, 8,9 triệu.\n"
                   "* Bài #155 đắt hơn hẳn.")
         self.assertEqual(without_citations(plain_text(answer)),
                          "Có mấy máy hợp với bạn:\n\n"
                          "- Galaxy S24 Ultra, 13,7 triệu: chip mạnh.\n"
                          "- Galaxy S24 Ultra 5G, 14 triệu.\n"
+                         "- Galaxy Z Fold6, 6,9 triệu.\n"
+                         "- Galaxy S24, 8,9 triệu.\n"
                          "- Bài này đắt hơn hẳn.")
 
     def test_a_guide_answer_loses_its_markdown(self):
