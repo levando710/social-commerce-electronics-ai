@@ -53,3 +53,33 @@ python scripts/load_knowledge.py --replace  # nạp lại sau khi sửa file
 ```
 
 Cũng có thể thêm, xem, xóa tài liệu ở trang quản trị, mục Knowledge Base.
+
+## Bài đăng từ Chợ Tốt (`seed_chotot_listings.py`)
+
+Lấy tin điện thoại, laptop, tai nghe công khai trên Chợ Tốt, làm sạch theo dữ liệu bài đăng của hệ thống rồi đăng
+dưới các tài khoản demo, một phần vào nhóm hợp chủ đề (iPhone, MacBook, Samsung, Hà Nội, Sài Gòn, game…). Ảnh và
+nội dung là của người bán trên Chợ Tốt: chỉ dùng làm dữ liệu demo trên máy mình, không phát tán.
+
+```powershell
+python scripts/seed_chotot_listings.py crawl              # 1000 tin mỗi loại → scripts/.cache/chotot_listings.json
+python scripts/seed_chotot_listings.py post --dry-run     # xem tin nào sẽ về tài khoản nào
+python scripts/seed_chotot_listings.py post               # đăng; chạy lại chỉ đăng phần còn thiếu
+```
+
+Bước `crawl` bỏ tin của shop bán nhiều máy, nhiều giá trong một tin, tin trả góp, thu mua, hàng nhái, máy lỗi,
+phụ kiện; xóa số điện thoại, Zalo, Facebook, địa chỉ, tên người bán khỏi mô tả; nhận hãng, mẫu máy theo danh mục
+của hệ thống và tách RAM, bộ nhớ, CPU, card, màn hình, % pin, kết nối, chống ồn vào `specs`. Đọc file JSON trước
+khi đăng. `--per-category` đổi số tin mỗi loại.
+
+Backend giới hạn 20 bài/giờ mỗi tài khoản, nên 3000 bài cho 29 tài khoản mất khoảng 5 giờ; script tự chờ khi bị
+giới hạn. Muốn nhanh, chạy backend với `RATE_LIMIT_ENABLED=false` trong lúc đăng.
+
+## Ảnh đại diện, ảnh bìa tài khoản và nhóm (`refresh_demo_profiles.py`)
+
+Đổi ảnh vẽ chữ của các tài khoản demo sang chân dung (randomuser.me) hoặc ảnh thú cưng, đồ vật, phong cảnh
+(picsum.photos), và ảnh bìa nhóm theo chủ đề nhóm. Ảnh lấy theo id cố định nên chạy lại vẫn ra cùng ảnh.
+
+```powershell
+python scripts/refresh_demo_profiles.py --dry-run
+python scripts/refresh_demo_profiles.py                    # --start-at xuan.kieu để chạy tiếp từ một tài khoản
+```

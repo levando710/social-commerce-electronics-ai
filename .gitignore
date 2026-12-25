@@ -65,3 +65,6 @@ rag/exports/
 
 # Local knowledge graph; holds converted copies of private documents
 /graphify-out/
+
+# Local demo data crawled from Chợ Tốt (not ours to publish)
+webapp/scripts/.cache/
