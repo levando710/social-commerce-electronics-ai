@@ -132,9 +132,12 @@ class Interest:
         The category of a search is a hard condition, as in the search itself.
         """
         best = 0.0
-        for constraints, recency in self.searches:
-            states = [(c["name"], check_constraint(post, c)["state"]) for c in constraints]
-            if any(name == "category" and state != SATISFIED for name, state in states):
+        # Newest first: a search can score at most its recency, so once that is no better the rest cannot be either.
+        for constraints, recency in reversed(self.searches):
+            if recency <= best:
+                break
+            if any(c["name"] == "category" and check_constraint(post, c)["state"] != SATISFIED for c in constraints):
                 continue
-            best = max(best, recency * sum(state == SATISFIED for _, state in states) / len(states))
+            satisfied = sum(check_constraint(post, c)["state"] == SATISFIED for c in constraints)
+            best = max(best, recency * satisfied / len(constraints))
         return best

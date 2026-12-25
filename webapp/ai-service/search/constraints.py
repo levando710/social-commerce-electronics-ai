@@ -1,3 +1,4 @@
+from functools import lru_cache
 import re
 import unicodedata
 from math import isfinite
@@ -102,6 +103,9 @@ STATE_ORDER = (SATISFIED, UNKNOWN, VIOLATED)
 OPERATOR_TEXT = {"eq": "=", "ne": "!=", "gte": ">=", "lte": "<="}
 
 
+# Ranking a feed compares every listing with every past search, so the same short fields come back thousands
+# of times a request.
+@lru_cache(maxsize=16384)
 def normalize(text: str) -> str:
     decomposed = unicodedata.normalize("NFD", text.casefold().replace("đ", "d"))
     without_marks = "".join(char for char in decomposed if not unicodedata.combining(char))

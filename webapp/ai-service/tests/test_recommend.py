@@ -46,6 +46,17 @@ class ContentRecommenderTests(unittest.TestCase):
         results = ContentRecommender(self.store, MODELS).recommend(USER, 10)
         self.assertEqual([(post_id, REASON_BASIS[reason]) for post_id, _, reason in results], [(2, "similar")])
 
+    def test_listings_added_or_deleted_after_a_request_are_seen_by_the_next(self):
+        self.post(1, text=[1, 0])
+        self.post(2, text=[0, 1], brand="HP")
+        self.post(3, text=[0.8, 0.2], brand="HP")
+        self.store.record_event(USER, 1, "VIEW")
+        self.assertEqual(self.ids(), [3, 2])  # fills the cache of joined vectors
+        self.post(4, text=[1, 0], brand="HP")
+        self.assertEqual(self.ids(), [4, 3, 2])
+        self.store.delete_post(3)
+        self.assertEqual(self.ids(), [4, 2])
+
     def test_closest_content_wins_over_a_shared_brand(self):
         self.post(1, text=[1, 0], brand="Dell")
         self.post(2, text=[0, 1], brand="Dell")

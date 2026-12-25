@@ -3,6 +3,7 @@ import sqlite3
 from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+import threading
 from uuid import uuid4
 
 
@@ -13,6 +14,10 @@ LLM_QUOTA_LOCK_TIMEOUT_SECONDS = 0.25
 class Store:
     def __init__(self, path: str):
         self.path = Path(path)
+        # Changes to listings or their vectors made through this store, so a cache can tell it is out of date.
+        self.identity = uuid4().hex
+        self.version = 0
+        self._version_lock = threading.Lock()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connection() as db:
             db.execute("PRAGMA journal_mode=WAL")
@@ -134,7 +139,12 @@ class Store:
             db.executemany("""
                 DELETE FROM post_vectors WHERE post_id = ? AND channel = ? AND model = ? AND source = ?
             """, ((post_id, *key) for key in existing.difference(keys)))
+        self._changed()
         return version, [key for key in keys if key not in existing]
+
+    def _changed(self) -> None:
+        with self._version_lock:
+            self.version += 1
 
     def put_vector(self, post_id: int, version: str, key: tuple[str, str, str], vector: bytes) -> bool:
         with self.connection() as db:
@@ -142,7 +152,10 @@ class Store:
                 INSERT INTO post_vectors (post_id, channel, model, source, vector)
                 SELECT post_id, ?, ?, ?, ? FROM post_index_versions WHERE post_id = ? AND version = ?
             """, (*key, vector, post_id, version))
-            return result.rowcount > 0
+            added = result.rowcount > 0
+        if added:
+            self._changed()
+        return added
 
     def search_data(self, models: dict[str, str]) -> tuple[dict[int, dict], dict[str, list[tuple[int, str, bytes]]]]:
         with self.connection() as db:
@@ -161,6 +174,7 @@ class Store:
     def delete_post(self, post_id: int) -> None:
         with self.connection() as db:
             db.execute("DELETE FROM posts WHERE post_id = ?", (post_id,))
+        self._changed()
 
     def count_posts(self) -> int:
         with self.connection() as db:

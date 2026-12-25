@@ -8,6 +8,8 @@ from store import Store, newest_first
 
 
 PROFILE_FIELDS = ("categorySlug", "brand")
+# The joined text and image vector of every listing, the same for every user until a listing or vector changes.
+_COMBINED: dict[tuple, dict] = {}
 
 
 COLD_START_REASON = "Bài mới nhất vì chưa có lịch sử xem, thả tim hoặc lưu dùng được."
@@ -82,7 +84,10 @@ class ContentRecommender:
         self.config = config or RecommendationConfig()
 
     def recommend(self, userId: int, limit: int) -> list[tuple[int, float, str]]:
-        posts, history, vectors = self.store.recommendation_data(userId, self.models)
+        # Read the version first: a change made while loading only makes the next request build the vectors again.
+        key = (self.store.identity, self.store.version, tuple(sorted(self.models.items())), self.config.text_weight)
+        items = _COMBINED.get(key)
+        posts, history, vectors = self.store.recommendation_data(userId, self.models if items is None else {})
         searches = self.store.recent_searches(userId, self.config.search_limit)
         seen = {post_id for post_id, _ in history}
         candidates = [post_id for post_id in newest_first(posts)
@@ -93,7 +98,10 @@ class ContentRecommender:
         if not recent and not searches:
             return [(post_id, 0.0, COLD_START_REASON) for post_id in candidates[:limit]]
 
-        items = _content_vectors(vectors, self.config.text_weight)
+        if items is None:
+            items = _content_vectors(vectors, self.config.text_weight)
+            _COMBINED.clear()  # only the latest is worth keeping
+            _COMBINED[key] = items
         profile = None
         for post_id, weight in recent:
             if post_id in items:
